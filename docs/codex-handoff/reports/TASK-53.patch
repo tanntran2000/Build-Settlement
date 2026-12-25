@@ -1,0 +1,196 @@
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 624686bb..de616302 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -1,5 +1,5 @@
+ import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, npcCityPostActive, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+-import { applyWorldNpcCityCommand } from './world-npc-apply.js';
++import { applyWorldNpcCityCommand, trialShape } from './world-npc-apply.js';
+ import { executeWorldNpcCommand } from './world-npc.js';
+ import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
+ import { executeItemCommand, ITEM_COMMAND_TYPES, type ItemCommandType } from './item-command.js';
+@@ -28,7 +28,19 @@ export type CharacterLifeCommandResult =
+
+ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+
+-export function executeCharacterLifeCommand(session: unknown, command: unknown): CharacterLifeCommandResult {
++export function executeCharacterLifeCommand(input: unknown, command: unknown): CharacterLifeCommandResult {
++  const shape = trialShape(input);
++  const fields = plainFields(command);
++  if (!fields || trialShape(fields) === 'invalid') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
++  if (shape === 'invalid') return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
++  try {
++    const snapshot = structuredClone({ input, fields });
++    return runTrial(snapshot.input, snapshot.fields, shape === 'tree');
++  }
++  catch { return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.'); }
++}
++
++function runTrial(session: unknown, command: unknown, tree: boolean): CharacterLifeCommandResult {
+   const live = isLiveCharacterLifeSessionState(session);
+   if (live && session.city.society?.crisis.stage === 'fallen') return fail('CITY_FALLEN','The city has fallen. Start a New Game.');
+   // A command is read once, here. Every step after this line sees the same plain copy, never the caller's own object.
+@@ -94,7 +106,10 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
+     const wages = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
+       ? payNpcWages(settleLove(session)) : undefined;
+     const opening = wages?.session ?? session;
+-    const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs, bonds: opening.bonds };
++    const consume = tree && type === 'END_WEEK';
++    const roles = consume ? opening.npcs.map(n => n.household.role) : [];
++    const world = { city: consume ? { ...opening.city } : opening.city, outside: opening.outside,
++      npcs: consume ? opening.npcs.map(n => ({ ...n })) : opening.npcs, bonds: opening.bonds };
+     const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
+     const mansion: MansionWeekCharge | undefined = terms
+       ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
+@@ -110,12 +125,12 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
+         : executeWorldNpcCommand(world, raw))
+       : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, context,
+         levySatisfactionCost(opening.player.purse.levyPercent,
+-          donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion)
++          donationGoldMilli(opening.player.purse.donatedThisWeekMilli, opening.city.society!.difficulty)), mansion, consume)
+       : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
+     if (!result.success) return result;
+
+     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
+-      player: structuredClone(session.player), profiles: structuredClone(session.profiles) };
++      player: consume ? session.player : structuredClone(session.player), profiles: consume ? session.profiles : structuredClone(session.profiles) };
+     const posts = new Map(session.npcs.map(npc => [npc.character.id, npc.postTileId]));
+     for (const npc of next.npcs) {
+       const previous = posts.get(npc.character.id);
+@@ -184,7 +199,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
+         Object.freeze(report.household!.released); Object.freeze(report.household!.lotsToRivals);
+       } else if (market) report = Object.freeze({ ...report, household: market });
+       const rosterChanged = wifeSaved || householdWeek.leftIds.size > 0 ||
+-        next.npcs.some((npc, index) => npc.household.role !== opening.npcs[index].household.role);
++        next.npcs.some((npc, index) => npc.household.role !== roles[index]);
+       const closingTerms = rosterChanged ? mansionTerms(next) : mansion?.terms;
+       if (mansion) report = Object.freeze({ ...report, mansion: runMansionWeek(next.npcs, next.player, report.week, mansion, closingTerms) });
+       const mansionRecovered = next.npcs.filter(npc => !npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume)
+diff --git a/packages/simulation/src/tile-trial-apply.ts b/packages/simulation/src/tile-trial-apply.ts
+index 3e24e281..3bfd4614 100644
+--- a/packages/simulation/src/tile-trial-apply.ts
++++ b/packages/simulation/src/tile-trial-apply.ts
+@@ -5,7 +5,7 @@ import { runTileTrialWeek,trialSafe } from "./tile-trial-week.js";
+ import type { MansionWeekCharge } from './mansion-week.js';
+
+ // Internal execution on a session validated by its caller.
+-export function applyTileTrialCommand(state: TileTrialState, raw: unknown, ctx: ItemWeekContext | undefined, occupiedHomeTileIds: ReadonlySet<string> | undefined, levyPenalty: number, mansion: MansionWeekCharge | undefined): TileTrialResult {
++export function applyTileTrialCommand(state: TileTrialState, raw: unknown, ctx: ItemWeekContext | undefined, occupiedHomeTileIds: ReadonlySet<string> | undefined, levyPenalty: number, mansion: MansionWeekCharge | undefined, consume = false): TileTrialResult {
+   const fail = (code: string, message: string): TileTrialResult => ({ success: false, state, error: { code, message } });
+   try {
+     if (!state.society || !state.goodsStock) return fail("INVALID_STATE", "Trial state is invalid; nothing was changed.");
+@@ -25,7 +25,7 @@ export function applyTileTrialCommand(state: TileTrialState, raw: unknown, ctx:
+     };
+     if (typeof c.type !== "string" || !Object.hasOwn(keys, c.type) || !hasWeeklyKeys(c, ["type", "expectedRevision", ...keys[c.type]])) return fail("INVALID_COMMAND", "Unknown command or fields.");
+     if (['EXTEND_WALL','SET_TRAINING'].includes(c.type) && !state.society) return fail('UNSUPPORTED_RULESET','This command requires a society city.');
+-    let next = structuredClone(state) as TileTrialState;
++    let next = consume ? state : structuredClone(state) as TileTrialState;
+     let report;
+     if (c.type === 'ENACT_LAW') {
+       const view=previewLawVote(next,c.lawId,c.lobby);
+diff --git a/packages/simulation/src/world-npc-apply.ts b/packages/simulation/src/world-npc-apply.ts
+index 2be10be7..f2b3c14e 100644
+--- a/packages/simulation/src/world-npc-apply.ts
++++ b/packages/simulation/src/world-npc-apply.ts
+@@ -5,21 +5,47 @@ import type { WorldNpcCityResult } from './world-npc.js';
+
+ // Internal function: requires a fully validated session; all command-level checks remain.
+ // City commands for an NPC session: a post whose tile was replaced or lost its slot is cleared in the same result.
+-export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unknown, ctx: ItemWeekContext | undefined, levyPenalty: number, mansion: MansionWeekCharge | undefined): WorldNpcCityResult {
++export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unknown, ctx: ItemWeekContext | undefined, levyPenalty: number, mansion: MansionWeekCharge | undefined, consume = false): WorldNpcCityResult {
+   const fail = (code: string, message: string): WorldNpcCityResult => ({ success: false, error: { code, message } });
+   try {
+     const type = raw && typeof raw === "object" ? Object.getOwnPropertyDescriptor(raw, "type")?.value : undefined;
+     if (type === "LOAD_TRIAL") return fail("INVALID_COMMAND", "Load an NPC world checkpoint through Continue or Import.");
+     const occupiedHomes = new Set<string>();
+     for (let index = 0; index < session.npcs.length; index++) occupiedHomes.add(session.npcs[index].household.home);
+-    const result = applyTileTrialCommand(session.city, raw,ctx,occupiedHomes,levyPenalty,mansion);
++    const result = applyTileTrialCommand(session.city, raw,ctx,occupiedHomes,levyPenalty,mansion,consume);
+     if (!result.success) return fail(result.error.code, result.error.message);
+     const city: TileTrialState = result.nextState, slots = managerSlotTileIds(city);
+     const replaced = type === "REPLACE" ? Object.getOwnPropertyDescriptor(raw, "tileId")?.value : undefined;
+-    const npcs: NpcWorldSessionState["npcs"] = [];
+-    for (let index = 0; index < session.npcs.length; index++) npcs.push(structuredClone(session.npcs[index]));
+-    const bonds = structuredClone(session.bonds);
++    const npcs: NpcWorldSessionState["npcs"] = consume ? session.npcs : [];
++    if (!consume) for (let index = 0; index < session.npcs.length; index++) npcs.push(structuredClone(session.npcs[index]));
++    const bonds = consume ? session.bonds : structuredClone(session.bonds);
+     for (const npc of npcs) if (npc.postTileId !== null && (!slots.includes(npc.postTileId) || npc.postTileId === replaced)) npc.postTileId = null;
+-    return { success: true, next: { city, outside: structuredClone(session.outside) as NpcWorldSessionState["outside"], npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
++    return { success: true, next: { city, outside: consume ? session.outside : structuredClone(session.outside) as NpcWorldSessionState["outside"], npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
+   } catch { return fail("EXECUTION_ERROR", "The action failed validation; the original session was preserved."); }
+ }
++
++// TASK-53 diagnostic only. Reject shape information that cloning would erase.
++// Shared graphs keep the original downstream copy boundaries.
++export function trialShape(input: unknown): 'invalid' | 'tree' | 'shared' {
++  const visited = new WeakSet<object>();
++  let shared = false;
++  function check(value: unknown): boolean {
++    if (value === null || typeof value !== 'object') return typeof value !== 'function' && typeof value !== 'symbol';
++    if (visited.has(value)) { shared = true; return true; }
++    visited.add(value);
++    const array = Array.isArray(value), proto = Object.getPrototypeOf(value);
++    if (array ? proto !== Array.prototype : proto !== null && proto !== Object.prototype) return false;
++    const keys = Reflect.ownKeys(value);
++    if (array && Object.getOwnPropertyDescriptor(value, 'length')?.value !== keys.length - 1) return false;
++    for (let i = 0; i < keys.length; i++) {
++      const key = keys[i];
++      if (array && key === 'length') continue;
++      if (typeof key !== 'string' || (array && key !== String(i))) return false;
++      const d = Object.getOwnPropertyDescriptor(value, key);
++      if (!d?.enumerable || !('value' in d) || !check(d.value)) return false;
++    }
++    return true;
++  }
++  try { return !check(input) ? 'invalid' : shared ? 'shared' : 'tree'; }
++  catch { return 'invalid'; }
++}
+diff --git a/packages/simulation/src/world-npc.ts b/packages/simulation/src/world-npc.ts
+index c464ff42..dfa03a20 100644
+--- a/packages/simulation/src/world-npc.ts
++++ b/packages/simulation/src/world-npc.ts
+@@ -2,7 +2,7 @@ import { isNpcBondList, createSocietyState, hasWeeklyKeys, homeBeds, homeResiden
+ import { trialSafe } from './tile-trial-week.js';
+ import { moveNpcToMansionRoom, type RoomMoveErrorCode } from './mansion-command.js';
+ import type { MansionWeekCharge } from './mansion-week.js';
+-import { applyWorldNpcCityCommand } from './world-npc-apply.js';
++import { applyWorldNpcCityCommand, trialShape } from './world-npc-apply.js';
+
+ export type WorldNpcErrorCode = "INVALID_STATE" | "INVALID_COMMAND" | "STALE_COMMAND" | "FORBIDDEN" | "UNKNOWN_NPC" | "LOCKED_POST" | "POST_OCCUPIED" | "ALREADY_ASSIGNED" | "UNSUPPORTED_RULESET" | "NO_BED" | "NOT_A_HOME" | "NOT_IN_HALL" | "NPC_CAP" | "REFUSAL_OPEN" | RoomMoveErrorCode;
+ export type WorldNpcResult = { success: true; next: NpcWorldSessionState } | { success: false; error: { code: WorldNpcErrorCode; message: string } };
+@@ -12,6 +12,9 @@ export type WorldNpcCityResult = { success: true; next: NpcWorldSessionState; re
+ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNpcId?: string): WorldNpcResult {
+   const fail = (code: WorldNpcErrorCode, message: string): WorldNpcResult => ({ success: false, error: { code, message } });
+   try {
++    if (trialShape(session) === 'invalid') return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
++    if (trialShape(raw) === 'invalid') return fail('INVALID_COMMAND', 'Unknown NPC command or fields.');
++    ({ session, raw, pendingNpcId } = structuredClone({ session, raw, pendingNpcId }));
+     if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+     const keys: Record<string, string[]> = { ASSIGN_NPC: ["npcId", "tileId"], UNASSIGN_NPC: ["npcId"], MOVE_NPC_HOME: ["npcId", "homeTileId"] };
+     if (!raw || typeof raw !== "object" || !hasWeeklyKeys(raw, Object.keys(raw))) {
+@@ -30,7 +33,7 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
+     if (command.expectedRevision !== session.city.revision) return fail("STALE_COMMAND", "The plan changed. Refresh the action before retrying.");
+     if (session.city.phase === "report") return fail("FORBIDDEN", "Read the report, then choose Plan next week.");
+     if (!isNpcWorldSessionState(session)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+-    const next = structuredClone(session) as NpcWorldSessionState;
++    const next = session as NpcWorldSessionState;
+     next.npcs = next.npcs.map(npc => structuredClone(npc));
+     const npc = next.npcs.find(n => n.character.id === c.npcId);
+     if (!npc) return fail("UNKNOWN_NPC", "Select a known NPC.");
+@@ -62,9 +65,14 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
+ }
+
+ // City commands for an NPC session: a post whose tile was replaced or lost its slot is cleared in the same result.
+-export function executeWorldNpcCityCommand(session: unknown, raw: unknown,ctx?:ItemWeekContext,levyPenalty=0,mansion?:MansionWeekCharge): WorldNpcCityResult {
++export function executeWorldNpcCityCommand(input: unknown, raw: unknown,ctx?:ItemWeekContext,levyPenalty=0,mansion?:MansionWeekCharge): WorldNpcCityResult {
+   const fail = (code: string, message: string): WorldNpcCityResult => ({ success: false, error: { code, message } });
+   try {
++    if (trialShape(input) === 'invalid') return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
++    if (trialShape({ raw, ctx, levyPenalty, mansion }) === 'invalid') return fail('INVALID_COMMAND', 'Invalid command data.');
++    const snapshot = structuredClone({ input, raw, ctx, levyPenalty, mansion });
++    const session = snapshot.input;
++    ({ raw, ctx, levyPenalty, mansion } = snapshot);
+     if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city) || !isWorldNpcList(session.npcs, session.city) ||
+         !isNpcBondList(session.bonds, session.npcs) || !session.bonds.every(bond => bond.since <= (session.city as NpcWorldSessionState['city']).world.week)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
+     // Outside rules live in the Planning-only session validator; pair outside with a fresh Planning
