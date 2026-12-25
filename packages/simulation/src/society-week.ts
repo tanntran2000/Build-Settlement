@@ -1,4 +1,4 @@
-import { type LawTerms, isSocietyState, societyPopulation, type SocietyState } from '@haven/core';
+import { copyData, type LawTerms, isSocietyState, societyPopulation, type SocietyState } from '@haven/core';
 export type SocietyClassId = 'free' | 'makers' | 'luminaries' | 'merchants' | 'bound';
 type Group = 'makers' | 'luminaries' | 'merchants';
 type Citizen = 'free' | Group;
@@ -118,7 +118,7 @@ export function eliteArrival(s:SocietyState,housing:SocietyFacilities['housing']
   return s.corruption<T.light?'luminaries':s.corruption>T.dark?'makers':'merchants';
 }
 export function resolveTraining(before:SocietyState,f:SocietyFacilities,gold:number) {
-  const society=structuredClone(before), target=society.training.target, notes:SocietyNote[]=[];
+  const society=copyData(before), target=society.training.target, notes:SocietyNote[]=[];
   if(target===null) return {society,trained:0,goldSpentMilli:0,notes};
   const capacity=Math.min(society.classes.free,product(f.academyLevels,T.trainingPerLevel));
   const room=Math.max(0,f.housing[target]-society.classes[target].common);
@@ -130,7 +130,7 @@ export function resolveTraining(before:SocietyState,f:SocietyFacilities,gold:num
   return {society,trained,goldSpentMilli:product(trained,T.trainingGoldMilli),notes};
 }
 export function resolveDebt(before:SocietyState,alloc:Allocation,f:SocietyFacilities,e:SocietyEmployment) {
-  const society=structuredClone(before), notes=record(()=>[] as SocietyNote[]), enslaved=record(()=>0);
+  const society=copyData(before), notes=record(()=>[] as SocietyNote[]), enslaved=record(()=>0);
   let room=Math.max(0,f.housing.bound-sum(Object.values(society.classes.bound)));
   for(const id of citizens) {
     const common=id==='free'?society.classes.free:society.classes[id].common;
@@ -180,7 +180,7 @@ function validateInput(i:SocietyWeekInput):void {
 export function resolveSocietyWeek(i:SocietyWeekInput):SocietyWeekResult {
   validateInput(i);
   const before=i.society, f=i.facilities, counts=societyCounts(before), allocation=allocateRequirements(i), a=allocation.perClass,terms=i.lawTerms;
-  let society=structuredClone(before);
+  let society=copyData(before);
   society.satisfaction=resolveSatisfaction(before.satisfaction,a,f,before.classes);
   for(const id of citizens)society.satisfaction[id]=clamp(society.satisfaction[id]+terms.satisfaction[id]);
   // Common housing and Elite Manor are independent pools.

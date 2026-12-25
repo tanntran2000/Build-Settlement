@@ -18,21 +18,43 @@ export interface CanonicalGameState {
   activeSettlementId: string | null;
 }
 
-function isDataRecord(value: unknown): value is Record<string, unknown> {
-  if (typeof value !== "object" || value === null || Array.isArray(value)) return false;
+function dataRecordKeys(value: unknown): string[] | null {
+  if (typeof value !== "object" || value === null || Array.isArray(value)) return null;
   const prototype = Object.getPrototypeOf(value);
-  return (prototype === Object.prototype || prototype === null) && Reflect.ownKeys(value).every(key => {
-    const descriptor = Object.getOwnPropertyDescriptor(value, key)!;
-    return typeof key === "string" && descriptor.enumerable && "value" in descriptor;
-  });
+  if (prototype !== Object.prototype && prototype !== null) return null;
+  const keys = Reflect.ownKeys(value);
+  for (const key of keys) {
+    const descriptor = Object.getOwnPropertyDescriptor(value, key);
+    if (typeof key !== "string" || !descriptor?.enumerable || !("value" in descriptor)) return null;
+  }
+  return keys as string[];
+}
+
+function isDataRecord(value: unknown): value is Record<string, unknown> {
+  return dataRecordKeys(value) !== null;
 }
 
 // With ordered set the keys must also come in this order.
 export function hasWeeklyKeys(value: unknown, keys: readonly string[], ordered = false): value is Record<string, unknown> {
   try {
-    return isDataRecord(value) && Reflect.ownKeys(value).length === keys.length && keys.every(key => Object.hasOwn(value, key)) &&
-      (!ordered || Object.keys(value).every((key, index) => key === keys[index]));
+    const ownKeys = dataRecordKeys(value);
+    return ownKeys !== null && ownKeys.length === keys.length && (ordered
+      ? ownKeys.every((key, index) => key === keys[index])
+      : keys.every(key => ownKeys.includes(key)));
   } catch { return false; }
+}
+
+// Copies validated, acyclic game data: plain records, dense arrays and simple values.
+export function copyData<T>(value: T): T {
+  if (value === null || typeof value !== "object") return value;
+  if (Array.isArray(value)) return value.map(item => copyData(item)) as T;
+  const copy: Record<string, unknown> = {};
+  for (const key of Object.keys(value)) {
+    const item = copyData((value as Record<string, unknown>)[key]);
+    if (key === "__proto__") Object.defineProperty(copy, key, { value: item, enumerable: true, writable: true, configurable: true });
+    else copy[key] = item;
+  }
+  return copy as T;
 }
 const nonempty = (value: unknown): value is string => typeof value === "string" && value.trim().length > 0;
 const oneOf = (value: unknown, values: readonly string[]): boolean => typeof value === "string" && values.includes(value);
