@@ -1,0 +1,75 @@
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index 2def88ba..18b5b38b 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -23,7 +23,7 @@ const gearText = (parts: string[]) => parts.length ? parts.join(' · ') : 'no we
+ export function gearLine(s:CharacterLifeSessionState,id:string,item:ItemInstance,chance=true):string|null {
+   const {intimate,slot}=ITEM_CATALOG[item.defId], npc=intimate?s.npcs.find(n=>n.character.id===id):undefined;if(!npc||!intimate||!slot)return null;
+   const parts=gearEffects(gearWeek(s,npc,[{slot,item,intimate}]));
+-  if(chance&&npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take it off (${takeOffPercent(npc,'takeOff')}%)`);
++  if(chance&&npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take it off (about ${takeOffPercent(npc,'takeOff')}%)`);
+   return `Alone on ${npc.character.name}: ${gearText(parts)}`;
+ }
+ // Rounding, caps and the one removal roll apply to the whole worn group.
+@@ -31,7 +31,7 @@ export function allGearLine(s:CharacterLifeSessionState,id:string):string|null {
+   const npc=s.npcs.find(n=>n.character.id===id);if(!npc)return null;
+   const pieces=wornGear(s,npc);if(!pieces.length)return null;
+   const parts=gearEffects(gearWeek(s,npc,pieces));
+-  if(npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take one piece off (${takeOffPercent(npc,'takeOff')}%)`);
++  if(npc.life.mind<NPC_BONDS.arcs.road.lightMax)parts.push(`may take one piece off (about ${takeOffPercent(npc,'takeOff')}%)`);
+   return `All intimate pieces on ${npc.character.name}: ${gearText(parts)}`;
+ }
+ export function itemPresentation(d: ItemDefinition) {
+diff --git a/packages/ui/src/npc-gift-view.ts b/packages/ui/src/npc-gift-view.ts
+index f8d081ed..8ad76060 100644
+--- a/packages/ui/src/npc-gift-view.ts
++++ b/packages/ui/src/npc-gift-view.ts
+@@ -27,16 +27,16 @@ export function giveChoices(session: CharacterLifeSessionState, npcId: string):
+ }
+ 
+ export interface ShopGood { key: string; defId: string; priceMilli: number; line: string | null; reason: string | null; type: 'BUY_DRUG' | 'BUY_SHELF'; fields: Record<string, unknown> }
+-export interface DrugShelfRows { week: number; tileId: string; rows: { key: string; defId: string; priceMilli: number; sold: boolean }[] }
+-// Keep sold rows only while the remaining rows still describe this week's actual shelf.
++export interface DrugShelfRows { worldSeed: number; week: number; tileId: string; rows: { key: string; defId: string; priceMilli: number; sold: boolean }[] }
++// Keep sold rows only while they belong to this world and still describe this week's actual shelf.
+ export function drugShelfRows(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null, boughtKey?: string): DrugShelfRows {
+-  const week = session.city.world.week, offers = session.city.society!.items.drugShelf;
+-  if (previous?.week === week && previous.tileId === tileId) {
++  const { week, worldMetadata: { worldSeed } } = session.city.world, offers = session.city.society!.items.drugShelf;
++  if (previous?.worldSeed === worldSeed && previous.week === week && previous.tileId === tileId) {
+     const rows = previous.rows.map(row => row.key === boughtKey ? { ...row, sold: true } : row), unsold = rows.filter(row => !row.sold);
+     if (unsold.length === offers.length && unsold.every((row, index) => row.defId === offers[index].defId && row.priceMilli === offers[index].priceMilli))
+-      return { week, tileId, rows };
++      return { worldSeed, week, tileId, rows };
+   }
+-  return { week, tileId, rows: offers.map((offer, index) => ({ ...offer, key: `shelf-${index}`, sold: false })) };
++  return { worldSeed, week, tileId, rows: offers.map((offer, index) => ({ ...offer, key: `shelf-${index}`, sold: false })) };
+ }
+ // The fixed goods of a Drug Store or a Hospital, and the weekly shelf of a Drug Store.
+ export function drugGoods(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null): { goods: ShopGood[]; shelf: ShopGood[] | null } {
+diff --git a/tests/e2e/npc-items.spec.ts b/tests/e2e/npc-items.spec.ts
+index 2e794718..89071028 100644
+--- a/tests/e2e/npc-items.spec.ts
++++ b/tests/e2e/npc-items.spec.ts
+@@ -2,6 +2,7 @@ import { expect, test, type Page } from '@playwright/test';
+ import * as core from '@haven/core';
+ import { exportLife, go, importLife, keyActivate, selectArea, selectPerson, tabTo } from './character-life-navigation.helpers.js';
+ import { town } from '../../packages/simulation/src/__tests__/acquisition-fixture.js';
++import { prepareCharacterLifeLoad } from '../../packages/ui/src/character-life-session.js';
+ import { bodyCard, bodyDot, bodyPanel, ntrAct, ntrBodyFixture, ntrCodec, ntrSheet, openBody, openNtr, type NtrSession } from './npc-ntr.helpers.js';
+ 
+ const SLOTS = ['Nipple', 'Vagina', 'Anus', 'Mouth', 'Bra', 'Panties'];
+@@ -189,10 +190,12 @@ for (const [width, height] of [[1280, 900], [1600, 1000]] as const) test.describ
+       await expect(shelf.getByRole('heading')).toHaveText(`Weekly shelf · ${3 - index} remaining`);
+     }
+     await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(4);
++    const live = await exportLife(page), loaded = prepareCharacterLifeLoad(live, second, live.city.revision);
++    expect(loaded.success).toBe(true); if (!loaded.success) throw Error(loaded.error.message);
+     await importLife(page, ntrCodec(second)); await go(page, 'city'); await expect(shelf).toBeVisible();
+     await expect(shelf.getByText('The shelf is empty. Return after End Week.', { exact: true })).toBeVisible();
+     await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(0); await expect(shelf.getByRole('listitem')).toHaveCount(0);
+-    expect(await exportLife(page)).toStrictEqual(second);
++    expect(await exportLife(page)).toStrictEqual(loaded.next);
+   });
+ });
+ test.describe('C4 worn items by touch at 375px', () => {

@@ -1,0 +1,182 @@
+{
+  "utc": "2026-12-25T06:58:57.052Z",
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "bin": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+    "run",
+    "test:smoke",
+    "--",
+    "tests/e2e/npc-items.spec.ts",
+    "tests/e2e/items.spec.ts",
+    "--trace",
+    "off",
+    "--output",
+    "C:/Users/ADMIN/.t3/local-drafts/p6c-c4/fix-2-browser-correction-1-results"
+  ],
+  "head": "93968921149956c91da7480d4b6c014c8256ac8e",
+  "tree": "f0122acfb6121f0d1389bcf1a3d705ea19c01791",
+  "indexTree": "5e9fe3c3f85dda4c16f73297af6d6eb100b901a3"
+}
+
+> build-settlement@0.1.0 pretest:smoke
+> npm run build:regression --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 build:regression
+> vite build regression --config vite.config.ts --outDir dist
+
+vite v6.4.6 building for production...
+transforming...
+✓ 379 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.45 kB │ gzip:   0.31 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/DrugStorePanel-vEbwqXxR.css           0.54 kB │ gzip:   0.30 kB
+dist/assets/NpcGiftPanel-BL2aPRnA.css             0.59 kB │ gzip:   0.32 kB
+dist/assets/AcquisitionPanel-UiO7PClW.css         0.74 kB │ gzip:   0.36 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-QsmxE9M5.css            2.19 kB │ gzip:   0.79 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/SoloWeekReport-WaDJP6zV.css           4.26 kB │ gzip:   1.20 kB
+dist/assets/NpcSheet-DOtKQe1P.css                 9.19 kB │ gzip:   2.03 kB
+dist/assets/index-DoJjWli4.css                   28.06 kB │ gzip:   5.87 kB
+dist/assets/RolePicker-BW5EE15T.js                1.68 kB │ gzip:   0.92 kB
+dist/assets/NpcGiftPanel-BDRvFiyj.js              2.29 kB │ gzip:   1.16 kB
+dist/assets/DrugStorePanel-CclHPhhx.js            2.63 kB │ gzip:   1.34 kB
+dist/assets/MarketPanel-CrbweIHh.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-VQWkRu2M.js                  5.06 kB │ gzip:   1.90 kB
+dist/assets/WorkshopPanel-Uu7Vh2Dl.js             8.10 kB │ gzip:   3.32 kB
+dist/assets/AcquisitionPanel-Dl95Gakd.js          9.45 kB │ gzip:   3.79 kB
+dist/assets/EquipmentView-BCe45tHQ.js            12.10 kB │ gzip:   5.12 kB
+dist/assets/MansionPanel-D0P2th_Q.js             15.44 kB │ gzip:   5.03 kB
+dist/assets/SoloWeekReport-Bk_3rcQi.js           39.99 kB │ gzip:  12.24 kB
+dist/assets/NpcSheet-Ci5ZFLky.js                 64.99 kB │ gzip:  21.93 kB
+dist/assets/index-Dtsc18dd.js                   708.85 kB │ gzip: 226.62 kB
+✓ built in 3.18s
+
+> build-settlement@0.1.0 test:smoke
+> playwright test tests/e2e/npc-items.spec.ts tests/e2e/items.spec.ts --trace off --output C:/Users/ADMIN/.t3/local-drafts/p6c-c4/fix-2-browser-correction-1-results
+
+
+Running 55 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\items.spec.ts:31:1 › C1 paper doll, totals, filters and Materials expose real item state (14.9s)
+  ok  2 [chromium] › tests\e2e\items.spec.ts:46:1 › C3 Legendary cards describe their catalog effects (14.8s)
+  ok  3 [chromium] › tests\e2e\items.spec.ts:60:1 › C3 Player and NPC silhouettes have their distinct accessible labels (12.6s)
+  ok  4 [chromium] › tests\e2e\items.spec.ts:74:1 › C2 UI buy, keyboard equip and next Farm report show the post effect (10.8s)
+  ok  5 [chromium] › tests\e2e\items.spec.ts:89:1 › C2 Market sells items and digit-only material quantities, with no Legendary Sell (9.5s)
+  ok  6 [chromium] › tests\e2e\items.spec.ts:104:1 › C2 claims temporary storage through the command path (9.4s)
+  ok  7 [chromium] › tests\e2e\items.spec.ts:111:1 › C2 operating Hospital and worker-free Drug Store sell potions; inventory Use restores Player health (10.5s)
+  ok  8 [chromium] › tests\e2e\items.spec.ts:120:1 › D4 Drug Store sells care items for NPCs, lists them apart and explains a refused purchase (9.5s)
+  ok  9 [chromium] › tests\e2e\items.spec.ts:136:1 › C2 visible item letters include stack loss, storage-full loss, expiry, delivered and waiting Legendary rewards (9.7s)
+  ok 10 [chromium] › tests\e2e\items.spec.ts:142:1 › C2 health line and wounds death letter use the exact approved copy (9.1s)
+  ok 11 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility equipment at 1280 (9.1s)
+  ok 12 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility market at 1280 (5.1s)
+  ok 13 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility potions at 1280 (3.5s)
+  ok 14 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility letters at 1280 (3.2s)
+  ok 15 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility equipment at 1600 (4.7s)
+  ok 16 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility market at 1600 (2.4s)
+  ok 17 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility potions at 1600 (1.6s)
+  ok 18 [chromium] › tests\e2e\items.spec.ts:184:93 › C2 accessibility letters at 1600 (868ms)
+C1 attempt 3 Farm proof {"effective":57,"percent":1,"extraWheat":40,"visibleWheatDelta":"0.04"}
+  ok 19 [chromium] › tests\e2e\items.spec.ts:200:1 › C1 card preview and keyboard equip on a posted NPC change the next report (1.1s)
+  ok 20 [chromium] › tests\e2e\items.spec.ts:230:1 › C1 Destroy confirms, cancels and accepts with the keyboard (986ms)
+  ok 21 [chromium] › tests\e2e\items.spec.ts:240:1 › Review F1 Destroy restores keyboard focus after removal, Cancel and Escape (1.6s)
+  ok 22 [chromium] › tests\e2e\items.spec.ts:261:1 › D3_E01 basic set, outfit card and exposure at 1280px (867ms)
+  ok 23 [chromium] › tests\e2e\npc-items.spec.ts:20:3 › C4 worn items at 1280px › C4_E01 the keyboard reaches six intimate slots, and a piece shows its weekly effect before and after (1.6s)
+  ok 24 [chromium] › tests\e2e\npc-items.spec.ts:33:3 › C4 worn items at 1280px › C4_E02 the Player has no intimate slots (869ms)
+  ok 25 [chromium] › tests\e2e\npc-items.spec.ts:37:3 › C4 worn items at 1280px › C4_E03 the region card names the piece and warns before it starts to wear the part (789ms)
+  ok 26 [chromium] › tests\e2e\npc-items.spec.ts:43:3 › C4 worn items at 1280px › C4_E05 potions and books show their effect and the refusal of the game, and the focus stays in the panel (1.1s)
+  ok 27 [chromium] › tests\e2e\npc-items.spec.ts:53:3 › C4 worn items at 1280px › C4_E06 Intimacy and a request offer "No condom" first and use the chosen one (1.5s)
+  ok 28 [chromium] › tests\e2e\npc-items.spec.ts:64:3 › C4 worn items at 1280px › C4_E07 the Drug Store sells its goods and its shelf, and items for NPCs have no Use button (1.5s)
+  ok 29 [chromium] › tests\e2e\npc-items.spec.ts:74:3 › C4 worn items at 1280px › C4_E08 one Escape closes the Actions tip first and the body card second (805ms)
+  ok 30 [chromium] › tests\e2e\npc-items.spec.ts:79:3 › C4 worn items at 1280px › C4_E09 the sheet names the rise of her Lust and why she smells of desire (758ms)
+  ok 31 [chromium] › tests\e2e\npc-items.spec.ts:83:3 › C4 worn items at 1280px › C4_E10 Mouth repeats the gag refusal for an action and a request (1.1s)
+  ok 32 [chromium] › tests\e2e\npc-items.spec.ts:100:3 › C4 worn items at 1280px › C4_E11 a request forgets a condom consumed by another action (1.1s)
+  ok 33 [chromium] › tests\e2e\npc-items.spec.ts:122:3 › C4 worn items at 1280px › C4_E12 the Magic Book shows a used-book refusal before a skill is chosen (960ms)
+  ok 34 [chromium] › tests\e2e\npc-items.spec.ts:130:3 › C4 worn items at 1280px › C4_E13 a shelf double click buys exactly one offer and leaves a Sold row (963ms)
+  ok 35 [chromium] › tests\e2e\npc-items.spec.ts:145:3 › C4 worn items at 1280px › C4_E14 hovered Actions tip closes before the pinned body card with focus inside (846ms)
+  ok 36 [chromium] › tests\e2e\npc-items.spec.ts:152:3 › C4 worn items at 1280px › C4_E15 a refused Buy describes both the game refusal and held Money (1.4s)
+  ok 37 [chromium] › tests\e2e\npc-items.spec.ts:162:3 › C4 worn items at 1280px › C4_E16 a sold shelf offer omits the held Money note while an unaffordable offer keeps it (1.5s)
+  x  38 [chromium] › tests\e2e\npc-items.spec.ts:176:3 › C4 worn items at 1280px › C4_E17 loading another world clears the previous shelf Sold rows (1.6s)
+  ok 39 [chromium] › tests\e2e\npc-items.spec.ts:20:3 › C4 worn items at 1600px › C4_E01 the keyboard reaches six intimate slots, and a piece shows its weekly effect before and after (2.0s)
+  ok 40 [chromium] › tests\e2e\npc-items.spec.ts:33:3 › C4 worn items at 1600px › C4_E02 the Player has no intimate slots (851ms)
+  ok 41 [chromium] › tests\e2e\npc-items.spec.ts:37:3 › C4 worn items at 1600px › C4_E03 the region card names the piece and warns before it starts to wear the part (789ms)
+  ok 42 [chromium] › tests\e2e\npc-items.spec.ts:43:3 › C4 worn items at 1600px › C4_E05 potions and books show their effect and the refusal of the game, and the focus stays in the panel (1.1s)
+  ok 43 [chromium] › tests\e2e\npc-items.spec.ts:53:3 › C4 worn items at 1600px › C4_E06 Intimacy and a request offer "No condom" first and use the chosen one (1.5s)
+  ok 44 [chromium] › tests\e2e\npc-items.spec.ts:64:3 › C4 worn items at 1600px › C4_E07 the Drug Store sells its goods and its shelf, and items for NPCs have no Use button (1.5s)
+  ok 45 [chromium] › tests\e2e\npc-items.spec.ts:74:3 › C4 worn items at 1600px › C4_E08 one Escape closes the Actions tip first and the body card second (823ms)
+  ok 46 [chromium] › tests\e2e\npc-items.spec.ts:79:3 › C4 worn items at 1600px › C4_E09 the sheet names the rise of her Lust and why she smells of desire (790ms)
+  ok 47 [chromium] › tests\e2e\npc-items.spec.ts:83:3 › C4 worn items at 1600px › C4_E10 Mouth repeats the gag refusal for an action and a request (1.2s)
+  ok 48 [chromium] › tests\e2e\npc-items.spec.ts:100:3 › C4 worn items at 1600px › C4_E11 a request forgets a condom consumed by another action (994ms)
+  ok 49 [chromium] › tests\e2e\npc-items.spec.ts:122:3 › C4 worn items at 1600px › C4_E12 the Magic Book shows a used-book refusal before a skill is chosen (1.0s)
+  ok 50 [chromium] › tests\e2e\npc-items.spec.ts:130:3 › C4 worn items at 1600px › C4_E13 a shelf double click buys exactly one offer and leaves a Sold row (1.0s)
+  ok 51 [chromium] › tests\e2e\npc-items.spec.ts:145:3 › C4 worn items at 1600px › C4_E14 hovered Actions tip closes before the pinned body card with focus inside (877ms)
+  ok 52 [chromium] › tests\e2e\npc-items.spec.ts:152:3 › C4 worn items at 1600px › C4_E15 a refused Buy describes both the game refusal and held Money (1.5s)
+  ok 53 [chromium] › tests\e2e\npc-items.spec.ts:162:3 › C4 worn items at 1600px › C4_E16 a sold shelf offer omits the held Money note while an unaffordable offer keeps it (1.5s)
+  x  54 [chromium] › tests\e2e\npc-items.spec.ts:176:3 › C4 worn items at 1600px › C4_E17 loading another world clears the previous shelf Sold rows (1.6s)
+  ok 55 [chromium] › tests\e2e\npc-items.spec.ts:203:3 › C4 worn items by touch at 375px › C4_E04 every intimate slot is a target of 44 px inside the page (1.5s)
+
+
+  1) [chromium] › tests\e2e\npc-items.spec.ts:176:3 › C4 worn items at 1280px › C4_E17 loading another world clears the previous shelf Sold rows 
+
+    Error: expect(received).toStrictEqual(expected) // deep equality
+
+    Expected: {"bonds": [], "city": {"goodsStock": {"amountMilli": 30000, "rulesetId": "tile-population-goods-01"}, "happiness": 80, "phase": "planning", "revision": 5, "society": {"acquisition": {"departures": [], "lots": [], "stock": [], "week": 0}, "classes": {"bound": {"free": 0, "luminaries": 0, "makers": 0, "merchants": 0}, "free": 55, "luminaries": {"common": 12, "elite": 0}, "makers": {"common": 20, "elite": 0}, "merchants": {"common": 13, "elite": 0}}, "corruption": 50, "crisis": {"calmStreak": 0, "fallCause": null, "hungerStreak": 0, "lastChoice": null, "promise": null, "stage": "none", "weeksInStage": 0}, "debtPressure": {"free": 0, "luminaries": 0, "makers": 0, "merchants": 0}, "desperation": 0, "difficulty": "normal", "items": {"consumables": [], "drugShelf": [], "equipped": {}, "goals": {"authority": false, "authorityStreak": 0, "calm": false, "rebellionSeen": false, "research": false, "week52": false}, "inventory": [[Object], [Object], [Object], [Object]], "market": [[Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object]], "materials": {}, "nextItemId": 5, "storage": []}, "laws": {"active": [], "promise": null, "repealedUntil": {}, "votedWeek": null}, "luxuryStockMilli": 0, "mansion": {"nextRoomSeq": 4, "rooms": [[Object], [Object], [Object]]}, "order": {"authority": 50, "crime": 10, "security": 30}, "outside": {"field-1": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "field-2": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "field-3": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "field-4": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "field-5": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "forest-1": {"capMilli": 60000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 60000, "wild": false}, "forest-2": {"capMilli": 60000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 60000, "wild": false}, "forest-3": {"capMilli": 60000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 60000, "wild": true}, "forest-4": {"capMilli": 60000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 60000, "wild": true}, "forest-5": {"capMilli": 60000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 60000, "wild": true}, "meadow-1": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "meadow-2": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "meadow-3": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "ore-1": {"capMilli": 80000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 80000, "wild": false}, "ore-2": {"capMilli": 80000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 80000, "wild": false}, "ore-3": {"capMilli": 80000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 80000, "wild": true}, "ore-4": {"capMilli": 80000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 80000, "wild": true}, "pasture-1": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "pasture-2": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "pasture-3": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "plain-1": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "plain-2": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "plain-3": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "plain-4": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "plain-5": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "plain-6": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "plain-7": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "rock-1": {"capMilli": 100000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 100000, "wild": true}, "rock-2": {"capMilli": 100000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 100000, "wild": true}, "rock-3": {"capMilli": 100000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 100000, "wild": true}}, "pendingCard": null, "research": {"completed": [], "paid": [], "progressMilli": {"barracks-drill": 0, "deep-mining": 0, "watch-patrols": 0}, "topic": null}, "rulesetId": "tile-society-20", "satisfaction": {"bound": 80, "free": 80, "luminaries": 80, "makers": 80, "merchants": 80}, "standing": 50, "stocksMilli": {"cloth": 0, "herbs": 0, "stone": 0, "wool": 0}, "tension": 0, "training": {"progressMilli": 0, "target": null}, "wallRing": 1}, "tiles": [{"building": {"enabled": true, "level": 1, "typeId": "farm", "workers": 2}, "id": "field-1", "terrain": "fertile"}, {"building": {"enabled": true, "level": 1, "typeId": "processor", "workers": 2}, "id": "plain-1", "terrain": "plain"}, {"building": null, "id": "forest-1", "terrain": "forest"}, {"building": null, "id": "ore-1", "terrain": "ore"}, {"building": null, "id": "plain-2", "terrain": "plain"}, {"building": null, "id": "plain-3", "terrain": "plain"}, {"building": null, "id": "forest-2", "terrain": "forest"}, {"building": null, "id": "ore-2", "terrain": "ore"}, {"building": null, "id": "field-2", "terrain": "fertile"}, {"building": null, "id": "plain-4", "terrain": "plain"}, …], "world": {"activeSettlementId": "settlement_haven_01", "settlements": {"settlement_haven_01": {"cohorts": [Array], "foodProcessorOperational": true, "id": "settlement_haven_01", "inventory": [Object], "name": "Haven", "status": "active"}}, "week": 1, "worldMetadata": {"gameVersion": "0.1.0", "worldSeed": 109}}}, "npcs": [], "outside": {"actors": ["player", "ai-1", "ai-2"], "generator": "outside-gen-01", "scenarioId": "outside-trial-01", "seed": 109, "tiles": [{"feature": null, "id": "o01", "knownBy": ["ai-1"], "owner": "ai-1"}, {"feature": null, "id": "o02", "knownBy": ["ai-1"], "owner": "ai-1"}, {"feature": null, "id": "o03", "knownBy": ["ai-1"], "owner": "ai-1"}, {"feature": null, "id": "o04", "knownBy": ["ai-1"], "owner": "ai-1"}, {"feature": null, "id": "o05", "knownBy": ["ai-1"], "owner": "ai-1"}, {"feature": null, "id": "o06", "knownBy": ["ai-2"], "owner": "ai-2"}, {"feature": null, "id": "o07", "knownBy": ["ai-2"], "owner": "ai-2"}, {"feature": null, "id": "o08", "knownBy": ["ai-2"], "owner": "ai-2"}, {"feature": null, "id": "o09", "knownBy": ["ai-2"], "owner": "ai-2"}, {"feature": null, "id": "o10", "knownBy": ["ai-2"], "owner": "ai-2"}, …]}, "player": {"actions": {"entries": [], "pending": null, "week": 1}, "character": {"age": 25, "emotions": {"anger": 0, "fear": 10, "hope": 70, "jealousy": 0, "joy": 50, "sadness": 10, "shame": 0, "stress": 20}, "gender": "other", "health": 100, "id": "player", "legalStatus": "citizen", "memories": [], "name": "Market Keeper", "needs": {"autonomy": 60, "intimacy": 40, "nutrition": 80, "purpose": 50, "recognition": 50, "safety": 70}, "occupation": "worker", "relationshipToPlayer": {"affection": 20, "attraction": 10, "dependency": 20, "familiarity": 10, "fear": 10, "resentment": 0, "respect": 30, "trust": 30}, "skills": {"combat": 20, "management": 30, "medical": 20, "negotiation": 30, "technical": 30}, "socialClass": "common"}, "needs": {"arousal": 0, "graceEndsWeek": 9, "lust": 0, "trainingSkill": null}, "profile": {"appearance": {"build": "average", "eyeColor": "brown", "face": {"features": [Array], "shape": "oval"}, "hair": {"color": "dark_brown", "length": "short", "style": "loose", "texture": "straight"}, "heightCm": 170, "outfit": "role_default", "presentation": "androgynous", "skinTone": "olive", "weightKg": 68}, "id": "player", "identity": {"biography": null, "birthName": null, "birthplaceId": "kestrel_ford", "currentLocationId": "haven", "label": null, "origin": {"regionId": "northreach", "upbringing": "frontier"}, "pronouns": "they"}, "traits": {"attractiveness": 50, "learningAptitude": 50, "warmth": 50}}, "purse": {"donatedThisWeekMilli": 0, "levyPercent": 0, "moneyMilli": 35000, "robbery": null}, "road": {"dark": 0, "light": 0, "trait": null}}, "profiles": []}
+    Received: serializes to the same string
+
+      196 |     await expect(shelf.getByText('The shelf is empty. Return after End Week.', { exact: true })).toBeVisible();
+      197 |     await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(0); await expect(shelf.getByRole('listitem')).toHaveCount(0);
+    > 198 |     expect(await exportLife(page)).toStrictEqual(loaded.next);
+          |                                    ^
+      199 |   });
+      200 | });
+      201 | test.describe('C4 worn items by touch at 375px', () => {
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\tests\e2e\npc-items.spec.ts:198:36
+
+    Error Context: ..\..\..\local-drafts\p6c-c4\fix-2-browser-correction-1-results\npc-items-C4-worn-items-at-9ca9e-he-previous-shelf-Sold-rows-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\npc-items.spec.ts:176:3 › C4 worn items at 1600px › C4_E17 loading another world clears the previous shelf Sold rows 
+
+    Error: expect(received).toStrictEqual(expected) // deep equality
+
+    Expected: {"bonds": [], "city": {"goodsStock": {"amountMilli": 30000, "rulesetId": "tile-population-goods-01"}, "happiness": 80, "phase": "planning", "revision": 5, "society": {"acquisition": {"departures": [], "lots": [], "stock": [], "week": 0}, "classes": {"bound": {"free": 0, "luminaries": 0, "makers": 0, "merchants": 0}, "free": 55, "luminaries": {"common": 12, "elite": 0}, "makers": {"common": 20, "elite": 0}, "merchants": {"common": 13, "elite": 0}}, "corruption": 50, "crisis": {"calmStreak": 0, "fallCause": null, "hungerStreak": 0, "lastChoice": null, "promise": null, "stage": "none", "weeksInStage": 0}, "debtPressure": {"free": 0, "luminaries": 0, "makers": 0, "merchants": 0}, "desperation": 0, "difficulty": "normal", "items": {"consumables": [], "drugShelf": [], "equipped": {}, "goals": {"authority": false, "authorityStreak": 0, "calm": false, "rebellionSeen": false, "research": false, "week52": false}, "inventory": [[Object], [Object], [Object], [Object]], "market": [[Object], [Object], [Object], [Object], [Object], [Object], [Object], [Object]], "materials": {}, "nextItemId": 5, "storage": []}, "laws": {"active": [], "promise": null, "repealedUntil": {}, "votedWeek": null}, "luxuryStockMilli": 0, "mansion": {"nextRoomSeq": 4, "rooms": [[Object], [Object], [Object]]}, "order": {"authority": 50, "crime": 10, "security": 30}, "outside": {"field-1": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "field-2": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "field-3": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "field-4": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "field-5": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "forest-1": {"capMilli": 60000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 60000, "wild": false}, "forest-2": {"capMilli": 60000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 60000, "wild": false}, "forest-3": {"capMilli": 60000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 60000, "wild": true}, "forest-4": {"capMilli": 60000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 60000, "wild": true}, "forest-5": {"capMilli": 60000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 60000, "wild": true}, "meadow-1": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "meadow-2": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "meadow-3": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "ore-1": {"capMilli": 80000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 80000, "wild": false}, "ore-2": {"capMilli": 80000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 80000, "wild": false}, "ore-3": {"capMilli": 80000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 80000, "wild": true}, "ore-4": {"capMilli": 80000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 80000, "wild": true}, "pasture-1": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "pasture-2": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "pasture-3": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "plain-1": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "plain-2": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "plain-3": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "plain-4": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": false}, "plain-5": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "plain-6": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "plain-7": {"capMilli": null, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": null, "wild": true}, "rock-1": {"capMilli": 100000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 100000, "wild": true}, "rock-2": {"capMilli": 100000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 100000, "wild": true}, "rock-3": {"capMilli": 100000, "clearMilli": 0, "clearPaid": false, "clearWorkers": 0, "deepShaft": false, "depositMilli": 100000, "wild": true}}, "pendingCard": null, "research": {"completed": [], "paid": [], "progressMilli": {"barracks-drill": 0, "deep-mining": 0, "watch-patrols": 0}, "topic": null}, "rulesetId": "tile-society-20", "satisfaction": {"bound": 80, "free": 80, "luminaries": 80, "makers": 80, "merchants": 80}, "standing": 50, "stocksMilli": {"cloth": 0, "herbs": 0, "stone": 0, "wool": 0}, "tension": 0, "training": {"progressMilli": 0, "target": null}, "wallRing": 1}, "tiles": [{"building": {"enabled": true, "level": 1, "typeId": "farm", "workers": 2}, "id": "field-1", "terrain": "fertile"}, {"building": {"enabled": true, "level": 1, "typeId": "processor", "workers": 2}, "id": "plain-1", "terrain": "plain"}, {"building": null, "id": "forest-1", "terrain": "forest"}, {"building": null, "id": "ore-1", "terrain": "ore"}, {"building": null, "id": "plain-2", "terrain": "plain"}, {"building": null, "id": "plain-3", "terrain": "plain"}, {"building": null, "id": "forest-2", "terrain": "forest"}, {"building": null, "id": "ore-2", "terrain": "ore"}, {"building": null, "id": "field-2", "terrain": "fertile"}, {"building": null, "id": "plain-4", "terrain": "plain"}, …], "world": {"activeSettlementId": "settlement_haven_01", "settlements": {"settlement_haven_01": {"cohorts": [Array], "foodProcessorOperational": true, "id": "settlement_haven_01", "inventory": [Object], "name": "Haven", "status": "active"}}, "week": 1, "worldMetadata": {"gameVersion": "0.1.0", "worldSeed": 109}}}, "npcs": [], "outside": {"actors": ["player", "ai-1", "ai-2"], "generator": "outside-gen-01", "scenarioId": "outside-trial-01", "seed": 109, "tiles": [{"feature": null, "id": "o01", "knownBy": ["ai-1"], "owner": "ai-1"}, {"feature": null, "id": "o02", "knownBy": ["ai-1"], "owner": "ai-1"}, {"feature": null, "id": "o03", "knownBy": ["ai-1"], "owner": "ai-1"}, {"feature": null, "id": "o04", "knownBy": ["ai-1"], "owner": "ai-1"}, {"feature": null, "id": "o05", "knownBy": ["ai-1"], "owner": "ai-1"}, {"feature": null, "id": "o06", "knownBy": ["ai-2"], "owner": "ai-2"}, {"feature": null, "id": "o07", "knownBy": ["ai-2"], "owner": "ai-2"}, {"feature": null, "id": "o08", "knownBy": ["ai-2"], "owner": "ai-2"}, {"feature": null, "id": "o09", "knownBy": ["ai-2"], "owner": "ai-2"}, {"feature": null, "id": "o10", "knownBy": ["ai-2"], "owner": "ai-2"}, …]}, "player": {"actions": {"entries": [], "pending": null, "week": 1}, "character": {"age": 25, "emotions": {"anger": 0, "fear": 10, "hope": 70, "jealousy": 0, "joy": 50, "sadness": 10, "shame": 0, "stress": 20}, "gender": "other", "health": 100, "id": "player", "legalStatus": "citizen", "memories": [], "name": "Market Keeper", "needs": {"autonomy": 60, "intimacy": 40, "nutrition": 80, "purpose": 50, "recognition": 50, "safety": 70}, "occupation": "worker", "relationshipToPlayer": {"affection": 20, "attraction": 10, "dependency": 20, "familiarity": 10, "fear": 10, "resentment": 0, "respect": 30, "trust": 30}, "skills": {"combat": 20, "management": 30, "medical": 20, "negotiation": 30, "technical": 30}, "socialClass": "common"}, "needs": {"arousal": 0, "graceEndsWeek": 9, "lust": 0, "trainingSkill": null}, "profile": {"appearance": {"build": "average", "eyeColor": "brown", "face": {"features": [Array], "shape": "oval"}, "hair": {"color": "dark_brown", "length": "short", "style": "loose", "texture": "straight"}, "heightCm": 170, "outfit": "role_default", "presentation": "androgynous", "skinTone": "olive", "weightKg": 68}, "id": "player", "identity": {"biography": null, "birthName": null, "birthplaceId": "kestrel_ford", "currentLocationId": "haven", "label": null, "origin": {"regionId": "northreach", "upbringing": "frontier"}, "pronouns": "they"}, "traits": {"attractiveness": 50, "learningAptitude": 50, "warmth": 50}}, "purse": {"donatedThisWeekMilli": 0, "levyPercent": 0, "moneyMilli": 35000, "robbery": null}, "road": {"dark": 0, "light": 0, "trait": null}}, "profiles": []}
+    Received: serializes to the same string
+
+      196 |     await expect(shelf.getByText('The shelf is empty. Return after End Week.', { exact: true })).toBeVisible();
+      197 |     await expect(shelf.getByText('Sold', { exact: true })).toHaveCount(0); await expect(shelf.getByRole('listitem')).toHaveCount(0);
+    > 198 |     expect(await exportLife(page)).toStrictEqual(loaded.next);
+          |                                    ^
+      199 |   });
+      200 | });
+      201 | test.describe('C4 worn items by touch at 375px', () => {
+        at C:\Users\ADMIN\.t3\worktrees\Build-Settlement\p6c-c1\tests\e2e\npc-items.spec.ts:198:36
+
+    Error Context: ..\..\..\local-drafts\p6c-c4\fix-2-browser-correction-1-results\npc-items-C4-worn-items-at-b2560-he-previous-shelf-Sold-rows-chromium\error-context.md
+
+  2 failed
+    [chromium] › tests\e2e\npc-items.spec.ts:176:3 › C4 worn items at 1280px › C4_E17 loading another world clears the previous shelf Sold rows 
+    [chromium] › tests\e2e\npc-items.spec.ts:176:3 › C4 worn items at 1600px › C4_E17 loading another world clears the previous shelf Sold rows 
+  53 passed (3.2m)
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+[WebServer] (node:4432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14136) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:26024) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13288) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30888) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+{"utc":"2026-12-25T07:02:15.865Z","exitCode":1}

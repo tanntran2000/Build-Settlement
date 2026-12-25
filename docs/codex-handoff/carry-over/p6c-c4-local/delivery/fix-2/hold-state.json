@@ -1,0 +1,41 @@
+{
+  "utc": "2026-12-25T07:03:09.299Z",
+  "status": "HOLD",
+  "base": "0af216d54d085cdbd114dfedc3a895fd422be8cc",
+  "head": "93968921149956c91da7480d4b6c014c8256ac8e",
+  "tree": "f0122acfb6121f0d1389bcf1a3d705ea19c01791",
+  "candidateTree": "5e9fe3c3f85dda4c16f73297af6d6eb100b901a3",
+  "localTrackingOrigin": "0af216d54d085cdbd114dfedc3a895fd422be8cc",
+  "remoteNote": "Initial origin equality was verified; no push or fresh network check after the browser failure.",
+  "worktreeStatus": "## feat/p6c-c4...origin/feat/p6c-c4 [ahead 1]\nM  packages/ui/src/items-view.ts\nM  packages/ui/src/npc-gift-view.ts\nM  tests/e2e/npc-items.spec.ts",
+  "reason": "C4_E17 full-state strict equality failed again after the one permitted new-test oracle correction; both runs passed every requested shelf display assertion.",
+  "firstAttempt": {
+    "passed": 53,
+    "failed": 2,
+    "exitCode": 1,
+    "candidate": "e115327ed470dbf69a5ddf7a16966e5e70f034d9",
+    "difference": "city.revision expected 4, received 5"
+  },
+  "correctionAttempt": {
+    "passed": 53,
+    "failed": 2,
+    "exitCode": 1,
+    "candidate": "5e9fe3c3f85dda4c16f73297af6d6eb100b901a3",
+    "difference": "Playwright reports Received: serializes to the same string at toStrictEqual(loaded.next); cause not established."
+  },
+  "tests": {
+    "redUnitFailed": 3,
+    "redUnitPassed": 18,
+    "redBrowserFailed": 2,
+    "greenTwoPassed": 21,
+    "greenNinePassed": 356,
+    "fullUnitPassed": 5735,
+    "unitFiles": 239,
+    "architecturePassed": 154,
+    "finalGates": "1–7 passed in order, exit 0 each"
+  },
+  "productCommit": null,
+  "pushed": false,
+  "oneTestCorrectionConsumed": true,
+  "question": "Tân cho phép kiểm tra nguyên nhân và sửa tiếp riêng oracle so sánh toàn state của C4_E17, giữ nguyên mã sản phẩm và các assertion hiển thị, được không?"
+}

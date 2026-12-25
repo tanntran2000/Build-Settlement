@@ -1,0 +1,133 @@
+{
+  "utc": "2026-12-25T06:45:19.081Z",
+  "cwd": "C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1",
+  "bin": "C:\\Program Files\\nodejs\\node.exe",
+  "args": [
+    "C:/Program Files/nodejs/node_modules/npm/bin/npm-cli.js",
+    "test",
+    "--",
+    "packages/ui/src/__tests__/npc-gear-view.test.ts",
+    "packages/ui/src/__tests__/npc-gift-view.test.ts"
+  ],
+  "head": "0af216d54d085cdbd114dfedc3a895fd422be8cc",
+  "tree": "81c1c26251317edb4ceb01d0a7105c86363f14a0",
+  "indexTree": "81c1c26251317edb4ceb01d0a7105c86363f14a0"
+}
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/npc-gear-view.test.ts packages/ui/src/__tests__/npc-gift-view.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts (9 tests | 2 failed) 116ms
+   × C4_V01 says what a piece would do to this NPC in a week 22ms
+   × C4_V17 one combined line follows gearWeek caps and rounding, with one shared chance 6ms
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts (12 tests | 1 failed) 310ms
+   × C4_V21 sold shelf rows stay in their own world when another empty shelf is loaded 36ms
+
+ Test Files  2 failed (2)
+      Tests  3 failed | 18 passed (21)
+   Start at  13:45:20
+   Duration  2.68s (transform 1.31s, setup 0ms, import 3.42s, tests 427ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V01 says what a piece would do to this NPC in a week
+AssertionError: expected 'Alone on Ardis Frostmere: Arousal +2 …' to be 'Alone on Ardis Frostmere: Arousal +2 …' // Object.is equality
+
+Expected: "Alone on Ardis Frostmere: Arousal +2 a week · Stress +2 a week · may take it off (about 25%)"
+Received: "Alone on Ardis Frostmere: Arousal +2 a week · Stress +2 a week · may take it off (25%)"
+
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:26:28
+     24| it('C4_V01 says what a piece would do to this NPC in a week', () => {
+     25|   const s = game(), { name } = s.npcs[0].character;
+     26|   expect(line(s, 'dildo')).toBe(`Alone on ${name}: Arousal +2 a week ·…
+       |                            ^
+     27|   expect(line(s, 'lace-bra')).toBe(`Alone on ${name}: Stress +1 a week…
+     28|   expect(line(s, 'mouth-gag')).toBe(`Alone on ${name}: Arousal +1 a we…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gear-view.test.ts > C4_V17 one combined line follows gearWeek caps and rounding, with one shared chance
+AssertionError: expected 'All intimate pieces on Ardis Frostmer…' to be 'All intimate pieces on Ardis Frostmer…' // Object.is equality
+
+Expected: "All intimate pieces on Ardis Frostmere: Arousal +7 a week · Stress +6 a week · Obedience +1 a week · may take one piece off (about 25%)"
+Received: "All intimate pieces on Ardis Frostmere: Arousal +7 a week · Stress +6 a week · Obedience +1 a week · may take one piece off (25%)"
+
+ ❯ packages/ui/src/__tests__/npc-gear-view.test.ts:81:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gift-view.test.ts > C4_V21 sold shelf rows stay in their own world when another empty shelf is loaded
+AssertionError: expected [ { key: 'shelf-0', …(6) }, …(3) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   {
++     "defId": "nipple-ring",
++     "fields": {
++       "offerIndex": -1,
++       "tileId": "slum-1",
++     },
++     "key": "shelf-0",
++     "line": null,
++     "priceMilli": 5000,
++     "reason": "Sold",
++     "type": "BUY_SHELF",
++   },
++   {
++     "defId": "mouth-gag",
++     "fields": {
++       "offerIndex": -1,
++       "tileId": "slum-1",
++     },
++     "key": "shelf-1",
++     "line": null,
++     "priceMilli": 5000,
++     "reason": "Sold",
++     "type": "BUY_SHELF",
++   },
++   {
++     "defId": "maiden-pearl",
++     "fields": {
++       "offerIndex": -1,
++       "tileId": "slum-1",
++     },
++     "key": "shelf-2",
++     "line": "Gift: Mind −5",
++     "priceMilli": 15000,
++     "reason": "Sold",
++     "type": "BUY_SHELF",
++   },
++   {
++     "defId": "silk-panties",
++     "fields": {
++       "offerIndex": -1,
++       "tileId": "slum-1",
++     },
++     "key": "shelf-3",
++     "line": null,
++     "priceMilli": 40000,
++     "reason": "Sold",
++     "type": "BUY_SHELF",
++   },
++ ]
+
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts:158:59
+    156|   expect(drugGoods(first.s, 'slum-1', first.kept).shelf!.map(row => ro…
+    157|   expect(drugGoods(second.s, 'slum-1').shelf).toEqual([]);
+    158|   expect(drugGoods(second.s, 'slum-1', first.kept).shelf).toEqual([]);
+       |                                                           ^
+    159|   expect(drugShelfRows(second.s, 'slum-1', first.kept).rows).toEqual([…
+    160|   expect(drugGoods(first.s, 'slum-1', first.kept).shelf!.map(row => ro…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+{"utc":"2026-12-25T06:45:23.164Z","exitCode":1}
