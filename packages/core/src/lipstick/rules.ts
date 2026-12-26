@@ -1,6 +1,5 @@
 import type { CharacterLifeSessionState } from '../character/types.js';
 import type { WorldNpc } from '../world/npc.js';
-import { isGagged } from '../condition/gear.js';
 import type { ClueScene, LipPrint, LipstickColour } from './types.js';
 import { npcLevel, onRoute } from '../ntr/rules.js';
 import { NPC_LIPSTICK } from './catalog.js';
@@ -11,7 +10,9 @@ export const LIPSTICK_TEXT = Object.freeze(text);
 // End Week callers supply the closed week; duration is settled only after effects.
 export function wornLipstick(session: CharacterLifeSessionState, npc: WorldNpc, week = session.city.world.week): LipstickColour | null {
   const lipstick = npc.condition.lipstick;
-  return lipstick && lipstick.untilWeek >= week && !isGagged(session, npc) ? lipstick.colour : null;
+  const { equipped } = session.city.society!.items, id = npc.character.id;
+  const mouth = Object.hasOwn(equipped, id) && equipped[id].mouth;
+  return lipstick && lipstick.untilWeek >= week && !mouth ? lipstick.colour : null;
 }
 
 export function leavePrint<R>(prints: readonly LipPrint<R>[], print: LipPrint<R>): LipPrint<R>[] {
