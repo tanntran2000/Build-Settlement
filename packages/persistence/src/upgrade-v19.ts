@@ -1,9 +1,9 @@
 import {
-  drawDrugShelf, freshCondition, hasWeeklyKeys, isCharacterLifeSessionState, isNpcWorldSessionState, isTileTrialState, isWorldSessionState,
-  SOCIETY_RULESET, type CharacterLifeSessionState, type NpcWorldSessionState, type TileTrialState, type WorldSessionState,
+  drawDrugShelf, freshCondition, hasWeeklyKeys,
+  type CharacterLifeSessionState, type NpcWorldSessionState, type TileTrialState, type WorldSessionState,
 } from '@haven/core';
 import { captureSaveData } from './world-session-save.js';
-import { recoverV18NtrPlans } from './character-life-save.js';
+import { upgradeV20City, upgradeV20WorldSession, upgradeV20NpcWorldSession, upgradeV20Session, V20_RULESET } from './upgrade-v20.js';
 
 export const V19_RULESET = 'tile-society-19';
 type Data = Record<string, unknown>;
@@ -27,7 +27,7 @@ function cityToV20(raw: unknown): boolean {
   // Workshops stay the last field of the item state.
   const { workshops, ...rest } = items;
   raw.society.items = { ...rest, drugShelf: drawDrugShelf(worldSeed, week), ...(Object.hasOwn(items, 'workshops') ? { workshops } : {}) };
-  raw.society.rulesetId = SOCIETY_RULESET;
+  raw.society.rulesetId = V20_RULESET;
   return true;
 }
 function npcsToV20(raw: unknown): boolean {
@@ -35,32 +35,33 @@ function npcsToV20(raw: unknown): boolean {
   for (const npc of raw) {
     if (!record(npc) || !record(npc.life) || typeof npc.life.lust !== 'number' ||
         !hasWeeklyKeys(npc.condition, ['parts', 'marks', 'perfume', 'surgeryWeek', 'basics'])) return false;
-    npc.condition = { ...freshCondition(npc.life.lust), ...npc.condition };
+    const condition = freshCondition(npc.life.lust);
+    for (const key of ['lipstick', 'prints', 'smearWeek']) Reflect.deleteProperty(condition, key);
+    npc.condition = { ...condition, ...npc.condition };
   }
   return true;
 }
-function convert<T>(raw: unknown, change: (snapshot: Data) => boolean, valid: (value: unknown) => value is T, recover = false): T | null {
+function convert<T>(raw: unknown, change: (snapshot: Data) => boolean, finish: (value: unknown) => T | null): T | null {
   try {
     const snapshot: unknown = structuredClone(captureSaveData(raw));
     if (!record(snapshot) || !change(snapshot)) return null;
-    if (recover) return recoverV18NtrPlans(snapshot, valid) ? snapshot : null;
-    return valid(snapshot) ? snapshot : null;
+    return finish(snapshot);
   } catch { return null; }
 }
 export function upgradeV19City(raw: unknown): TileTrialState | null {
-  return convert(raw, cityToV20, isTileTrialState);
+  return convert(raw, cityToV20, upgradeV20City);
 }
 export function upgradeV19WorldSession(raw: unknown): WorldSessionState | null {
-  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV20(snapshot.city), isWorldSessionState);
+  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV20(snapshot.city), upgradeV20WorldSession);
 }
 export function upgradeV19NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
   return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds']) &&
-    cityToV20(snapshot.city) && npcsToV20(snapshot.npcs), isNpcWorldSessionState, true);
+    cityToV20(snapshot.city) && npcsToV20(snapshot.npcs), upgradeV20NpcWorldSession);
 }
 export function upgradeV19Session(raw: unknown, week: number): CharacterLifeSessionState | null {
   if (!Number.isSafeInteger(week) || week < 1) return null;
   return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) &&
     cityToV20(snapshot.city) && record(snapshot.city) && record(snapshot.city.world) && snapshot.city.world.week === week &&
     !(record(snapshot.player) && record(snapshot.player.actions) && record(snapshot.player.actions.pending) && Object.hasOwn(snapshot.player.actions.pending, 'condom')) &&
-    npcsToV20(snapshot.npcs), isCharacterLifeSessionState, true);
+    npcsToV20(snapshot.npcs), next => upgradeV20Session(next, week));
 }

@@ -36,7 +36,7 @@ it.each([0, 42, 20261028])('preserves all no-order reports and item states for s
     itemStates.push(structuredClone(city.society!.items));
     city.phase = 'planning';
   }
-  expect(city.society!.rulesetId).toBe('tile-society-20');
+  expect(city.society!.rulesetId).toBe('tile-society-21');
   const { priorCity, ...expected } = noOrderBaseline[seed];
   expect({ reports:hash(reports),items:hash(itemStates.map(noShelf)),city:hash({ ...city, society: { ...city.society, rulesetId: 'tile-society-15', items: noShelf(city.society!.items) } }) }).toEqual(expected);
   expect(city.society!.acquisition).toStrictEqual({ week: 0, stock: [], lots: [], departures: [] });

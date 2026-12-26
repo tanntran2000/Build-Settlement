@@ -11,7 +11,8 @@ export function freshCondition(lust = 0): NpcCondition {
   return { parts: { hand: part(), mouth: part(), breast: part(), vagina: part(), ass: part() },
     marks: [], perfume: null, surgeryWeek: null, basics: { rags: true, bra: true, panties: true },
     lustOpen: lust, pheromoneUntil: null, gear: { nipple: null, vagina: null, anus: null, mouth: null },
-    doses: { lust: null, love: null, berserker: null, mindbreak: null }, loveGain: 0, berserkUntil: null, bookWeek: null };
+    doses: { lust: null, love: null, berserker: null, mindbreak: null }, loveGain: 0, berserkUntil: null, bookWeek: null,
+    lipstick: null, prints: [], smearWeek: null };
 }
 export function conditionFromBody(body: NpcBody, lust = 0): NpcCondition {
   const condition = freshCondition(lust), cap = BigInt(NPC_CONDITION.wear.pastCap), factor = BigInt(NPC_CONDITION.wear.pastPerCount);

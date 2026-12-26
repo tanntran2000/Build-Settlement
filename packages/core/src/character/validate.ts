@@ -1,4 +1,6 @@
 import { isLordRoad, isNpcBondList } from '../bonds/invariants.js';
+import { NPC_LIPSTICK } from '../lipstick/catalog.js';
+import { isClueScene, isClueSceneRecord, isLipPrints } from '../lipstick/invariants.js';
 import { PURSE_TRIAL } from './purse.js';
 import { validTrainingCount } from '../mansion/rules.js';
 import { isPlayerNeeds } from '../mansion/invariants.js';
@@ -91,8 +93,10 @@ export function isHistoricalPlayerCharacter(raw: unknown, withPurse = false): bo
 
 export function isPlayerCharacter(raw: unknown): raw is PlayerCharacter {
   try {
-    return keysOf(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road']) && hasPlayerIdentity(raw) &&
-      isPlayerNeeds(raw.needs) && hasValidPurse(raw.purse) && isPlayerActionLog(raw.actions) && isLordRoad(raw.road);
+    return keysOf(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene']) && hasPlayerIdentity(raw) &&
+      isPlayerNeeds(raw.needs) && hasValidPurse(raw.purse) && isPlayerActionLog(raw.actions) && isLordRoad(raw.road) &&
+      isLipPrints(raw.prints, raw.actions.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])]) &&
+      isClueSceneRecord(raw.scene, raw.actions.week);
   } catch { return false; }
 }
 
@@ -136,6 +140,9 @@ export function isLiveCharacterLifeSessionState(raw: unknown): raw is CharacterL
 // NPC structure and density must be validated before checking aligned character profiles.
 function hasCharacterLifeProfiles(raw: Record<string, unknown>, npcs: WorldNpc[]): boolean {
   if (!isPlayerCharacter(raw.player) || !validTrainingCount(raw.city as CharacterLifeSessionState['city'], npcs, raw.player.needs.trainingSkill)) return false;
+  const city = raw.city as CharacterLifeSessionState['city'];
+  if (!isClueScene(raw.player.scene, { city, npcs }) ||
+      !isLipPrints(raw.player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])])) return false;
   // The condom of an open refusal may be gone by now, but it cannot be an item that does not exist yet.
   const condom = raw.player.actions.pending?.condom;
   if (condom !== undefined && condom >= ((raw.city as CharacterLifeSessionState['city']).society?.items.nextItemId ?? 1)) return false;

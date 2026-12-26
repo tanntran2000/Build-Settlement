@@ -1,3 +1,4 @@
+import { withoutV21 } from '@haven/core/testing/npcs';
 import { createHash } from 'node:crypto';
 import { describe, expect, it } from 'vitest';
 import * as core from '../../index.js';
@@ -58,6 +59,7 @@ describe('generated figures', () => {
       const { heightCm: _height, weightKg: _weight, measurements: _measurements, ...appearance } = profile.appearance;
       // The hash is older than the P6-C fields of the condition.
       const { parts, marks, perfume, surgeryWeek, basics } = npc.condition;
+      withoutV21({ npcs: [npc] });
       return { npc: { ...npc, condition: { parts, marks, perfume, surgeryWeek, basics } }, profile: { ...profile, appearance } };
     });
     expect(createHash('sha256').update(JSON.stringify(rest), 'utf8').digest('hex')).toBe(hash);

@@ -39,7 +39,7 @@ it.each([
     { defId: 'lace-bra', priceMilli: 5000 },
     { defId: 'dildo', priceMilli: 15000 },
     { defId: 'gem-barbell', priceMilli: 40000 },
-  ] } } }); expect(WORLD_SESSION_CITY_RULESET).toBe('tile-society-20');
+  ] } } }); expect(WORLD_SESSION_CITY_RULESET).toBe('tile-society-21');
   expect(s.outside.actors).toEqual(['player', 'ai-1', 'ai-2']);
   const lootIds = loot.split(' ');
   expect(s.outside.tiles).toHaveLength(90);

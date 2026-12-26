@@ -1,4 +1,5 @@
 import type { SexPart } from '../world/npc-life.js';
+import type { LipstickColour } from '../lipstick/types.js';
 
 export type LaneId = 'strangers' | 'r1' | 'r2' | 'r3';
 export type NtrTier = 'pure' | 'curious' | 'willing' | 'corrupted';
@@ -15,6 +16,8 @@ export interface NpcNtr {
   caught: number; lastView: string | null; planned: NtrPlanned | null; choice: 'intervene' | 'peek' | null;
   discovered: LaneId[]; confrontations: NtrConfrontation[]; letGo: boolean;
   boundaries: Partial<Record<LaneId, { harassment: boolean; encounter: boolean }>>; lastTier: NtrTier; strayed: boolean;
+  lastSceneWeek: number | null;
+  doorstep: { week: number; laneId: LaneId; colour: LipstickColour | null } | null;
 }
 export type BodyHow = 'together' | 'cheating' | 'shared';
 export type NpcBody = Partial<Record<string, {

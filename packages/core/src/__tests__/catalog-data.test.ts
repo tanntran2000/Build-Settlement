@@ -139,7 +139,7 @@ const pinnedCatalogs = [
   { name: 'GARRISON_TRIAL', value: GARRISON_TRIAL, hash: '4143c1462f581114f45b89afa976c6917d984ea1550601205c4eb7655602c5ef' },
   { name: 'CRIME_TRIAL', value: CRIME_TRIAL, hash: 'f0870b86f87072a009bef7a53511704f6b0ddb5b2e5d9c1de6a7b6dbb44ce1d1' },
   { name: 'CRISIS_TRIAL', value: CRISIS_TRIAL, hash: 'e84e3064f8941cfbf4187fb6708577d62ada085696047d19dc52d62e16e528d6' },
-  { name: 'SOCIETY_TRIAL', value: SOCIETY_TRIAL, hash: '35a66a6edfcfefda220595104d352406842383abb3507ff976c3453b7dd82780' },
+  { name: 'SOCIETY_TRIAL', value: SOCIETY_TRIAL, hash: '1ceee8c744fb974dc3a99a8bd12813280c9ea15da3f25e87abd4a702e973c4b5' },
   { name: 'GOODS_STOCK_TRIAL', value: GOODS_STOCK_TRIAL, hash: '778e8fc5f1ae28e6235478a5102a71f1b082172b19a4c0d9ea4052a8979f7609' },
   { name: 'TILE_TRIAL_BALANCE', value: TILE_TRIAL_BALANCE, hash: 'fc58f55091b8c4f436192371dd8af078b95ecfbdd11ef59343267075ed5ecca0' },
   { name: 'IMMIGRATION_TRIAL_DEFAULTS', value: IMMIGRATION_TRIAL_DEFAULTS, hash: '9a3a102558fc1ac452d330d72d162a21793b674002acf3026b9f2b5a6e9bdcef' },
@@ -164,8 +164,8 @@ it('pins ITEM_CATALOG for P6-A', async () => {
   const added=new Set([...Object.keys(ITEM_CATALOG).filter(id=>ITEM_CATALOG[id].intimate||ITEM_CATALOG[id].category==='material'&&!ITEM_CATALOG[id].building),
     ...Object.keys(NPC_CONDITION.potions),...Object.keys(NPC_CONDITION.books).filter(id=>id!=='lightStress'),...Object.keys(NPC_CONDITION.stones),'condom','magic-condom']);
   expect(added.size).toBe(33);
-  expect(catalogHash(Object.fromEntries(Object.entries(ITEM_CATALOG).filter(([id])=>!added.has(id))))).toBe('007d918a7f46a0d962125f015a2770d7b8144ccab026634ee92e0f88f64dc35b');
-  expect(catalogHash(ITEM_CATALOG)).toBe('faa10275a276083c586daa3aa010de09924d0cf5df181dab0625423b9faf84e5');
+  expect(catalogHash(Object.fromEntries(Object.entries(ITEM_CATALOG).filter(([id])=>!added.has(id)&&!NPC_CONDITION.drugStore.lipsticks.includes(id))))).toBe('007d918a7f46a0d962125f015a2770d7b8144ccab026634ee92e0f88f64dc35b');
+  expect(catalogHash(ITEM_CATALOG)).toBe('aef93b4d6238632a4e6e8803f54c63e98c5e2b0426995feafc0522df3ea6038d');
 });
 it('pins ITEM_TRIAL for P6-A', async () => {
   const { ITEM_TRIAL }=await import('../trial/items.js');

@@ -8,7 +8,7 @@ import { executeTileTrialCommand } from '../tile-trial.js';
 // Catalog omissions, wrong costs, dropped fields and cross-NPC writes break these regressions.
 const ZERO = { lanes: [{ id: 'strangers', live: 0, core: 0 }], regulars: [], sharing: { live: 0, core: 0 },
   pleas: 0, caught: 0, lastView: null, planned: null, choice: null, discovered: [], confrontations: [],
-  letGo: false, boundaries: {}, lastTier: 'pure', strayed: false };
+  letGo: false, boundaries: {}, lastTier: 'pure', strayed: false , lastSceneWeek: null, doorstep: null };
 type Body = Record<string, {
   acts: Record<string, Record<string, number>>;
   how: { together: number; cheating: number; shared: number };

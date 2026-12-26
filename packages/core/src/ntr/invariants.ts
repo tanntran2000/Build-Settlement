@@ -1,4 +1,5 @@
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
+import { isLipstickColour } from '../lipstick/invariants.js';
 import { readDenseArray } from '../world/arrays.js';
 import { NPC_NTR } from './catalog.js';
 import type { NpcBody, NpcNtr } from './types.js';
@@ -22,7 +23,8 @@ export function isNtrEventPart(kind: unknown, part: unknown): part is SexPart {
 export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
   try {
     if (!count(week) || week < 1 || !hasWeeklyKeys(raw, ['lanes', 'regulars', 'sharing', 'pleas', 'caught', 'lastView',
-      'planned', 'choice', 'discovered', 'confrontations', 'letGo', 'boundaries', 'lastTier', 'strayed']) ||
+      'planned', 'choice', 'discovered', 'confrontations', 'letGo', 'boundaries', 'lastTier', 'strayed', 'lastSceneWeek', 'doorstep']) ||
+      !(raw.lastSceneWeek === null || count(raw.lastSceneWeek) && raw.lastSceneWeek >= 1 && raw.lastSceneWeek <= week) ||
       !meter(raw.sharing) || !count(raw.pleas) || !count(raw.caught) || raw.caught > NPC_NTR.peek.caughtMax ||
       !(raw.lastView === null || typeof raw.lastView === 'string' && Object.hasOwn(NPC_NTR.peek.views, raw.lastView)) ||
       typeof raw.letGo !== 'boolean' || typeof raw.strayed !== 'boolean' || !known(raw.lastTier, ['pure', 'curious', 'willing', 'corrupted'])) return false;
@@ -36,6 +38,9 @@ export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
       ids.add(regular.id); names.add(regular.name);
     }
     const ordered = laneOrder.filter(id => id === 'strangers' || ids.has(id));
+    if (raw.doorstep !== null && (!hasWeeklyKeys(raw.doorstep, ['week', 'laneId', 'colour']) ||
+        raw.doorstep.week !== week - 1 || week < 2 || !known(raw.doorstep.laneId, ordered) ||
+        !(raw.doorstep.colour === null || isLipstickColour(raw.doorstep.colour)))) return false;
     if (lanes.length !== ordered.length || lanes.some((lane, i) => !hasWeeklyKeys(lane, ['id', 'live', 'core']) ||
         lane.id !== ordered[i] || !stat(lane.live) || !stat(lane.core) || lane.live < lane.core)) return false;
     if (raw.planned !== null) {

@@ -1,4 +1,5 @@
 import type { NpcConditionCatalog } from '../condition/catalog.js';
+import { LIPSTICK_COLOURS, type NpcLipstickCatalog } from '../lipstick/types.js';
 import type { NpcBondsCatalog } from '../bonds/types.js';
 import type { NpcNtrCatalog } from '../ntr/catalog.js';
 import buildingJson from './buildings.json' with { type: 'json' };
@@ -322,7 +323,7 @@ type GOODS_STOCK_TRIALData = Readonly<{
     goldPerGoodsMilli: number;
 }>;
 type SOCIETY_TRIALData = Readonly<{
-    readonly rulesetId: "tile-society-20";
+    readonly rulesetId: "tile-society-21";
     readonly standing: 50;
     readonly laws: Readonly<{
         active: never[];
@@ -697,7 +698,7 @@ const tuningSchemas: Record<string, Rule> = {
             "tension": nonnegative
         })
     }), "SOCIETY_TRIAL": object({
-        "rulesetId": literal("tile-society-20"), "standing": nonnegative, "laws": object({
+        "rulesetId": literal("tile-society-21"), "standing": nonnegative, "laws": object({
             "active": tuple([]), "votedWeek": literal(null), "repealedUntil": object({}), "promise": literal(null)
         }), "order": object({
             "security": nonnegative, "crime": nonnegative, "authority": nonnegative
@@ -1630,6 +1631,42 @@ export function validateNpcNtr(value: unknown): NpcNtrCatalog {
 }
 
 // Condition data follows the NTR closed-schema pattern and keeps its own diagnostics.
+export function validateNpcLipstick(value: unknown, definitions: unknown = itemJson.definitions): NpcLipstickCatalog {
+    const ref = 'npc-lipstick.json#', percent = integerInRange(0, 100), delta = integerInRange(-100, 100);
+    const regions = (allowed: string[]): Rule => (raw, file, field) => {
+        const entries = readDenseArray(raw);
+        if (!entries?.length || new Set(entries).size !== entries.length) return fail(file, field, 'expected unique nonempty dense array');
+        entries.forEach((entry, index) => oneOf(...allowed)(entry, file, child(field, String(index))));
+    };
+    try {
+        ntrObject({ marker: literal('TRIAL'), colours: ntrObject({
+            lychee: ntrObject({ closeness: delta, live: delta }), cherry: ntrObject({ dateConsent: delta, harassmentPercent: percent }),
+            strawberry: ntrObject({ affection: delta, weeks: positive }), peach: ntrObject({ stress: delta, printWeeks: positive }),
+            grape: ntrObject({ lust: delta, lightStress: delta }), blackberry: ntrObject({ obedience: delta, affection: delta }),
+        }), weeks: positive, printWeeks: positive, printsMax: positive,
+        regions: ntrObject({ date: regions(['cheek', 'hand', 'neck']), intimacy: regions(['neck', 'chest', 'belly']) }),
+        tsundere: ntrObject({ percent, consent: delta, resentment: delta, attraction: delta, affection: delta }),
+        scene: ntrObject({ enabled: boolean, cooldownWeeks: positive, doorPercent: percent,
+            awayPercent: ntrObject({ curious: percent, willing: percent, corrupted: percent }), kissingPercent: percent,
+            awayLive: delta, silentLive: delta, excuseTrust: delta,
+            truth: ntrObject({ base: percent, trustDivisor: positive, cap: percent, smeared: percent, forgotten: percent }),
+            smeared: ntrObject({ atMind0: percent, atMind100: percent }), forgottenPercent: percent }),
+        })(value, ref, '');
+        const data = value as NpcLipstickCatalog, items = record(definitions, ref, 'colours');
+        for (const colour of LIPSTICK_COLOURS) {
+            const item = Object.hasOwn(items, colour + '-lipstick') ? items[colour + '-lipstick'] : undefined;
+            if (!item || typeof item !== 'object' || (item as ItemDefinition).category !== 'consumable')
+                fail(ref, 'colours.' + colour, 'expected a lipstick consumable item');
+        }
+        if (Object.values(data.scene.smeared).some(chance => chance + data.scene.forgottenPercent > 100))
+            fail(ref, 'scene.smeared', 'smeared plus forgottenPercent must not exceed 100');
+        return data;
+    } catch (error) {
+        if (error instanceof CatalogError && error.ref === ref) error.message = error.message.replace(ref + '.', ref);
+        throw error;
+    }
+}
+
 export function validateNpcCondition(value: unknown): NpcConditionCatalog {
     const ref = 'npc-condition.json#', stat = integerInRange(0, 100);
     const fields = (keys: string[], rule: Rule) => ntrObject(Object.fromEntries(keys.map(key => [key, rule])));
@@ -1713,7 +1750,7 @@ export function validateNpcCondition(value: unknown): NpcConditionCatalog {
                 'perverse-book': ntrObject({ mind: stat, part: literal('ass'), sexExp: nonnegative }), 'magic-book': ntrObject({ skill: positive }) }),
             condoms: ntrObject({ 'magic-condom': fields(['lust', 'arousal'], stat) }),
             stones: fields(['rose-quartz', 'maiden-pearl'], integerInRange(-100, 100)),
-            drugStore: ntrObject({ always: choices(text), hospital: choices(text), shelf: fields(['common', 'rare', 'epic'], positive),
+            drugStore: ntrObject({ always: choices(text), hospital: choices(text), lipsticks: choices(text), shelf: fields(['common', 'rare', 'epic'], positive),
                 steelBps: integerInRange(0, 10000) }),
         })(value, ref, '');
         const data = value as NpcConditionCatalog;

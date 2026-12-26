@@ -1,3 +1,4 @@
+import { withV21, withoutV21 } from '@haven/core/testing/npcs';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '../../index.js';
@@ -8,8 +9,8 @@ const fresh = (lust = 0): core.NpcCondition => ({ parts: Object.fromEntries(part
   { wear: 0, worn: 0, permanent: false, load: 0, careWeek: null }])) as core.NpcCondition['parts'],
   marks: [], perfume: null, surgeryWeek: null, basics: { rags: true, bra: true, panties: true },
   lustOpen: lust, pheromoneUntil: null, gear: { nipple: null, vagina: null, anus: null, mouth: null },
-  doses: { lust: null, love: null, berserker: null, mindbreak: null }, loveGain: 0, berserkUntil: null, bookWeek: null });
-type OldNpc = Omit<core.WorldNpc, 'condition' | 'ntr'> & { ntr: Omit<core.NpcNtr, 'strayed'> };
+  doses: { lust: null, love: null, berserker: null, mindbreak: null }, loveGain: 0, berserkUntil: null, bookWeek: null , lipstick: null, prints: [], smearWeek: null });
+type OldNpc = Omit<core.WorldNpc, 'condition' | 'ntr'> & { ntr: Omit<core.NpcNtr, 'strayed' | 'lastSceneWeek' | 'doorstep'> };
 type Row = { seed: number; week: number; source: core.AcquisitionSource; slot: number | 'lot'; nameSalt: number;
   result: { npc: OldNpc; profile: core.CharacterProfile }; value: number;
   auction: { opening: number; rivals: core.AuctionRival[] } | null };
@@ -110,7 +111,7 @@ it('D206 preserves main fields, wages, values and rivals for all 700 acquisition
   for (const row of snapshot.rows) {
     const next = core.generateNpc(row.seed, row.week, row.source, row.slot, row.nameSalt), projected = structuredClone(next);
     expect(Object.keys(next.npc)).toStrictEqual([...Object.keys(row.result.npc), 'condition']);
-    expect(Object.keys(next.npc.ntr)).toStrictEqual([...Object.keys(row.result.npc.ntr), 'strayed']);
+    expect(Object.keys(next.npc.ntr)).toStrictEqual([...Object.keys(row.result.npc.ntr), 'strayed', 'lastSceneWeek', 'doorstep']);
     expect(Reflect.get(next.npc.ntr, 'strayed')).toBe(false);
     const expected = fresh(row.result.npc.life.lust);
     for (const part of parts) {
@@ -118,7 +119,7 @@ it('D206 preserves main fields, wages, values and rivals for all 700 acquisition
       expected.parts[part].wear = how ? Math.min(60, 4 * (how.together + how.cheating + how.shared)) : 0;
     }
     expect(Reflect.get(next.npc, 'condition')).toStrictEqual(expected);
-    Reflect.deleteProperty(projected.npc, 'condition'); Reflect.deleteProperty(projected.npc.ntr, 'strayed');
+    withoutV21({ npcs: [projected.npc] }); Reflect.deleteProperty(projected.npc, 'condition'); Reflect.deleteProperty(projected.npc.ntr, 'strayed');
     projected.profile.appearance = row.result.profile.appearance;
     expect(JSON.stringify(projected)).toBe(JSON.stringify(row.result)); expect(core.npcValueMilli(next.npc, row.source, row.slot === 'lot')).toBe(row.value);
     if (row.auction && row.source !== 'guild') {
@@ -141,10 +142,10 @@ it('D207 reaches every catalog skin hair and build while keeping the default out
 });
 it('D208 requires condition and strayed through complete sessions and record rebuilds', () => {
   const state = structuredClone(snapshot.occupiedV18.owned) as core.CharacterLifeSessionState;
-  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-20');
+  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-21');
   for (const npc of state.npcs) Object.assign(npc, { ntr: { ...npc.ntr, strayed: false }, condition: fresh() });
   Object.assign(state.city.society!.items, { drugShelf: core.drawDrugShelf(state.city.world.worldMetadata.worldSeed, state.city.world.week) });
-  expect(core.isCharacterLifeSessionState(state)).toBe(true);
+  withV21(state); expect(core.isCharacterLifeSessionState(state)).toBe(true);
   for (const key of ['condition', 'strayed', 'corrupt condition', 'extra condition']) {
     const bad = structuredClone(state);
     if (key === 'condition') Reflect.deleteProperty(bad.npcs[0], 'condition');
