@@ -2,7 +2,7 @@ import {
   actionPointsLeft, actionRoll, addBody, addRecent, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
   interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, underwear,
   type CharacterLifeSessionState, type InteractionAction, type ItemInstance, type SexPart, type WorldNpc,
-  NPC_LIPSTICK, wornLipstick,
+  leavePrint, NPC_LIPSTICK, tsundereNotice, wornLipstick,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { markForcedAction } from './npc-body-week.js';
@@ -18,6 +18,16 @@ export function heldCondom(session: CharacterLifeSessionState, itemId: unknown):
   return session.city.society!.items.consumables.find(item => item.id === itemId && isCondom(item.defId));
 }
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
+
+export function noticePrint(session: CharacterLifeSessionState, npc: WorldNpc, notice = tsundereNotice(session, npc)): void {
+  if (notice === null) return;
+  const relationship = npc.character.relationshipToPlayer, rules = NPC_LIPSTICK.tsundere;
+  if (notice === 'scolded') {
+    relationship.resentment = clamp(relationship.resentment + rules.resentment);
+    relationship.attraction = clamp(relationship.attraction + rules.attraction);
+  } else relationship.affection = clamp(relationship.affection + rules.affection);
+  npc.interaction.noticed = notice;
+}
 
 function harshResentment(session: CharacterLifeSessionState, opening: CharacterLifeSessionState, targetId: string): void {
   const tier = lordTraitTier(opening, 'light');
@@ -65,6 +75,7 @@ function history(npc: WorldNpc, action: InteractionAction, week: number, venue: 
 export function completeConsentAction(session: CharacterLifeSessionState, npc: WorldNpc,
   action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false, venue: 'tavern' | 'brothel' = 'tavern', condomId?: number): void {
   const rules = NPC_INTERACTION, { week } = session.player.actions, relationship = npc.character.relationshipToPlayer;
+  const notice = forced ? null : tsundereNotice(session, npc);
   const outfit = npcOutfit(session, npc);
   if (action === 'date') {
     const date = rules.actions.date;
@@ -112,6 +123,13 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
     markForcedAction(npc, week, seq, session.city.world.worldMetadata.worldSeed);
   }
   history(npc, action, week, venue);
+  noticePrint(session, npc, notice);
+  const colour = forced ? null : wornLipstick(session, npc);
+  if (colour !== null) {
+    const regions = NPC_LIPSTICK.regions[action], draw = npcLifeRandom(session.city.world.worldMetadata.worldSeed, `print:${week}:${seq}`)();
+    session.player.prints = leavePrint(session.player.prints, { from: npc.character.id, name: npc.character.name, colour,
+      region: regions[Math.floor(draw * regions.length)], untilWeek: trialSafe(week + (colour === 'peach' ? NPC_LIPSTICK.colours.peach.printWeeks : NPC_LIPSTICK.printWeeks) - 1) });
+  }
 }
 
 // Imported pending targets can be absent, locked or carry an irrelevant part.
@@ -242,6 +260,7 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
     const darkTier = lordTraitTier(next, 'dark'), kindPercent = 100 + NPC_BONDS.lordTraits.dark.kindPerTierPercent * darkTier;
     const scale = (delta: number, effects: readonly (readonly [string, number])[]) => interactionDelta(npc, delta, effects);
     const seq = next.player.actions.entries.length, week = next.player.actions.week;
+    const notice = action === 'talk' || action === 'date' || action === 'intimacy' ? tsundereNotice(next, npc) : null;
     if (action === 'date' || action === 'intimacy') {
       const part = action === 'intimacy' ? selectedPart as SexPart : null;
       const outright = action === 'intimacy' && !npc.ntr.letGo && onRoute(next, npc) && npcLevel(npc.ntr).tier === 'corrupted' &&
@@ -286,6 +305,7 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
       history(npc, completed, week);
       next.player.actions.entries.push({ seq, action: completed, npcId: npc.character.id, outcome: 'done' });
     }
+    if (npc.interaction.noticed === null) noticePrint(next, npc, notice);
     next.city.revision = trialSafe(next.city.revision + 1);
     if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
   } catch { /* validation or overflow preserves the original session */ }

@@ -137,6 +137,7 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
     const { perfume, marks, pheromoneUntil, berserkUntil } = npc.condition, lasting = (until: number | null) => until !== null && until >= input.week ? until : null;
     npc.condition = { ...npc.condition, parts, marks: marks.filter(row => row.untilWeek >= input.week),
       lipstick: npc.condition.lipstick && npc.condition.lipstick.untilWeek >= input.week ? npc.condition.lipstick : null,
+      prints: npc.condition.prints.filter(row => row.untilWeek >= input.week),
       perfume: perfume && perfume.untilWeek >= input.week ? perfume : null,
       gear, lustOpen: Math.trunc(npc.life.lust), loveGain: 0, pheromoneUntil: smells ? week + lust.pheromoneWeeks : lasting(pheromoneUntil), berserkUntil: lasting(berserkUntil) };
   }
