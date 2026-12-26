@@ -1,0 +1,15 @@
+import { spawnSync } from 'node:child_process';
+import { writeFileSync } from 'node:fs';
+import { dirname, join } from 'node:path';
+import { fileURLToPath } from 'node:url';
+const cwd = 'C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1', out = dirname(fileURLToPath(import.meta.url));
+const [label, kind, ...args] = process.argv.slice(2);
+const git = (...a) => spawnSync('git', a, { cwd, shell: false, encoding: 'utf8' }).stdout.trim();
+const head = git('rev-parse', 'HEAD'), tree = git('rev-parse', 'HEAD^{tree}'), start = new Date().toISOString();
+const exe = kind === 'npm' || kind === 'node' ? process.execPath : kind;
+const fields = kind === 'npm' ? [join(dirname(process.execPath), 'node_modules/npm/bin/npm-cli.js'), ...args] : args;
+const env = { ...process.env, NO_COLOR: '1', ...(label.startsWith('trial-measure') ? { L2_MEASURE_MODE: 'trial' } : {}) };
+const result = spawnSync(exe, fields, { cwd, shell: false, encoding: 'utf8', env, maxBuffer: 32 * 1024 * 1024 });
+const output = (result.stdout ?? '') + (result.stderr ?? '') + (result.error ? String(result.error) : '');
+const log = 'UTC ' + start + '\nHEAD ' + head + '\nTREE ' + tree + '\nCOMMAND ' + kind + ' ' + args.join(' ') + '\n' + output + '\nEXIT ' + result.status + '\nEND ' + new Date().toISOString() + '\n';
+writeFileSync(join(out, label + '.txt'), log, 'utf8'); console.log(log.split('\n').slice(-45).join('\n')); process.exitCode = result.status ?? 1;
