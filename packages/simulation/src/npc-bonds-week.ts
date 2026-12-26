@@ -99,10 +99,12 @@ export function runBondStep(session: CharacterLifeSessionState, input: { week: n
   for (const bond of session.bonds) {
     const a = npcs.get(bond.a)!, b = npcs.get(bond.b)!;
     const lychee = [a, b].some(npc => wornLipstick(session, npc, input.week - 1) === 'lychee') ? NPC_LIPSTICK.colours.lychee.closeness : 0;
-    if (lychee) bond.closeness = clamp(bond.closeness + lychee);
-    if (!before.has(pairKey(bond.a, bond.b))) continue; // First meetings do not drift again this week.
+    if (!before.has(pairKey(bond.a, bond.b))) {
+      if (lychee) bond.closeness = clamp(bond.closeness + lychee);
+      continue; // First meetings do not drift again this week.
+    }
     const shared = a.life.hobbies.some(hobby => b.life.hobbies.includes(hobby));
-    bond.closeness = clamp(bond.closeness + (met(a, b, input.week) ? rules.met + (shared ? rules.sharedHobby : 0) : rules.notMet));
+    bond.closeness = clamp(bond.closeness + lychee + (met(a, b, input.week) ? rules.met + (shared ? rules.sharedHobby : 0) : rules.notMet));
     const jealous = [a, b].every(npc => !npc.ntr.letGo && npc.character.emotions.jealousy >= rules.rivalJealousy.jealousyMin &&
       npc.character.relationshipToPlayer.affection >= rules.rivalJealousy.affectionMin);
     const gap = Math.abs(minds.get(bond.a)! - minds.get(bond.b)!) >= rules.rivalMind.gap;
