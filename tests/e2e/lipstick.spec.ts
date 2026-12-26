@@ -158,6 +158,7 @@ for (const width of [1280, 375]) test.describe('Approved L3 decisions at ' + wid
     const initial = sceneFixture(); initial.player.scene!.lips = 'smeared';
     const s = await openNtr(page, ntrCodec(initial)), n = s.npcs[0];
     await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
+    await openBody(page);
     const gift = page.getByRole('region', { name: 'Potions and books for ' + n.character.name, exact: true });
     await gift.getByRole('button', { name: 'Apply Peach Lipstick', exact: true }).click();
     await expect(page.getByTestId('npc-sheet')).toContainText('Peach lipstick · 4 weeks left');
