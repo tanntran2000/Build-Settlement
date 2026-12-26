@@ -4,7 +4,7 @@ import { runBondStep } from '../npc-bonds-week.js';
 import { runBodyStep } from '../npc-body-week.js';
 import { runNtrStep, runStray } from '../npc-ntr-week.js';
 import { completeConsentAction } from '../npc-interaction-command.js';
-import { denied, fixture, gag, item, npc, ok, tavern, wear, type S } from './lipstick-fixture.js';
+import { denied, fixture, gag, item, npc, ok, reload, tavern, wear, type S } from './lipstick-fixture.js';
 
 const tally = () => ({ cityGain: 0, harassed: new Map<string, core.SexPart>(), encounters: new Set<string>() });
 function closed(s: S) { s.city.world.week++; s.city.phase = 'report'; return { week: s.city.world.week, seed: s.city.world.worldMetadata.worldSeed }; }
@@ -76,6 +76,40 @@ it.each([1, 2])('L2.1 Lychee on %i partner(s) adds 1 to every bond without doubl
   const run = (colours: boolean) => { const s = fixture(3); s.bonds = [{ a: npc(s).character.id, b: npc(s, 1).character.id, closeness: 30, rivalry: 0, lovers: false, since: 1 }, { a: npc(s).character.id, b: npc(s, 2).character.id, closeness: 30, rivalry: 0, lovers: false, since: 1 }];
     if (colours) { wear(s, 'lychee'); if (count === 2) wear(s, 'lychee', 1); } runBondStep(s, { week: s.city.world.week + 1, seed: 42 }); return s.bonds.map(b => b.closeness); };
   const base = run(false); expect(run(true)).toStrictEqual(base.map((x, i) => x + (i < 2 || count === 2 ? 1 : 0)));
+});
+it.each([
+  [98, 0, 97], [98, 1, 98], [98, 2, 98],
+  [99, 0, 98], [99, 1, 99], [99, 2, 99],
+  [100, 0, 99], [100, 1, 100], [100, 2, 100],
+] as const)('fix-1 separated bond at %i with %i Lychee wearer(s) ends at %i', (closeness, count, expected) => {
+  let s = fixture(2); npc(s, 1).household.home = 'house-5'; npc(s, 1).life.hobbies = ['cooking', 'reading'];
+  s.bonds = [{ a: npc(s).character.id, b: npc(s, 1).character.id, closeness, rivalry: 0, lovers: false, since: 1 }];
+  for (let i = 0; i < count; i++) s = ok(s, 'APPLY_LIPSTICK', { npcId: npc(s, i).character.id, itemId: item(s, 'lychee-lipstick') }).next;
+  reload(s); s = ok(s, 'END_WEEK', { expectedWeek: s.city.world.week }).next; s = ok(s, 'NEXT_WEEK').next; reload(s);
+  expect(npc(s).household.home).not.toBe(npc(s, 1).household.home);
+  expect(npc(s).intent).toMatchObject({ id: 'hobby', hobby: 'reading' });
+  expect(npc(s, 1).intent).toMatchObject({ id: 'hobby', hobby: 'cooking' });
+  expect(s.bonds).toStrictEqual([{ a: npc(s).character.id, b: npc(s, 1).character.id, closeness: expected, rivalry: 0, lovers: false, since: 1 }]);
+});
+it.each([
+  ['empty row', 'ordinary', 'empty', false], ['gag', 'ordinary', 'gag', true],
+  ['another toy', 'ordinary', 'toy', false], ['missing row', 'ordinary', 'missing', false],
+  ['constructor missing row', 'constructor', 'missing', false], ['constructor gag', 'constructor', 'gag', true],
+  ['constructor toy', 'constructor', 'toy', false], ['constructor inherited gag', 'constructor', 'inherited', false],
+] as const)('fix-1 worn lipstick matches gag semantics with %s', (_label, id, gear, gagged) => {
+  const s = fixture(), n = npc(s), equipped = s.city.society!.items.equipped;
+  if (id === 'constructor') n.character.id = id;
+  if (gear === 'gag') equipped[n.character.id] = { mouth: { id: 1, defId: 'mouth-gag' } };
+  else if (gear === 'toy') equipped[n.character.id] = { anus: { id: 1, defId: 'buttplug' } };
+  else if (gear === 'empty') equipped[n.character.id] = {};
+  else if (gear === 'inherited') Object.setPrototypeOf(equipped, { constructor: { mouth: { id: 1, defId: 'mouth-gag' } } });
+  expect(core.isGagged(s, n)).toBe(gagged);
+  n.condition.lipstick = { colour: 'lychee', untilWeek: s.city.world.week };
+  expect(core.wornLipstick(s, n)).toBe(gagged ? null : 'lychee');
+  n.condition.lipstick.untilWeek--;
+  expect(core.wornLipstick(s, n)).toBeNull();
+  n.condition.lipstick = null;
+  expect(core.wornLipstick(s, n)).toBeNull();
 });
 it.each([['harassment', 0, 4, 5], ['harassment', 20, 6, 7], ['encounter', 0, 6, 7]] as const)(
   'L2.1 planned %s neglect %i has only the one Lychee Live', (kind, neglect, base, coloured) => {
