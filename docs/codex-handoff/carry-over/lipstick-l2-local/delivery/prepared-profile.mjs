@@ -1,0 +1,10 @@
+import { readFileSync, writeFileSync } from 'node:fs';
+const out = 'C:/Users/ADMIN/.t3/local-drafts/lipstick-l2/delivery/';
+const src = 'C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1/packages/simulation/src/';
+let text = readFileSync(src + '__tests__/lipstick-guard.test.ts', 'utf8');
+text = text.replace("if (Object.hasOwn(accepted, type)) accepted[type]++;", "if (Object.hasOwn(accepted, type)) { accepted[type]++; if (type !== 'APPLY_LIPSTICK') process.stdout.write('COVERAGE_POSITION ' + JSON.stringify({ seed, step, weeks, type }) + '\\n'); }");
+text = text.replaceAll("'./guard-bot/", "'" + src + "__tests__/guard-bot/").replaceAll("'./lipstick-fixture.js'", "'" + src + "__tests__/lipstick-fixture.ts'").replaceAll("'../character-life-command.js'", "'" + src + "character-life-command.ts'").replaceAll("'../../../core/src/data/npc-lipstick.json'", "'C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1/packages/core/src/data/npc-lipstick.json'");
+writeFileSync(out + 'prepared-profile.trial.ts', text);
+const config = JSON.parse(readFileSync(out + 'bot.config.mjs', 'utf8').replace('export default ', '').trim().replace(/;$/, ''));
+config.test.include = ['prepared-profile.trial.ts'];
+writeFileSync(out + 'prepared-profile.config.mjs', 'export default ' + JSON.stringify(config, null, 2) + ';\n');

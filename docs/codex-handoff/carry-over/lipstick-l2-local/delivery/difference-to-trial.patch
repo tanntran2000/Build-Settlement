@@ -1,0 +1,516 @@
+diff --git a/packages/core/src/lipstick/rules.ts b/packages/core/src/lipstick/rules.ts
+index ac5d5f71..5abd95ba 100644
+--- a/packages/core/src/lipstick/rules.ts
++++ b/packages/core/src/lipstick/rules.ts
+@@ -44,3 +44,5 @@ export function truthPercent(npc: WorldNpc, scene: ClueScene): number {
+   return Math.min(rules.cap, rules.base + npc.character.relationshipToPlayer.trust / rules.trustDivisor +
+     (scene.lips === 'smeared' ? rules.smeared : scene.lips === 'forgotten' ? rules.forgotten : 0));
+ }
++
++export const SCENE_OPEN = Object.freeze({ code: 'SCENE_OPEN', message: 'Answer the scene with her first.' });
+diff --git a/packages/simulation/src/__tests__/guard-bot-self.test.ts b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+index 62a6fa79..f1e68e79 100644
+--- a/packages/simulation/src/__tests__/guard-bot-self.test.ts
++++ b/packages/simulation/src/__tests__/guard-bot-self.test.ts
+@@ -485,7 +485,7 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () =>
+   expect(out.commands.length).toBeGreaterThan(0);
+   for (const command of out.commands) expect(command).toEqual(JSON.parse(snapshot(command)));
+   expect(out.hashes).toHaveLength(out.commands.length);
+-  const all = ['BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC',
++  const all = ['BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC', 'APPLY_LIPSTICK', 'BATHE', 'ANSWER_SCENE',
+     'NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO',
+     'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
+     'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
+@@ -496,7 +496,7 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () =>
+     'SET_LEVY', 'DONATE_MONEY', 'ANSWER_ROBBERY', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM',
+     'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE'];
+   expect(commands.ALL_COMMAND_TYPES).toEqual(all);
+-  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(59);
++  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(62);
+   expect(Object.keys(out.coverage).sort()).toEqual([...all, 'MALFORMED'].sort());
+   for (const count of Object.values(out.coverage)) {
+     expect(Number.isSafeInteger(count.tried)).toBe(true);
+diff --git a/packages/simulation/src/__tests__/guard-bot.test.ts b/packages/simulation/src/__tests__/guard-bot.test.ts
+index 3f1794ac..1236bb26 100644
+--- a/packages/simulation/src/__tests__/guard-bot.test.ts
++++ b/packages/simulation/src/__tests__/guard-bot.test.ts
+@@ -30,6 +30,7 @@ const committed = import.meta.glob<ReplayFile>('./fixtures/guard-bot/*.json', {
+ const FIXED_TIMEOUTS: Record<string, number> = {
+   'fixed-1-normal': 20_000, 'fixed-1-easy': 20_000,
+   'fixed-2-normal': 20_000, 'fixed-2-easy': 20_000,
++  'fixed-3-normal': 20_000, 'fixed-3-easy': 20_000,
+   'determinism-1': 10_000,
+   coverage: 10_000, 'committed-replays': 10_000,
+ };
+@@ -154,7 +155,7 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
+ } else {
+   const start = performance.now();
+   const output = outputFolder();
+-  const runs: GuardRun[] = [1, 2].flatMap(seed => (['normal', 'easy'] as DifficultyId[])
++  const runs: GuardRun[] = [1, 2, 3].flatMap(seed => (['normal', 'easy'] as DifficultyId[])
+     .map(difficulty => ({ seed, difficulty, weeks: 12 })));
+   const cache = new Map<string, ReturnType<typeof baseline>>();
+   let extraReloadChosen = false;
+@@ -225,10 +226,10 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
+         expect(difference).toBeNull();
+       });
+     }, FIXED_TIMEOUTS[`determinism-${seed}`]);
+-    it('tries all 59 command types across the four fixed baselines', () => {
++    it('tries all 62 command types across the six fixed baselines', () => {
+       measure('coverage', () => {
+-        expect(ALL_COMMAND_TYPES).toHaveLength(59);
+-        expect(cache.size).toBe(4);
++        expect(ALL_COMMAND_TYPES).toHaveLength(62);
++        expect(cache.size).toBe(6);
+         expect(Object.keys(coverage).sort()).toEqual([...ALL_COMMAND_TYPES, 'MALFORMED'].sort());
+         for (const type of ALL_COMMAND_TYPES) expect(coverage[type].tried, type).toBeGreaterThanOrEqual(1);
+       });
+diff --git a/packages/simulation/src/__tests__/lipstick-guard.test.ts b/packages/simulation/src/__tests__/lipstick-guard.test.ts
+index a8d413a2..83b80048 100644
+--- a/packages/simulation/src/__tests__/lipstick-guard.test.ts
++++ b/packages/simulation/src/__tests__/lipstick-guard.test.ts
+@@ -2,7 +2,7 @@ import { expect, it, vi } from 'vitest';
+ import * as core from '@haven/core';
+ import { ALL_COMMAND_TYPES, drawCommand } from './guard-bot/commands.js';
+ import * as properties from './guard-bot/properties.js';
+-import { fixture, item, npc, ok, seedFor, tavern } from './lipstick-fixture.js';
++import { fixture, item, npc, ok, reload, seedFor, tavern } from './lipstick-fixture.js';
+ import { executeCharacterLifeCommand } from '../character-life-command.js';
+ 
+ vi.mock('../../../core/src/data/npc-lipstick.json', async load => {
+@@ -50,3 +50,42 @@ it('L2.4 independent lipstick property rejects overflow, expiry and an opening P
+   expect(fn!(s, opening)).not.toBeNull(); npc(opening).ntr.lanes[0].live = 25; expect(fn!(s, opening)).toBeNull();
+   npc(opening).household.home = 'estate-1'; expect(fn!(s, opening)).not.toBeNull();
+ });
++it('L2 decision 7: prepared-start random play accepts all three new commands under guard checks', () => {
++  const accepted: Record<string, number> = { APPLY_LIPSTICK: 0, BATHE: 0, ANSWER_SCENE: 0 };
++  let played = 0, steps = 0;
++  for (const seed of [1, 2]) {
++    let s = tavern(fixture(6)); s.city.world.worldMetadata.worldSeed = seed;
++    s.city.tiles.find(t => t.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
++    s.npcs.forEach((n, i) => { n.ntr.lanes[0].live = 40; n.ntr.lastTier = 'curious'; n.interaction.tsundere = i % 2 === 0; n.life.mind = i * 20; });
++    s.bonds = [{ a: npc(s).character.id, b: npc(s, 1).character.id, closeness: 95, rivalry: 0, lovers: true, since: 1 }];
++    const random = core.createSeededRandom(seed); let weeks = 0, acts = 0;
++    for (let step = 0; step < 400 && weeks < 4 && s.city.society!.crisis.stage !== 'fallen'; step++) {
++      const base = { expectedRevision: s.city.revision }, roll = random();
++      const who = s.npcs.length ? s.npcs[Math.floor(random() * s.npcs.length)].character.id : 'missing';
++      let raw: unknown;
++      if (s.city.phase === 'report') raw = { type: 'NEXT_WEEK', ...base };
++      else if (s.city.society!.pendingCard) {
++        const society = s.city.society!, card = society.pendingCard!, stock = s.city.world.settlements[s.city.world.activeSettlementId!].inventory;
++        const option = core.crisisOptions(card.kind, { population: core.societyPopulation(society), goldMilli: stock.gold, security: society.order.security, promisePending: society.crisis.promise !== null }).find(row => row.available)!;
++        raw = { type: 'CHOOSE_CARD_OPTION', ...base, cardId: card.id, option: option.option };
++      } else if (s.player.purse.robbery) raw = { type: 'ANSWER_ROBBERY', ...base, option: 'let-go' };
++      else if (acts > 14) raw = s.player.actions.pending ? { type: 'ANSWER_REFUSAL', ...base, choice: 'accept' } : { type: 'END_WEEK', ...base, expectedWeek: s.city.world.week };
++      else if (s.player.scene?.answer === null && roll < 0.5) raw = { type: 'ANSWER_SCENE', ...base, answer: ['ask', 'silent', 'follow'][Math.floor(random() * 3)] };
++      else if (roll < 0.15) raw = { type: 'BUY_DRUG', ...base, tileId: 'slum-1', defId: core.LIPSTICK_COLOURS[Math.floor(random() * 6)] + '-lipstick' };
++      else if (roll < 0.35) raw = { type: 'APPLY_LIPSTICK', ...base, npcId: who, itemId: s.city.society!.items.consumables.find(i => i.defId.endsWith('lipstick'))?.id ?? 0 };
++      else if (roll < 0.6) raw = { type: 'NPC_ACTION', ...base, npcId: who, action: random() < 0.6 ? 'date' : 'talk' };
++      else if (roll < 0.65) raw = { type: 'BATHE', ...base };
++      // This fixture has no market history; acquisition would make even main unsavable.
++      while (!raw || ['BUY_NPC', 'BID_NPC', 'SELL_NPC', 'RELEASE_NPC'].includes((raw as { type?: string }).type ?? '')) raw = drawCommand(s, random) ?? { type: 'MALFORMED' };
++      const before = JSON.stringify(s), result = executeCharacterLifeCommand(s, raw), type = (raw as { type?: string }).type ?? 'MALFORMED';
++      expect(properties.checkStep(s, before, result, false), JSON.stringify({ seed, step, raw })).toBeNull(); steps++; acts++;
++      if (result.success) {
++        s = result.next; if (Object.hasOwn(accepted, type)) accepted[type]++;
++        if (type === 'NEXT_WEEK' || type === 'ANSWER_SCENE' || type === 'APPLY_LIPSTICK') reload(s);
++        if (type === 'END_WEEK') { weeks++; played++; acts = 0; expect(s.player.scene).toBeNull(); s.player.purse.moneyMilli += 20_000; }
++      }
++    }
++  }
++  process.stdout.write('L2_PREPARED_GAME ' + JSON.stringify({ played, steps, accepted }) + '\n');
++  for (const type of Object.keys(accepted)) expect.soft(accepted[type], type).toBeGreaterThan(0);
++}, 10_000);
+diff --git a/packages/simulation/src/__tests__/lipstick-scenes.test.ts b/packages/simulation/src/__tests__/lipstick-scenes.test.ts
+index a5f24581..cc65798f 100644
+--- a/packages/simulation/src/__tests__/lipstick-scenes.test.ts
++++ b/packages/simulation/src/__tests__/lipstick-scenes.test.ts
+@@ -1,6 +1,7 @@
+ import { expect, it, vi } from 'vitest';
+ import * as core from '@haven/core';
+-import * as scenes from '../npc-lipstick-command.js';
++const modules = import.meta.glob<Record<string, unknown>>('../npc-lipstick-command.ts', { eager: true });
++const scenes = Object.values(modules)[0] ?? {};
+ import { runNtrStep } from '../npc-ntr-week.js';
+ import { call, denied, fixture, gag, item, npc, ok, reload, seedFor, tavern, wear, type S } from './lipstick-fixture.js';
+ 
+@@ -151,3 +152,15 @@ it('L2.3 discovered or allowed Encounter never leaves a doorstep clue', () => {
+     s.city.world.week++; s.city.phase = 'report'; runNtrStep(s, { week: s.city.world.week, seed: 42 }); expect(npc(s).ntr.doorstep).toBeNull();
+   }
+ });
++it.each(['ask', 'silent', 'follow'] as const)('L2 decision 3c: %s while another NPC has a pending refusal', answer => {
++  const s = open(route(2)), other = npc(s, 1).character.id;
++  s.player.actions.entries = [{ seq: 0, action: 'date', npcId: other, outcome: 'refused' }];
++  s.player.actions.pending = { seq: 0, action: 'date', npcId: other, part: null };
++  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
++  if (answer === 'follow') denied(s, 'ANSWER_SCENE', { answer }, 'REFUSAL_OPEN');
++  else {
++    const bytes = JSON.stringify(s), next = ok(s, 'ANSWER_SCENE', { answer }).next;
++    expect(next.player.scene?.answer).not.toBeNull(); expect(next.player.actions).toStrictEqual(s.player.actions);
++    expect(JSON.stringify(s)).toBe(bytes);
++  }
++});
+diff --git a/packages/simulation/src/__tests__/npc-gift-command.test.ts b/packages/simulation/src/__tests__/npc-gift-command.test.ts
+index 6fdda9c3..f82cb23a 100644
+--- a/packages/simulation/src/__tests__/npc-gift-command.test.ts
++++ b/packages/simulation/src/__tests__/npc-gift-command.test.ts
+@@ -340,7 +340,7 @@ it('C3_F11 a post with an open refusal stays when the command names another tile
+   expect([go('field-1'), go('field-1', 'plain-1'), go('plain-1', 'field-1'), go('plain-1')]).toStrictEqual(['REFUSAL_OPEN', 'REFUSAL_OPEN', ['farm', 'processor'], ['farm', 'processor']]);
+ });
+ it('C3_F12 no command of any type is read twice, and none answers differently for it', () => {
+-  const random = core.createSeededRandom(11), tried = new Set<string>(), accepted = new Set<string>(); let s = clinic(6);
++  const random = core.createSeededRandom(13), tried = new Set<string>(), accepted = new Set<string>(); let s = clinic(6);
+   const go = (raw: unknown) => { const plain = executeCharacterLifeCommand(s, raw); expect(executeCharacterLifeCommand(s, once(raw)), JSON.stringify(raw)).toStrictEqual(plain);
+     const type = (raw as { type?: string } | null)?.type; if (type) { tried.add(type); if (plain.success) accepted.add(type); } return plain; };
+   for (let step = 0; step < 160; step++) { const r = go(s.city.phase === 'report' ? { type: 'NEXT_WEEK', expectedRevision: s.city.revision } : drawCommand(s, random)); if (r.success) s = r.next; }
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 65c7dfc2..acacf943 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -1,4 +1,6 @@
+-import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, npcCityPostActive, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
++import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, npcCityPostActive, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
++  SCENE_OPEN, sceneOpen,
++} from '@haven/core';
+ import { applyWorldNpcCityCommand } from './world-npc-apply.js';
+ import { executeWorldNpcCommand } from './world-npc.js';
+ import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
+@@ -18,8 +20,7 @@ import { executeGiftCommand, GIFT_COMMAND_TYPES, type GiftCommandType } from './
+ import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
+ import { runInteractionWeek } from './npc-interaction-week.js';
+ import { dropNpcBonds } from './npc-bonds-week.js';
+-import { closeOpenScene, executeLipstickCommand, LIPSTICK_COMMAND_TYPES, SCENE_OPEN, type LipstickCommandType } from './npc-lipstick-command.js';
+-import { sceneOpen } from '@haven/core';
++import { closeOpenScene, executeLipstickCommand, LIPSTICK_COMMAND_TYPES, type LipstickCommandType } from './npc-lipstick-command.js';
+ 
+ export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
+   | LipstickCommandType | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+diff --git a/packages/simulation/src/household-week.ts b/packages/simulation/src/household-week.ts
+index cf05012e..f5f05fcb 100644
+--- a/packages/simulation/src/household-week.ts
++++ b/packages/simulation/src/household-week.ts
+@@ -1,13 +1,12 @@
+ import {
+   actionPointsLeft, clearNtrPlanOutsideRoute, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isGagged, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
+   type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
++  SCENE_OPEN, sceneOpen,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { ACQUISITION_MESSAGES, executeAcquisitionCommand } from './npc-acquisition.js';
+ import { trialSafe } from './tile-trial-week.js';
+ import { completeConsentAction, GAGGED, heldCondom, isInteractionPart, NO_CONDOM } from './npc-interaction-command.js';
+-import { sceneOpen } from '@haven/core';
+-import { SCENE_OPEN } from './npc-lipstick-command.js';
+ 
+ const rules = P7B_TRIAL.household;
+ const [statMin, statMax] = P7B_TRIAL.statRange;
+diff --git a/packages/simulation/src/item-command.ts b/packages/simulation/src/item-command.ts
+index dd84b402..e4bd2dff 100644
+--- a/packages/simulation/src/item-command.ts
++++ b/packages/simulation/src/item-command.ts
+@@ -2,10 +2,9 @@ import {
+   canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isItemsState, isOpenItemSlot, isWearable,
+   ITEM_CATALOG, ITEM_TRIAL, CRAFT_TRIAL, RECIPES, buildingWorkerCap, trialBuilding, OUTSIDE_TRIAL,
+   type CharacterLifeSessionState, type ItemInstance, type Slot,
++  SCENE_OPEN, sceneOpen,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+-import { sceneOpen } from '@haven/core';
+-import { SCENE_OPEN } from './npc-lipstick-command.js';
+ 
+ export const ITEM_COMMAND_TYPES = ['BUY_ITEM','SELL_ITEM','SELL_MATERIAL','DESTROY_ITEM','EQUIP_ITEM','UNEQUIP_ITEM','USE_CONSUMABLE','BUY_POTION','CLAIM_STORED_ITEM','PLACE_CRAFT_ORDER','CANCEL_CRAFT_ORDER'] as const;
+ export type ItemCommandType = typeof ITEM_COMMAND_TYPES[number];
+diff --git a/packages/simulation/src/mansion-command.ts b/packages/simulation/src/mansion-command.ts
+index e07a93c7..1cc8a1de 100644
+--- a/packages/simulation/src/mansion-command.ts
++++ b/packages/simulation/src/mansion-command.ts
+@@ -3,10 +3,9 @@ import {
+   isSkillKey, trainingRefusal, TRAINING_REFUSALS, furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, FURNITURE_REFUSALS,
+   MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_TILE_ID, SUITE_MOVE_REFUSAL,
+   type CharacterLifeSessionState, type NpcWorldSessionState, type RoomLevel, type WorldNpc,
++  SCENE_OPEN, sceneOpen,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+-import { sceneOpen } from '@haven/core';
+-import { SCENE_OPEN } from './npc-lipstick-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+ 
+ export const MANSION_COMMAND_TYPES = ['BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM', 'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE', 'SET_TRAINING'] as const;
+diff --git a/packages/simulation/src/npc-acquisition.ts b/packages/simulation/src/npc-acquisition.ts
+index 0aa11840..c1b1f0ca 100644
+--- a/packages/simulation/src/npc-acquisition.ts
++++ b/packages/simulation/src/npc-acquisition.ts
+@@ -4,10 +4,9 @@ import {
+   isLiveCharacterLifeSessionState, lordTraitTier, marketNpcName, NPC_BONDS, npcSellMilli, npcValueMilli, P7B_TRIAL, playerRaise, returnEquippedToStorage,
+   type AcquisitionSource, type AcquisitionState, type AuctionLot, type CharacterLifeSessionState, type HouseholdReport,
+   type TileTrialState, type WorldNpc,
++  SCENE_OPEN, sceneOpen,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+-import { sceneOpen } from '@haven/core';
+-import { SCENE_OPEN } from './npc-lipstick-command.js';
+ import { auctionRound, closeAuctionLot } from './npc-auction.js';
+ import { trialSafe } from './tile-trial-week.js';
+ import { dropNpcBonds } from './npc-bonds-week.js';
+diff --git a/packages/simulation/src/npc-basics-command.ts b/packages/simulation/src/npc-basics-command.ts
+index 37a2e4a1..3c91da4f 100644
+--- a/packages/simulation/src/npc-basics-command.ts
++++ b/packages/simulation/src/npc-basics-command.ts
+@@ -1,10 +1,9 @@
+ import {
+   BASIC_PIECES, hasWeeklyKeys, isLiveCharacterLifeSessionState, type BasicPiece, type CharacterLifeSessionState,
++  SCENE_OPEN, sceneOpen,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+-import { sceneOpen } from '@haven/core';
+-import { SCENE_OPEN } from './npc-lipstick-command.js';
+ 
+ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+ 
+diff --git a/packages/simulation/src/npc-care-command.ts b/packages/simulation/src/npc-care-command.ts
+index bf1cdc68..7692579b 100644
+--- a/packages/simulation/src/npc-care-command.ts
++++ b/packages/simulation/src/npc-care-command.ts
+@@ -1,10 +1,9 @@
+ import {
+   buildingWorkerCap, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, ITEM_CATALOG, ITEM_TRIAL, NPC_CONDITION, OUTSIDE_TRIAL,
+   treatPart, trialBuilding, type CharacterLifeSessionState, type NpcCondition, type PartCondition, type SexPart,
++  SCENE_OPEN, sceneOpen,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+-import { sceneOpen } from '@haven/core';
+-import { SCENE_OPEN } from './npc-lipstick-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+ 
+ export const CARE_COMMAND_TYPES = ['BUY_CARE', 'APPLY_CARE', 'SURGERY'] as const;
+diff --git a/packages/simulation/src/npc-gift-command.ts b/packages/simulation/src/npc-gift-command.ts
+index 3143993a..cb8d8e30 100644
+--- a/packages/simulation/src/npc-gift-command.ts
++++ b/packages/simulation/src/npc-gift-command.ts
+@@ -1,12 +1,11 @@
+ import {
+   addRecent, addSexExp, canForce, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isWearable, ITEM_CATALOG, ITEM_TRIAL, NPC_BONDS, NPC_CONDITION,
+   type CharacterLifeSessionState, type ItemsState, type PotionKind, type Skills, type WorldNpc,
++  SCENE_OPEN, sceneOpen,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { countable, openShops, plainFields } from './npc-care-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+-import { sceneOpen } from '@haven/core';
+-import { SCENE_OPEN } from './npc-lipstick-command.js';
+ 
+ export const GIFT_COMMAND_TYPES = ['BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM'] as const;
+ export type GiftCommandType = typeof GIFT_COMMAND_TYPES[number];
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index b3d88893..3e150ea9 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -2,14 +2,13 @@ import {
+   actionPointsLeft, actionRoll, addBody, addRecent, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
+   interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, underwear,
+   type CharacterLifeSessionState, type InteractionAction, type ItemInstance, type SexPart, type WorldNpc,
++  SCENE_OPEN, leavePrint, NPC_LIPSTICK, tsundereNotice, wornLipstick, sceneOpen,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { markForcedAction } from './npc-body-week.js';
+ import { addPartLoad } from './npc-ntr-week.js';
+ import { trialSafe } from './tile-trial-week.js';
+-import { leavePrint, NPC_LIPSTICK, tsundereNotice, wornLipstick } from '@haven/core';
+-import { maybeAwayScene, maybeDoorScene, SCENE_OPEN } from './npc-lipstick-command.js';
+-import { sceneOpen } from '@haven/core';
++import { maybeAwayScene, maybeDoorScene } from './npc-lipstick-command.js';
+ 
+ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+ export type InteractionUnavailable = { code: string; message: string };
+@@ -85,8 +84,9 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
+     const match = venue === 'tavern' && npc.life.hobbies.includes(date.hobbyMatch.tavern);
+     const delta = interactionDelta(npc, date.affection * (match ? date.hobbyMultiplier : 1), [['roleplay', rules.traits.roleplay.dateMultiplier]]);
+     const lipstick = wornLipstick(session, npc);
+-    relationship.affection = clamp(relationship.affection + Math.max(0, delta + Math.floor((outfit.beauty + underwear(session, npc).beauty) / NPC_CONDITION.dateBeautyDivisor) +
+-      (lipstick === 'blackberry' ? NPC_LIPSTICK.colours.blackberry.affection : 0)));
++    if (lipstick === 'blackberry') relationship.affection = clamp(relationship.affection + Math.max(0, delta +
++      Math.floor((outfit.beauty + underwear(session, npc).beauty) / NPC_CONDITION.dateBeautyDivisor) + NPC_LIPSTICK.colours.blackberry.affection));
++    else relationship.affection = clamp(relationship.affection + delta + Math.floor((outfit.beauty + underwear(session, npc).beauty) / NPC_CONDITION.dateBeautyDivisor));
+     npc.life.stress = clamp(npc.life.stress + date.stress);
+     npc.life.mind = clamp(npc.life.mind + date.mind);
+   } else {
+diff --git a/packages/simulation/src/npc-interaction-week.ts b/packages/simulation/src/npc-interaction-week.ts
+index 26b66bda..10baf45b 100644
+--- a/packages/simulation/src/npc-interaction-week.ts
++++ b/packages/simulation/src/npc-interaction-week.ts
+@@ -1,4 +1,6 @@
+-import { clearNtrPlanOutsideRoute, createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
++import { clearNtrPlanOutsideRoute, createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport,
++  LIPSTICK_TEXT,
++} from '@haven/core';
+ import { recordNpcLifeEvent } from './npc-life-week.js';
+ import { acceptPendingRefusal } from './npc-interaction-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+@@ -6,7 +8,6 @@ import { runBondStep, runIntentStep, runNpcDrives } from './npc-bonds-week.js';
+ import { runArcStep, runSecretStep } from './npc-arcs-week.js';
+ import { runBodyStep } from './npc-body-week.js';
+ import { runNtrStep, type NtrWeekTally } from './npc-ntr-week.js';
+-import { LIPSTICK_TEXT } from '@haven/core';
+ 
+ // The dispatcher owns this detached closing session, just as runMansionWeek
+ // owns its Player/NPC inputs. No extra full-session clone is needed here.
+diff --git a/packages/simulation/src/npc-lipstick-command.ts b/packages/simulation/src/npc-lipstick-command.ts
+index 68d56f2a..54309358 100644
+--- a/packages/simulation/src/npc-lipstick-command.ts
++++ b/packages/simulation/src/npc-lipstick-command.ts
+@@ -2,6 +2,7 @@ import {
+   actionPointsLeft, addBody, addRecent, hasWeeklyKeys, isGagged, isLiveCharacterLifeSessionState, lipsState, lipstickColour, LIPSTICK_TEXT,
+   NPC_BONDS, NPC_CONDITION, NPC_LIPSTICK, NPC_NTR, npcLevel, npcLifeRandom, sceneEligible, sceneOpen, truthPercent, wornLipstick,
+   type CharacterLifeSessionState, type ClueScene, type InteractionReport, type LaneId, type NtrTier, type WorldNpc,
++  SCENE_OPEN,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { plainFields } from './npc-care-command.js';
+@@ -13,7 +14,6 @@ export type LipstickCommandType = typeof LIPSTICK_COMMAND_TYPES[number];
+ type Refusal = { code: string; message: string };
+ const refuse = (code: string, message: string): Refusal => ({ code, message });
+ const failed = () => refuse('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
+-export const SCENE_OPEN = { code: 'SCENE_OPEN', message: 'Answer the scene with her first.' };
+ const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
+ 
+ function openScene(session: CharacterLifeSessionState, npc: WorldNpc, scene: ClueScene): void {
+@@ -66,6 +66,7 @@ export function answerSceneAvailability(state: CharacterLifeSessionState, input:
+   if (raw.expectedRevision !== state.city.revision) return refuse('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+   if (state.city.phase !== 'planning') return refuse('FORBIDDEN', 'Read the report, then choose Plan next week.');
+   if (!sceneOpen(state)) return refuse('NO_SCENE', 'There is no unanswered scene.');
++  if (raw.answer === 'follow' && state.player.actions.pending) return refuse('REFUSAL_OPEN', 'Answer the pending refusal first.');
+   return raw.answer === 'follow' && actionPointsLeft(state) === 0 ? refuse('NO_ACTION_POINTS', 'No action points remain this week.') : null;
+ }
+ function answerScene(session: CharacterLifeSessionState, answer: 'ask' | 'silent' | 'follow'): void {
+diff --git a/packages/simulation/src/npc-ntr-command.ts b/packages/simulation/src/npc-ntr-command.ts
+index a9b90d0e..c2eab6bf 100644
+--- a/packages/simulation/src/npc-ntr-command.ts
++++ b/packages/simulation/src/npc-ntr-command.ts
+@@ -1,11 +1,10 @@
+ import {
+   actionPointsLeft, hasWeeklyKeys, isLiveCharacterLifeSessionState, npcLevel, NPC_NTR,
+   type CharacterLifeSessionState, type LaneId, type NtrEventKind,
++  SCENE_OPEN, sceneOpen,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+-import { sceneOpen } from '@haven/core';
+-import { SCENE_OPEN } from './npc-lipstick-command.js';
+ 
+ export const NTR_COMMAND_TYPES = ['NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO'] as const;
+ export type NtrCommandType = typeof NTR_COMMAND_TYPES[number];
+diff --git a/packages/simulation/src/npc-secret-command.ts b/packages/simulation/src/npc-secret-command.ts
+index 44a52733..536621c8 100644
+--- a/packages/simulation/src/npc-secret-command.ts
++++ b/packages/simulation/src/npc-secret-command.ts
+@@ -1,11 +1,10 @@
+ import {
+   canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, NPC_BONDS, P7B_TRIAL,
+   type CharacterLifeSessionState, type SecretAnswer,
++  SCENE_OPEN, sceneOpen,
+ } from '@haven/core';
+ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { trialSafe } from './tile-trial-week.js';
+-import { sceneOpen } from '@haven/core';
+-import { SCENE_OPEN } from './npc-lipstick-command.js';
+ 
+ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+ const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
+diff --git a/tools/lipstick-l2-bot.trial.ts b/tools/lipstick-l2-bot.trial.ts
+deleted file mode 100644
+index 1f3f004b..00000000
+--- a/tools/lipstick-l2-bot.trial.ts
++++ /dev/null
+@@ -1,18 +0,0 @@
+-import { writeFileSync } from 'node:fs';
+-import { expect, it, vi } from 'vitest';
+-import type { NpcLipstickCatalog } from '@haven/core';
+-import { runGuard } from '../packages/simulation/src/__tests__/guard-bot/run.js';
+-
+-vi.mock('../packages/core/src/data/npc-lipstick.json', async load => {
+-  const module = await load<{ default: NpcLipstickCatalog }>();
+-  return { default: { ...module.default, scene: { ...module.default.scene, enabled: true } } };
+-});
+-it('local scene-enabled guard bot: 20 seeds x 104 weeks', () => {
+-  const rows: unknown[] = [];
+-  for (let seed = 0; seed < 20; seed++) {
+-    const start = performance.now(), result = runGuard({ seed, weeks: 104, difficulty: 'normal' });
+-    const row = { seed, requestedWeeks: 104, weeksPlayed: result.weeksPlayed, fallen: result.fallen, steps: result.commands.length, failure: result.failure, coverage: result.coverage, milliseconds: performance.now() - start };
+-    rows.push(row); writeFileSync('C:/Users/ADMIN/.t3/local-drafts/lipstick-l2/step-0/bot-results.json', JSON.stringify(rows, null, 2));
+-    console.log('L2_BOT', JSON.stringify(row)); expect(result.failure, JSON.stringify(row)).toBeNull();
+-  }
+-});
+diff --git a/tools/lipstick-l2-measure.trial.ts b/tools/lipstick-l2-measure.trial.ts
+deleted file mode 100644
+index 52b0d46a..00000000
+--- a/tools/lipstick-l2-measure.trial.ts
++++ /dev/null
+@@ -1,67 +0,0 @@
+-import { createHash } from 'node:crypto';
+-import { readFileSync, writeFileSync } from 'node:fs';
+-import { performance } from 'node:perf_hooks';
+-import { expect, it, vi } from 'vitest';
+-import * as core from '@haven/core';
+-import { populate, stock, town } from '../packages/simulation/src/__tests__/acquisition-fixture.js';
+-import { executeCharacterLifeCommand } from '../packages/simulation/src/character-life-command.js';
+-
+-vi.mock('../packages/core/src/data/npc-lipstick.json', async load => {
+-  const module = await load<{ default: core.NpcLipstickCatalog }>();
+-  return { default: { ...module.default, scene: { ...module.default.scene, enabled: process.env.L2_MEASURE_MODE === 'trial' } } };
+-});
+-
+-const output = 'C:/Users/ADMIN/.t3/local-drafts/lipstick-l2/step-0/';
+-const mode = process.env.L2_MEASURE_MODE ?? 'base';
+-function fixture(seed: number, count: number, lipstick = false) {
+-  const s = town(seed); populate(s, Array.from({ length: count }, (_, i) => count <= 30 ? 'estate-1' : i < 50 ? 'estate-2' : 'house-5'));
+-  s.player.actions = core.createPlayerActionLog(s.city.world.week);
+-  Object.assign(stock(s), { gold: 100_000_000, food: 100_000_000, wheat: 100_000_000, wood: 100_000_000, iron: 100_000_000 });
+-  for (const [i, n] of s.npcs.entries()) {
+-    Object.assign(n.character.relationshipToPlayer, { affection: 0, attraction: 0 });
+-    n.household.contract = { weeksLeft: 1000, wageMilli: 1, unpaidWeeks: 0, stressHits: 0 };
+-    n.condition.lipstick = lipstick ? { colour: core.LIPSTICK_COLOURS[i % 6], untilWeek: s.city.world.week + (i % 6 === 2 ? 1 : 3) } : null;
+-  }
+-  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true); return s;
+-}
+-function execute(s: core.CharacterLifeSessionState, type: string, fields = {}) {
+-  const r = executeCharacterLifeCommand(s, { type, expectedRevision: s.city.revision, ...fields });
+-  if (!r.success) throw Error(type + ': ' + r.error.code); return r;
+-}
+-function digest(value: unknown) {
+-  return createHash('sha256').update(JSON.stringify(value, (key, v: unknown) =>
+-    ['lipstick', 'prints', 'smearWeek', 'tsundere', 'noticed', 'lastSceneWeek', 'doorstep', 'scene'].includes(key) ? undefined : v)).digest('hex');
+-}
+-it('local TUF base/trial End Week and 40 x 30 no-route sameness', () => {
+-  expect(core.NPC_LIPSTICK.scene.enabled, 'trial sameness must exercise the enabled scene switch').toBe(mode === 'trial');
+-  const times: Record<string, unknown> = {};
+-  for (const lipstick of [false, true]) {
+-    const s = fixture(42, 100, lipstick), raw: number[] = [];
+-    for (let i = 0; i < 10; i++) execute(s, 'END_WEEK', { expectedWeek: s.city.world.week });
+-    const start = performance.now();
+-    do { const t = performance.now(); execute(s, 'END_WEEK', { expectedWeek: s.city.world.week }); raw.push(performance.now() - t); } while (performance.now() - start < 10000);
+-    const ordered = [...raw].sort((a, b) => a - b), middle = Math.floor(ordered.length / 2);
+-    times[lipstick ? 'all100' : 'none'] = { medianMs: ordered.length % 2 ? ordered[middle] : (ordered[middle - 1] + ordered[middle]) / 2, rawMs: raw, npcCount: 100, bytes: Buffer.byteLength(JSON.stringify(s)) };
+-  }
+-  writeFileSync(output + mode + '-timing.json', JSON.stringify(times, null, 2));
+-  const hashes: string[][] = [];
+-  for (let seed = 0; seed < 40; seed++) {
+-    let s = fixture(seed, 4); const rows: string[] = [];
+-    for (let week = 0; week < 30; week++) {
+-      for (const n of s.npcs) expect(core.onRoute(s, n)).toBe(false);
+-      if (s.city.society!.pendingCard) {
+-        const card = s.city.society!.pendingCard;
+-        const option = core.crisisOptions(card.kind, { population: core.societyPopulation(s.city.society!), goldMilli: stock(s).gold, security: s.city.society!.order.security, promisePending: s.city.society!.crisis.promise !== null }).find(o => o.available)!;
+-        s = execute(s, 'CHOOSE_CARD_OPTION', { cardId: card.id, option: option.option }).next;
+-      }
+-      if (s.player.purse.robbery) s = execute(s, 'ANSWER_ROBBERY', { option: 'let-go' }).next;
+-      const r = execute(s, 'END_WEEK', { expectedWeek: s.city.world.week }); rows.push(digest(r));
+-      s = execute(r.next, 'NEXT_WEEK').next;
+-    }
+-    hashes.push(rows);
+-  }
+-  if (mode === 'base') writeFileSync(output + 'base-sameness.json', JSON.stringify(hashes));
+-  else expect(hashes).toStrictEqual(JSON.parse(readFileSync(output + 'base-sameness.json', 'utf8')));
+-  writeFileSync(output + mode + '-measurement.json', JSON.stringify({ seeds: 40, weeks: 30, digests: hashes.flat().length, equalToBase: mode === 'base' ? null : true, timing: times }, null, 2));
+-  console.log('L2_MEASURE', JSON.stringify(Object.fromEntries(Object.entries(times).map(([k, v]) => [k, { ...(v as object), rawMs: undefined }]))));
+-});

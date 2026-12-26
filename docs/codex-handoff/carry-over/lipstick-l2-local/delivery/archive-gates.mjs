@@ -1,0 +1,5 @@
+import { copyFileSync, mkdirSync, readdirSync, appendFileSync } from 'node:fs';
+const out = 'C:/Users/ADMIN/.t3/local-drafts/lipstick-l2/delivery/';
+mkdirSync(out + 'gates-at-04e219c5', { recursive: true });
+for (const name of readdirSync(out).filter(name => name.startsWith('gate-') || name === 'gates-summary.json')) copyFileSync(out + name, out + 'gates-at-04e219c5/' + name);
+appendFileSync(out + 'progress.md', '\nFirst ordered gate run: 1-5 exit 0; gate 6 exit 1, 6137/6138. Only the new prepared-start test timed out at 14461 ms under the full suite; every existing test passed. Coverage positions measured in the same random trace: Bath seed 1/week 2, Answer seed 2/week 4. Fix round 1 shortens the new game from 3x8 to 2x4 weeks without changing random choices, checks, acceptance assertions or 10000 ms timeout. Previous gate evidence archived. No product changes. One temporary profiling console line was changed to stdout because console output was not captured; no test or product behavior changed.\n');
