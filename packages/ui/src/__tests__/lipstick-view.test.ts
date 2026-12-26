@@ -1,7 +1,7 @@
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
 import { applyLipstickAvailability } from '../../../simulation/src/npc-lipstick-command.js';
-import { fixture, item, npc, ok } from '../../../simulation/src/__tests__/lipstick-fixture.js';
+import { call, fixture, item, npc, ok } from '../../../simulation/src/__tests__/lipstick-fixture.js';
 import { populate, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
 import { itemError, npcItemLine } from '../items-view.js';
 import { giveChoices, drugGoods } from '../npc-gift-view.js';
@@ -69,4 +69,52 @@ it('L3_13 an answered scene keeps its smear colour after new lipstick, only for 
   expect(npcBodyMapView(s, otherId)!.regions.find(r => r.id === 'mouth')).toMatchObject({ smear: 'Smeared grape lipstick' });
   s = ok(s, 'END_WEEK', { expectedWeek: week }).next;
   expect(npcBodyMapView(s, id)!.regions.find(r => r.id === 'mouth')).toMatchObject({ smear: null });
+});
+
+import { departureReason } from '../acquisition-view.js';
+import { mansionRoleOptions, mansionRoomChoices, mansionTrainingView } from '../mansion-view.js';
+function guardedItems(mode: 'open' | 'answered' | 'other', mansion = false) {
+  let s = fixture(2);
+  if (mansion) {
+    for (const n of s.npcs) Object.assign(n.household, { home: 'estate-1', room: 'room-3' });
+    s = ok(s, 'BUILD_ROOM', { typeId: 'training-yard' }).next;
+  } else {
+    s.city.tiles.find(t => t.id === 'slum-1')!.building = { typeId: 'slave-market', level: 1, workers: 0, enabled: true };
+  }
+  npc(s).ntr.lanes[0].live = 30; npc(s).ntr.lastSceneWeek = s.city.world.week;
+  s.player.scene = { npcId: npc(s).character.id, kind: 'away', laneId: 'strangers', week: s.city.world.week, mood: 'middle', colour: null, lips: null, act: 'kissing', answer: null, view: null };
+  if (mode === 'answered') s = ok(s, 'ANSWER_SCENE', { answer: 'silent' }).next;
+  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+  return { s, n: npc(s, mode === 'other' ? 1 : 0) };
+}
+const commandReason = (s: core.CharacterLifeSessionState, type: string, fields: Record<string, unknown>) => { const r = call(s, type, fields); return r.success ? '' : r.error.message; };
+for (const mode of ['open', 'answered', 'other'] as const) {
+  it('L3_FIX1 departure reasons match Release and Sell for ' + mode, () => {
+    const { s, n } = guardedItems(mode);
+    for (const selling of [false, true]) expect(departureReason(s.city, n, false, selling, s)).toBe(commandReason(s, selling ? 'SELL_NPC' : 'RELEASE_NPC', { npcId: n.character.id }));
+  });
+  it('L3_FIX1 Mansion role reasons match the real command for ' + mode, () => {
+    const { s, n } = guardedItems(mode, true), row = mansionRoleOptions(s.city, s.npcs, n, s).find(row => row.role === null)!;
+    expect(row.reason).toBe(commandReason(s, 'SET_ROLE', { npcId: n.character.id, role: null }));
+  });
+  it('L3_FIX1 Mansion room reasons match the real command for ' + mode, () => {
+    const { s, n } = guardedItems(mode, true), row = mansionRoomChoices(s.city, s.npcs, n, s).find(row => row.id === 'room-3')!;
+    expect(row.reason).toBe(commandReason(s, 'MOVE_TO_ROOM', { npcId: n.character.id, roomId: row.id }));
+  });
+  it('L3_FIX1 training reasons match the real command for ' + mode, () => {
+    const { s, n } = guardedItems(mode, true), row = mansionTrainingView(s.city, s.npcs, s.player, false, s).candidates.find(row => row.id === n.character.id)!.options.find(row => row.skill === 'combat')!;
+    expect(row.reason).toBe(commandReason(s, 'SET_TRAINING', { npcId: n.character.id, skill: row.skill }));
+  });
+}
+it('L3_FIX1 departure and Mansion reasons retain refusal precedence with an open scene', () => {
+  for (const mansion of [false, true]) {
+    const { s, n } = guardedItems('open', mansion), npcId = n.character.id;
+    s.player.actions.entries = [{ seq: 0, action: 'date', npcId, outcome: 'refused' }]; s.player.actions.pending = { seq: 0, action: 'date', npcId, part: null };
+    if (!mansion) expect(departureReason(s.city, n, false, false, s)).toBe(commandReason(s, 'RELEASE_NPC', { npcId }));
+    else {
+      expect(mansionRoleOptions(s.city, s.npcs, n, s).find(row => row.role === null)!.reason).toBe(commandReason(s, 'SET_ROLE', { npcId, role: null }));
+      expect(mansionRoomChoices(s.city, s.npcs, n, s).find(row => row.id === 'room-3')!.reason).toBe(commandReason(s, 'MOVE_TO_ROOM', { npcId, roomId: 'room-3' }));
+      expect(mansionTrainingView(s.city, s.npcs, s.player, false, s).candidates.find(row => row.id === npcId)!.options[0].reason).toBe(commandReason(s, 'SET_TRAINING', { npcId, skill: null }));
+    }
+  }
 });

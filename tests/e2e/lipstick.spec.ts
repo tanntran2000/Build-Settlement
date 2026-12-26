@@ -1,8 +1,9 @@
-import { expect, test } from '@playwright/test';
+import { readFile } from 'node:fs/promises';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import * as core from '@haven/core';
 import { executeCharacterLifeCommand } from '@haven/simulation';
 import { ntrFixture, ntrDateFixture, ntrCodec, openNtr, openBody, bodyDot, bodyCard } from './npc-ntr.helpers.js';
-import { go, selectPerson, selectArea, keyActivate, exportLife } from './character-life-navigation.helpers.js';
+import { go, selectPerson, selectArea, keyActivate, exportLife, tabTo } from './character-life-navigation.helpers.js';
 const fixture = () => {
   const s = ntrFixture(), n = s.npcs[0], items = s.city.society!.items;
   n.condition = core.freshCondition(); n.condition.lipstick = { colour: 'cherry', untilWeek: s.city.world.week + 3 }; n.interaction.tsundere = true;
@@ -124,10 +125,15 @@ test('L3_E06 moving her home preserves the scene refusal and the checkpoint', as
   const s = await openNtr(page, sceneFixture()), n = s.npcs[0]; await go(page, 'city');
   await page.getByRole('button', { name: 'Select estate-2', exact: true }).click();
   await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');
-  await page.getByRole('button', { name: 'Move', exact: true }).click();
-  await expect(page.locator('#trial-management-error')).toHaveText(core.SCENE_OPEN.message);
-  await expect(page.locator('#trial-management-error')).toBeVisible();
+  const move = page.getByRole('button', { name: 'Move', exact: true });
+  await expect(move).toBeDisabled(); await expect(move).toHaveAccessibleDescription(core.SCENE_OPEN.message);
   expect(await exportLife(page)).toStrictEqual(s);
+  await selectPerson(page, n.character.id); await selectArea(page, 'Description');
+  await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
+  await go(page, 'city'); await page.getByRole('button', { name: 'Select estate-2', exact: true }).click();
+  await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');
+  await expect(move).toBeEnabled(); await expect(move).not.toHaveAccessibleDescription(core.SCENE_OPEN.message); await move.click();
+  expect((await exportLife(page)).npcs.find(row => row.character.id === n.character.id)!.household.home).toBe('house-5');
 });
 
 for (const width of [1280, 375]) test.describe('Approved L3 decisions at ' + width + 'px', () => {
@@ -170,5 +176,109 @@ for (const width of [1280, 375]) test.describe('Approved L3 decisions at ' + wid
     await selectPerson(page, n.character.id); await selectArea(page, 'Description');
     await openBody(page); await bodyDot(page, 'Mouth').click();
     await expect(bodyCard(page, 'Mouth')).not.toContainText('Smeared');
+  });
+});
+
+function controlFixture() {
+  const s = sceneFixture(), n = s.npcs[0], items = s.city.society!.items;
+  n.ntr.lanes.find(row => row.id === 'r1')!.live = 100;
+  n.secret = { id: 'spy', sinceWeek: s.city.world.week - 1, revealed: true, answer: null };
+  items.inventory = ['lace-bra', 'common-ring'].map(defId => ({ id: items.nextItemId++, defId }));
+  items.equipped[n.character.id] = { panties: { id: items.nextItemId++, defId: 'lace-panties' } };
+  items.storage = [{ item: { id: items.nextItemId++, defId: 'common-ring' }, expiresWeek: s.city.world.week + 2 }];
+  s.city.tiles.find(row => row.id === 'field-1')!.building = { typeId: 'farm', level: 1, workers: 0, enabled: true };
+  return ntrCodec(s);
+}
+async function deviceTab(page: Page, list: Locator, name: string, index: number, touch: boolean) {
+  const target = list.getByRole('tab', { name, exact: true });
+  if (touch) await target.tap();
+  else { await tabTo(page, list.getByRole('tab', { selected: true })); await page.keyboard.press('Home'); for (let i = 0; i < index; i++) await page.keyboard.press('ArrowRight'); await expect(target).toBeFocused(); }
+  await expect(target).toHaveAttribute('aria-selected', 'true');
+}
+for (const width of [1280, 375]) for (const input of ['keyboard', 'touch'] as const) test.describe('TASK-58 at ' + width + 'px with ' + input, () => {
+  test.use({ viewport: { width, height: 900 }, hasTouch: true });
+  for (const kind of ['relationship', 'release', 'equipment', 'secret'] as const) test('L3_F01 ' + kind + ' is blocked before press and works after Silent', async ({ page }, info) => {
+    const s = await openNtr(page, controlFixture()), n = s.npcs[0], touch = input === 'touch';
+    const activate = async (target: Locator) => { if (touch) await target.tap(); else await keyActivate(page, target); };
+    const profile = page.getByRole('tablist', { name: n.character.name + ' profile', exact: true });
+    const area = (name: string, index: number) => deviceTab(page, profile, name, index, touch);
+    const checkpoint = async () => {
+      await activate(page.locator('#life-nav-session')); const pending = page.waitForEvent('download');
+      await activate(page.getByRole('button', { name: 'Export checkpoint', exact: true }));
+      const download = await pending, result = JSON.parse(await readFile((await download.path())!, 'utf8')).state as core.CharacterLifeSessionState;
+      expect(core.isLiveCharacterLifeSessionState(result)).toBe(true); await activate(page.locator('#life-nav-characters')); return result;
+    };
+    let target: Locator;
+    if (kind === 'relationship') {
+      await deviceTab(page, page.getByRole('tablist', { name: 'NPC sheet', exact: true }), 'Relationship', 3, touch);
+      target = page.getByRole('region', { name: 'Relationship for Rhea', exact: true }).getByRole('button', { name: 'Let her go', exact: true });
+    } else if (kind === 'release') {
+      await area('Work', 2); target = page.locator('[data-acquisition-action="RELEASE_NPC"]');
+      await expect(page.getByRole('button', { name: 'Assign', exact: true })).toBeDisabled();
+      await expect(page.getByRole('button', { name: 'Assign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+    } else if (kind === 'equipment') {
+      await area('Inventory', 1); const panel = page.getByRole('region', { name: 'Equipment', exact: true });
+      target = panel.getByRole('article', { name: 'Lace Bra', exact: true }).getByRole('button', { name: 'Equip', exact: true });
+      for (const button of await panel.getByRole('region', { name: 'Basic set', exact: true }).getByRole('button').all()) { await expect(button).toBeDisabled(); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message); }
+      await expect(panel.getByRole('button', { name: /^Unequip/ })).toBeDisabled();
+      await expect(panel.getByRole('article', { name: 'Lace Bra', exact: true }).getByRole('button', { name: 'Destroy', exact: true })).toBeEnabled();
+      await activate(panel.getByRole('button', { name: 'Temporary storage', exact: true })); await expect(panel.getByRole('button', { name: 'Claim', exact: true })).toBeEnabled();
+      await activate(panel.getByRole('button', { name: 'Inventory', exact: true }));
+    } else target = page.getByRole('region', { name: 'Secret for Rhea', exact: true }).getByRole('button', { name: 'Accept', exact: true });
+    await expect(target).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+    expect(await target.isDisabled() || await target.getAttribute('aria-disabled') === 'true').toBe(true);
+    if (!await target.isDisabled()) await activate(target);
+    await expect(page.getByRole('dialog', { name: 'Let her go?', exact: true })).toHaveCount(0);
+    if (input === 'keyboard' && kind === 'relationship') await page.getByRole('region', { name: 'Relationship for Rhea', exact: true }).screenshot({ path: info.outputPath('blocked-relationship-' + width + '.png') });
+    if (input === 'keyboard' && kind === 'equipment') await page.getByRole('region', { name: 'Equipment', exact: true }).locator('.equipment-items').screenshot({ path: info.outputPath('blocked-equipment-' + width + '.png') });
+    expect(await checkpoint()).toStrictEqual(s);
+    await activate(page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }));
+    await expect(target).not.toHaveAccessibleDescription(core.SCENE_OPEN.message);
+    await expect(target).toBeEnabled(); await expect(target).not.toHaveAttribute('aria-disabled', 'true');
+    await activate(target);
+    if (kind === 'relationship') { await expect(page.getByRole('dialog', { name: 'Let her go?', exact: true })).toBeVisible(); await activate(page.getByRole('button', { name: 'Confirm let go', exact: true })); }
+    const after = await checkpoint(), next = after.npcs.find(row => row.character.id === n.character.id);
+    if (kind === 'release') expect(next).toBeUndefined();
+    if (kind === 'relationship') expect(next!.ntr.letGo).toBe(true);
+    if (kind === 'secret') expect(next!.secret!.answer).toBe('accept');
+    if (kind === 'equipment') expect(after.city.society!.items.equipped[n.character.id].bra?.defId).toBe('lace-bra');
+  });
+});
+
+for (const width of [1280, 375]) test.describe('TASK-58 other controls at ' + width + 'px', () => {
+  test.use({ viewport: { width, height: 900 }, hasTouch: true });
+  test('L3_F02 Unassign and her building Replace say why; other building controls stay usable', async ({ page }) => {
+    const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'field-1';
+    const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');
+    await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();
+    await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+    await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
+    const replace = page.getByRole('button', { name: 'Replace', exact: true });
+    await expect(replace).toBeDisabled(); await expect(replace).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+    await expect(page.getByRole('button', { name: 'Upgrade', exact: true })).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeEnabled();
+    expect(await exportLife(page)).toStrictEqual(s);
+    await selectPerson(page, n.character.id); await selectArea(page, 'Description');
+    await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
+    await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
+    await page.getByLabel('Building type', { exact: true }).selectOption('ranch');
+    await expect(replace).toBeEnabled(); await expect(replace).not.toHaveAccessibleDescription(core.SCENE_OPEN.message); await replace.click();
+    expect((await exportLife(page)).city.tiles.find(row => row.id === 'field-1')!.building!.typeId).toBe('ranch');
+  });
+  test('L3_F03 renew, release, accept and decline notices unblock immediately after Silent', async ({ page }) => {
+    for (const [notice, choices] of [['renewal', ['renew', 'release']], ['lifelong', ['accept', 'decline']]] as const) for (const choice of choices) {
+      const initial = controlFixture(), n = initial.npcs[0]; n.household.notice = notice;
+      const s = await openNtr(page, ntrCodec(initial));
+      const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });
+      const button = group.locator('[data-notice-choice="' + choice + '"]');
+      await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+      if (width === 375) await button.tap(); else await keyActivate(page, button);
+      expect(await exportLife(page)).toStrictEqual(s); await selectPerson(page, n.character.id); await selectArea(page, 'Description');
+      await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
+      await expect(button).toHaveAttribute('aria-disabled', 'false'); await expect(button).not.toHaveAccessibleDescription(core.SCENE_OPEN.message);
+      if (width === 375) await button.tap(); else await keyActivate(page, button);
+      const next = (await exportLife(page)).npcs.find(row => row.character.id === n.character.id);
+      if (choice === 'release') expect(next).toBeUndefined(); else { expect(next!.household.notice).toBeNull(); if (choice === 'accept') expect(next!.household.status).toBe('lifelong'); }
+    }
   });
 });
