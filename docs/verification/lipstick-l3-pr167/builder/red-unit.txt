@@ -1,0 +1,803 @@
+{"utc":"2026-12-26T09:49:35.349Z","head":"f017c90aca4c2feecb12281ba915e36e31eb9482","tree":"dcb70ba5747ff58b506ff67d57416a405cb0e496","command":["npm","test","--","packages/ui/src/__tests__/lipstick-view.test.ts","packages/ui/src/__tests__/scene-view.test.ts","packages/core/src/lipstick/__tests__/catalog.test.ts","packages/simulation/src/__tests__/lipstick-scene-block.test.ts","packages/ui/src/__tests__/npc-gift-view.test.ts","--maxWorkers=2","--reporter=default","--reporter=json","--outputFile=@OUT@/red-unit-results.json"]}
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/lipstick-view.test.ts packages/ui/src/__tests__/scene-view.test.ts packages/core/src/lipstick/__tests__/catalog.test.ts packages/simulation/src/__tests__/lipstick-scene-block.test.ts packages/ui/src/__tests__/npc-gift-view.test.ts --maxWorkers=2 --reporter=default --reporter=json --outputFile=<delivery>/red-unit-results.json
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts (23 tests | 1 failed) 401ms
+   ✓ L2.3 NPC_ACTION blocks only the scene NPC with the fixed sentence 44ms
+   ✓ L2.3 APPLY_LIPSTICK blocks only the scene NPC with the fixed sentence 25ms
+   ✓ L2.3 SET_BASIC blocks only the scene NPC with the fixed sentence 18ms
+   ✓ L2.3 ANSWER_SECRET blocks only the scene NPC with the fixed sentence 15ms
+   ✓ L2.3 APPLY_CARE blocks only the scene NPC with the fixed sentence 15ms
+   ✓ L2.3 SURGERY blocks only the scene NPC with the fixed sentence 14ms
+   ✓ L2.3 GIVE_ITEM blocks only the scene NPC with the fixed sentence 15ms
+   ✓ L2.3 NTR_CHOOSE blocks only the scene NPC with the fixed sentence 13ms
+   ✓ L2.3 NTR_CONFRONT blocks only the scene NPC with the fixed sentence 16ms
+   ✓ L2.3 NTR_BOUNDARY blocks only the scene NPC with the fixed sentence 19ms
+   ✓ L2.3 NTR_LET_GO blocks only the scene NPC with the fixed sentence 15ms
+   ✓ L2.3 SET_TRAINING blocks only the scene NPC with the fixed sentence 18ms
+   ✓ L2.3 SET_ROLE blocks only the scene NPC with the fixed sentence 17ms
+   ✓ L2.3 MOVE_TO_ROOM blocks only the scene NPC with the fixed sentence 16ms
+   ✓ L2.3 SELL_NPC blocks only the scene NPC with the fixed sentence 17ms
+   ✓ L2.3 RELEASE_NPC blocks only the scene NPC with the fixed sentence 17ms
+   ✓ L2.3 ASSIGN_NPC blocks only the scene NPC with the fixed sentence 16ms
+   ✓ L2.3 UNASSIGN_NPC blocks only the scene NPC with the fixed sentence 16ms
+   ✓ L2.3 MOVE_NPC_HOME blocks only the scene NPC with the fixed sentence 16ms
+   ✓ L2.3 EQUIP_ITEM checks the NPC characterId, not the Lord or another NPC 16ms
+   ✓ L2.3 UNEQUIP_ITEM checks the NPC characterId, not the Lord or another NPC 15ms
+   ✓ L2.3 ANSWER_NOTICE and REPLACE cannot remove or alter her while the scene is open 21ms
+   × L2.3 shipped switch is on and explicitly switching it off prevents new scenes 5ms
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts (12 tests | 1 failed) 290ms
+   ✓ C4_V07 names every effect in numbers 2ms
+   ✓ C4_V08 groups what the inventory holds and repeats the refusal of the game 15ms
+   ✓ C4_V09 the Magic Book asks for a skill and answers for each one 6ms
+   × C4_V10 a shop shows its goods and the Drug Store also its shelf 11ms
+   ✓ C4_V11 "No condom" is the first choice and gifts stand in two groups 19ms
+   ✓ C4_V12 the sheet says how her Lust moved this week and why she smells of desire 9ms
+   ✓ C4_V13 the four new lines stand under the right NPC in Letters 5ms
+   ✓ C4_V14 the Magic Book keeps the game refusal before asking for a skill 4ms
+   ✓ C4_V15 a sold condom disappears from choices without selecting the next instance 11ms
+   ✓ C4_V19 bought shelf rows stay Sold and remaining rows send their current game index 42ms
+   ✓ C4_V20 held Money supplements rather than replaces the game refusal 135ms
+   ✓ C4_V21 sold shelf rows stay in their own world when another empty shelf is loaded 29ms
+ ❯ packages/core/src/lipstick/__tests__/catalog.test.ts (9 tests | 1 failed) 14ms
+   ✓ L1.1 sells six recipe-free consumables in a separate list at the approved prices 3ms
+   × L1.1 keeps all approved TRIAL numbers in data and the scene switch on 7ms
+   ✓ L1.1 rejects invalid tuning at colours with file#path diagnostics 1ms
+   ✓ L1.1 rejects invalid tuning at regions.date.0 with file#path diagnostics 0ms
+   ✓ L1.1 rejects invalid tuning at regions.intimacy.0 with file#path diagnostics 0ms
+   ✓ L1.1 rejects invalid tuning at scene.doorPercent with file#path diagnostics 0ms
+   ✓ L1.1 rejects invalid tuning at tsundere.percent with file#path diagnostics 0ms
+   ✓ L1.1 rejects invalid tuning at scene.smeared with file#path diagnostics 0ms
+   ✓ L1.1 rejects a colour whose consumable definition is missing 1ms
+ ❯ packages/ui/src/__tests__/scene-view.test.ts (8 tests | 7 failed) 62ms
+   × L3_06 scenes are enabled only with the answering UI released 6ms
+   × L3_07 light opening has the exact scene and clue and does not name a man 17ms
+   × L3_07 middle opening has the exact scene and clue and does not name a man 6ms
+   × L3_07 dark opening has the exact scene and clue and does not name a man 5ms
+   × L3_08 every answer repeats the command availability, including refusal and exhausted points 5ms
+   × L3_09 an answer and reload preserve exact text without mutating or rolling 12ms
+   × L3_10 follow uses the stored Peek view, and a noticed answer adds its exact line 5ms
+   ✓ L3_11 Letters keep Tsundere and unanswered-scene lines under her name 5ms
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts (7 tests | 7 failed) 53ms
+   × L3_01 the six colours show their exact bonus, cost and duration 7ms
+   × L3_02 the Drug Store has a separate six-colour list at the catalog prices 12ms
+   × L3_03 applying a colour uses exactly the L2 availability and command 4ms
+   × L3_04 the sheet names the colour, inclusive weeks left and Tsundere trait 6ms
+   × L3_05 the body map gives every print its stored name and colour and names the smear 5ms
+   × L3_12 item controls preserve the exact shared scene refusal text 1ms
+   × L3_13 an answered scene keeps its smear colour after new lipstick, only for her and only this week 17ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 shipped switch is on and explicitly switching it off prevents new scenes
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:31:43
+     29| });
+     30| it('L2.3 shipped switch is on and explicitly switching it off prevents…
+     31|   expect(core.NPC_LIPSTICK.scene.enabled).toBe(true);
+       |                                           ^
+     32|   vi.resetModules();
+     33|   vi.doMock('../../../core/src/data/npc-lipstick.json', async importOr…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_01 the six colours show their exact bonus, cost and duration
+AssertionError: expected [ null, null, null, null, null, null ] to deeply equal [ …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "Closeness +1 a week · Planned event Live +1, at most once a week · 4 weeks",
+-   "Date consent +5 · Harassment chance +5 points · 4 weeks",
+-   "Talk and Gift affection +1 · 2 weeks",
+-   "Stress −2 a week · Prints last 2 weeks · 4 weeks",
+-   "Lust +1 a week · Stress +2 a week while her Mind is below 40 · 4 weeks",
+-   "Obedience +1 a week · Talk and Date affection −1, never below 0 · 4 weeks",
++   null,
++   null,
++   null,
++   null,
++   null,
++   null,
+  ]
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:17:72
+     15| }
+     16| it('L3_01 the six colours show their exact bonus, cost and duration', …
+     17|   expect(core.LIPSTICK_COLOURS.map(c => npcItemLine(c + '-lipstick')))…
+       |                                                                        ^
+     18|     'Closeness +1 a week · Planned event Live +1, at most once a week …
+     19|     'Date consent +5 · Harassment chance +5 points · 4 weeks',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_02 the Drug Store has a separate six-colour list at the catalog prices
+AssertionError: expected undefined to deeply equal [ ObjectContaining{…}, …(5) ]
+
+- Expected:
+[
+  ObjectContaining {
+    "defId": "lychee-lipstick",
+    "priceMilli": 5000,
+  },
+  ObjectContaining {
+    "defId": "cherry-lipstick",
+    "priceMilli": 5000,
+  },
+  ObjectContaining {
+    "defId": "strawberry-lipstick",
+    "priceMilli": 5000,
+  },
+  ObjectContaining {
+    "defId": "peach-lipstick",
+    "priceMilli": 5000,
+  },
+  ObjectContaining {
+    "defId": "grape-lipstick",
+    "priceMilli": 15000,
+  },
+  ObjectContaining {
+    "defId": "blackberry-lipstick",
+    "priceMilli": 15000,
+  },
+]
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:27:16
+     25| it('L3_02 the Drug Store has a separate six-colour list at the catalog…
+     26|   const s = game(), rows = (drugGoods(s, 'slum-1') as unknown as { lip…
+     27|   expect(rows).toEqual(core.NPC_CONDITION.drugStore.lipsticks.map(defI…
+       |                ^
+     28|   s.city.tiles.find(t => t.id === 'slum-1')!.building!.typeId = 'hospi…
+     29|   expect((drugGoods(s, 'slum-1') as unknown as { lipsticks: unknown[] …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_03 applying a colour uses exactly the L2 availability and command
+AssertionError: expected [] to have a length of 6 but got +0
+
+- Expected
++ Received
+
+- 6
++ 0
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:34:21
+     32|   const s = game(), npc = s.npcs[0];
+     33|   const choices = () => giveChoices(s, npc.character.id);
+     34|   expect(choices()).toHaveLength(6);
+       |                     ^
+     35|   for (const row of choices()) {
+     36|     expect(row).toMatchObject({ type: 'APPLY_LIPSTICK', reason: null, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_04 the sheet names the colour, inclusive weeks left and Tsundere trait
+AssertionError: expected { household: { …(7) }, …(14) } to match object { …(2) }
+(31 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "lipstick": "Cherry lipstick · 4 weeks left",
+-   "tsundere": StringContaining "Tsundere",
++   "affection": 31,
++   "arousal": 0,
++   "beauty": 62,
++   "experience": [
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Hand",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 2,
++       "label": "Mouth",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Breast",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Vagina",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Ass",
++       "level": "Novice",
++     },
++   ],
++   "history": {
++     "groups": [
++       {
++         "counters": [
++           {
++             "count": 0,
++             "label": "Post assigned",
++           },
++           {
++             "count": 0,
++             "label": "Post cleared",
++           },
++         ],
++         "label": "Posts",
++       },
++       {
++         "counters": [
++           {
++             "count": 0,
++             "label": "Exhausted",
++           },
++           {
++             "count": 0,
++             "label": "Recovered",
++           },
++         ],
++         "label": "Wellbeing",
++       },
++       {
++         "counters": [
++           {
++             "count": 0,
++             "label": "Birthday",
++           },
++         ],
++         "label": "Milestones",
++       },
++       {
++         "counters": [
++           {
++             "count": 2,
++             "label": "Outsider partners",
++           },
++           {
++             "count": 2,
++             "label": "Brothel customers",
++           },
++           {
++             "count": 0,
++             "label": "Threesome",
++           },
++           {
++             "count": 0,
++             "label": "With another NPC",
++           },
++         ],
++         "label": "Starting past",
++       },
++     ],
++     "recent": [
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++     ],
++   },
++   "hobbies": [
++     "Gardening",
++     "Board Games",
++   ],
++   "household": {
++     "contract": {
++       "wageMilli": 2000,
++       "weeksLeft": 20,
++     },
++     "flaw": {
++       "label": "Greedy",
++       "strength": 53,
++     },
++     "home": "Retainers' Hall (estate-2)",
++     "obedience": 63,
++     "preference": {
++       "label": "Roleplay",
++       "strength": 64,
++     },
++     "quadrant": "Submissive out of fear",
++     "status": "Servant",
++   },
++   "jealousy": {
++     "band": "Low",
++     "value": 0,
++   },
++   "lust": 23,
++   "lustWeek": null,
++   "mind": {
++     "band": "Dark",
++     "value": 70,
++   },
++   "origin": "Frontier",
++   "skills": [
++     {
++       "label": "Management",
++       "score": 36,
++     },
++     {
++       "label": "Technical",
++       "score": 35,
++     },
++     {
++       "label": "Medical",
++       "score": 39,
++     },
++     {
++       "label": "Combat",
++       "score": 22,
++     },
++     {
++       "label": "Negotiation",
++       "score": 26,
++     },
++   ],
++   "stress": {
++     "band": "Calm",
++     "notWorking": false,
++     "value": 0,
++   },
++   "weeksNeglected": 0,
+  }
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:44:53
+     42| it('L3_04 the sheet names the colour, inclusive weeks left and Tsunder…
+     43|   const s = game(), npc = s.npcs[0]; npc.condition.lipstick = { colour…
+     44|   expect(buildNpcSheetView(npc, s.city.world.week)).toMatchObject({ li…
+       |                                                     ^
+     45|   npc.condition.lipstick.untilWeek = s.city.world.week;
+     46|   expect(buildNpcSheetView(npc, s.city.world.week)).toMatchObject({ li…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_05 the body map gives every print its stored name and colour and names the smear
+AssertionError: expected { id: 'hand', name: 'Hand', …(8) } to match object { Object (prints) }
+(13 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "prints": [
+-     "Mira's cherry print, through week 2",
+-   ],
++   "gearWarning": null,
++   "id": "hand",
++   "level": {
++     "index": 1,
++     "label": "Fresh",
++     "wear": 0,
++   },
++   "marks": [],
++   "name": "Hand",
++   "text": "Her porcelain hands are soft and show no strain.",
++   "warning": null,
++   "worn": null,
++   "x": 14,
++   "y": 54,
+  }
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:52:51
+     50|   npc.condition.lipstick = { colour: 'peach', untilWeek: s.city.world.…
+     51|   const view = npcBodyMapView(s, npc.character.id)!;
+     52|   expect(view.regions.find(r => r.id === 'hand')).toMatchObject({ prin…
+       |                                                   ^
+     53|   expect(view.regions.find(r => r.id === 'mouth')).toMatchObject({ sme…
+     54| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_12 item controls preserve the exact shared scene refusal text
+AssertionError: expected 'The item action could not be complete…' to be 'Answer the scene with her first.' // Object.is equality
+
+Expected: "Answer the scene with her first."
+Received: "The item action could not be completed."
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:56:120
+     54| });
+     55|
+     56| it('L3_12 item controls preserve the exact shared scene refusal text',…
+       |                                                                                                                        ^
+     57|
+     58| it('L3_13 an answered scene keeps its smear colour after new lipstick,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_13 an answered scene keeps its smear colour after new lipstick, only for her and only this week
+AssertionError: expected { household: { …(7) }, …(14) } to match object { Object (lipstick) }
+(31 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "lipstick": "Peach lipstick · 4 weeks left",
++   "affection": 50,
++   "arousal": 0,
++   "beauty": 62,
++   "experience": [
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Hand",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 2,
++       "label": "Mouth",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Breast",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Vagina",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Ass",
++       "level": "Novice",
++     },
++   ],
++   "history": {
++     "groups": [
++       {
++         "counters": [
++           {
++             "count": 0,
++             "label": "Post assigned",
++           },
++           {
++             "count": 0,
++             "label": "Post cleared",
++           },
++         ],
++         "label": "Posts",
++       },
++       {
++         "counters": [
++           {
++             "count": 0,
++             "label": "Exhausted",
++           },
++           {
++             "count": 0,
++             "label": "Recovered",
++           },
++         ],
++         "label": "Wellbeing",
++       },
++       {
++         "counters": [
++           {
++             "count": 0,
++             "label": "Birthday",
++           },
++         ],
++         "label": "Milestones",
++       },
++     ],
++     "recent": [],
++   },
++   "hobbies": [
++     "Reading",
++     "Cooking",
++   ],
++   "household": {
++     "contract": {
++       "wageMilli": 1000,
++       "weeksLeft": 1000,
++     },
++     "flaw": {
++       "label": "Impatient",
++       "strength": 0,
++     },
++     "home": "Retainers' Hall (estate-2)",
++     "obedience": 50,
++     "preference": {
++       "label": "Privacy",
++       "strength": 0,
++     },
++     "quadrant": "Devoted",
++     "status": "Servant",
++   },
++   "jealousy": {
++     "band": "Low",
++     "value": 0,
++   },
++   "lust": 40,
++   "lustWeek": null,
++   "mind": {
++     "band": "Balanced",
++     "value": 50,
++   },
++   "origin": "Frontier",
++   "skills": [
++     {
++       "label": "Management",
++       "score": 36,
++     },
++     {
++       "label": "Technical",
++       "score": 35,
++     },
++     {
++       "label": "Medical",
++       "score": 39,
++     },
++     {
++       "label": "Combat",
++       "score": 22,
++     },
++     {
++       "label": "Negotiation",
++       "score": 26,
++     },
++   ],
++   "stress": {
++     "band": "Calm",
++     "notWorking": false,
++     "value": 40,
++   },
++   "weeksNeglected": 0,
+  }
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:67:43
+     65|   s = ok(s, 'ANSWER_SCENE', { answer: 'silent' }).next;
+     66|   s = ok(s, 'APPLY_LIPSTICK', { npcId: id, itemId: item(s, 'peach-lips…
+     67|   expect(buildNpcSheetView(npc(s), week)).toMatchObject({ lipstick: 'P…
+       |                                           ^
+     68|   expect(npcBodyMapView(s, id)!.regions.find(r => r.id === 'mouth')).t…
+     69|   expect(npcBodyMapView(s, otherId)!.regions.find(r => r.id === 'mouth…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gift-view.test.ts > C4_V10 a shop shows its goods and the Drug Store also its shelf
+AssertionError: expected { goods: [], shelf: null } to deeply equal { goods: [], lipsticks: [], …(1) }
+
+- Expected
++ Received
+
+  {
+    "goods": [],
+-   "lipsticks": [],
+    "shelf": null,
+  }
+
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts:63:34
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_06 scenes are enabled only with the answering UI released
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:17:116
+     15|   return s;
+     16| }
+     17| it('L3_06 scenes are enabled only with the answering UI released', () …
+       |                                                                                                                    ^
+     18| it.each(['light', 'middle', 'dark'] as const)('L3_07 %s opening has th…
+     19|   const s = open(mood), result = view(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_07 light opening has the exact scene and clue and does not name a man
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_07 middle opening has the exact scene and clue and does not name a man
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_07 dark opening has the exact scene and clue and does not name a man
+AssertionError: scene view API: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ view packages/ui/src/__tests__/scene-view.test.ts:9:50
+      7| const api = Object.values(modules)[0] ?? {};
+      8| function view(s: core.CharacterLifeSessionState): any {
+      9|   expect(typeof api.sceneView, 'scene view API').toBe('function');
+       |                                                  ^
+     10|   return (api.sceneView as (s: core.CharacterLifeSessionState) => unkn…
+     11| }
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:19:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_08 every answer repeats the command availability, including refusal and exhausted points
+AssertionError: scene view API: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ view packages/ui/src/__tests__/scene-view.test.ts:9:50
+      7| const api = Object.values(modules)[0] ?? {};
+      8| function view(s: core.CharacterLifeSessionState): any {
+      9|   expect(typeof api.sceneView, 'scene view API').toBe('function');
+       |                                                  ^
+     10|   return (api.sceneView as (s: core.CharacterLifeSessionState) => unkn…
+     11| }
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:30:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_09 an answer and reload preserve exact text without mutating or rolling
+AssertionError: scene view API: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ view packages/ui/src/__tests__/scene-view.test.ts:9:50
+      7| const api = Object.values(modules)[0] ?? {};
+      8| function view(s: core.CharacterLifeSessionState): any {
+      9|   expect(typeof api.sceneView, 'scene view API').toBe('function');
+       |                                                  ^
+     10|   return (api.sceneView as (s: core.CharacterLifeSessionState) => unkn…
+     11| }
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:35:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_10 follow uses the stored Peek view, and a noticed answer adds its exact line
+AssertionError: scene view API: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ view packages/ui/src/__tests__/scene-view.test.ts:9:50
+      7| const api = Object.values(modules)[0] ?? {};
+      8| function view(s: core.CharacterLifeSessionState): any {
+      9|   expect(typeof api.sceneView, 'scene view API').toBe('function');
+       |                                                  ^
+     10|   return (api.sceneView as (s: core.CharacterLifeSessionState) => unkn…
+     11| }
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:40:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 keeps all approved TRIAL numbers in data and the scene switch on
+AssertionError: expected { marker: 'TRIAL', …(7) } to strictly equal { marker: 'TRIAL', …(7) }
+
+- Expected
++ Received
+
+@@ -47,11 +47,11 @@
+        "curious": 10,
+        "willing": 20,
+      },
+      "cooldownWeeks": 4,
+      "doorPercent": 50,
+-     "enabled": true,
++     "enabled": false,
+      "excuseTrust": -3,
+      "forgottenPercent": 25,
+      "kissingPercent": 70,
+      "silentLive": 2,
+      "smeared": {
+
+ ❯ packages/core/src/lipstick/__tests__/catalog.test.ts:24:41
+     22| });
+     23| it('L1.1 keeps all approved TRIAL numbers in data and the scene switch…
+     24|   expect(feature(core, 'NPC_LIPSTICK')).toStrictEqual({ marker: 'TRIAL…
+       |                                         ^
+     25|     colours: { lychee: { closeness: 1, live: 1 }, cherry: { dateConsen…
+     26|       strawberry: { affection: 1, weeks: 2 }, peach: { stress: -2, pri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+
+ Test Files  5 failed (5)
+      Tests  17 failed | 42 passed (59)
+   Start at  16:49:36
+   Duration  2.84s (transform 1.33s, setup 0ms, import 3.57s, tests 820ms, environment 0ms)
+
+JSON report written to <delivery>/red-unit-results.json
+
+{"exit":1,"utc":"2026-12-26T09:49:39.269Z"}

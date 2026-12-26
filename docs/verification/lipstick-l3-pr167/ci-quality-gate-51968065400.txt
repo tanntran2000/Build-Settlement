@@ -1,0 +1,26 @@
+Quality Gate CI, run 51968065400, attempt 1, head 522da51df6def2042e86cfcc77a1994439b922b1: success
+https://github.com/tanntran2000/Build-Settlement/actions/runs/51968065400
+Excerpt: steps and totals. The full log stays on GitHub.
+
+quality-gate: success
+  1 Set up job: success (2026-12-26T15:27:06Z to 2026-12-26T15:27:08Z)
+  2 Checkout repository: success (2026-12-26T15:27:08Z to 2026-12-26T15:27:12Z)
+  3 Setup Node.js 24: success (2026-12-26T15:27:12Z to 2026-12-26T15:27:17Z)
+  4 Save Git evidence manifest: success (2026-12-26T15:27:17Z to 2026-12-26T15:27:17Z)
+  5 Install dependencies from lockfile: success (2026-12-26T15:27:17Z to 2026-12-26T15:27:20Z)
+  6 Verify dependencies (npm audit): success (2026-12-26T15:27:20Z to 2026-12-26T15:27:21Z)
+  7 Run ESLint gate: success (2026-12-26T15:27:21Z to 2026-12-26T15:27:31Z)
+  8 Strict workspace typecheck (Core, Simulation, Persistence, Content, UI): success (2026-12-26T15:27:31Z to 2026-12-26T15:27:54Z)
+  9 Run automated unit & architecture tests (Vitest): success (2026-12-26T15:27:54Z to 2026-12-26T15:30:19Z)
+  10 Build all packages (Core, Simulation, UI): success (2026-12-26T15:30:19Z to 2026-12-26T15:30:35Z)
+  11 Install Playwright Chromium: success (2026-12-26T15:30:35Z to 2026-12-26T15:31:03Z)
+  12 Run browser smoke tests (Playwright): success (2026-12-26T15:31:03Z to 2026-12-26T16:02:25Z)
+  13 Upload Git evidence manifest (3 days): success (2026-12-26T16:02:25Z to 2026-12-26T16:02:26Z)
+  14 Upload Playwright failure evidence (3 days): skipped (2026-12-26T16:02:26Z to 2026-12-26T16:02:26Z)
+  27 Post Setup Node.js 24: success (2026-12-26T16:02:26Z to 2026-12-26T16:02:26Z)
+  28 Post Checkout repository: success (2026-12-26T16:02:26Z to 2026-12-26T16:02:27Z)
+  29 Complete job: success (2026-12-26T16:02:27Z to 2026-12-26T16:02:27Z)
+
+2026-12-26T15:30:19.2562700Z  Test Files  251 passed (251)
+2026-12-26T15:30:19.2589752Z       Tests  6199 passed (6199)
+2026-12-26T16:02:25.1968844Z   709 passed (31.3m)

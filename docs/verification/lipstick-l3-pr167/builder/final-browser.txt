@@ -1,0 +1,46 @@
+{"utc":"2026-12-26T10:08:58.129Z","head":"3dd4d932be587a9350dd87376faae9441db5a6b4","tree":"f5fb882b69828bd344b8e498b2a40ee58e5c624a","indexTree":"f5fb882b69828bd344b8e498b2a40ee58e5c624a","worktreeStatus":"","command":["npm","exec","--","playwright","test","tests/e2e/lipstick.spec.ts","tests/e2e/first-download.spec.ts","--trace","off","--output","@OUT@/final-browser","--reporter=list,json"]}
+[WebServer] (node:15112) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 32 tests using 1 worker
+
+(node:23696) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › tests\e2e\first-download.spec.ts:49:1 › the first download is under 250,000 B gzip (31ms)
+  ok  2 [chromium] › tests\e2e\first-download.spec.ts:62:1 › the game screen requests no file beyond the first download until a panel opens (3.9s)
+  ok  3 [chromium] › tests\e2e\first-download.spec.ts:68:1 › opening a panel loads its own file (1.3s)
+  ok  4 [chromium] › tests\e2e\first-download.spec.ts:85:1 › a panel that fails to load shows a message, logs once and the game keeps working (1.4s)
+  ok  5 [chromium] › tests\e2e\first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable (2.9s)
+  ok  6 [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load focuses its heading after loading at 1280px (1.1s)
+  ok  7 [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps the next-week control focused at 1280px (1.1s)
+  ok  8 [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps body focus after success at 1280px (1.1s)
+  ok  9 [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps body focus after failure at 1280px (1.1s)
+  ok 10 [chromium] › tests\e2e\first-download.spec.ts:259:1 › a held report load keeps focus inside the Information dialog at 1280px (1.1s)
+  ok 11 [chromium] › tests\e2e\first-download.spec.ts:291:1 › a held report load followed by End Week uses the resolved report and focus at 1280px (1.6s)
+  ok 12 [chromium] › tests\e2e\lipstick.spec.ts:19:3 › Lipstick at 1280px › L3_E01 named colours, gift application, prints and bath fit (2.9s)
+  ok 13 [chromium] › tests\e2e\lipstick.spec.ts:19:3 › Lipstick at 375px › L3_E01 named colours, gift application, prints and bath fit (2.5s)
+  ok 14 [chromium] › tests\e2e\lipstick.spec.ts:55:3 › Clue scenes at 1280px › L3_E02 open and answered cards survive reload; focus stays with the answer (2.2s)
+  ok 15 [chromium] › tests\e2e\lipstick.spec.ts:76:3 › Clue scenes at 1280px › L3_E03 Follow is disabled with its exact reason for refusal or no action point (2.4s)
+  ok 16 [chromium] › tests\e2e\lipstick.spec.ts:55:3 › Clue scenes at 375px › L3_E02 open and answered cards survive reload; focus stays with the answer (1.9s)
+  ok 17 [chromium] › tests\e2e\lipstick.spec.ts:76:3 › Clue scenes at 375px › L3_E03 Follow is disabled with its exact reason for refusal or no action point (2.4s)
+  ok 18 [chromium] › tests\e2e\lipstick.spec.ts:92:72 › Live scene focus at 1280px › L3_E04 talk moves focus to the new scene heading (1.0s)
+  ok 19 [chromium] › tests\e2e\lipstick.spec.ts:92:72 › Live scene focus at 1280px › L3_E04 gift moves focus to the new scene heading (1.1s)
+  ok 20 [chromium] › tests\e2e\lipstick.spec.ts:92:72 › Live scene focus at 1280px › L3_E04 orderRest moves focus to the new scene heading (974ms)
+  ok 21 [chromium] › tests\e2e\lipstick.spec.ts:92:72 › Live scene focus at 1280px › L3_E04 date moves focus to the new scene heading (1.1s)
+  ok 22 [chromium] › tests\e2e\lipstick.spec.ts:92:72 › Live scene focus at 375px › L3_E04 talk moves focus to the new scene heading (932ms)
+  ok 23 [chromium] › tests\e2e\lipstick.spec.ts:92:72 › Live scene focus at 375px › L3_E04 gift moves focus to the new scene heading (982ms)
+  ok 24 [chromium] › tests\e2e\lipstick.spec.ts:92:72 › Live scene focus at 375px › L3_E04 orderRest moves focus to the new scene heading (977ms)
+  ok 25 [chromium] › tests\e2e\lipstick.spec.ts:92:72 › Live scene focus at 375px › L3_E04 date moves focus to the new scene heading (1.0s)
+  ok 26 [chromium] › tests\e2e\lipstick.spec.ts:112:34 › L3_E05 another page keeps End Week available at 1280px (1.1s)
+  ok 27 [chromium] › tests\e2e\lipstick.spec.ts:112:34 › L3_E05 another page keeps End Week available at 375px (1.1s)
+  ok 28 [chromium] › tests\e2e\lipstick.spec.ts:123:1 › L3_E06 moving her home preserves the scene refusal and the checkpoint (1.1s)
+  ok 29 [chromium] › tests\e2e\lipstick.spec.ts:135:3 › Approved L3 decisions at 1280px › L3_E07 the unanswered reminder describes End Week on every page and survives reload (2.4s)
+  ok 30 [chromium] › tests\e2e\lipstick.spec.ts:157:3 › Approved L3 decisions at 1280px › L3_E08 a cherry scene smear survives Peach until End Week (1.7s)
+  ok 31 [chromium] › tests\e2e\lipstick.spec.ts:135:3 › Approved L3 decisions at 375px › L3_E07 the unanswered reminder describes End Week on every page and survives reload (2.3s)
+  ok 32 [chromium] › tests\e2e\lipstick.spec.ts:157:3 › Approved L3 decisions at 375px › L3_E08 a cherry scene smear survives Peach until End Week (1.7s)
+
+  32 passed (56.1s)
+
+{"exit":0,"utc":"2026-12-26T10:09:55.922Z"}
