@@ -40,6 +40,8 @@ Open, for the owner: whether the skin and hair colours look right.
 
 **Decided by the owner (Tân, verbatim):** "Giữ ảnh riêng". The question was: keep the character pictures private on the owner's computer, or public in this repository. So the pictures never enter this repository, its mailbox or its evidence. The game loads them from a local folder that git ignores, and shows the empty frame when a picture is missing. Tests use small made-up shapes, never the real pictures. The owner keeps a backup, for example in a private repository.
 
+**Decided by the owner (Tân, verbatim):** "Dùng bộ O02". The owner's own work clothes design is redrawn for the standing pose and becomes the first outfit, for the Labour Set. A pilot of four pieces comes before the larger series: the braid split into a back and a front layer, a short and a long loose hairstyle, and this outfit.
+
 **Measured** on 8,000 generated guild NPCs (`main` `f017c90a`): a third each has a slim, medium and full body (two builds of the catalog in each group). The form that exists, with a medium bust and hips and a long braid, matches 0.8 % exactly; the medium body with any bust and hips is 32.9 %. The game has no wedding outfit, so the finished outfit has no NPC to stand on yet.
 
 **Proposed by Claude, shown to the owner, not yet approved as a spec:**
