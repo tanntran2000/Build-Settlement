@@ -1,7 +1,7 @@
 import { projectMansionWeek } from './mansion-projection.js';
 import {
   canMoveToMansionRoom, isIntimateMansionRole, lustRequirement, mansionLevel, mansionPlanningEffects, mansionResidentRole, mansionRoleRefusal, mansionRoomUpkeepMilli, mansionTerms,
-  MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROLES, MANSION_ROOM_TYPES, MANSION_TILE_ID, roomBeds, safeAmountMilli, SUITE_MOVE_REFUSAL,
+  SCENE_OPEN, sceneOpen, MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROLES, MANSION_ROOM_TYPES, MANSION_TILE_ID, roomBeds, safeAmountMilli, SUITE_MOVE_REFUSAL,
   type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc,
 } from '@haven/core';
 import { formatMilli } from './milli-format.js';
@@ -51,7 +51,13 @@ export function mansionFurnitureView(city: TileTrialState, npcs: readonly WorldN
   };
 }
 
-export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, locked: boolean) {
+export function mansionSceneReason(session: CharacterLifeSessionState | undefined, npc: WorldNpc): string {
+  if (!session || !sceneOpen(session, npc.character.id)) return '';
+  if (session.city.phase !== 'planning') return 'Read the report, then choose Plan next week.';
+  return session.player.actions.pending?.npcId === npc.character.id ? 'Answer the pending refusal first.' : SCENE_OPEN.message;
+}
+
+export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, locked: boolean, session?: CharacterLifeSessionState) {
   const limit = trainingLimit(city);
   if (!limit) return { limit, used: 0, candidates: [] };
   const used = trainingCount(npcs, player.needs.trainingSkill);
@@ -61,7 +67,7 @@ export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNp
     { id: 'player', name: 'Player', skill: player.needs.trainingSkill, npc: null, tenure: 'Trains until changed or cleared. Costs 1 action each week.' }]
       .map(candidate => ({ ...candidate, options: [null, ...REQUIRED_SKILLS].map(skill => {
         const refusal = trainingCandidateRefusal(used, limit, player.needs.trainingSkill, candidate.npc, skill);
-        return { skill, name: skill ? title(skill) : 'None', reason: locked ? 'Plan next week to change training.' : refusal ? TRAINING_REFUSALS[refusal] : '' };
+        return { skill, name: skill ? title(skill) : 'None', reason: (candidate.npc ? mansionSceneReason(session, candidate.npc) : '') || (locked ? 'Plan next week to change training.' : refusal ? TRAINING_REFUSALS[refusal] : '') };
       }) })),
   };
 }
@@ -74,7 +80,7 @@ const moveMessages = {
   ROOM_FULL: 'That room has no free bed.',
 };
 
-export function mansionRoleOptions(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc) {
+export function mansionRoleOptions(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, session?: CharacterLifeSessionState) {
   return [null, ...MANSION_ROLES].map(role => {
     const definition = role === null ? undefined : MANSION_CATALOG.roles[role];
     const refusal = mansionRoleRefusal(city, npcs, npc, role);
@@ -82,7 +88,7 @@ export function mansionRoleOptions(city: TileTrialState, npcs: readonly WorldNpc
       role,
       name: definition?.name ?? 'None',
       fitRoom: definition ? MANSION_CATALOG.roomTypes[definition.fitRoom].name : null,
-      reason: refusal ? MANSION_ROLE_REFUSALS[refusal] : '',
+      reason: mansionSceneReason(session, npc) || (refusal ? MANSION_ROLE_REFUSALS[refusal] : ''),
     };
   });
 }
@@ -130,10 +136,10 @@ function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[], session
   };
 }
 
-export function mansionRoomChoices(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc) {
+export function mansionRoomChoices(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, session?: CharacterLifeSessionState) {
   return (city.society?.mansion.rooms ?? []).map(room => {
     const code = canMoveToMansionRoom(city, npcs, npc, room);
-    return { id: room.id, label: MANSION_CATALOG.roomTypes[room.typeId].name + ' · ' + room.id, reason: code ? moveMessages[code] : '' };
+    return { id: room.id, label: MANSION_CATALOG.roomTypes[room.typeId].name + ' · ' + room.id, reason: mansionSceneReason(session, npc) || (code ? moveMessages[code] : '') };
   });
 }
 

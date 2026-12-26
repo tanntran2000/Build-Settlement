@@ -1,10 +1,10 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { EquipmentView, RolePicker } from './lazy-panel.js';
+  import { EquipmentView, RolePicker, LordPrints, SceneCard } from './lazy-panel.js';
   import HouseholdNotice from './HouseholdNotice.svelte';
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
-  import { homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
+  import { SCENE_OPEN, sceneOpen, homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
     type CharacterLifeSessionState, type CharacterView, type MansionRole, type SexPart } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import CharacterProfile from './CharacterProfile.svelte';
@@ -14,6 +14,7 @@
   export let session: CharacterLifeSessionState;
   export let ntrContext: NtrUiContext = null;
   export let locked: boolean;
+  export let visible = true;
   export let onapply: (next: CharacterLifeSessionState) => void;
   export let onpostdrafts: (entries: PostDraftEntry[]) => void;
   let requestedCharacterId = PLAYER_CHARACTER_ID;
@@ -30,6 +31,7 @@
   $: selectedCharacterId = roster.some(person => person.id === requestedCharacterId) ? requestedCharacterId : PLAYER_CHARACTER_ID;
   $: selectedIndex = roster.findIndex(person => person.id === selectedCharacterId);
   $: npc = session.npcs.find(person => person.character.id === selectedCharacterId);
+  $: sceneReason = !locked && npc && sceneOpen(session, npc.character.id) ? SCENE_OPEN.message : '';
   $: view = (npc ? {
     character: { ...npc.character, age: npcAge(npc.life, session.city.world.week) },
     profile: session.profiles.find(profile => profile.id === npc.character.id)!,
@@ -67,11 +69,15 @@
     return null;
   }
 
+  let sceneFocus = false;
   let interactionError: { npcId: string; message: string } | null = null;
   function interact(type: string, fields: Record<string, unknown> = {}): boolean {
     const result = executeCharacterLifeCommand(session, { type, expectedRevision: session.city.revision, ...fields });
     interactionError = result.success ? null : { npcId: selectedCharacterId, message: result.error.message };
-    if (result.success) onapply(result.next);
+    if (result.success) {
+      if (session.player.scene === null && result.next.player.scene?.answer === null) sceneFocus = true;
+      onapply(result.next);
+    }
     return result.success;
   }
   function answer(npcId: string, choice: string, part?: SexPart, condom?: number): boolean {
@@ -131,13 +137,15 @@
     <button disabled={selectedIndex === roster.length - 1} onclick={() => { requestedCharacterId = roster[selectedIndex + 1].id; }}>Next</button>
   </header>
   {#if interactionError?.npcId === selectedCharacterId}<p role="alert">{interactionError.message}</p>{/if}
+  {#if visible && npc && session.player.scene?.npcId === npc.character.id}<LazyPanel panel={SceneCard} {session} oncommand={interact} focusOnOpen={sceneFocus} onfocused={() => { sceneFocus = false; }} />{/if}
+  {#if visible && !npc && (areas[selectedCharacterId] ?? 'description') === 'description'}<LazyPanel panel={LordPrints} {session} oncommand={interact} />{/if}
   {#key selectedCharacterId}
     <CharacterProfile {session} {ntrContext} oncommand={interact} {view} {npc} traitIds={npc?.traits ?? []} relationship={npc?.character.relationshipToPlayer ?? null}
       area={areas[selectedCharacterId] ?? 'description'} onarea={area => { areas[selectedCharacterId] = area; }}>
       {#snippet notice()}
         {#if npc?.household.home === MANSION_TILE_ID}
           {@const id = npc.character.id}
-          <LazyPanel panel={RolePicker} city={session.city} npcs={session.npcs} {npc} {locked} onassign={(role: MansionRole | null) => assignRole(id, role)} />
+          <LazyPanel panel={RolePicker} {session} city={session.city} npcs={session.npcs} {npc} {locked} onassign={(role: MansionRole | null) => assignRole(id, role)} />
         {/if}
         {#if npc?.household.notice}
           {@const id = npc.character.id}
@@ -158,25 +166,26 @@
           {:else}
             <p>Not working{npc.postTileId ? ' · Post inactive at End Week.' : ''}</p>
           {/if}
+          {#if sceneReason}<p id="npc-post-scene-reason">{sceneReason}</p>{/if}
           {#if assignError?.npcId === npc.character.id}<p id="life-assign-error" role="alert">{assignError.message}</p>{/if}
           {#if !inHall}
             <p>Only Retainers' Hall residents can hold a city post.</p>
           {:else if npc.postTileId}
-            <button disabled={locked} aria-describedby={assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
+            <button disabled={locked || !!sceneReason} aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
               onclick={() => run('UNASSIGN_NPC', npc.character.id)}>Unassign</button>
           {:else if freeSlots.length || Object.hasOwn(drafts, npc.character.id)}
             <label for={`npc-slot-${npc.character.id}`}>Manager post for {npc.character.name}</label>
-            <select id={`npc-slot-${npc.character.id}`} value={displayedPost} disabled={locked}
-              aria-describedby={assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
+            <select id={`npc-slot-${npc.character.id}`} value={displayedPost} disabled={locked || !!sceneReason}
+              aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
               onchange={event => { drafts[npc.character.id] = event.currentTarget.value; }}>
               {#if !freeSlots.includes(displayedPost)}<option value={displayedPost}>Unavailable — {slotName(displayedPost)}</option>{/if}
               {#each freeSlots as id}<option value={id}>{slotName(id)}</option>{/each}
             </select>
-            <button disabled={locked} aria-describedby={assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
+            <button disabled={locked || !!sceneReason} aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
               onclick={() => run('ASSIGN_NPC', npc.character.id)}>Assign</button>
           {/if}
           {#if inHall && !npc.postTileId && !freeSlots.length}<p>No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.</p>{/if}
-          {@const reason = departureReason(session.city, npc, locked, false)}
+          {@const reason = departureReason(session.city, npc, locked, false, session)}
           <button type="button" data-acquisition-action="RELEASE_NPC" aria-disabled={!!reason}
             aria-describedby={reason ? 'npc-release-reason' : undefined}
             onclick={() => release(npc!.character.id, reason)}>Release</button>

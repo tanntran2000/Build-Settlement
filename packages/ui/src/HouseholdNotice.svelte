@@ -1,5 +1,5 @@
 <script lang="ts">
-  import type { CharacterLifeSessionState, SexPart, TileTrialState, WorldNpc } from '@haven/core';
+  import { sceneOpen, type CharacterLifeSessionState, type SexPart, type TileTrialState, type WorldNpc } from '@haven/core';
   import { departureReason } from './acquisition-view.js';
   import { requestAnswerAvailability } from '../../simulation/src/household-week.js';
   import { condomChoices } from './npc-gift-view.js';
@@ -21,6 +21,7 @@
     ? [{ value: 'renew', label: 'Renew contract' }, { value: 'release', label: 'Let her go' }]
     : [{ value: 'accept', label: 'Accept lifelong service' }, { value: 'decline', label: 'Decline lifelong service' }]);
   const phaseReason = $derived(locked ? 'Plan next week to answer notices.' : '');
+  const sceneReason = $derived(sceneOpen(session, npc.character.id) ? requestAnswerAvailability(session, npc.character.id, notice === 'renewal' ? 'renew' : 'accept')?.message ?? '' : '');
   const releaseReason = $derived(departureReason(city, npc, false, false));
   const acceptReason = $derived(phaseReason || request.accept.reason);
   const partReason = $derived(acceptReason || (notice === 'request' ? requestAnswerAvailability(session, npc.character.id, 'accept', part, true, chosen ? Number(chosen) : undefined)?.message ?? null : null));
@@ -51,7 +52,7 @@
       <p>If she leaves at End Week, she takes equipped gear that cannot be stored together.</p>
     {/if}
     {#each choices as choice (choice.value)}
-      {@const reason = phaseReason || (choice.value === 'release' ? releaseReason : '')}
+      {@const reason = sceneReason || phaseReason || (choice.value === 'release' ? releaseReason : '')}
       <button type="button" data-notice-choice={choice.value} aria-disabled={!!reason}
         aria-describedby={reason ? id + '-' + choice.value : undefined}
         onclick={() => answer(choice.value, reason)}>{choice.label}</button>

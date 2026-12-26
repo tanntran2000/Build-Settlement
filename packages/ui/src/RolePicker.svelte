@@ -1,14 +1,16 @@
 <script lang="ts">
-  import { isMansionRole, mansionResidentRole, type MansionRole, type TileTrialState, type WorldNpc } from '@haven/core';
-  import { mansionRoleOptions } from './mansion-view.js';
+  import { isMansionRole, mansionResidentRole, type CharacterLifeSessionState, type MansionRole, type TileTrialState, type WorldNpc } from '@haven/core';
+  import { mansionRoleOptions, mansionSceneReason } from './mansion-view.js';
 
+  export let session: CharacterLifeSessionState | undefined = undefined;
   export let city: TileTrialState;
   export let npcs: readonly WorldNpc[];
   export let npc: WorldNpc;
   export let locked: boolean;
   export let onassign: (role: MansionRole | null) => string | null;
   let error: string | null = null;
-  $: choices = mansionRoleOptions(city, npcs, npc);
+  $: choices = mansionRoleOptions(city, npcs, npc, session);
+  $: sceneReason = mansionSceneReason(session, npc);
   $: selected = mansionResidentRole(npc.household) ?? '';
   $: selectId = 'mansion-role-' + npc.character.id;
 
@@ -22,15 +24,15 @@
 
 <div class="role-picker">
   <label for={selectId}>Role</label>
-  <select id={selectId} value={selected} disabled={locked}
-    aria-describedby={locked ? selectId + '-reason' : undefined} onchange={event => change(event.currentTarget)}>
+  <select id={selectId} value={selected} disabled={locked || !!sceneReason}
+    aria-describedby={locked || sceneReason ? selectId + '-reason' : undefined} onchange={event => change(event.currentTarget)}>
     {#each choices as option (option.role)}
       <option value={option.role ?? ''} disabled={!!option.reason}>
         {option.name}{option.fitRoom ? ' · ' + option.fitRoom : ''}{option.reason ? ' · ' + option.reason : ''}
       </option>
     {/each}
   </select>
-  {#if locked}<p id={selectId + '-reason'}>Plan next week to change roles.</p>{/if}
+  {#if locked || sceneReason}<p id={selectId + '-reason'}>{sceneReason || 'Plan next week to change roles.'}</p>{/if}
   {#if error}<p role="alert">{error}</p>{/if}
 </div>
 

@@ -53,7 +53,7 @@ export function maybeAwayScene(session: CharacterLifeSessionState, npc: WorldNpc
   meter.live = clamp(meter.live + rules.awayLive);
   addBody(npc.body, 'mouth', act, laneId, allowed ? 'shared' : 'cheating');
   if (allowed) {
-    addRecent(npc.life, week, LIPSTICK_TEXT.allowed.replaceAll('{man}', npc.ntr.regulars.find(man => man.id === laneId)?.name ?? 'a stranger'));
+    addRecent(npc.life, week, LIPSTICK_TEXT.allowed.replaceAll('{man}', npc.ntr.discovered.includes(laneId) ? npc.ntr.regulars.find(man => man.id === laneId)?.name ?? 'a stranger' : 'a stranger'));
     return;
   }
   openScene(session, npc, { npcId: npc.character.id, kind: 'away', laneId, week, mood: mood(npc), colour, lips, act, answer: null, view: null });

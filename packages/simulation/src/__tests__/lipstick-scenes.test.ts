@@ -164,3 +164,21 @@ it.each(['ask', 'silent', 'follow'] as const)('L2 decision 3c: %s while another 
     expect(JSON.stringify(s)).toBe(bytes);
   }
 });
+
+it.each([false, true])('L3_FIX1 History names an allowed regular only after discovery (%s), including reload', known => {
+  let s = route(); const n = npc(s);
+  n.ntr.regulars.push({ id: 'r1', name: 'Aldric', socialClass: 'makers' }); n.ntr.lanes.push({ id: 'r1', live: 100, core: 0 });
+  if (known) n.ntr.discovered.push('r1');
+  s = ok(s, 'NTR_BOUNDARY', { npcId: n.character.id, laneId: 'r1', kind: 'encounter', allowed: true }).next;
+  s.city.world.worldMetadata.worldSeed = 9;
+  const next = ok(s, 'NPC_ACTION', { npcId: n.character.id, action: 'date', venue: 'tavern' }).next;
+  const text = known ? 'With Aldric while you were away, as you allowed.' : 'With a stranger while you were away, as you allowed.';
+  expect(next.player.actions.entries.at(-1)?.outcome).toBe('done');
+  expect(npc(next).life.history.recent).toContainEqual({ week: s.city.world.week, kind: text });
+  expect(npc(reload(next)).life.history.recent).toStrictEqual(npc(next).life.history.recent);
+  expect(npc(next).ntr.discovered.includes('r1')).toBe(known);
+});
+it('L3_FIX1 a saved History line is preserved without rewriting', () => {
+  const s = route(); npc(s).life.history.recent.push({ week: s.city.world.week, kind: 'With Aldric while you were away, as you allowed.' });
+  expect(npc(reload(s)).life.history.recent).toStrictEqual(npc(s).life.history.recent);
+});

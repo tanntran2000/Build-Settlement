@@ -1,7 +1,7 @@
 import {
   acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, CARD_TRIAL, homeBeds, homeResidents, hasRoomFor, mansionRecruitment, MANSION_TILE_ID,
-  npcAgeTitle, npcScent, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, wearLevel,
-  type AcquisitionSource, type AuctionLot, type TileTrialState, type WorldNpc,
+  SCENE_OPEN, sceneOpen, npcAgeTitle, npcScent, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, wearLevel,
+  type CharacterLifeSessionState, type AcquisitionSource, type AuctionLot, type TileTrialState, type WorldNpc,
 } from '@haven/core';
 import { ACQUISITION_MESSAGES, auctionTranscript } from '@haven/simulation';
 import { formatMilli } from './milli-format.js';
@@ -74,7 +74,11 @@ export function recruitReason(locked: boolean, open: boolean, goldMilli: number,
   return '';
 }
 
-export function departureReason(city: TileTrialState, npc: WorldNpc, locked: boolean, selling: boolean): string {
+export function departureReason(city: TileTrialState, npc: WorldNpc, locked: boolean, selling: boolean, session?: CharacterLifeSessionState): string {
+  if (session && sceneOpen(session, npc.character.id)) {
+    if (city.phase !== 'planning') return 'Read the report, then choose Plan next week.';
+    return session.player.actions.pending?.npcId === npc.character.id ? 'Answer the pending refusal first.' : SCENE_OPEN.message;
+  }
   if (locked) return 'Plan next week to make changes.';
   if (selling && npc.household.status !== 'slave') return ACQUISITION_MESSAGES.NOT_A_SLAVE;
   const { items } = city.society!, { equipped } = items;

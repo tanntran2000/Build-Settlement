@@ -1,5 +1,7 @@
 import { NPC_NTR, NPC_INTERACTION, NPC_HOBBIES, NPC_ORIGINS, P7A_TRIAL, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, type SexPart, type WorldNpc } from '@haven/core';
 
+import texts from './npc-descriptions.json';
+
 const partLabels = {
   hand: 'Hand', mouth: 'Mouth', breast: 'Breast', vagina: 'Vagina', ass: 'Ass',
 } as const satisfies Record<SexPart, string>;
@@ -54,7 +56,7 @@ function historyView({ counters, recent }: WorldNpc['life']['history']) {
   };
 }
 
-export function buildNpcSheetView({ character, life, household, interaction, condition }: WorldNpc) {
+export function buildNpcSheetView({ character, life, household, interaction, condition }: WorldNpc, week = 0) {
   const lustChange = Math.trunc(life.lust) - condition.lustOpen;
   const { quadrantSplit } = P7B_TRIAL.household;
   const affection = character.relationshipToPlayer.affection;
@@ -74,6 +76,8 @@ export function buildNpcSheetView({ character, life, household, interaction, con
       obedience: household.obedience, quadrant,
       preference: will(household.will.preference), flaw: will(household.will.flaw),
     },
+    lipstick: condition.lipstick && condition.lipstick.untilWeek >= week ? title(condition.lipstick.colour) + ' lipstick · ' + (condition.lipstick.untilWeek - week + 1) + ' ' + (condition.lipstick.untilWeek === week ? 'week' : 'weeks') + ' left' : null,
+    tsundere: interaction.tsundere ? texts.lipstick.tsundere : null,
     origin: NPC_ORIGINS[life.origin].name,
     hobbies: life.hobbies.map(id => NPC_HOBBIES[id].name),
     affection,

@@ -1,6 +1,6 @@
 import {payNpcWages} from '../../simulation/src/household-week.js';
 import {buildItemWeekContext} from '@haven/core';
-import { isCondom, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemInstance, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+import { isCondom, lipstickColour, NPC_LIPSTICK, SCENE_OPEN, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemInstance, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
 import { BASIC_PIECES, gearWeek, wornGear, takeOffPercent, NPC_BONDS, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
@@ -79,7 +79,7 @@ export function matchesItem(d:ItemDefinition,filter:string,slot:string):boolean 
 export function materialRows(items:ItemsState) {
   return Object.entries(items.materials).map(([id,count])=>({id,name:ITEM_CATALOG[id].name,rarity:itemTitle(ITEM_CATALOG[id].rarity),count})).sort((a,b)=>a.name.localeCompare(b.name));
 }
-export const itemError=(code:string)=>({INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',REFUSAL_OPEN:'Answer the pending refusal first.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
+export const itemError=(code:string)=>({SCENE_OPEN:SCENE_OPEN.message,INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',REFUSAL_OPEN:'Answer the pending refusal first.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
 
 export function parseItemCount(text:string,available:number):number|null {
   if(!/^\d+$/.test(text))return null;const count=Number(text);
@@ -95,6 +95,19 @@ const signed = (label: string, value: number) => `${label} ${value < 0 ? '−' :
 const effectList = (effects: Record<string, number>) => Object.entries(effects).map(([key, value]) => signed(itemTitle(key), value)).join(' · ');
 // What a potion, a book, a condom or a gift stone does, in the numbers of the rules. Null for every other item.
 export function npcItemLine(defId: string): string | null {
+  const colour = lipstickColour(defId), rules = NPC_LIPSTICK.colours;
+  if (colour) {
+    const duration = colour === 'strawberry' ? rules.strawberry.weeks : NPC_LIPSTICK.weeks;
+    const lines = {
+      lychee: `Closeness +${rules.lychee.closeness} a week · Planned event Live +${rules.lychee.live}, at most once a week`,
+      cherry: `Date consent +${rules.cherry.dateConsent} · Harassment chance +${rules.cherry.harassmentPercent} points`,
+      strawberry: `Talk and Gift affection +${rules.strawberry.affection}`,
+      peach: `Stress −${Math.abs(rules.peach.stress)} a week · Prints last ${rules.peach.printWeeks} weeks`,
+      grape: `Lust +${rules.grape.lust} a week · Stress +${rules.grape.lightStress} a week while her Mind is below ${NPC_BONDS.arcs.road.lightMax}`,
+      blackberry: `Obedience +${rules.blackberry.obedience} a week · Talk and Date affection −${Math.abs(rules.blackberry.affection)}, never below 0`,
+    };
+    return lines[colour] + ` · ${duration} weeks`;
+  }
   const { potions, books, condoms, stones } = NPC_CONDITION, { 'berserker-potion': berserker, 'love-potion': love } = potions;
   if (defId === 'lust-potion') return effectList(potions['lust-potion']);
   if (defId === 'love-potion') return `${signed('Affection', love.affection)} until End Week · ${signed('Consent', love.consent)} for Date and Intimacy this week`;

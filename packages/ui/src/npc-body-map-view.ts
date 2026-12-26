@@ -24,6 +24,8 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
   const { condition } = npc, outfit = npcOutfit(session, npc), scent = npcScent(npc, outfit.style === 'lewd'), { warning, levels, map } = NPC_TEXTS;
   const texts = new Map(describeSections(session, npc, profile).map(section => [section.id, section.text]));
   const { perfume } = condition, gear = wornGear(session, npc), { longWeek, wearCap } = NPC_CONDITION.gear;
+  const scene = session.player.scene;
+  const smearColour = scene?.npcId === npcId && scene.lips === 'smeared' ? scene.colour : condition.lipstick?.colour;
   const longWear = (id: BodyRegion): string | null => {
     const piece = gear.find(row => WORN_AT[row.slot] === id && row.intimate.type !== 'underwear'), count = piece ? gearWeeks(npc, piece.slot, piece.item.id) : 0;
     const part = Object.hasOwn(condition.parts, id) ? condition.parts[id as SexPart] : null;
@@ -41,6 +43,8 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
           : part.worn > 0 ? warning.count.replace('{weeks}', weeks(NPC_CONDITION.wear.permanentWeeks - part.worn)) : null,
         worn: gear.filter(row => WORN_AT[row.slot] === id).map(row => ITEM_CATALOG[row.item.defId].name).join(' and ') || null, gearWarning: longWear(id),
         marks: condition.marks.filter(mark => mark.region === id).map(mark => `${title(mark.kind)}, through week ${mark.untilWeek}`),
+        prints: condition.prints.filter(print => print.region === id && print.untilWeek >= session.city.world.week).map(print => `${print.name}'s ${print.colour} print, through week ${print.untilWeek}`),
+        smear: id === 'mouth' && condition.smearWeek === session.city.world.week && smearColour ? 'Smeared ' + smearColour + ' lipstick' : null,
         text: texts.get(id)!,
       };
     }),
