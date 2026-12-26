@@ -1,6 +1,7 @@
 import {
   addBody, addRecent, chooseNtrRegular, isNtrEventPart, isPublic, NPC_CONDITION, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, ntrVenues, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
   type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type SexPart, type WorldNpc,
+  NPC_LIPSTICK, wornLipstick,
 } from '@haven/core';
 import { trialSafe } from './tile-trial-week.js';
 
@@ -106,7 +107,7 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
   const how = approved ? 'shared' : 'cheating';
   if (event.kind === 'harassment') {
     const rules = NPC_NTR.outcomes.harassment;
-    gain(meter, rules.live + (neglected(npc) ? rules.neglectLive : 0));
+    gain(meter, rules.live + (neglected(npc) ? rules.neglectLive : 0) + (wornLipstick(session, npc, event.week) === 'lychee' ? NPC_LIPSTICK.colours.lychee.live : 0));
     if (tier === 'pure') npc.life.stress = clamp(npc.life.stress + rules.pureStress);
     npc.life.arousal = clamp(npc.life.arousal + rules.arousal);
     addBody(npc.body, event.part, NPC_NTR.body.harassmentParts[event.part], laneId, how);
@@ -115,6 +116,7 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
     const draw = npcLifeRandom(seed, `ntr-extra:${event.week}:${npc.character.id}`), xp = draw(), extraDraw = draw();
     const extra = NPC_NTR.body.extras[event.part];
     encounter(session, npc, event.part, laneId, meter, how, xp, extra !== undefined && extraDraw < extra[1] / 100, tally);
+    if (wornLipstick(session, npc, event.week) === 'lychee') meter.live = clamp(meter.live + NPC_LIPSTICK.colours.lychee.live);
     tally.encounters.add(npc.character.id);
   }
   return { laneId, approved };

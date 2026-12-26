@@ -1,6 +1,7 @@
 import {
   buildingWorkerCap, hornyBand, intentScores, NPC_BONDS, NPC_INTERACTION, npcLifeRandom,
   type CharacterLifeSessionState, type InteractionReport, type NpcBond, type NpcWorldSessionState, type WorldNpc,
+  NPC_LIPSTICK, wornLipstick,
 } from '@haven/core';
 
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
@@ -96,8 +97,10 @@ export function runBondStep(session: CharacterLifeSessionState, input: { week: n
     added.set(a, (added.get(a) ?? 0) + 1); added.set(b, (added.get(b) ?? 0) + 1);
   }
   for (const bond of session.bonds) {
-    if (!before.has(pairKey(bond.a, bond.b))) continue; // First meetings do not drift again this week.
     const a = npcs.get(bond.a)!, b = npcs.get(bond.b)!;
+    const lychee = [a, b].some(npc => wornLipstick(session, npc, input.week - 1) === 'lychee') ? NPC_LIPSTICK.colours.lychee.closeness : 0;
+    if (lychee) bond.closeness = clamp(bond.closeness + lychee);
+    if (!before.has(pairKey(bond.a, bond.b))) continue; // First meetings do not drift again this week.
     const shared = a.life.hobbies.some(hobby => b.life.hobbies.includes(hobby));
     bond.closeness = clamp(bond.closeness + (met(a, b, input.week) ? rules.met + (shared ? rules.sharedHobby : 0) : rules.notMet));
     const jealous = [a, b].every(npc => !npc.ntr.letGo && npc.character.emotions.jealousy >= rules.rivalJealousy.jealousyMin &&

@@ -1,6 +1,7 @@
 import {
   addMark, applyWearWeek, boredomWeek, GEAR_PARTS, gearWeek, gearWeeks, harassmentPercent, hornyBand, ITEM_CATALOG, NPC_BONDS, NPC_CONDITION, npcLevel, npcLifeRandom, npcOutfit, outfitWeek,
   takeOffItems, takeOffPercent, wornGear, type BodyRegion, type CharacterLifeSessionState, type GearSlot, type InteractionReport, type NpcCondition, type NpcOutfit, type SexPart, type Slot, type WorldNpc, type WornGear,
+  NPC_LIPSTICK, wornLipstick,
 } from '@haven/core';
 import { runStray, type NtrWeekTally } from './npc-ntr-week.js';
 import { trialSafe } from './tile-trial-week.js';
@@ -45,13 +46,13 @@ function closedGear(npc: WorldNpc, worn: readonly WornGear[]): NpcCondition['gea
   return gear;
 }
 // Lust grows under long wear and falls back to her own base in a week without any stimulation.
-function settleLust(npc: WorldNpc, worn: readonly WornGear[], gear: NpcCondition['gear'], week: number): void {
+function settleLust(npc: WorldNpc, worn: readonly WornGear[], gear: NpcCondition['gear'], week: number, grape = false): void {
   const rules = NPC_CONDITION.lust, { life } = npc;
   const stimulated = npc.interaction.lastActionWeek.intimacy === week || npc.condition.doses.lust === week ||
     npc.condition.bookWeek === week && npc.life.history.recent.some(row => row.week === week && row.kind === `Read the ${ITEM_CATALOG['lust-book'].name}`) ||
     worn.some(row => row.intimate.type !== 'underwear');
   if (Object.values(gear).some(row => row !== null && row.weeks >= NPC_CONDITION.gear.longWeek)) life.lust = Math.min(100, Math.trunc(life.lust + rules.longWear));
-  else if (!stimulated && life.lust > life.lustBase) life.lust = Math.max(life.lustBase, Math.trunc(life.lust - rules.drift));
+  else if (!stimulated && !grape && life.lust > life.lustBase) life.lust = Math.max(life.lustBase, Math.trunc(life.lust - rules.drift));
 }
 // Her own answer to what she wears: a Light NPC takes off one piece, a bored Dark one all her Casual clothes.
 function takeOff(session: CharacterLifeSessionState, npc: WorldNpc, worn: readonly WornGear[], bored: boolean, week: number, seed: number): { line: 'takeOff' | 'bored'; text: string } | null {
@@ -98,7 +99,7 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
     } else if (input.worked?.has(id) && npc.household.home !== 'estate-1') {
       const draw = npcLifeRandom(input.seed, `harass:${week}:${id}`);
       const happens = draw(), part = draw(), mark = draw(), _region = draw(), kind = draw(), weeks = draw();
-      if (happens < harassmentPercent(session, npc) / 100) {
+      if (happens < harassmentPercent(session, npc, week) / 100) {
         harassed = pick(HARASSED, part);
         const { stress, darkStress } = NPC_CONDITION.harassment, key = 'harassed-' + harassed, { counters } = npc.life.history;
         npc.life.stress = Math.min(100, npc.life.stress + (npc.life.mind >= NPC_BONDS.arcs.road.darkMin ? darkStress : stress));
@@ -116,7 +117,14 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
     }
     const { state, bored } = settleOutfit(session, npc, worn);
     if (state) rows.push({ npcId: id, line: 'exposed', text: NPC_CONDITION.text.exposed.replaceAll('{name}', name).replaceAll('{state}', state) });
-    settleLust(npc, worn, gear, week);
+    const lipstick = wornLipstick(session, npc, week), colours = NPC_LIPSTICK.colours;
+    if (lipstick === 'peach') npc.life.stress = Math.max(0, Math.trunc(npc.life.stress + colours.peach.stress));
+    if (lipstick === 'grape') {
+      npc.life.lust = Math.min(100, Math.trunc(npc.life.lust + colours.grape.lust));
+      if (npc.life.mind < NPC_BONDS.arcs.road.lightMax) npc.life.stress = Math.min(100, Math.trunc(npc.life.stress + colours.grape.lightStress));
+    }
+    if (lipstick === 'blackberry') npc.household.obedience = Math.min(100, Math.trunc(npc.household.obedience + colours.blackberry.obedience));
+    settleLust(npc, worn, gear, week, lipstick === 'grape');
     const rise = npc.life.lust - npc.condition.lustOpen, lust = NPC_CONDITION.lust;
     const smells = rise >= lust.riseMin && npcLifeRandom(input.seed, `pheromone:${week}:${id}`)() < Math.min(lust.capPercent, rise * lust.percentPerPoint) / 100;
     const off = takeOff(session, npc, worn, bored, week, input.seed);
@@ -128,6 +136,7 @@ export function runBodyStep(session: CharacterLifeSessionState, input: BodyWeekI
     if (smells) rows.push({ npcId: id, line: 'pheromone', text: NPC_CONDITION.text.pheromone.replaceAll('{name}', name) });
     const { perfume, marks, pheromoneUntil, berserkUntil } = npc.condition, lasting = (until: number | null) => until !== null && until >= input.week ? until : null;
     npc.condition = { ...npc.condition, parts, marks: marks.filter(row => row.untilWeek >= input.week),
+      lipstick: npc.condition.lipstick && npc.condition.lipstick.untilWeek >= input.week ? npc.condition.lipstick : null,
       perfume: perfume && perfume.untilWeek >= input.week ? perfume : null,
       gear, lustOpen: Math.trunc(npc.life.lust), loveGain: 0, pheromoneUntil: smells ? week + lust.pheromoneWeeks : lasting(pheromoneUntil), berserkUntil: lasting(berserkUntil) };
   }

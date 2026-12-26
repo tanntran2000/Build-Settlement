@@ -2,6 +2,7 @@ import {
   actionPointsLeft, actionRoll, addBody, addRecent, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
   interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, underwear,
   type CharacterLifeSessionState, type InteractionAction, type ItemInstance, type SexPart, type WorldNpc,
+  NPC_LIPSTICK, wornLipstick,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { markForcedAction } from './npc-body-week.js';
@@ -69,7 +70,10 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
     const date = rules.actions.date;
     const match = venue === 'tavern' && npc.life.hobbies.includes(date.hobbyMatch.tavern);
     const delta = interactionDelta(npc, date.affection * (match ? date.hobbyMultiplier : 1), [['roleplay', rules.traits.roleplay.dateMultiplier]]);
-    relationship.affection = clamp(relationship.affection + delta + Math.floor((outfit.beauty + underwear(session, npc).beauty) / NPC_CONDITION.dateBeautyDivisor));
+    const lipstick = wornLipstick(session, npc);
+    if (lipstick === 'blackberry') relationship.affection = clamp(relationship.affection + Math.max(0, delta +
+      Math.floor((outfit.beauty + underwear(session, npc).beauty) / NPC_CONDITION.dateBeautyDivisor) + NPC_LIPSTICK.colours.blackberry.affection));
+    else relationship.affection = clamp(relationship.affection + delta + Math.floor((outfit.beauty + underwear(session, npc).beauty) / NPC_CONDITION.dateBeautyDivisor));
     npc.life.stress = clamp(npc.life.stress + date.stress);
     npc.life.mind = clamp(npc.life.mind + date.mind);
   } else {
@@ -251,12 +255,14 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
         const effects = [['tenderness', kind], ['greedy', rules.traits.greedy.talkMultiplier]] as const;
         relationship.familiarity = clamp(relationship.familiarity + scale(rules.actions.talk.familiarity, effects));
         relationship.trust = clamp(relationship.trust + scale(rules.actions.talk.trust, effects));
+        if (wornLipstick(next, npc) === 'strawberry') relationship.affection = clamp(relationship.affection + NPC_LIPSTICK.colours.strawberry.affection);
       } else if (action === 'gift') {
         const items = next.city.society!.items, { defId } = giftItem(next, itemId)!, { rarity } = ITEM_CATALOG[defId], { stones } = NPC_CONDITION;
         const affection = rules.actions.gift.affectionByRarity[rarity];
         const effects = [['greedy', rules.traits.greedy.giftMultiplier]] as const;
         relationship.affection = darkTier > 0 ? interactionStat(npc, relationship.affection, affection, effects, kindPercent)
           : clamp(relationship.affection + scale(affection, effects));
+        if (wornLipstick(next, npc) === 'strawberry') relationship.affection = clamp(relationship.affection + NPC_LIPSTICK.colours.strawberry.affection);
         if (Object.hasOwn(stones, defId)) npc.life.mind = clamp(npc.life.mind + stones[defId as keyof typeof stones]);
         items.inventory = items.inventory.filter(item => item.id !== itemId);
         items.consumables = items.consumables.filter(item => item.id !== itemId);
