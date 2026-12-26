@@ -1,0 +1,44 @@
+UTC 2026-12-26T07:34:17.345Z
+Head f513dc097faac342b951869bf24a7cf86a8f2e17
+Tree 224007b889d8813df0059e8a59f710a54164b7ab
+Command npm test -- --config <packet>/sameness.config.mjs
+
+> build-settlement@0.1.0 test
+> vitest run --config <packet>/sameness.config.mjs
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ <packet>/sameness.trial.ts (1 test | 1 failed) 42568ms
+   × 40 seeds by 30 weeks are byte-identical off-route with the shipped scene switch off and on 42564ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  <packet>/sameness.trial.ts > 40 seeds by 30 weeks are byte-identical off-route with the shipped scene switch off and on
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ play <packet>/sameness.trial.ts:15:80
+     13|     const hashes:string[]=[];
+     14|     for(let week=0;week<30;week++) {
+     15|       expect(s.npcs.every(n=>!core.onRoute(s,n)&&n.condition.lipstick=…
+       |                                                                                ^
+     16|       for(const type of ['END_WEEK','NEXT_WEEK']) {
+     17|         const r=execute(s,{type,expectedRevision:s.city.revision,...(t…
+ ❯ <packet>/sameness.trial.ts:25:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  14:34:19
+   Duration  43.48s (transform 3.70s, setup 0ms, import 256ms, tests 42.57s, environment 0ms)
+
+
+Exit 1

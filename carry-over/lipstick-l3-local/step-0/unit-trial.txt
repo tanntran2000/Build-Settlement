@@ -1,0 +1,1507 @@
+UTC 2026-12-26T07:28:37.684Z
+Command npm test -- --reporter=default --reporter=json --outputFile=<packet>/unit-results.json
+
+> build-settlement@0.1.0 test
+> vitest run --reporter=default --reporter=json --outputFile=<local-path>
+
+
+ RUN  v4.1.12 <worktree>
+
+stdout | packages/simulation/src/__tests__/npc-body-balance.test.ts > 10 percent harassment wear over 200 seeds and 104 real body steps (D2_B01)
+D2_BALANCE {"name":"D2_B01","rate":10,"seeds":[0,199],"weeks":104,"parts":800,"mean":1.0475}
+
+stdout | packages/simulation/src/__tests__/npc-body-balance.test.ts > 50 percent harassment wear over 200 seeds and 104 real body steps (D2_B02)
+D2_BALANCE {"name":"D2_B02","rate":50,"seeds":[0,199],"weeks":104,"parts":800,"mean":45.3525}
+
+ ✓ packages/simulation/src/__tests__/npc-interaction-imports.test.ts (5 tests) 16021ms
+   ✓ allows request for every current status but rejects slave renewal through real imports  1359ms
+   ✓ chains v14 Mansion conversion into v15 interaction conversion for portable and detached saves  3476ms
+   ✓ refuses forged v15 fields and invalid current logs without repairing or refilling  553ms
+   ✓ round-trips 100 NPCs with full histories and interaction state within one MiB  10452ms
+ ✓ packages/simulation/src/__tests__/law-command.test.ts (24 tests) 16230ms
+   ✓ matches preview for curfew and every lobby combination  2325ms
+   ✓ matches preview for watch-levy and every lobby combination  2244ms
+   ✓ matches preview for guild-charters and every lobby combination  1956ms
+   ✓ matches preview for war-tithe and every lobby combination  2160ms
+   ✓ matches preview for poor-relief and every lobby combination  1834ms
+   ✓ matches preview for free-assembly and every lobby combination  1606ms
+   ✓ matches preview for public-punishments and every lobby combination  1899ms
+   ✓ matches preview for licensed-vice and every lobby combination  1807ms
+ ✓ packages/simulation/src/__tests__/npc-care-command.test.ts (41 tests) 16720ms
+   ✓ D4_B01 buys ointment-1 for 3000 at the Hospital and the Drug Store with the Player's Money  608ms
+   ✓ D4_B01 buys ointment-2 for 8000 at the Hospital and the Drug Store with the Player's Money  330ms
+   ✓ D4_B01 buys ointment-3 for 15000 at the Hospital and the Drug Store with the Player's Money  322ms
+   ✓ D4_B01 buys rose-perfume for 8000 at the Hospital and the Drug Store with the Player's Money  346ms
+   ✓ D4_B02 refuses a care purchase and keeps the Money, the shelf and the state  628ms
+   ✓ D4_A03 one ointment for each part a week: another part works now, the same part works next week  840ms
+   ✓ D4_A04 fresh-perfume lasts four weeks, and the fifth week shows her natural scent  606ms
+   ✓ D4_A04 rose-perfume lasts four weeks, and the fifth week shows her natural scent  627ms
+   ✓ D4_A05 every refused treatment keeps the item, the Money and the state  846ms
+   ✓ D4_S02 the patient misses her post for that week only: no bonus, no everyday harassment  452ms
+   ✓ D4_S03 one patient for each operating Hospital a week, and a place for one operation only  535ms
+   ✓ D4_S05 a patient with items and perfume leaves cleanly and frees the Hospital place (Review Focus 2)  638ms
+   ✓ D4_P04 shop offers, lots and rivals stay as they were for 50 seeds  2503ms
+   ✓ D4_S07 releasing a perfumed patient returns equipment and frees the next week Hospital place (Review Focus 2)  456ms
+   ✓ D4_S08 with 999 Herbs and a first Hospital of level 1, surgery is done only at []; the others fail for lack of Herbs  389ms
+   ✓ D4_S08 with 1000 Herbs and a first Hospital of level 1, surgery is done only at ["service-1"]; the others fail for lack of Herbs  527ms
+   ✓ D4_S08 with 1999 Herbs and a first Hospital of level 1, surgery is done only at ["service-1"]; the others fail for lack of Herbs  412ms
+   ✓ D4_S08 with 999 Herbs and a first Hospital of level 2, surgery is done only at []; the others fail for lack of Herbs  383ms
+   ✓ D4_S08 with 1000 Herbs and a first Hospital of level 2, surgery is done only at ["service-2"]; the others fail for lack of Herbs  517ms
+   ✓ D4_S08 with 2000 Herbs and a first Hospital of level 1, surgery is done only at ["service-1","service-2"]; the others fail for lack of Herbs  334ms
+   ✓ D4_S08 with 2000 Herbs and a first Hospital of level 2, surgery is done only at ["service-1"]; the others fail for lack of Herbs  326ms
+   ✓ D4_S08 with 2999 Herbs and a first Hospital of level 2, surgery is done only at ["service-1"]; the others fail for lack of Herbs  441ms
+   ✓ D4_S08 with 3000 Herbs and a first Hospital of level 2, surgery is done only at ["service-1","service-2"]; the others fail for lack of Herbs  316ms
+stdout | packages/simulation/src/__tests__/npc-body-balance.test.ts > 20 posted NPCs in rags are at most 5 points more often exhausted than without harassment (D3_B01)
+D3_BALANCE {"name":"D3_B01","npcs":20,"seeds":[0,9],"weeks":60,"on":0.6524999999999999,"without":0.60875,"points":4.374999999999984}
+
+ ❯ packages/simulation/src/__tests__/npc-body-balance.test.ts (3 tests | 3 failed) 17648ms
+   × 10 percent harassment wear over 200 seeds and 104 real body steps (D2_B01) 6547ms
+   × 50 percent harassment wear over 200 seeds and 104 real body steps (D2_B02) 5600ms
+   × 20 posted NPCs in rags are at most 5 points more often exhausted than without harassment (D3_B01) 5497ms
+ ✓ packages/simulation/src/__tests__/catalog-golden.test.ts (4 tests) 18377ms
+   ✓ keeps seed 0 byte-identical through 60 weeks of catalog commands  5079ms
+   ✓ keeps seed 42 byte-identical through 60 weeks of catalog commands  4188ms
+   ✓ keeps seed 20261028 byte-identical through 60 weeks of catalog commands  4105ms
+   ✓ detects one extra milli of Hospital upkeep in a cloned catalog  4998ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-consent.test.ts (49 tests) 20650ms
+   ✓ consent clamps and all four band edges are exact  585ms
+   ✓ Intimacy requires a valid selected part atomically  361ms
+   ✓ Date requires an enabled fully staffed Tavern  418ms
+   ✓ consent commands preserve revision phase and lock refusals  451ms
+   ✓ Date applies exact Music and roleplay effects  1405ms
+   ✓ every selected part gains seeded experience and correct Mind  2070ms
+   ✓ open refusal blocks all point spending NPC actions  522ms
+   ✓ notice guards distinguish target mutation from point spending  571ms
+   ✓ acquisition of other NPCs does not consume the pending point  423ms
+   ✓ an orphan refusal blocks a matching winning auction bid atomically  650ms
+   ✓ pending target cannot assign unassign or move home  420ms
+   ✓ invalid refusal answers and lifelong force are exact  451ms
+   ✓ locked orphan and odd-part pending imports remain safe  568ms
+   ✓ reload between refusal and answer preserves exact force result  893ms
+   ✓ pending NPC equipment cannot be changed  417ms
+   ✓ unrelated city furniture item and purse commands stay available  1208ms
+   ✓ answering a paid Date does not recheck a changed Tavern  324ms
+   ✓ Date affection feeds the next P7-A halving decision  331ms
+   ✓ force costs precede the lifelong notice check  437ms
+   ✓ forced Intimacy applies every cost and scaled resentment  516ms
+   ✓ failed force locks without completing any action  421ms
+   ✓ a locked NPC still accepts the five simple actions  537ms
+   ✓ imported fractional force stats become clamped integers  372ms
+   ✓ reuses checked action and notice fields through the public command boundary  941ms
+   ✓ scent and a lewd outfit add the exact consent bonuses  386ms
+   ✓ a Date gains affection from outfit beauty  996ms
+   ✓ an alluring NPC gains affection 2 from accepted Intimacy, not from forced  420ms
+ ✓ packages/simulation/src/__tests__/guard-bot-fixes.test.ts (17 tests) 21857ms
+   ✓ F1 a portable P4 replay still detects the process-local executor fault  1972ms
+   ✓ R2 stale END_WEEK tape commands are ordinary refusals before the valid forced action  1274ms
+   ✓ R3 an END_WEEK cohort credit cannot offset a removed named resident  1110ms
+   ✓ F1 a portable P5 replay retains the checkpoint and reproduces the reload-only fault  1443ms
+   ✓ F2 an always-refused END_WEEK is bounded on run and playback  3148ms
+   ✓ F2 an always-refused NEXT_WEEK is bounded on run and playback  3317ms
+   ✓ F4 a fallen-city success is recorded instead of thrown  529ms
+   ✓ F4 a fallen-city wrong refusal is recorded instead of thrown  502ms
+   ✓ F6 a normal market purchase passes and a person credited to both cohorts and NPCs fails  618ms
+   ✓ R4 a reload-only P1 record retains and replays its Planning checkpoint  977ms
+   ✓ R5 a P5 fixture rejects a checkpoint beyond its command tape  678ms
+   ✓ R1 a generated P4 fixture retains both traces and rechecks a draw-only divergence  2823ms
+   ✓ R2b a dispatcher command mutation cannot erase a genuinely forced attempt  3136ms
+stdout | packages/simulation/src/__tests__/npc-gift-command.test.ts > C3_A01 five checks for a card with 100 NPCs copy nothing and take less than 5 ms
+C3_CHECK_MS 0.167
+
+ ✓ packages/persistence/src/__tests__/session-records.test.ts (182 tests) 26367ms
+   ✓ round trips fixture society-v14/life-5-weeks.json  352ms
+   ✓ round trips fixture society-v14/life-crime-death.json  301ms
+   ✓ round trips fixture society-v14/life-crime-raid.json  408ms
+   ✓ round trips fixture society-v14/life-crime-robbery.json  307ms
+   ✓ round trips fixture society-v14/life-laws.json  378ms
+   ✓ round trips fixture society-v14/life-new-game.json  332ms
+   ✓ round trips fixture society-v14/life-rebellion-last-week.json  346ms
+   ✓ round trips fixture society-v15/life-5-weeks.json  396ms
+   ✓ round trips fixture society-v15/life-crime-robbery.json  369ms
+   ✓ round trips fixture society-v15/life-demand-card.json  339ms
+   ✓ round trips fixture society-v15/life-laws.json  429ms
+   ✓ round trips fixture society-v15/life-rebellion-last-week.json  310ms
+   ✓ round trips fixture society-v16/life-5-weeks.json  403ms
+   ✓ round trips fixture society-v16/life-crime-raid.json  310ms
+   ✓ round trips fixture society-v16/life-crime-robbery.json  394ms
+   ✓ round trips fixture society-v16/life-crime-wound.json  315ms
+   ✓ round trips fixture society-v16/life-demand-card.json  369ms
+   ✓ round trips fixture society-v16/life-laws.json  375ms
+   ✓ round trips fixture society-v16/life-new-game.json  302ms
+   ✓ round trips fixture society-v16/life-rebellion-last-week.json  311ms
+   ✓ round trips fixture society-v17/life-5-weeks.json  339ms
+   ✓ round trips fixture society-v17/life-crime-wound.json  305ms
+   ✓ round trips fixture society-v17/life-demand-card.json  436ms
+   ✓ round trips fixture society-v17/life-new-game.json  380ms
+   ✓ round trips fixture society-v17/life-rebellion-last-week.json  399ms
+   ✓ C15_F2 stored main slot loads harassment part hand without rewriting source rows  658ms
+ ✓ packages/simulation/src/__tests__/npc-arcs.test.ts (33 tests) 16151ms
+   ✓ selects arc templates from current household status  525ms
+   ✓ names all five stages and the two slave roads  653ms
+   ✓ checks every arc threshold below and at its shipped edge  944ms
+   ✓ waits the exact minimum weeks at every gate  661ms
+   ✓ requires the stored road again before stage five  410ms
+   ✓ uses this weeks bond Mind pull before choosing a road  612ms
+   ✓ checks arc gates before the closing Bedroom affection gain  321ms
+   ✓ adds Dark slave consent inside the service status term  376ms
+   ✓ scales every Gift rarity once with the Dark tier  1451ms
+   ✓ scales Praise Respect once with the Dark tier  452ms
+   ✓ adds Light harsh resentment only to affectionate other NPCs  442ms
+   ✓ adds Light harsh resentment after a successful force only  429ms
+   ✓ keeps failed force and accepted refusal free of harsh resentment  596ms
+   ✓ adds Light acquisition bonuses at every admission source  1538ms
+   ✓ leaves previews prices and no trait actions unchanged  568ms
+   ✓ scales only positive jealousy gain with the Dark tier  427ms
+   ✓ combines rival halving and jealous trait before one rounding  628ms
+   ✓ slows Light tier three neglect on closing odd weeks only  1298ms
+   ✓ raises only Dark slaves obedience each week  593ms
+   ✓ lets this weeks Dark obedience satisfy an arc gate  432ms
+   ✓ preserves deterministic full weeks with generated arcs and secrets  853ms
+ ✓ packages/simulation/src/__tests__/character-life-command.test.ts (36 tests) 16581ms
+   ✓ full-session parity through two week cycles  1886ms
+     ✓ 'BUILD' preserves fields/revision/phase ordering  1195ms
+     ✓ 'REPLACE' preserves fields/revision/phase ordering  1002ms
+     ✓ 'UPGRADE' preserves fields/revision/phase ordering  966ms
+     ✓ 'SET_WORKERS' preserves fields/revision/phase ordering  953ms
+     ✓ 'SET_ENABLED' preserves fields/revision/phase ordering  1170ms
+     ✓ 'END_WEEK' preserves fields/revision/phase ordering  878ms
+     ✓ 'NEXT_WEEK' preserves fields/revision/phase ordering  848ms
+     ✓ 'ASSIGN_NPC' preserves fields/revision/phase ordering  801ms
+     ✓ 'UNASSIGN_NPC' preserves fields/revision/phase ordering  756ms
+     ✓ pins gameplay rejection codes on valid affordable or isolated fixtures  1427ms
+     ✓ rejects malformed raw descriptors without invoking getters or changing inputs  781ms
+     ✓ SKIP wins over session, revision and Report  321ms
+     ✓ accepts null-prototype command data with identical complete results  506ms
+   ✓ live Report never becomes a save  450ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-week.test.ts (33 tests) 16356ms
+   ✓ Seek Player can ask below the old Arousal and affection edges  1427ms
+   ✓ another notice prevents a new request  350ms
+   ✓ request acceptance is no-roll Intimacy with one point  1636ms
+   ✓ decline and expiry scale impatient toward zero  555ms
+   ✓ jealousy uses eligibility halving cap and decay exactly  757ms
+   ✓ jealous scaling follows the approved base-cap order  821ms
+   ✓ attention outcomes and departed history have explicit meaning  764ms
+   ✓ neglect resets only for completed attention  1779ms
+   ✓ an orphan or departing pending target never blocks End Week  376ms
+   ✓ term end removes training before Mansion reads a request holder  382ms
+   ✓ lock clearing precedes next Planning and logs reserve training  325ms
+   ✓ interaction reports omit only all-empty and freeze exact arrays  599ms
+   ✓ complete C2 command replays preserve bytes and reports  3298ms
+ ✓ packages/simulation/src/__tests__/order-tax-week.test.ts (105 tests) 38130ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 0  508ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 1  407ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 2  426ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 3  494ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 4  408ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 5  519ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 6  403ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 7  358ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 8  417ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 9  327ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 10  386ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 11  426ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 12  412ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 13  314ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 15  378ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 16  438ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 18  342ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 19  372ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 21  357ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 22  405ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 24  371ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 25  392ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 27  409ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 28  362ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 29  325ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 30  343ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 31  327ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 32  303ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 33  394ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 34  360ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 35  341ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 36  434ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 37  387ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 38  343ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 39  455ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 40  462ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 41  422ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 42  333ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 43  527ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 44  319ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 46  332ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 47  326ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 48  349ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 49  430ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 50  323ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 51  332ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 52  351ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 53  341ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 54  549ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 55  389ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 56  530ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 57  356ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 58  332ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 59  420ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 60  359ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 61  423ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 62  416ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 63  338ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 64  478ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 65  353ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 66  383ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 67  384ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 68  329ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 69  365ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 70  365ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 72  347ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 73  394ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 74  375ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 75  366ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 76  388ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 77  512ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 79  431ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 80  349ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 81  458ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 82  335ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 83  336ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 85  415ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 86  431ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 87  345ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 88  370ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 90  412ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 91  364ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 94  463ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 95  366ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 96  302ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 97  312ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 98  397ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 99  500ms
+   ✓ matches the spec and has a nonnegative tax top-up at Authority 100  322ms
+ ✓ packages/simulation/src/__tests__/guard-bot-self.test.ts (44 tests) 15677ms
+   ✓ S05 catches a process-local counter changing step 3 as P4  534ms
+   ✓ S06 catches alias-dependent continuation after reload at step 2 as P5  629ms
+   ✓ S07 draws at least one non-NEXT_WEEK command in 256 Report draws  607ms
+   ✓ S07 checks each executed step through four weeks including Report refusals  921ms
+   ✓ S08 probes CITY_FALLEN once and stops without changing the fallen state  835ms
+   ✓ S09 preserves an open crisis card across a real Planning reload  818ms
+   ✓ S10 replays recorded commands without consulting the current generator  632ms
+   ✓ S11 refuses odd JSON commands without throwing or changing state  351ms
+   ✓ real executor seed 1 normal survives four weeks and replays exactly  4956ms
+   ✓ E3A_GUARD generates all four valid NTR commands and checks each successful state independently  1350ms
+   ✓ E3B_GUARD generates an applicable Brothel Date without a Tavern  1353ms
+ ✓ packages/simulation/src/__tests__/law-fixture.test.ts (33 tests) 39400ms
+   ✓ pins the production-command Week 4 laws checkpoint and round-trips it  1242ms
+   ✓ matches preview on life-laws for 'curfew' with Free undefined and every remaining lobby combination  1267ms
+   ✓ matches preview on life-laws for 'curfew' with Free 'pay' and every remaining lobby combination  1265ms
+   ✓ matches preview on life-laws for 'curfew' with Free 'promise' and every remaining lobby combination  1351ms
+   ✓ matches preview on life-laws for 'curfew' with Free 'force' and every remaining lobby combination  1321ms
+   ✓ matches preview on life-laws for 'watch-levy' with Free undefined and every remaining lobby combination  1029ms
+   ✓ matches preview on life-laws for 'watch-levy' with Free 'pay' and every remaining lobby combination  1113ms
+   ✓ matches preview on life-laws for 'watch-levy' with Free 'promise' and every remaining lobby combination  1155ms
+   ✓ matches preview on life-laws for 'watch-levy' with Free 'force' and every remaining lobby combination  1268ms
+   ✓ matches preview on life-laws for 'guild-charters' with Free undefined and every remaining lobby combination  1010ms
+   ✓ matches preview on life-laws for 'guild-charters' with Free 'pay' and every remaining lobby combination  1150ms
+   ✓ matches preview on life-laws for 'guild-charters' with Free 'promise' and every remaining lobby combination  1094ms
+   ✓ matches preview on life-laws for 'guild-charters' with Free 'force' and every remaining lobby combination  1292ms
+   ✓ matches preview on life-laws for 'war-tithe' with Free undefined and every remaining lobby combination  1227ms
+   ✓ matches preview on life-laws for 'war-tithe' with Free 'pay' and every remaining lobby combination  1119ms
+   ✓ matches preview on life-laws for 'war-tithe' with Free 'promise' and every remaining lobby combination  1182ms
+   ✓ matches preview on life-laws for 'war-tithe' with Free 'force' and every remaining lobby combination  1239ms
+   ✓ matches preview on life-laws for 'poor-relief' with Free undefined and every remaining lobby combination  1094ms
+   ✓ matches preview on life-laws for 'poor-relief' with Free 'pay' and every remaining lobby combination  1255ms
+   ✓ matches preview on life-laws for 'poor-relief' with Free 'promise' and every remaining lobby combination  1180ms
+   ✓ matches preview on life-laws for 'poor-relief' with Free 'force' and every remaining lobby combination  1155ms
+   ✓ matches preview on life-laws for 'free-assembly' with Free undefined and every remaining lobby combination  1407ms
+   ✓ matches preview on life-laws for 'free-assembly' with Free 'pay' and every remaining lobby combination  1251ms
+   ✓ matches preview on life-laws for 'free-assembly' with Free 'promise' and every remaining lobby combination  1199ms
+   ✓ matches preview on life-laws for 'free-assembly' with Free 'force' and every remaining lobby combination  1022ms
+   ✓ matches preview on life-laws for 'public-punishments' with Free undefined and every remaining lobby combination  1170ms
+   ✓ matches preview on life-laws for 'public-punishments' with Free 'pay' and every remaining lobby combination  1105ms
+   ✓ matches preview on life-laws for 'public-punishments' with Free 'promise' and every remaining lobby combination  1103ms
+   ✓ matches preview on life-laws for 'public-punishments' with Free 'force' and every remaining lobby combination  1129ms
+   ✓ matches preview on life-laws for 'licensed-vice' with Free undefined and every remaining lobby combination  1254ms
+   ✓ matches preview on life-laws for 'licensed-vice' with Free 'pay' and every remaining lobby combination  1118ms
+   ✓ matches preview on life-laws for 'licensed-vice' with Free 'promise' and every remaining lobby combination  1338ms
+   ✓ matches preview on life-laws for 'licensed-vice' with Free 'force' and every remaining lobby combination  1243ms
+ ✓ packages/ui/src/__tests__/npc-bonds-view.test.ts (36 tests) 24024ms
+   ✓ names all six stored intents and preserves three reasons  1060ms
+   ✓ writes every next gate and singular plural and ready time  2993ms
+   ✓ distinguishes Devoted from Broken on the Bound arc  772ms
+   ✓ completes each five-stage arc without another gate  754ms
+   ✓ uses shipped bond band boundaries and precedence  882ms
+   ✓ hides absent and unrevealed secrets completely  305ms
+   ✓ exposes all twelve answer effects in data order  611ms
+   ✓ uses spendable Money at the exact debtor boundary  500ms
+   ✓ reserves robbery Money when displaying debtor Accept  452ms
+   ✓ matches phase and target refusal precedence for secret choices  997ms
+   ✓ replaces all answered cards with one exact sentence  2427ms
+   ✓ names arc events from their stage and current status  629ms
+   ✓ renders codec-valid imported late-stage and answered states  1139ms
+   ✓ does not offer secret commands in a display-only sheet  2927ms
+   ✓ round trips every proposed imported fixture before rendering  5909ms
+ ✓ packages/simulation/src/__tests__/npc-bonds-week.test.ts (43 tests) 14906ms
+   ✓ meets Socialise neighbours at their shared home  417ms
+   ✓ limits a full twenty person Hall to one new bond per NPC using its seeded shuffle  417ms
+   ✓ drifts existing closeness by met shared hobby and absence  487ms
+   ✓ uses both jealousy fifty and affection sixty for rivalry  368ms
+   ✓ uses the exact ten percent lovers salt and skips ineligible draws  501ms
+   ✓ uses last weeks same home friendship and rivalry in work Stress  514ms
+   ✓ applies a newly crossed friendship to the following weeks work only  354ms
+   ✓ adds rival jealousy before cap halving and trait scaling  521ms
+   ✓ sells an imported slave with a lover and leaves a valid next save  327ms
+   ✓ releases bonded NPCs through both public release paths  669ms
+   ✓ drops bonds on each term refusal before the surviving intent step  1083ms
+   ✓ drops a servants lover edge when an unanswered renewal removes her  363ms
+   ✓ drops a sacrificing Wifes bonds before stored home effects  361ms
+   ✓ reports each newly crossed bond threshold exactly once and freezes all optional rows  611ms
+   ✓ omits empty new report fields and rejects malformed imported bonds atomically  482ms
+   ✓ repeats complete weekly intent and bond reports after codec reload and roster reordering  2314ms
+   ✓ recovers once when later Mansion relief reaches the resume boundary  341ms
+   ✓ AstraR1 shared emotions keep End Week and expiry identical to the codec round trip  494ms
+stdout | packages/persistence/src/__tests__/upgrade-v18.test.ts > D306 round trips the exact U011 100-NPC workload with maximal condition and fourteen worn pieces below 1 MiB
+P7DESC_D306_SAVE_SIZE_BYTES=723785
+
+ ✓ packages/simulation/src/__tests__/npc-gift-command.test.ts (55 tests) 40585ms
+   ✓ C3_S01 the Drug Store sells lust-potion once for its price, and only potions come from the Hospital  414ms
+   ✓ C3_S01 the Drug Store sells love-potion once for its price, and only potions come from the Hospital  418ms
+   ✓ C3_S02 every offer of the shelf can be bought once and leaves it; the Town Market does not move  396ms
+   ✓ C3_S03 a refused purchase keeps the Money, the shelf and the state  1275ms
+   ✓ C3_S04 Steel falls in 5 to 7 % of the weeks at a Mine with a working NPC, and Silver stays exactly as common  4376ms
+   ✓ C3_P01 the lust-potion gives exactly its numbers, once a week, without an action point  433ms
+   ✓ C3_P01 the love-potion gives exactly its numbers, once a week, without an action point  441ms
+   ✓ C3_P01 the berserker-potion gives exactly its numbers, once a week, without an action point  340ms
+   ✓ C3_P01 the mindbreak-potion gives exactly its numbers, once a week, without an action point  367ms
+   ✓ C3_P03 Love lifts the consent of this week by 10 and takes back only what it gave (Review Focus 3)  1243ms
+   ✓ C3_P05 the Berserker Potion adds 10 combat for two closed weeks, at most 100, then costs 15 Stress and one line  1020ms
+   ✓ C3_P06 the Mindbreak Potion works on a Slave and a Servant and never on a lifelong servant  394ms
+   ✓ C3_P07 every refused gift keeps the item and the state  394ms
+   ✓ C3_B01 each book gives its numbers once a week, and a Light NPC pays 3 Stress for the first two  1874ms
+   ✓ C3_B02 the Magic Book lifts 98 to 100 and has no use at 100; Sex-exp passes the old limits  817ms
+   ✓ C3_B03 only the Lust Book counts as stimulation: her Lust does not fall that week  983ms
+   ✓ C3_C01 two acts wear 6 without a condom and 0 with one each, and each leaves a Used Condom  462ms
+   ✓ C3_C03 a refused act keeps the condom, a forced one uses it, and a condom that is gone changes nothing (Review Focus 2)  440ms
+   ✓ C3_G01 the gift stones move Mind by 5 and count as a rare gift, from the inventory and from the storage  872ms
+   ✓ C3_G02 an NPC released while a potion works takes its effect along, and nobody else changes (Review Focus 4)  550ms
+   ✓ C3_R01 the recipe of condom can be ordered and is delivered  344ms
+   ✓ C3_R01 the recipe of book can be ordered and is delivered  488ms
+   ✓ C3_R01 the recipe of magic-book can be ordered and is delivered  314ms
+   ✓ C3_R01 the recipe of lust-book can be ordered and is delivered  368ms
+   ✓ C3_R01 the recipe of perverse-book can be ordered and is delivered  331ms
+   ✓ C3_F01 a Love Potion never reaches the wages or the post of the closing week  615ms
+   ✓ C3_F06 the book of this week stays in her history until End Week has read it  1476ms
+   ✓ C3_F07 an open refusal cannot hold a condom that does not exist yet  314ms
+   ✓ C3_F10 the book of last week gives way, and a new line is never the one that goes  1401ms
+   ✓ C3_F12 no command of any type is read twice, and none answers differently for it  12761ms
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts (9 tests | 1 failed) 18331ms
+   ✓ D301 upgrades all ten frozen v18 saves with exactly the version paths and the shelf  1407ms
+   ✓ D302 appends only fresh condition and false strayed to owned NPCs through every format  396ms
+   ✓ D303 reaches v19 from all frozen and occupied v14 saves  1998ms
+   ✓ D303 reaches v19 from all frozen and occupied v15 saves  1779ms
+   ✓ D303 reaches v19 from all frozen and occupied v16 saves  2161ms
+   ✓ D303 reaches v19 from all frozen and occupied v17 saves  1037ms
+   ✓ D304 refuses corrupt portable v18 and keeps original text, descriptors and stored rows  597ms
+   ✓ D305 preserves midweek refusal, planned encounter and raised auction, then replays real commands  1003ms
+   × D306 round trips the exact U011 100-NPC workload with maximal condition and fourteen worn pieces below 1 MiB 7943ms
+MAINT01_TIMINGS [{"name":"site 1 ANSWER_REFUSAL accept > owns distinct nested objects","milliseconds":824.0246999999999},{"name":"site 1 ANSWER_REFUSAL accept > isolates a write and preserves the frozen input","milliseconds":331.3161999999993},{"name":"site 1 ANSWER_REFUSAL force > owns distinct nested objects","milliseconds":307.97760000000017},{"name":"site 1 ANSWER_REFUSAL force > isolates a write and preserves the frozen input","milliseconds":385.46470000000045},{"name":"site 2 NPC_ACTION talk > owns distinct nested objects","milliseconds":298.5626000000002},{"name":"site 2 NPC_ACTION talk > isolates a write and preserves the frozen input","milliseconds":447.60869999999977},{"name":"site 3 direct ASSIGN_NPC > owns distinct nested objects","milliseconds":261.4863999999998},{"name":"site 3 direct ASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":502.53780000000006},{"name":"site 3 UNASSIGN_NPC > owns distinct nested objects","milliseconds":284.26760000000013},{"name":"site 3 UNASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":238.6286},{"name":"site 3 MOVE_NPC_HOME room > owns distinct nested objects","milliseconds":216.5004000000008},{"name":"site 3 MOVE_NPC_HOME room > isolates a write and preserves the frozen input","milliseconds":185.36789999999928},{"name":"site 4 UPGRADE_ROOM > owns distinct nested objects","milliseconds":247.91389999999956},{"name":"site 4 UPGRADE_ROOM > isolates a write and preserves the frozen input","milliseconds":273.97130000000107},{"name":"site 4 SET_TRAINING > owns distinct nested objects","milliseconds":201.95819999999912},{"name":"site 4 SET_TRAINING > isolates a write and preserves the frozen input","milliseconds":424.72220000000016},{"name":"site 5 BUY_NPC > owns distinct nested objects","milliseconds":309.28139999999985},{"name":"site 5 BUY_NPC > isolates a write and preserves the frozen input","milliseconds":270.4325000000008},{"name":"site 5 SELL_NPC > owns distinct nested objects","milliseconds":310.3171000000002},{"name":"site 5 SELL_NPC > isolates a write and preserves the frozen input","milliseconds":381.16319999999905},{"name":"site 5 RELEASE_NPC > owns distinct nested objects","milliseconds":404.7600000000002},{"name":"site 5 RELEASE_NPC > isolates a write and preserves the frozen input","milliseconds":458.04449999999997},{"name":"site 6 DESTROY_ITEM > owns distinct nested objects","milliseconds":269.8117000000002},{"name":"site 6 DESTROY_ITEM > isolates a write and preserves the frozen input","milliseconds":309.4928999999993},{"name":"site 6 EQUIP_ITEM > owns distinct nested objects","milliseconds":321.1839},{"name":"site 6 EQUIP_ITEM > isolates a write and preserves the frozen input","milliseconds":219.0612999999994},{"name":"site 6 UNEQUIP_ITEM > owns distinct nested objects","milliseconds":333.7461999999996},{"name":"site 6 UNEQUIP_ITEM > isolates a write and preserves the frozen input","milliseconds":279.0167999999994},{"name":"site 7 SET_LEVY > owns distinct nested objects","milliseconds":245.6805000000004},{"name":"site 7 SET_LEVY > isolates a write and preserves the frozen input","milliseconds":417.83469999999943},{"name":"site 8 direct world-city SET_ENABLED > owns distinct nested objects","milliseconds":179.8714},{"name":"site 8 direct world-city SET_ENABLED > isolates a write and preserves the frozen input","milliseconds":441.71709999999985},{"name":"site 9 Character Life SET_ENABLED > owns distinct nested objects","milliseconds":237.84150000000045},{"name":"site 9 Character Life SET_ENABLED > isolates a write and preserves the frozen input","milliseconds":264.0504000000001},{"name":"site 9 Character Life ASSIGN_NPC > owns distinct nested objects","milliseconds":253.31570000000102},{"name":"site 9 Character Life ASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":237.20329999999922},{"name":"site 9 Character Life NEXT_WEEK > owns distinct nested objects","milliseconds":330.6243000000013},{"name":"site 9 Character Life NEXT_WEEK > isolates a write and preserves the frozen input","milliseconds":211.64320000000225},{"name":"protected END_WEEK > owns distinct nested objects","milliseconds":262.3889999999992},{"name":"protected END_WEEK > isolates a write and preserves the frozen input","milliseconds":230.13190000000031},{"name":"protected ANSWER_NOTICE request accept > owns distinct nested objects","milliseconds":239.04289999999673},{"name":"protected ANSWER_NOTICE request accept > isolates a write and preserves the frozen input","milliseconds":200.16820000000007},{"name":"protected ANSWER_NOTICE request decline > owns distinct nested objects","milliseconds":252.43509999999878},{"name":"protected ANSWER_NOTICE request decline > isolates a write and preserves the frozen input","milliseconds":318.55279999999766},{"name":"protected ANSWER_NOTICE renewal > owns distinct nested objects","milliseconds":186.21199999999953},{"name":"protected ANSWER_NOTICE renewal > isolates a write and preserves the frozen input","milliseconds":213.39140000000043},{"name":"protected ANSWER_SECRET > owns distinct nested objects","milliseconds":332.8341999999975},{"name":"protected ANSWER_SECRET > isolates a write and preserves the frozen input","milliseconds":316.96779999999853},{"name":"option A Praise changes only the target Mind with a shared life","milliseconds":176.17220000000088},{"name":"option A post assignment records history only for the target with a shared life","milliseconds":186.18799999999828},{"name":"refused SET_LEVY leaves the entire frozen input and its original alias untouched","milliseconds":298.141599999999}]
+ ✓ packages/simulation/src/__tests__/npc-record-isolation.test.ts (51 tests) 15418ms
+     ✓ owns distinct nested objects  829ms
+     ✓ isolates a write and preserves the frozen input  332ms
+     ✓ owns distinct nested objects  313ms
+     ✓ isolates a write and preserves the frozen input  386ms
+     ✓ isolates a write and preserves the frozen input  449ms
+     ✓ isolates a write and preserves the frozen input  503ms
+     ✓ isolates a write and preserves the frozen input  425ms
+     ✓ owns distinct nested objects  310ms
+     ✓ owns distinct nested objects  311ms
+     ✓ isolates a write and preserves the frozen input  382ms
+     ✓ owns distinct nested objects  405ms
+     ✓ isolates a write and preserves the frozen input  459ms
+     ✓ isolates a write and preserves the frozen input  310ms
+     ✓ owns distinct nested objects  321ms
+     ✓ owns distinct nested objects  334ms
+     ✓ isolates a write and preserves the frozen input  424ms
+     ✓ isolates a write and preserves the frozen input  442ms
+     ✓ owns distinct nested objects  331ms
+     ✓ isolates a write and preserves the frozen input  319ms
+     ✓ owns distinct nested objects  333ms
+     ✓ isolates a write and preserves the frozen input  317ms
+stdout | packages/simulation/src/__tests__/lipstick-guard.test.ts > L2.4 seeded guard exercise accepts Apply, Answer and Bath and checks every transition
+GUARD_LIPSTICK_EXERCISE {"accepted":["APPLY_LIPSTICK","ANSWER_SCENE","BATHE"],"violations":0}
+
+ ✓ packages/simulation/src/__tests__/npc-ntr-hooks.test.ts (80 tests) 14161ms
+   ✓ E3B_REFUSAL seq follows paid log and replays across JSON and store  540ms
+   ✓ E3B_EXTRA repeated same-week completions reuse the unsuffixed draw2  302ms
+   ✓ E3B_R05 Brothel pending portable reload and Force keep venue after building replacement  829ms
+   ✓ E3B_R05 Brothel pending store reload and Force keep venue after building replacement  778ms
+   ✓ E3B_CONTROL unknown or inapplicable venues reject atomically  304ms
+stdout | packages/persistence/src/__tests__/upgrade-v17.test.ts > U011 round trips 100 full NPC records within the unchanged 1 MiB cap
+P7E_E1_SAVE_SIZE_BYTES=615137
+
+ ✓ packages/ui/src/__tests__/npc-actions-view.test.ts (32 tests) 12576ms
+   ✓ projects all seven actions in the approved order without changing the session  319ms
+   ✓ uses the report phase reason before pending and point checks  447ms
+   ✓ reads the real Tavern guard for Date  788ms
+   ✓ reads actual storage identity for Gift  658ms
+   ✓ returns the core consent bands at all four edges  772ms
+   ✓ returns three largest core factors in stable order  618ms
+   ✓ computes the Intimacy view through the same core helper  515ms
+   ✓ shows the pending target force band for Slave and Servant only  634ms
+   ✓ keeps Accept reachable for locked and orphan pending targets  408ms
+   ✓ does not invent a refusal card after the answer  317ms
+   ✓ projects request report phase availability without changing the report  304ms
+   ✓ shares request availability with the real answer dispatcher  459ms
+   ✓ projects every jealousy band boundary from the approved data  1057ms
+   ✓ projects exact weeks without attention including zero  608ms
+   ✓ control approved UI payloads preserve C2 command behavior  1965ms
+ ✓ packages/simulation/src/__tests__/baseline.test.ts (201 tests) 14309ms
+   ✓ L1 preserves all old fields of 500 generated NPC keys  653ms
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts (38 tests | 1 failed) 14031ms
+   ✓ U001 exports the historical version constant 4ms
+   ✓ U002 adds only ntr and body and the ruleset while preserving exact old bytes  328ms
+   ✓ U003 upgrades City World and NPC World without crossing formats  497ms
+   ✓ U004 chains occupied v14 input all the way to v18 126ms
+   ✓ U004 chains occupied v15 input all the way to v18 128ms
+   ✓ U004 chains occupied v16 input all the way to v18 113ms
+   ✓ U005 loads portable v17 and detaches stored rows without rewriting historical input  496ms
+   ✓ U006 requires and validates original v17 bonds with the exact row error 263ms
+   ✓ U007 migrates empty counters and preserves them through both persistence paths 129ms
+   ✓ U007 migrates positive outsider counters and preserves them through both persistence paths 276ms
+   ✓ U007 migrates existing withPlayer counters and preserves them through both persistence paths 274ms
+   ✓ U007 migrates large counters and preserves them through both persistence paths 119ms
+   ✓ U007 migrates alias fallback counters and preserves them through both persistence paths 218ms
+   ✓ U007 migrates precedence counters and preserves them through both persistence paths 246ms
+   ✓ U007 migrates present zero counters and preserves them through both persistence paths 240ms
+   ✓ U007 migrates present zero keeps outsider counters and preserves them through both persistence paths 200ms
+   ✓ U007 migrates both partners with precedence counters and preserves them through both persistence paths 118ms
+   ✓ U007 migrates alias and outsider counters and preserves them through both persistence paths 139ms
+   ✓ U007 migrates zero-only counters counters and preserves them through both persistence paths 177ms
+   ✓ U007 migrates aggregate counters only counters and preserves them through both persistence paths 188ms
+   ✓ U007 migrates maximum outsider counters and preserves them through both persistence paths 221ms
+   ✓ U007 migrates maximum Player counters and preserves them through both persistence paths 162ms
+   ✓ U008 refuses missing field without changing the old data 37ms
+   ✓ U008 refuses extra old field without changing the old data 24ms
+   ✓ U008 refuses wrong saved week without changing the old data 73ms
+   ✓ U008 refuses wrong supplied week without changing the old data 47ms
+   ✓ U008 refuses accessor without changing the old data 27ms
+   ✓ U009 keeps v13 refused and current missing body unrepairable 170ms
+   ✓ U009 keeps v13 refused and current broken sum unrepairable 158ms
+   ✓ U009 keeps v13 refused and current missing how unrepairable 176ms
+   ✓ U010 owns new records independently even when old NPC counters share an object 187ms
+   × U011 round trips 100 full NPC records within the unchanged 1 MiB cap 7523ms
+   ✓ C9F1 rejects a v14 checkpoint containing a v18-only Brothel without changing its source 208ms
+   ✓ C9F1 rejects a v15 checkpoint containing a v18-only Brothel without changing its source 201ms
+   ✓ C9F1 rejects a v16 checkpoint containing a v18-only Brothel without changing its source 134ms
+   ✓ C9F1 rejects a v17 checkpoint containing a v18-only Brothel without changing its source 80ms
+   ✓ C9F3 rejects letGo with a pending choice through the save validator 156ms
+   ✓ C9F3 rejects letGo with a pending confrontation through the save validator 145ms
+ ✓ packages/simulation/src/__tests__/npc-secrets.test.ts (26 tests) 12695ms
+   ✓ reveals each secret at eight weeks but not seven  667ms
+   ✓ requires the third week and Trust40 for skill reveal  1644ms
+   ✓ uses negotiation divided by four percent without early rounding  522ms
+   ✓ uses the stored Player negotiation source  331ms
+   ✓ applies all twelve secret answers exactly once  2412ms
+   ✓ refuses unknown absent hidden and answered secrets atomically  538ms
+   ✓ pins secret revision phase and error precedence  466ms
+   ✓ blocks only a pending refusal target secret answer  400ms
+   ✓ advertises secret answers only when Planning has an unanswered reveal  435ms
+   ✓ clamps every secret stat write and preserves integer results  2306ms
+   ✓ reads Trust and Mind from the completed earlier steps  443ms
+stdout | packages/simulation/src/__tests__/npc-gear-balance.test.ts > C2_B01 without any new item 20 posted NPCs work as before, and boredom costs at most 5 points
+C2_BALANCE {"npcs":20,"seeds":[0,9],"weeks":60,"without":0.6038333333333334,"bored":0.62975,"points":2.591666666666659,"allDark":{"without":0.5886666666666667,"bored":0.6695833333333334,"points":8.091666666666676}}
+
+ ✓ packages/simulation/src/__tests__/npc-gear-balance.test.ts (1 test) 13723ms
+   ✓ C2_B01 without any new item 20 posted NPCs work as before, and boredom costs at most 5 points  13715ms
+L2_PREPARED_GAME {"played":8,"steps":116,"accepted":{"APPLY_LIPSTICK":12,"BATHE":1,"ANSWER_SCENE":1}}
+ ❯ packages/simulation/src/__tests__/replay-checkpoint.test.ts (24 tests | 1 failed) 11648ms
+   ✓ refuses an edited legal raise whose counter no longer matches the stored auction  431ms
+   ✓ refuses a different in-play leader even when its index and flags are structurally valid 145ms
+   ✓ refuses an injected ceiling field and a counter changed by one milli 219ms
+   ✓ refuses a forged stock salt and bought flag that cannot be recreated  357ms
+   ✓ accepts a four-raise transcript and reproduces the original checkpoint bytes 163ms
+   ✓ refuses the missing group when a market is enabled 222ms
+   ✓ refuses the empty sentinel when a market is enabled 188ms
+   ✓ refuses a removed retained group that could draw a sold ID again  461ms
+   ✓ accepts the complete retained group after pausing its building 133ms
+   ✓ refuses a status-only edit that reopens a withdrawn lot 158ms
+   ✓ refuses an acquired NPC with changed household source 252ms
+   ✓ refuses an acquired NPC with changed household week 114ms
+   ✓ refuses an impossible earlier departure: sold  341ms
+   ✓ refuses an impossible earlier departure: unknown name 216ms
+   ✓ refuses an impossible earlier departure: reoffered 140ms
+   ✓ round-trips a withdrawn lot and a winning lot whose recruit was released 208ms
+   ✓ R2-1 refuses an owned current-week recruit with removed group at a paused market 292ms
+   ✓ R2-1 refuses an owned current-week recruit with empty sentinel at a paused market 263ms
+   ✓ R2-2 refuses a changed active market resident acquisition source after rollover  413ms
+   ✓ R2-2 refuses a changed active market resident acquisition week after rollover 197ms
+   ✓ R2-2 refuses a changed empty sentinel resident acquisition source after rollover 291ms
+   ✓ R2-2 refuses a changed empty sentinel resident acquisition week after rollover 294ms
+   × R2-3 refuses a seed-correct extra departure that implies 101 opening residents 6037ms
+   ✓ R2-4 saves and loads a seed-42 world with a Guild built through the tile dispatcher 93ms
+ ✓ packages/simulation/src/__tests__/society-renewable-support.test.ts (17 tests) 12793ms
+     ✓ two funded Farms retain independent recipe caps with 1 funded Processor(s)  469ms
+     ✓ two funded Farms retain independent recipe caps with 2 funded Processor(s)  426ms
+     ✓ does not mistake capped stored Wheat liquidation for renewable Food over thirty weeks  1814ms
+     ✓ does not admit during shortage, unpaid upkeep or tight liquidity  527ms
+     ✓ rejects stale or repeated End Week and overflow atomically  320ms
+     ✓ preserves complete gameplay and assignments through sixty weeks of snapshot restores  5994ms
+     ✓ stops and resumes immigration over forty-five weeks when renewable support changes  1420ms
+ ❯ packages/simulation/src/__tests__/lipstick-guard.test.ts (4 tests | 1 failed) 14391ms
+   ✓ L2.4 guard generates the three new command shapes  641ms
+   ✓ L2.4 seeded guard exercise accepts Apply, Answer and Bath and checks every transition  797ms
+   ✓ L2.4 independent lipstick property rejects overflow, expiry and an opening Pure or Mansion scene 53ms
+   × L2 decision 7: prepared-start random play accepts all three new commands under guard checks 12890ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-command.test.ts (71 tests) 11024ms
+   ✓ E3A_CHOICE charges exactly one ntrChoose entry and only stores intervene  317ms
+   ✓ E3A_INTERVENE trust100 draw0.9 reuses E2 resolution  344ms
+   ✓ E3A_PLEAS subtracts 10,7,5,3,3 with no point and removes only the answered card  307ms
+   ✓ E3A_BOUNDARY toggles both kinds for strangers without a point  568ms
+   ✓ E3A_BOUNDARY toggles both kinds for r2 without a point  405ms
+   ✓ E3A_BOUNDARY toggles both kinds for r3 without a point  426ms
+   ✓ E3A_RELOAD JSON and stored records retain paid choice, pleas, boundaries and next resolution  592ms
+   ✓ E3A_RF2_R08 SELL_NPC retains the spent AP and never resolves departed NTR  581ms
+   ✓ E3B_RELOAD_PLEAS preserves a nonzero plea across JSON/store and next resolution  395ms
+ ❯ packages/ui/src/__tests__/npc-descriptions.test.ts (12 tests | 2 failed) 11386ms
+   ✓ D5_T01 gives the 13 sections in a fixed order, the same on every render 147ms
+   ✓ D5_T02 fills every template for every catalog value  1866ms
+   ✓ D5_T03 has two texts or more for each level of the five wear parts 30ms
+   ✓ D5_T04 separates two people in the same state and keeps each text stable 58ms
+   ✓ D5_T05 names what she really wears 40ms
+   ✓ D5_T06 puts the perfume before her own scent 22ms
+   ✓ D5_T07 adds one sentence for marks, in that region only 36ms
+   ✓ D5_T08 reads the figure back from her numbers 3ms
+   × D5_T09 has no graphic and no youth words 38ms
+   ✓ D5_T10 renders every wear-part variant at every level, with stable filled text of one or two sentences  1056ms
+   ✓ D5_T11 fills every scent and outfit state without changing the session 171ms
+   × D5_T12 never calls marked skin smooth or even, at any level, for any region and build 7909ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-week.test.ts (92 tests) 10780ms
+   ✓ E2A_BASELINE zero gives complete main result bytes  649ms
+   ✓ E2A_BASELINE mansion gives complete main result bytes  564ms
+   ✓ E2A_BASELINE hall-39 gives complete main result bytes  524ms
+   ✓ E2A_BASELINE mixed gives complete main result bytes  552ms
+   ✓ E2A_DETERMINISM reload and reversed roster storage preserve complete state and ordinal warnings  500ms
+   ✓ E2A_REGULAR unposted Hall fallback uses Slum weights multiplied by city class population  751ms
+   ✓ C16_POST_CLASSES uses basic, Makers, Merchants, Luminaries and Drug Store histograms  2637ms
+ ✓ packages/simulation/src/__tests__/npc-body-week.test.ts (79 tests) 10897ms
+   ✓ D2_W05 request adds load 2 or 3 using the existing extra draw, without writing the input  434ms
+   ✓ D2_W06 resolved NTR harassment adds wear, no act load; stopped and cancelled events add neither  508ms
+   ✓ D2_W09 seed 0 replays real commands through both persistence boundaries  1066ms
+   ✓ D2_W09 seed 1 replays real commands through both persistence boundaries  780ms
+   ✓ D2_W09 seed 42 replays real commands through both persistence boundaries  438ms
+   ✓ D2_W09 seed 2026 replays real commands through both persistence boundaries  484ms
+   ✓ D2_H02 2000 independent seeded closed weeks at 20% give 340–460 hits without seed selection  319ms
+   ✓ D3_U04 a piece taken off and put on again before End Week changes nothing  416ms
+ ✓ packages/core/src/world/__tests__/npc.test.ts (41 tests) 5588ms
+     ✓ resolves three distinct English full names from the seeded fixture keys  4503ms
+ ✓ packages/core/src/character/__tests__/validate.test.ts (107 tests) 6869ms
+     ✓ rejects axis -0.1, 100.1, NaN, Infinity  711ms
+     ✓ rejects unknown ids in every list  347ms
+     ✓ rejects heightCm 139, 211, 170.5  474ms
+     ✓ rejects wrong key sets and malformed private metadata  406ms
+       ✓ rejects inherited fields, symbols, hidden keys and class instances on NPC profile  340ms
+ ✓ packages/simulation/src/__tests__/npc-homes.test.ts (10 tests) 7037ms
+     ✓ accepts 100 residents and refuses 31 in the Mansion or 101 in legal homes  730ms
+     ✓ refuses full or wrong homes, stale revisions and moves in Report  353ms
+     ✓ refuses the v11 portable checkpoint without mutating its bytes or the current state  318ms
+     ✓ round trips a 100-NPC full-history save byte for byte under 1 MiB  4738ms
+ ✓ packages/simulation/src/__tests__/lord-health.test.ts (10 tests) 7280ms
+   ✓ clamps regen to 100 and requires a fully staffed, funded, supplied Hospital  366ms
+   ✓ CITY_FALLEN blocks every later city, NPC and item command without mutation  561ms
+   ✓ a Calm game below Crime 70 survives all 60 weeks from health one  4745ms
+   ✓ builds the worker-free Drug Store in the Slum at Hospital level-1 cost and upkeep and sells all potions  316ms
+ ✓ packages/simulation/src/__tests__/npc-horny-week.test.ts (34 tests) 7627ms
+   ✓ D2_Y04 skips notices, consent lock and let-go; drifts keeps only an ordinary candidate  393ms
+   ✓ D2_Y09 strayed opens bond 20 and 39 through both save codecs; bond40 already opens  523ms
+   ✓ D2_Y11 500 fixed seeds forbid unapproved Encounter from affection81 at NTR entry  3165ms
+   ✓ D2_Y13 real Mansion moves cancel due events; moving out resumes the rule without a cooldown  327ms
+   ✓ D2_Y09 replay, codecs and frozen ownership are deterministic at seed2026  303ms
+ ❯ packages/simulation/src/__tests__/npc-acquisition.test.ts (9 tests | 1 failed) 7836ms
+     ✓ draws four offers per enabled building and no new offers for paused or missing sources  532ms
+     ✓ matches a midweek build and a draw for the same week and reserves distinct full names 60ms
+     ✓ deducts the exact hire fee, leaves zero, adds NPC and profile, and closes the slot  377ms
+     ✓ refuses a full 10-bed Mansion and 100 NPCs without changing any bytes  649ms
+     ✓ refuses a posted slave with two items, a full inventory and storage at 19/20, then sells with one item at 60 percent of her value, less her condition  350ms
+     ✓ refuses selling a servant, releases for zero Gold, and preserves names in the weekly report  310ms
+     ✓ keeps an empty no-market report byte-identical to the city week plus Mansion and purse 107ms
+     × round trips a 100-NPC save with 12 offers, two lots and full histories under 1 MiB 5248ms
+     ✓ rejects a malformed, missing or duplicate acquisition field without accepting a partial state 186ms
+stdout | packages/ui/src/__tests__/inspector-build.test.ts
+INSPECTOR_PRODUCTION_NODE_ENV=production
+INSPECTOR_PRODUCTION_BUILD_MS=70836
+vite v6.4.6 building for production...
+transforming...
+✓ 391 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.71 kB │ gzip:   0.41 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/LordPrints-CRwiVJHo.css               0.48 kB │ gzip:   0.29 kB
+dist/assets/DrugStorePanel-vEbwqXxR.css           0.54 kB │ gzip:   0.30 kB
+dist/assets/NpcGiftPanel-BL2aPRnA.css             0.59 kB │ gzip:   0.32 kB
+dist/assets/AcquisitionPanel-UiO7PClW.css         0.74 kB │ gzip:   0.36 kB
+dist/assets/SceneCard-BegOF6um.css                0.74 kB │ gzip:   0.39 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-QsmxE9M5.css            2.19 kB │ gzip:   0.79 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/SoloWeekReport-WaDJP6zV.css           4.26 kB │ gzip:   1.20 kB
+dist/assets/NpcSheet-DOtKQe1P.css                 9.19 kB │ gzip:   2.03 kB
+dist/assets/index-DoJjWli4.css                   28.06 kB │ gzip:   5.87 kB
+dist/assets/LordPrints-Be7tUGEN.js                1.34 kB │ gzip:   0.79 kB
+dist/assets/RolePicker-E1ocW2rR.js                1.68 kB │ gzip:   0.92 kB
+dist/assets/NpcGiftPanel-DJoGjHcR.js              2.34 kB │ gzip:   1.19 kB
+dist/assets/DrugStorePanel-CFqVD2lh.js            2.89 kB │ gzip:   1.42 kB
+dist/assets/SceneCard-mmRLqvkA.js                 3.30 kB │ gzip:   1.63 kB
+dist/assets/MarketPanel-Mam0h_t4.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-CJAzdMmX.js                  5.06 kB │ gzip:   1.90 kB
+dist/assets/WorkshopPanel-2uS3FHUF.js             8.10 kB │ gzip:   3.32 kB
+dist/assets/AcquisitionPanel-Dw9Zj07w.js          9.45 kB │ gzip:   3.79 kB
+dist/assets/npc-descriptions-m-JHs7U_.js          9.81 kB │ gzip:   3.05 kB
+dist/assets/EquipmentView-D0SiYa-y.js            12.10 kB │ gzip:   5.12 kB
+dist/assets/MansionPanel-DBLNhIgs.js             15.44 kB │ gzip:   5.03 kB
+dist/assets/SoloWeekReport-CFa8E1dH.js           39.99 kB │ gzip:  12.24 kB
+dist/assets/NpcSheet-BxH3NSnc.js                 58.89 kB │ gzip:  20.14 kB
+dist/assets/index-DDW0Pugz.js                   732.65 kB │ gzip: 233.45 kB
+✓ built in 48.04s
+
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: http<local-path>
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+
+ ❯ packages/ui/src/__tests__/inspector-build.test.ts (1 test | 1 failed) 70882ms
+   × builds production itself and excludes every inspector module and marker 60016ms
+ ✓ packages/simulation/src/__tests__/craft-command.test.ts (152 tests) 8352ms
+     ✓ QUEUE_FULL at exactly six leaves the seventh inputs and fee untouched  325ms
+ ✓ packages/simulation/src/__tests__/npc-intents.test.ts (22 tests) 8062ms
+   ✓ reads all integer intent factors without mutating the imported session  1074ms
+   ✓ keeps a consent locked NPC out of Seek Player and never selects Seek man  928ms
+   ✓ decays drives once before scoring with floors and integer writes  385ms
+   ✓ uses only an enabled fully staffed matching hobby venue  416ms
+   ✓ stores the venue hobby or the parity hobby with exactly three labels  322ms
+   ✓ applies Hobby relief and joy with one final integer write  349ms
+   ✓ resumes work after intent relief and merges one recovered event  529ms
+   ✓ keeps ties reloads and unrelated random streams deterministic  2082ms
+ ✓ packages/persistence/src/__tests__/upgrade-v19.test.ts (23 tests) 7929ms
+   ✓ C1_P01 upgrades all ten frozen v19 saves to the frozen v20 saves, adding only the shelf  1126ms
+   ✓ C1_P02 adds exactly the new fields for owned NPCs through every format and leaves the source alone  590ms
+   ✓ C1_P03 refuses a v19 save with a shelf from nowhere and repairs nothing  434ms
+   ✓ C1_P03 refuses a v19 save with one new condition field and repairs nothing  441ms
+   ✓ C1_P03 refuses a v19 save with no condition and repairs nothing  445ms
+   ✓ C1_P03 refuses a v19 save with wear above 100 and repairs nothing  372ms
+   ✓ C1_P03 refuses a v19 save with text for Lust and repairs nothing  310ms
+   ✓ C1_P03 refuses a v19 save with no items and repairs nothing  467ms
+   ✓ C1_P05 keeps the refusal, the plan, the lot and the brew, and plays the week on  616ms
+   ✓ C1_P07 refuses a v19 save with a condom in the open refusal, which that version never wrote  367ms
+   ✓ C1_P09 refuses a current save whose gear record names an item that was never issued  365ms
+ ✓ packages/simulation/src/__tests__/npc-gear-week.test.ts (16 tests) 9059ms
+   ✓ C2_W01 End Week adds what she wears: a Dark and a Light NPC against the same week without it  753ms
+   ✓ C2_W04 with the gag on, Talk and Intimacy with the mouth are refused and nothing changes  383ms
+   ✓ C2_W05 a Light NPC takes off exactly one piece, drawn at random, and it lies in the inventory with its id  721ms
+   ✓ C2_W07 a bored NPC takes off all Casual pieces together, only over her rags, and never a Work set  355ms
+   ✓ C2_W08 with a full inventory a piece goes to the storage; with both full she keeps it on and nobody hears of it  702ms
+   ✓ C2_W09 the weeks of a piece go on when it comes off and on inside one week, and start again after a week without it  809ms
+   ✓ C2_W12 Lust: back to her base without stimulation, still in weeks 1 to 3 with a toy, up from the 4th  1028ms
+   ✓ C2_W13 pheromone: 10 % for each point from 5 on, at most 60 %, measured against the start of the week  548ms
+   ✓ C2_W14 pheromone makes a Mind 20 NPC Alluring for the two weeks that open, not the third  365ms
+   ✓ C2_W15 the same commands give the same state, also from a save made before End Week, and nobody else changes  2367ms
+ ✓ packages/core/src/condition/__tests__/gear.test.ts (22 tests) 6306ms
+   ✓ C2_G01 Arousal: the sum for a Dark NPC, half of it rounded up for the others, at most 8  733ms
+   ✓ C2_G02 a piercing gains 1 for every 4 weeks in a row, up to its own limit; a changed piece starts again  2844ms
+   ✓ C2_G04 sensual underwear counts as the basic piece it lies over, and changes nothing else  1275ms
+ ✓ packages/persistence/src/__tests__/upgrade-v20.test.ts (47 tests) 8362ms
+   ✓ L1.2 upgrades v20 atomically, deterministically and only by the approved fields  423ms
+   ✓ L1.2 upgrades ten frozen v20 saves and the chain from v14 without rewriting fixtures  654ms
+   ✓ L1.2 exports a valid 100-NPC save with lipstick and six prints each within 1 MiB  584ms
+   ✓ L1.2 builds the four crime fixtures through production commands and preserves their v20 twins  1096ms
+   ✓ L1.2 preserves the exact v20 bytes of all ten new v21 fixtures after removing only L1 fields and ruleset  943ms
+ ✓ packages/ui/src/__tests__/crafting-view.test.ts (270 tests) 7033ms
+     ✓ offers catalog recipe make-lace-bra only at its workshop, with exact single-order fields  302ms
+     ✓ matches actual End Week throughput for no-herbs without changing the input  473ms
+     ✓ matches actual End Week throughput for supplied without changing the input  376ms
+     ✓ matches actual End Week throughput for same-week-herbs without changing the input  408ms
+     ✓ matches actual End Week throughput for unfunded without changing the input  361ms
+     ✓ matches actual End Week throughput for drug-unfunded without changing the input  406ms
+ ✓ packages/simulation/src/__tests__/purse-command.test.ts (30 tests) 5795ms
+   ✓ refuses SET_LEVY in Report or with an invalid command envelope  332ms
+   ✓ returning the whole levy at percent 2 in 'normal' creates no Gold or Happiness  356ms
+   ✓ returning the whole levy at percent 5 in 'normal' creates no Gold or Happiness  338ms
+   ✓ returning the whole levy at percent 5 in 'easy' creates no Gold or Happiness  305ms
+   ✓ returning the whole levy at percent 10 in 'normal' creates no Gold or Happiness  353ms
+   ✓ uses shipped normal Gold conversion and the capped offset including after save and reload  306ms
+   ✓ uses shipped easy Gold conversion and the capped offset including after save and reload  365ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts (52 tests) 5208ms
+   ✓ E2B2_LOSS applies each tier and stops at the integer-mean bond gate without affecting closed/Pure/letGo controls  806ms
+   ✓ E2B2_JEALOUSY halves final Willing gains and leaves ordinary decay and bond drift unchanged  367ms
+   ✓ E2B2_POST excludes due/event-free absence and floors equipped skills once, retaining working traits  425ms
+   ✓ E2B2_CHECKPOINT exercises 100 eligible NPCs with bounded cards/Peek/letGo and unique valid posts  575ms
+ ✓ packages/simulation/src/__tests__/home-robbery.test.ts (15 tests) 5932ms
+   ✓ never robs at the exact post-levy safe amount against the same funded route  695ms
+   ✓ keeps the normal hit and exact losses across reload  2044ms
+   ✓ keeps the easy hit and exact losses across reload  1847ms
+ ✓ packages/simulation/src/__tests__/mansion-roles.test.ts (20 tests) 5368ms
+   ✓ refuses a second head-maid with byte-identical state  378ms
+   ✓ refuses a second captain with byte-identical state  372ms
+   ✓ checks exact fields, revision, phase and role membership and the Wife gate  649ms
+   ✓ clears an expiring role at 0 prior payment failures before the cap is reused  559ms
+   ✓ clears an expiring role at 3 prior payment failures before the cap is reused  364ms
+ ✓ packages/simulation/src/__tests__/character-life-observation.test.ts (16 tests) 6742ms
+     ✓ exports the projector and exposes only rendered character fields and exact nested keys  588ms
+     ✓ changing undisclosed measurements/history changes no observation field  368ms
+     ✓ known measurements appear only in the Measurements row; adult knowledge includes zero  369ms
+     ✓ history projects undefined to Not recorded  415ms
+     ✓ history projects {"value":"some","disclosure":"unknown"} to Unknown  318ms
+     ✓ history projects {"value":"some","disclosure":"known"} to Some  352ms
+     ✓ changing hidden seeds and feature placement preserves the entire observation  326ms
+     ✓ ASSIGN removes the occupied slot; REPLACE clears the post and restores its new label  690ms
+     ✓ zero free posts gives no reason when all NPCs are assigned, but explains an unassigned card once  930ms
+     ✓ selects every visible report field while omitting hidden immigration inputs and reason  716ms
+     ✓ keeps the real END_WEEK report after NEXT_WEEK and preserves frozen report inputs  612ms
+     ✓ all mutable nested projections detach from the session, frozen report, catalogue and future observations  373ms
+ ✓ packages/simulation/src/__tests__/mansion-intimate-roles.test.ts (23 tests) 6562ms
+   ✓ promotes an active Fucktoy and makes a qualifying servant Wife lifelong atomically  759ms
+   ✓ admits five eligible residents to the Suite and enforces capacity and role changes  497ms
+   ✓ reads a codec-valid pending concubine as inactive and renews her in the Suite  431ms
+   ✓ reads a codec-valid pending wife as inactive and renews her in the Suite  427ms
+   ✓ clears a Suite Concubine when her term reaches zero and counts her bed through Renew  328ms
+   ✓ intercepts the fatal roll and proves death after codec round trip (imported true)  489ms
+   ✓ intercepts the fatal roll and proves death after codec round trip (imported false)  564ms
+   ✓ F1 accepts the lifelong offer of a renewed roleless Suite resident  579ms
+ ✓ packages/ui/src/__tests__/npc-ntr-view.test.ts (47 tests) 6121ms
+ ✓ packages/simulation/src/__tests__/lipstick-colours.test.ts (47 tests) 6558ms
+   ✓ L2.1 gag, missing item, unknown NPC, pending refusal and stale revision are atomic  412ms
+   ✓ L2.1 Strawberry expires after exactly two closed weeks through real End Week  565ms
+   ✓ fix-1 separated bond at 98 with 1 Lychee wearer(s) ends at 98  522ms
+   ✓ fix-1 separated bond at 99 with 1 Lychee wearer(s) ends at 99  376ms
+   ✓ fix-1 separated bond at 99 with 2 Lychee wearer(s) ends at 99  478ms
+   ✓ fix-1 separated bond at 100 with 2 Lychee wearer(s) ends at 100  445ms
+ ✓ packages/simulation/src/__tests__/npc-life-week.test.ts (44 tests) 5534ms
+     ✓ records real assignment, unassignment and replacement clears, but no no-op or rejected history  570ms
+     ✓ trims actual post history after 21 commands and retains the event counters  1255ms
+     ✓ reloads a v12 NPC at false/95, rests only after clearing the post, and resumes at 80  524ms
+     ✓ birthdays use the new clock, are frozen, and do not repeat after save/load  308ms
+     ✓ advances 100 adult NPCs deterministically across 60 weekly steps  450ms
+ ✓ packages/ui/src/__tests__/character-life-session.test.ts (63 tests) 6336ms
+   ✓ loads live and pinned v15 cities into a detached complete Life session without conversion or grants  514ms
+   ✓ save writes only its key and reads back the same session; other keys keep "protected-bytes"  603ms
+   ✓ prepare rejects invalid profiles; nothing changes  306ms
+ ✓ packages/simulation/src/__tests__/mansion-training.test.ts (19 tests) 5678ms
+   ✓ limits Yard level1 to2/4/6 including Player and permits skill replacement at capacity  463ms
+   ✓ limits Yard level2 to2/4/6 including Player and permits skill replacement at capacity  305ms
+   ✓ limits Yard level3 to2/4/6 including Player and permits skill replacement at capacity  471ms
+   ✓ grows management permanently for Mansion/Player across weeks and reports actual capped gain  890ms
+   ✓ grows technical permanently for Mansion/Player across weeks and reports actual capped gain  409ms
+   ✓ grows combat permanently for Mansion/Player across weeks and reports actual capped gain  384ms
+   ✓ suppresses a Hall post context for one closing week then resumes the saved post  401ms
+   ✓ departure control excludes RELEASE_NPC trainee from roster, capacity and subsequent report  347ms
+ ✓ packages/simulation/src/__tests__/lipstick-scenes.test.ts (37 tests) 3502ms
+   ✓ L2.3 Review Focus 3: open and answered saves retain the exact scene without another roll  479ms
+   ✓ L2.3 scene answers refuse atomically without a scene, with extra keys, stale revision or no points  546ms
+ ✓ packages/persistence/src/__tests__/upgrade-v16.test.ts (7 tests) 4520ms
+   ✓ upgrades a v16 life save with only the approved v17 paths  538ms
+   ✓ upgrades v16 City World and NPC World without crossing formats  324ms
+   ✓ accepts supported portable v16 and keeps v13 refused  302ms
+   ✓ round trips current bond records and preserves historical rows  2265ms
+   ✓ rejects forged or malformed historical shapes atomically  312ms
+   ✓ dates every migrated secret from the saved week rather than the live log  516ms
+ ✓ packages/simulation/src/__tests__/household-week.test.ts (16 tests) 3533ms
+   ✓ pays in NPC order before tile operations and home upkeep, clamps unpaid stats, and preserves input  428ms
+   ✓ at 1 → 0, unpaid 2 and stress hits 0 determine renewal  325ms
+   ✓ at 1 → 0, unpaid 3 and stress hits 0 determine renewal  416ms
+   ✓ keeps two term ends beside a crisis and the unanswered notices never prevent the next eligible End Week  435ms
+ ✓ packages/simulation/src/__tests__/npc-auction.test.ts (6 tests) 3994ms
+   ✓ preserves 2–4 seeded rivals, fixed 0.80–1.30 ceilings and the cap across 1,000 lots  2010ms
+   ✓ restores a rival-leading 55 Gold lot and yields the exact same +5 outcome after text and row reload  692ms
+   ✓ refuses bids at 100 NPCs with a free bed and while the weekly report is open  713ms
+   ✓ charges only the winning bid and refuses one Gold short or an invalid home atomically  349ms
+ ✓ packages/simulation/src/__tests__/npc-basics-command.test.ts (6 tests) 4506ms
+   ✓ D3_C01 a slave takes each basic piece off and on for free, and only its flag changes  1275ms
+   ✓ D3_C01 a servant takes each basic piece off and on for free, and only its flag changes  980ms
+   ✓ D3_C01 a lifelong takes each basic piece off and on for free, and only its flag changes  629ms
+   ✓ D3_C02 every refusal leaves the session byte-identical  1103ms
+   ✓ D3_C03 a full inventory stops an item but not rags, bra or panties (Review Focus 3)  389ms
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts (23 tests | 1 failed) 4519ms
+   ✓ L2.3 NPC_ACTION blocks only the scene NPC with the fixed sentence  445ms
+   ✓ L2.3 APPLY_LIPSTICK blocks only the scene NPC with the fixed sentence 216ms
+   ✓ L2.3 SET_BASIC blocks only the scene NPC with the fixed sentence 190ms
+   ✓ L2.3 ANSWER_SECRET blocks only the scene NPC with the fixed sentence 173ms
+   ✓ L2.3 APPLY_CARE blocks only the scene NPC with the fixed sentence 164ms
+   ✓ L2.3 SURGERY blocks only the scene NPC with the fixed sentence 198ms
+   ✓ L2.3 GIVE_ITEM blocks only the scene NPC with the fixed sentence 142ms
+   ✓ L2.3 NTR_CHOOSE blocks only the scene NPC with the fixed sentence 228ms
+   ✓ L2.3 NTR_CONFRONT blocks only the scene NPC with the fixed sentence 163ms
+   ✓ L2.3 NTR_BOUNDARY blocks only the scene NPC with the fixed sentence 209ms
+   ✓ L2.3 NTR_LET_GO blocks only the scene NPC with the fixed sentence 238ms
+   ✓ L2.3 SET_TRAINING blocks only the scene NPC with the fixed sentence 167ms
+   ✓ L2.3 SET_ROLE blocks only the scene NPC with the fixed sentence 260ms
+   ✓ L2.3 MOVE_TO_ROOM blocks only the scene NPC with the fixed sentence 109ms
+   ✓ L2.3 SELL_NPC blocks only the scene NPC with the fixed sentence 105ms
+   ✓ L2.3 RELEASE_NPC blocks only the scene NPC with the fixed sentence 236ms
+   ✓ L2.3 ASSIGN_NPC blocks only the scene NPC with the fixed sentence 163ms
+   ✓ L2.3 UNASSIGN_NPC blocks only the scene NPC with the fixed sentence 174ms
+   ✓ L2.3 MOVE_NPC_HOME blocks only the scene NPC with the fixed sentence 273ms
+   ✓ L2.3 EQUIP_ITEM checks the NPC characterId, not the Lord or another NPC 196ms
+   ✓ L2.3 UNEQUIP_ITEM checks the NPC characterId, not the Lord or another NPC 184ms
+   ✓ L2.3 ANSWER_NOTICE and REPLACE cannot remove or alter her while the scene is open 146ms
+   × L2.3 shipped switch stays false and no new scene opens 21ms
+ ✓ packages/simulation/src/__tests__/world-npc.test.ts (25 tests) 4503ms
+     ✓ UNKNOWN_NPC, STALE_COMMAND, FORBIDDEN in Report, INVALID_COMMAND, INVALID_STATE  428ms
+     ✓ survives 3 assign/unassign/replace cycles without duplicate or lost posts or renamed NPCs  867ms
+     ✓ rejects unknown owner for END_WEEK in Planning and NEXT_WEEK in Report, with no mutation  332ms
+ ✓ packages/persistence/src/__tests__/upgrade-v15.test.ts (4 tests) 4741ms
+   ✓ upgrades each v15 fixture to v17 with only version and appended interaction fields  4373ms
+ ✓ packages/simulation/src/__tests__/item-command.test.ts (29 tests) 4940ms
+   ✓ equips and unequips common-weapon  582ms
+   ✓ swaps a set and individual pieces both ways atomically  565ms
+   ✓ potion 1 heals 5, clamps at 100, costs no action, and targets only Player  350ms
+ ✓ packages/simulation/src/__tests__/society-stock-policy-ports.test.ts (20 tests) 2943ms
+     ✓ sustains fifty weeks with exact stock conservation and no duplicate Food or free Goods  2048ms
+ ✓ packages/ui/src/__tests__/v16-load.test.ts (4 tests) 4047ms
+   ✓ prepares occupied v14 v15 and v16 life loads at the saved week  1729ms
+   ✓ reads supported historical local rows and backups without rewriting them  1777ms
+ ✓ packages/persistence/src/__tests__/upgrade-v14.test.ts (15 tests) 3332ms
+   ✓ loads life-5-weeks.json as v17 with grace from its saved week  348ms
+   ✓ loads life-crime-robbery.json as v17 with grace from its saved week  341ms
+   ✓ places 1-level Mansion residents in order across 3 beds  316ms
+   ✓ places 3-level Mansion residents in order across 30 beds  782ms
+ ✓ packages/core/src/world/__tests__/npc-figure.test.ts (66 tests) 2890ms
+     ✓ D1C02 fits height, weight and waist of 2,800 NPCs to their build  1947ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-c14.test.ts (28 tests) 2421ms
+ ✓ packages/ui/src/__tests__/v18-load.test.ts (11 tests) 2468ms
+   ✓ D307 direct life loader accepts v18 and preserves ordered source  442ms
+   ✓ D310 revision conflict and corrupt current condition preserve live state and stored bytes  505ms
+   ✓ D5_L01 reports the Casual clothes for an older save once, and not after it is saved again  309ms
+   ✓ C1_U01 every loader and the local slot accept v19, keep its bytes and show no Casual notice  558ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-state.test.ts (66 tests) 2639ms
+   ✓ D206 preserves main fields, wages, values and rivals for all 700 acquisition keys  1737ms
+   ✓ D208 requires condition and strayed through complete sessions and record rebuilds  340ms
+ ✓ packages/simulation/src/__tests__/mansion-command.test.ts (14 tests) 2757ms
+   ✓ transfers one of 100 residents and refuses commands against a 101-NPC roster  684ms
+ ✓ packages/core/src/condition/__tests__/outfit.test.ts (32 tests) 4002ms
+   ✓ D3_O01 work set: exposure  1050ms
+   ✓ D3_O02 naked means no set, top, bottom or rags; bra and panties do not count  1155ms
+   ✓ D3_O03 style, comfort and beauty come from top, bottom and shoes divided by 3, or from the set  334ms
+ ✓ packages/persistence/src/__tests__/craft-records.test.ts (17 tests) 2928ms
+   ✓ extracts held and ready instances into order/ready rows without duplicate city payloads  531ms
+ ✓ packages/ui/src/__tests__/mansion-review-r2.test.ts (4 tests) 2586ms
+   ✓ R2-1 opening Gold 1999 quotes the post-wage dispatch exactly  666ms
+   ✓ R2-1 opening Gold 2000 quotes the post-wage dispatch exactly  702ms
+   ✓ R2-1 opening Gold 2001 quotes the post-wage dispatch exactly  771ms
+   ✓ R2-1 opening Gold 1000000 quotes the post-wage dispatch exactly  437ms
+ ✓ packages/persistence/src/__tests__/npc-life-records.test.ts (12 tests) 2783ms
+   ✓ refuses imported unknown origin with the NPC StoreRecordError and leaves stored bytes intact  436ms
+   ✓ pins the original bytes of all ten historical v12 checkpoints  362ms
+   ✓ matches v16 and v17 checkpoint filenames and round-trips every current life checkpoint byte-identically  698ms
+ ✓ packages/simulation/src/__tests__/mansion-week.test.ts (28 tests) 3108ms
+   ✓ reports 2 Comfort from a Maid in a Bedroom and 3 in Maids’ Quarters, with no level-1 room charge  668ms
+   ✓ applies only funded Bedroom level 2 terms for affection starting at 50  372ms
+ ✓ packages/simulation/src/__tests__/mansion-needs-week.test.ts (16 tests) 3159ms
+   ✓ closes the last grace week with relief and the first unprotected week with pressure  735ms
+   ✓ retains the grace boundary from the real v14 upgrade on a v15 round trip  407ms
+   ✓ preserves Order, crime draws and Gold bytes at zero penalty and threads opening stress into the targets  505ms
+ ✓ packages/simulation/src/__tests__/crisis-fixtures.test.ts (4 tests) 3319ms
+   ✓ pins production-generated life-5-weeks bytes  1556ms
+   ✓ pins production-generated life-rebellion-last-week bytes  1088ms
+   ✓ funds Demand Pay and reaches fallen in one End Week from the Rebellion pin  447ms
+ ✓ packages/simulation/src/__tests__/item-effects.test.ts (54 tests) 2079ms
+   ✓ replacement and unassignment clear post effects while keeping worn items equipped  474ms
+ ✓ packages/simulation/src/__tests__/order-commands.test.ts (34 tests) 2037ms
+   ✓ completes barracks-drill using the existing funded Library week  373ms
+stdout | packages/simulation/src/__tests__/items-week.test.ts > preserves PR A crime, crisis, order and law reports for 60 weeks at seed 0
+PR_A_REPORT_BASELINE 0 54a944aa5e3008d1a4837de1d04654b89a137a5bf44bd004c543f4f7b6b9a848
+
+stdout | packages/simulation/src/__tests__/items-week.test.ts > preserves PR A crime, crisis, order and law reports for 60 weeks at seed 42
+PR_A_REPORT_BASELINE 42 eb453bfed2e46c2580cb69cc9747794ed2bf9e84a91f322e0e23e7c705e67926
+
+ ✓ packages/core/src/lipstick/__tests__/invariants.test.ts (17 tests) 1813ms
+   ✓ L1.2 draws the independent Tsundere stream for 14-16 percent of 10000 IDs  957ms
+stdout | packages/simulation/src/__tests__/items-week.test.ts > preserves PR A crime, crisis, order and law reports for 60 weeks at seed 20261028
+PR_A_REPORT_BASELINE 20261028 8145e422ca8691852501facec33098d76bf33061b8196536b73fc64aa8522177
+
+ ✓ packages/simulation/src/__tests__/items-week.test.ts (24 tests) 1958ms
+   ✓ preserves PR A crime, crisis, order and law reports for 60 weeks at seed 0  484ms
+   ✓ preserves PR A crime, crisis, order and law reports for 60 weeks at seed 42  309ms
+   ✓ preserves PR A crime, crisis, order and law reports for 60 weeks at seed 20261028  564ms
+ ✓ packages/persistence/src/__tests__/items-rebuild-order.test.ts (9 tests) 1991ms
+   ✓ keeps commands and reconstruction valid for numeric and prototype-named equipment owners  674ms
+ ✓ packages/ui/src/__tests__/error-log.test.ts (57 tests) 1966ms
+     ✓ updates RAM immediately and throttles 10000 events to first plus trailing storage writes  374ms
+     ✓ contains storage getItem failures, keeps RAM and never retries  305ms
+     ✓ contains storage setItem failures, keeps RAM and never retries  406ms
+ ✓ packages/simulation/src/__tests__/lipstick-prints.test.ts (14 tests) 2075ms
+   ✓ L2.2 agreed date leaves one named print in the allowed regions  411ms
+ ✓ packages/simulation/src/__tests__/purse-week.test.ts (13 tests) 2146ms
+     ✓ credits normal Money on a 24 Gold gross week and charges 1.2 Gold  481ms
+ ✓ packages/persistence/src/__tests__/law-save.test.ts (33 tests) 2130ms
+ ✓ packages/simulation/src/__tests__/mansion-furniture.test.ts (31 tests) 1913ms
+ ✓ packages/ui/src/__tests__/v14-load.test.ts (15 tests) 2131ms
+   ✓ prepares decoded World and NPC World v14 states with their own shapes  560ms
+ ✓ packages/persistence/src/__tests__/character-life-save.test.ts (23 tests) 1538ms
+ ✓ packages/persistence/src/__tests__/item-records.test.ts (11 tests) 2165ms
+   ✓ loads every v17 Character Life fixture as current and round-trips exact bytes  901ms
+   ✓ keeps save bytes after equipping later instances before earlier ones  309ms
+ ✓ packages/simulation/src/__tests__/society-stock-integrity.test.ts (20 tests) 2181ms
+     ✓ preserves five default weeks, population, normal upkeep and no hidden grants  649ms
+     ✓ projects detached stock flow without assigning manager buffs  460ms
+ ✓ packages/ui/src/__tests__/npc-interaction-forecast.test.ts (1 test) 1630ms
+   ✓ ordered rest forecasts use the same paid-wage opening as End Week  1627ms
+ ✓ packages/core/src/world/__tests__/npc-generator.test.ts (67 tests) 2143ms
+     ✓ keeps 500 draws adult and valid with titles and culture matching origin  1343ms
+ ✓ packages/simulation/src/__tests__/end-week-checks.test.ts (15 tests) 1486ms
+ ✓ packages/simulation/src/__tests__/craft-week-replay.test.ts (3 tests) 1719ms
+   ✓ preserves all no-order reports and item states for sixty weeks at seed 0  777ms
+   ✓ preserves all no-order reports and item states for sixty weeks at seed 42  491ms
+   ✓ preserves all no-order reports and item states for sixty weeks at seed 20261028  445ms
+ ✓ packages/simulation/src/__tests__/legendary-pending.test.ts (17 tests) 1639ms
+   ✓ keeps a reached reward pending at 50/20, then delivers it exactly once after space is freed  746ms
+ ✓ packages/simulation/src/__tests__/npc-bonds-imports.test.ts (3 tests) 2336ms
+   ✓ imports a complete v17 bond session through the real codec  930ms
+   ✓ preserves bonds through existing city and NPC commands  747ms
+   ✓ preserves interaction report bytes while only adding state fields  650ms
+ ✓ packages/simulation/src/__tests__/crime-fixtures.test.ts (8 tests) 2490ms
+   ✓ pins production-searched robbery  792ms
+   ✓ pins production-searched wound  339ms
+   ✓ a lethal wound sets wounds fall cause without regen and preserves a refused session  417ms
+ ✓ packages/core/src/world/__tests__/npc-life.test.ts (58 tests) 2171ms
+     ✓ draws inclusive ranges, known origins and distinct hobbies while preserving fixed starts  1177ms
+ ✓ packages/simulation/src/__tests__/law-week.test.ts (21 tests) 1329ms
+   ✓ preserves the law-free five-week gameplay pin and determinism  918ms
+ ✓ packages/simulation/src/__tests__/society-factory-determinism.test.ts (1 test) 1706ms
+   ✓ creates society without an economy argument and remains deterministic through five weeks  1702ms
+ ✓ packages/core/src/mansion/__tests__/catalog.test.ts (9 tests) 1077ms
+   ✓ rejects incompatible bed furniture in a playable checkpoint (guest-room, single-bed)  540ms
+   ✓ rejects incompatible bed furniture in a playable checkpoint (bedroom, guest-cot)  309ms
+stdout | packages/ui/src/__tests__/mansion-review-r1.test.ts > F2 Comfort selects the closing funding receipt at treasury boundaries
+Comfort receipt {"gold":9999,"wages":2000,"operating":0,"homes":[{"index":34,"id":"house-5","enabled":false,"before":7999,"due":2000,"paid":2000},{"index":73,"id":"estate-1","enabled":true,"before":5999,"due":6000,"paid":0},{"index":74,"id":"estate-2","enabled":true,"before":5999,"due":2000,"paid":2000}],"householdUpkeep":{"paidMilli":4000,"unpaidMilli":6000},"mansion":{"comfortSupply":2,"comfortNeed":1,"upkeepMilli":6000,"upkeepPaid":false,"authority":0,"stress":{"before":20,"after":20},"arousal":{"before":0,"after":0},"lust":0,"lustRequirement":1,"lustPoints":0,"graceActive":true,"training":[]},"closingGold":3999}
+Comfort receipt {"gold":10000,"wages":2000,"operating":0,"homes":[{"index":34,"id":"house-5","enabled":false,"before":8000,"due":2000,"paid":2000},{"index":73,"id":"estate-1","enabled":true,"before":6000,"due":6000,"paid":6000},{"index":74,"id":"estate-2","enabled":true,"before":0,"due":2000,"paid":0}],"householdUpkeep":{"paidMilli":8000,"unpaidMilli":2000},"mansion":{"comfortSupply":5,"comfortNeed":1,"upkeepMilli":6000,"upkeepPaid":true,"authority":0,"stress":{"before":20,"after":19},"arousal":{"before":0,"after":0},"lust":0,"lustRequirement":1,"lustPoints":0,"graceActive":true,"training":[]},"closingGold":0}
+Comfort receipt {"gold":10001,"wages":2000,"operating":0,"homes":[{"index":34,"id":"house-5","enabled":false,"before":8001,"due":2000,"paid":2000},{"index":73,"id":"estate-1","enabled":true,"before":6001,"due":6000,"paid":6000},{"index":74,"id":"estate-2","enabled":true,"before":1,"due":2000,"paid":0}],"householdUpkeep":{"paidMilli":8000,"unpaidMilli":2000},"mansion":{"comfortSupply":5,"comfortNeed":1,"upkeepMilli":6000,"upkeepPaid":true,"authority":0,"stress":{"before":20,"after":19},"arousal":{"before":0,"after":0},"lust":0,"lustRequirement":1,"lustPoints":0,"graceActive":true,"training":[]},"closingGold":1}
+
+ ✓ packages/core/src/bonds/__tests__/npc-bonds-state.test.ts (11 tests) 1811ms
+   ✓ preserves all v16 generator fields for fifty seeds and three sources  951ms
+   ✓ checks saved week bounds in planning and live session validators  559ms
+ ✓ packages/simulation/src/__tests__/tile-trial-p7b.test.ts (29 tests) 1113ms
+ ✓ packages/ui/src/__tests__/v17-load.test.ts (6 tests) 1565ms
+   ✓ L001 prepares a v17 life load with complete values and exact ordered bytes  618ms
+   ✓ L004 upgrades v17 rows without rewriting either stored copy or migration marker  356ms
+ ✓ packages/simulation/src/__tests__/lipstick-scene-lifecycle.test.ts (4 tests) 1254ms
+   ✓ L2.3 End Week clears scene before fatal roll (Wife false, answer null)  439ms
+   ✓ L2.3 End Week clears scene before fatal roll (Wife false, answer silent)  363ms
+ ✓ packages/ui/src/__tests__/mansion-order-forecast.test.ts (7 tests) 1252ms
+ ✓ packages/simulation/src/__tests__/society-run-fixture.test.ts (2 tests) 1239ms
+   ✓ keeps two sessions deep-equal through each of five identical weeks  1207ms
+ ✓ packages/ui/src/__tests__/mansion-review-r1.test.ts (5 tests) 1488ms
+   ✓ F2 Comfort selects the closing funding receipt at treasury boundaries  835ms
+   ✓ F3 exhausted returning Hall manager quotes the same one-worker capacity  347ms
+ ✓ packages/core/src/__tests__/recipes-catalog.test.ts (49 tests) 2117ms
+ ✓ packages/ui/src/__tests__/world-npc-session.test.ts (6 tests) 1031ms
+   ✓ prepares city, outside and npcs together, rebasing the revision  379ms
+ ✓ packages/persistence/src/__tests__/world-session-save.test.ts (31 tests) 1373ms
+ ✓ packages/simulation/src/__tests__/outside-commands.test.ts (40 tests) 1344ms
+ ✓ packages/core/src/mansion/__tests__/shape.test.ts (21 tests) 1295ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-state.test.ts (92 tests) 1123ms
+   ✓ S002 preserves all main generator fields for fifty seeds and three sources  609ms
+ ✓ packages/simulation/src/__tests__/society-command-transaction.test.ts (31 tests) 1660ms
+ ✓ packages/core/src/condition/__tests__/npc-condition-data.test.ts (66 tests) 1335ms
+ ✓ packages/ui/src/__tests__/mansion-furniture-view.test.ts (6 tests) 1139ms
+   ✓ removes a Hall trainee skill from the workshop capacity quote just as from the week context  417ms
+ ✓ packages/persistence/src/__tests__/items-canonical.test.ts (2 tests) 1247ms
+   ✓ keeps commands canonical when returning older items to inventory and removing the last worn item  977ms
+ ✓ packages/ui/src/__tests__/world-session.test.ts (18 tests) 1052ms
+ ✓ packages/core/src/ntr/__tests__/npc-ntr-data.test.ts (110 tests) 2765ms
+ ✓ packages/simulation/src/__tests__/npc-ntr-imports.test.ts (4 tests) 874ms
+   ✓ I003 carries exact ntr and body through city commands, NPC commands and both persistence paths  718ms
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts (12 tests | 1 failed) 3010ms
+   ✓ C4_V07 names every effect in numbers 11ms
+   ✓ C4_V08 groups what the inventory holds and repeats the refusal of the game 135ms
+   ✓ C4_V09 the Magic Book asks for a skill and answers for each one 31ms
+   × C4_V10 a shop shows its goods and the Drug Store also its shelf 74ms
+   ✓ C4_V11 "No condom" is the first choice and gifts stand in two groups 171ms
+   ✓ C4_V12 the sheet says how her Lust moved this week and why she smells of desire 53ms
+   ✓ C4_V13 the four new lines stand under the right NPC in Letters 24ms
+   ✓ C4_V14 the Magic Book keeps the game refusal before asking for a skill 15ms
+   ✓ C4_V15 a sold condom disappears from choices without selecting the next instance 141ms
+   ✓ C4_V19 bought shelf rows stay Sold and remaining rows send their current game index  342ms
+   ✓ C4_V20 held Money supplements rather than replaces the game refusal  1501ms
+   ✓ C4_V21 sold shelf rows stay in their own world when another empty shelf is loaded  492ms
+ ✓ packages/ui/src/__tests__/care-items.test.ts (3 tests) 3648ms
+   ✓ D4_V02 sells care items apart from potions and offers the Player no Use for them  3537ms
+ ✓ packages/simulation/src/__tests__/craft-week.test.ts (120 tests) 1494ms
+   ✓ End Week integrates crafted rows after the old item steps using effective posted skill  454ms
+ ✓ packages/core/src/interaction/__tests__/npc-interaction-data.test.ts (12 tests) 2040ms
+   ✓ reports exact diagnostics for malformed interaction catalog fields  1907ms
+ ✓ packages/ui/src/__tests__/npc-gear-view.test.ts (9 tests) 1549ms
+   ✓ C4_V02 a piercing she already wears shows its risen value  388ms
+   ✓ C4_V05 warns in the third week and tells from the fourth that the part does not rest  303ms
+ ✓ packages/simulation/src/__tests__/exhausted-materials.test.ts (2 tests) 1061ms
+   ✓ keeps the mine material roll and later tile draws when ore-1 is exhausted  739ms
+   ✓ keeps the quarry material roll and later tile draws when rock-1 is exhausted  313ms
+ ✓ packages/ui/src/__tests__/items-view.test.ts (18 tests) 1153ms
+   ✓ forecasts easy Hospital recovery using weekly funding  422ms
+ ✓ packages/simulation/src/__tests__/mansion-review-r2.test.ts (6 tests) 1825ms
+   ✓ F8 Player management trains unfurnished without preparing furniture or writing unrelated skills  738ms
+   ✓ F8 Player technical trains unfurnished without preparing furniture or writing unrelated skills  343ms
+   ✓ F8 Player negotiation trains unfurnished without preparing furniture or writing unrelated skills  337ms
+ ✓ packages/simulation/src/__tests__/crisis-commands.test.ts (10 tests) 1381ms
+   ✓ routes Life choices and refuses all commands in a fallen session  412ms
+ ✓ packages/persistence/src/__tests__/society-v9-fixture.test.ts (11 tests) 2027ms
+   ✓ refuses historical v9 life-laws.json unchanged, including through store records  411ms
+   ✓ refuses historical v9 life-new-game.json unchanged, including through store records  310ms
+ ✓ packages/core/src/trial/__tests__/adult-items.test.ts (19 tests) 1921ms
+   ✓ C1_I05 draws the same Town Market as before for 200 seeds and ten weeks  306ms
+ ✓ packages/persistence/src/__tests__/society-v8-fixture.test.ts (10 tests) 1237ms
+GUARD_FIXED_SUMMARY {"mode":"fixed","milliseconds":118752.6161,"baselineRuns":6,"testTimes":[{"name":"fixed-1-normal","milliseconds":18686.4278},{"name":"fixed-1-easy","milliseconds":17832.3838},{"name":"fixed-2-normal","milliseconds":13649.550799999997},{"name":"fixed-2-easy","milliseconds":13714.678100000005},{"name":"fixed-3-normal","milliseconds":20599.255900000004},{"name":"fixed-3-easy","milliseconds":23144.51539999999},{"name":"determinism-1","milliseconds":10971.578200000004},{"name":"coverage","milliseconds":51.591599999999744},{"name":"committed-replays","milliseconds":0.14979999999923166}],"coverage":{"BUILD":{"tried":59,"accepted":26},"REPLACE":{"tried":32,"accepted":29},"UPGRADE":{"tried":42,"accepted":10},"NPC_ACTION":{"tried":4,"accepted":3},"ANSWER_REFUSAL":{"tried":14,"accepted":0},"ANSWER_SECRET":{"tried":5,"accepted":0},"SET_BASIC":{"tried":6,"accepted":0},"APPLY_LIPSTICK":{"tried":3,"accepted":0},"BATHE":{"tried":16,"accepted":0},"ANSWER_SCENE":{"tried":7,"accepted":0},"NTR_CHOOSE":{"tried":7,"accepted":0},"NTR_CONFRONT":{"tried":12,"accepted":0},"NTR_BOUNDARY":{"tried":12,"accepted":0},"NTR_LET_GO":{"tried":6,"accepted":0},"SET_WORKERS":{"tried":19,"accepted":16},"SET_ENABLED":{"tried":16,"accepted":15},"END_WEEK":{"tried":76,"accepted":72},"NEXT_WEEK":{"tried":73,"accepted":66},"ENACT_LAW":{"tried":3,"accepted":0},"REPEAL_LAW":{"tried":7,"accepted":0},"CHOOSE_CARD_OPTION":{"tried":6,"accepted":0},"ASSIGN_NPC":{"tried":13,"accepted":3},"UNASSIGN_NPC":{"tried":5,"accepted":0},"MOVE_NPC_HOME":{"tried":13,"accepted":3},"ANSWER_NOTICE":{"tried":9,"accepted":0},"EXTEND_WALL":{"tried":5,"accepted":0},"SET_TRAINING":{"tried":29,"accepted":17},"CLEAR":{"tried":5,"accepted":0},"SET_RESEARCH":{"tried":28,"accepted":28},"BUILD_DEEP_SHAFT":{"tried":9,"accepted":0},"BUY_ITEM":{"tried":9,"accepted":0},"SELL_ITEM":{"tried":14,"accepted":6},"SELL_MATERIAL":{"tried":7,"accepted":0},"DESTROY_ITEM":{"tried":11,"accepted":9},"EQUIP_ITEM":{"tried":12,"accepted":4},"UNEQUIP_ITEM":{"tried":7,"accepted":3},"USE_CONSUMABLE":{"tried":13,"accepted":0},"BUY_POTION":{"tried":3,"accepted":0},"BUY_CARE":{"tried":9,"accepted":0},"APPLY_CARE":{"tried":6,"accepted":0},"SURGERY":{"tried":10,"accepted":0},"BUY_DRUG":{"tried":14,"accepted":2},"BUY_SHELF":{"tried":13,"accepted":0},"GIVE_ITEM":{"tried":8,"accepted":0},"CLAIM_STORED_ITEM":{"tried":17,"accepted":0},"PLACE_CRAFT_ORDER":{"tried":6,"accepted":0},"CANCEL_CRAFT_ORDER":{"tried":7,"accepted":0},"BUY_NPC":{"tried":22,"accepted":7},"BID_NPC":{"tried":11,"accepted":1},"WITHDRAW_BID":{"tried":4,"accepted":1},"SELL_NPC":{"tried":13,"accepted":1},"RELEASE_NPC":{"tried":5,"accepted":3},"SET_LEVY":{"tried":23,"accepted":21},"DONATE_MONEY":{"tried":23,"accepted":17},"ANSWER_ROBBERY":{"tried":3,"accepted":0},"BUILD_ROOM":{"tried":22,"accepted":12},"UPGRADE_ROOM":{"tried":14,"accepted":3},"MOVE_TO_ROOM":{"tried":3,"accepted":1},"SET_ROLE":{"tried":4,"accepted":2},"BUY_FURNITURE":{"tried":20,"accepted":10},"MOVE_FURNITURE":{"tried":14,"accepted":5},"SELL_FURNITURE":{"tried":13,"accepted":5},"MALFORMED":{"tried":30,"accepted":0}},"records":[{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":9867.031099999998,"steps":160,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":8811.0881,"steps":160,"weeksPlayed":12,"fallen":false,"reloadAt":91,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":9034.2117,"steps":159,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":8796.444300000003,"steps":159,"weeksPlayed":12,"fallen":false,"reloadAt":91,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":6994.682999999997,"steps":137,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":6619.6352999999945,"steps":137,"weeksPlayed":12,"fallen":false,"reloadAt":24,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":6662.126500000006,"steps":136,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":7046.018199999991,"steps":136,"weeksPlayed":12,"fallen":false,"reloadAt":24,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":10541.584700000007,"steps":168,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":10053.646200000003,"steps":168,"weeksPlayed":12,"fallen":false,"reloadAt":82,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":11357.294999999998,"steps":171,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":11785.215599999996,"steps":171,"weeksPlayed":12,"fallen":false,"reloadAt":83,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"determinism","milliseconds":10969.959900000002,"steps":160,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null}],"refusals":{"ENACT_LAW":{"TOWN_HALL_CLOSED":{"count":6,"first":{"seed":2,"difficulty":"easy","weeks":12,"step":72,"message":"Staff the Town Hall to call a vote."}}},"REPEAL_LAW":{"LAW_INACTIVE":{"count":14,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":94,"message":"This law is not in force."}}},"EXTEND_WALL":{"PREREQUISITE_MISSING":{"count":9,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":66,"message":"An operating prerequisite building is required."}},"INVALID_COMMAND":{"count":2,"first":{"seed":3,"difficulty":"normal","weeks":12,"step":48,"message":"Unknown command or fields."}}},"CLEAR":{"LOCKED_PLOT":{"count":12,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":85,"message":"Extend the wall first."}}},"BUILD_DEEP_SHAFT":{"RESEARCH_REQUIRED":{"count":14,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":50,"message":"Complete Deep Mining first."}},"INVALID_COMMAND":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":63,"message":"Unknown command or fields."}},"STALE_COMMAND":{"count":2,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":104,"message":"The plan changed. Refresh the action before retrying."}}},"PLACE_CRAFT_ORDER":{"RECIPE_UNKNOWN":{"count":8,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":114,"message":"RECIPE_UNKNOWN"}},"FORBIDDEN":{"count":4,"first":{"seed":3,"difficulty":"easy","weeks":12,"step":53,"message":"FORBIDDEN"}}},"CANCEL_CRAFT_ORDER":{"ORDER_UNKNOWN":{"count":14,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":35,"message":"ORDER_UNKNOWN"}},"FORBIDDEN":{"count":2,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":100,"message":"FORBIDDEN"}}},"MOVE_TO_ROOM":{"UNKNOWN_NPC":{"count":4,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":70,"message":"Select a known NPC."}}},"SET_ROLE":{"STALE_COMMAND":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":30,"message":"The plan changed. Refresh the action before retrying."}}}}}
+COMMAND	TRIED	ACCEPTED
+BUILD	59	26
+REPLACE	32	29
+UPGRADE	42	10
+NPC_ACTION	4	3
+ANSWER_REFUSAL	14	0
+ANSWER_SECRET	5	0
+SET_BASIC	6	0
+APPLY_LIPSTICK	3	0
+BATHE	16	0
+ANSWER_SCENE	7	0
+NTR_CHOOSE	7	0
+NTR_CONFRONT	12	0
+NTR_BOUNDARY	12	0
+NTR_LET_GO	6	0
+SET_WORKERS	19	16
+SET_ENABLED	16	15
+END_WEEK	76	72
+NEXT_WEEK	73	66
+ENACT_LAW	3	0
+REPEAL_LAW	7	0
+CHOOSE_CARD_OPTION	6	0
+ASSIGN_NPC	13	3
+UNASSIGN_NPC	5	0
+MOVE_NPC_HOME	13	3
+ANSWER_NOTICE	9	0
+EXTEND_WALL	5	0
+SET_TRAINING	29	17
+CLEAR	5	0
+SET_RESEARCH	28	28
+BUILD_DEEP_SHAFT	9	0
+BUY_ITEM	9	0
+SELL_ITEM	14	6
+SELL_MATERIAL	7	0
+DESTROY_ITEM	11	9
+EQUIP_ITEM	12	4
+UNEQUIP_ITEM	7	3
+USE_CONSUMABLE	13	0
+BUY_POTION	3	0
+BUY_CARE	9	0
+APPLY_CARE	6	0
+SURGERY	10	0
+BUY_DRUG	14	2
+BUY_SHELF	13	0
+GIVE_ITEM	8	0
+CLAIM_STORED_ITEM	17	0
+PLACE_CRAFT_ORDER	6	0
+CANCEL_CRAFT_ORDER	7	0
+BUY_NPC	22	7
+BID_NPC	11	1
+WITHDRAW_BID	4	1
+SELL_NPC	13	1
+RELEASE_NPC	5	3
+SET_LEVY	23	21
+DONATE_MONEY	23	17
+ANSWER_ROBBERY	3	0
+BUILD_ROOM	22	12
+UPGRADE_ROOM	14	3
+MOVE_TO_ROOM	3	1
+SET_ROLE	4	2
+BUY_FURNITURE	20	10
+MOVE_FURNITURE	14	5
+SELL_FURNITURE	13	5
+MALFORMED	30	0
+ ❯ packages/simulation/src/__tests__/guard-bot.test.ts (10 tests | 3 failed) 118848ms
+     ✓ seed 1 normal completes without a guard failure and reloads in Planning  18691ms
+     ✓ seed 1 easy completes without a guard failure and reloads in Planning  17834ms
+     ✓ seed 2 normal completes without a guard failure and reloads in Planning  13655ms
+     ✓ seed 2 easy completes without a guard failure and reloads in Planning  13715ms
+     × seed 3 normal completes without a guard failure and reloads in Planning 20654ms
+     × seed 3 easy completes without a guard failure and reloads in Planning 23146ms
+     × seed 1 normal has the same commands and step hashes in a second generated run 10982ms
+     ✓ tries all 62 command types across the six fixed baselines 53ms
+     ✓ replays every committed regression and accepts an empty replay folder 1ms
+   ✓ E2B2_GUARD_REPORT carries partial week-40 tier diagnostics without changing fixed baselines or command selection 92ms
+ ✓ packages/core/src/trial/__tests__/society-stock-integrity.test.ts (10 tests) 704ms
+ ✓ packages/persistence/src/__tests__/crisis-save.test.ts (8 tests) 1020ms
+ ✓ packages/ui/src/__tests__/outside-view.test.ts (9 tests) 546ms
+ ✓ packages/simulation/src/__tests__/mansion-review-r1.test.ts (3 tests) 691ms
+ ✓ packages/core/src/__tests__/items-catalog.test.ts (9 tests) 650ms
+   ✓ validates every definition and freezes the catalog and TRIAL values  399ms
+ ✓ packages/core/src/__tests__/architecture.test.ts (3 tests) 3226ms
+     ✓ ensures packages/core never imports simulation or DOM/browser globals  2007ms
+     ✓ ensures packages/simulation never imports UI or DOM/browser globals  1209ms
+ ✓ packages/persistence/src/__tests__/item-owner-import.test.ts (6 tests) 1093ms
+   ✓ refuses unknown equipment owner missing_npc at the Character Life boundary  353ms
+ ✓ packages/simulation/src/__tests__/society-guard.test.ts (5 tests) 1069ms
+   ✓ advances society tile weeks and accepts only matching snapshot economies  371ms
+     ✓ advances End Week and Next Week without mutating the source  352ms
+ ✓ packages/simulation/src/__tests__/society-week.test.ts (49 tests) 908ms
+ ✓ packages/simulation/src/__tests__/order-week.test.ts (41 tests) 676ms
+ ✓ packages/ui/src/__tests__/r032-report-order-forecast.test.ts (1 test) 746ms
+   ✓ R-032 report-phase Order targets equal the next Planning forecast and End Week with Curfew  741ms
+ ✓ packages/simulation/src/__tests__/outside-week.test.ts (32 tests) 931ms
+ ✓ packages/core/src/character/__tests__/session.test.ts (23 tests) 536ms
+ ✓ packages/simulation/src/__tests__/outside-session.test.ts (3 tests) 680ms
+ ✓ packages/ui/src/__tests__/npc-sheet-view.test.ts (9 tests) 710ms
+ ✓ packages/core/src/__tests__/catalog-data.test.ts (52 tests) 318ms
+ ✓ packages/simulation/src/__tests__/society-restore-integrity.test.ts (3 tests) 1204ms
+     ✓ restores multiweek buildings and resumes identical gameplay with a fresh revision  753ms
+     ✓ rejects report states, malformed snapshots, changed layouts and revision overflow atomically  358ms
+ ✓ packages/persistence/src/__tests__/society-new-game-fixture.test.ts (10 tests) 1751ms
+   ✓ refuses edited v16 high without changing the checkpoint  426ms
+ ✓ packages/simulation/src/__tests__/society-plots.test.ts (27 tests) 870ms
+ ✓ packages/core/src/condition/__tests__/capture-generator-v18.test.ts (1 test) 913ms
+   ✓ captures the immutable base generator and occupied v18 witnesses, then verifies provenance  907ms
+ ✓ packages/core/src/trial/__tests__/outfits.test.ts (20 tests) 1147ms
+ ✓ packages/core/src/trial/__tests__/outside.test.ts (32 tests) 583ms
+ ✓ packages/ui/src/__tests__/npc-body-map-view.test.ts (6 tests) 623ms
+ ✓ packages/simulation/src/__tests__/society-life.test.ts (6 tests) 707ms
+   ✓ routes society training through Character Life and preserves the input  398ms
+ ✓ packages/core/src/world/__tests__/session.test.ts (25 tests) 589ms
+ ✓ packages/simulation/src/__tests__/crime-week.test.ts (31 tests) 543ms
+   ✓ replays five complete weeks and separates two seeds over twenty crime steps  325ms
+ ✓ packages/core/src/trial/__tests__/society-p7b.test.ts (14 tests) 618ms
+ ✓ packages/core/src/condition/__tests__/npc-gear-state.test.ts (34 tests) 449ms
+   ✓ C1_S05 fills the Drug Store shelf by rarity, the same every time for one seed and week  378ms
+ ✓ packages/simulation/src/__tests__/guild-fixture-names.test.ts (1 test) 630ms
+   ✓ uses the seed-25 Guild slot 2 name from reconstructed and retained offers  623ms
+ ✓ packages/persistence/src/__tests__/money-save.test.ts (3 tests) 662ms
+ ✓ packages/ui/src/__tests__/mansion-roles-view.test.ts (5 tests) 1012ms
+   ✓ labels the fit rooms and derives the same capped role reason as dispatch  392ms
+   ✓ reserves one exact Mansion row on the Steward letter even with no occupants  369ms
+ ✓ packages/simulation/src/__tests__/authority-refusals.test.ts (7 tests) 491ms
+ ✓ packages/core/src/character/__tests__/describe.test.ts (19 tests) 613ms
+     ✓ every axis value maps to exactly one band  500ms
+ ✓ packages/simulation/src/__tests__/society-end-week.test.ts (8 tests) 497ms
+ ✓ packages/persistence/src/__tests__/society-save.test.ts (4 tests) 306ms
+ ✓ packages/simulation/src/__tests__/crisis-week.test.ts (24 tests) 286ms
+ ✓ packages/ui/src/__tests__/p7b-checkpoint.test.ts (2 tests) 323ms
+ ✓ packages/ui/src/__tests__/data-inspector.test.ts (23 tests) 609ms
+   ✓ counts every database table, including empty tables, without changing records  354ms
+ ✓ packages/simulation/src/__tests__/mansion-calibration.test.ts (8 tests) 319ms
+ ✓ packages/persistence/src/__tests__/garrison-fixtures.test.ts (10 tests) 516ms
+ ✓ packages/core/src/character/__tests__/purse-shape.test.ts (5 tests) 276ms
+ ✓ packages/persistence/src/__tests__/society-v7-fixture.test.ts (11 tests) 594ms
+ ✓ packages/persistence/src/__tests__/society-v6-fixture.test.ts (11 tests) 492ms
+ ✓ packages/simulation/src/__tests__/garrison-week.test.ts (10 tests) 594ms
+ ✓ packages/core/src/world/__tests__/item-market-seed.test.ts (4 tests) 217ms
+ ✓ packages/ui/src/__tests__/scene-view.test.ts (8 tests) 626ms
+ ✓ packages/ui/src/__tests__/mansion-needs-view.test.ts (1 test) 355ms
+   ✓ reserves Needs and Mansion when four Steward rows are already competing  350ms
+ ✓ packages/simulation/src/__tests__/tile-trial.test.ts (4 tests) 332ms
+ ✓ packages/core/src/trial/__tests__/society.test.ts (19 tests) 263ms
+ ✓ packages/core/src/bonds/__tests__/npc-bonds-data.test.ts (15 tests) 221ms
+ ✓ packages/persistence/src/__tests__/society-v5-fixture.test.ts (9 tests) 466ms
+ ✓ packages/simulation/src/__tests__/smithy-data.test.ts (7 tests) 294ms
+ ✓ packages/core/src/world/__tests__/generate.test.ts (39 tests) 482ms
+ ✓ packages/ui/src/__tests__/mansion-view.test.ts (2 tests) 291ms
+ ✓ packages/core/src/trial/__tests__/order.test.ts (62 tests) 267ms
+ ✓ packages/simulation/src/__tests__/difficulty-week.test.ts (3 tests) 266ms
+ ✓ packages/ui/src/__tests__/report-letters.test.ts (161 tests) 451ms
+ ✓ packages/core/src/trial/__tests__/items.test.ts (17 tests) 319ms
+ ✓ packages/ui/src/__tests__/lipstick-view.test.ts (5 tests) 124ms
+ ✓ packages/ui/src/__tests__/crisis-checkpoint.test.ts (2 tests) 124ms
+ ✓ packages/persistence/src/__tests__/society-v4-fixture.test.ts (5 tests) 99ms
+ ✓ packages/core/src/trial/__tests__/law.test.ts (23 tests) 132ms
+ ✓ packages/ui/src/__tests__/ledger-contrast.test.ts (9 tests) 178ms
+ ✓ packages/persistence/src/__tests__/society-v3-fixture.test.ts (3 tests) 50ms
+ ✓ packages/simulation/src/__tests__/society-immigration-integrity.test.ts (9 tests) 49ms
+ ✓ packages/core/src/domain/__tests__/canonical-state.test.ts (114 tests) 78ms
+ ✓ packages/ui/src/__tests__/mansion-review-r3.test.ts (3 tests) 381ms
+ ✓ packages/core/src/social/__tests__/foundation_v2_social.test.ts (24 tests) 43ms
+ ✓ packages/persistence/src/__tests__/society-v2-fixture.test.ts (3 tests) 71ms
+ ✓ packages/persistence/src/__tests__/game-store.test.ts (20 tests) 84ms
+ ✓ packages/core/src/trial/__tests__/society-map.test.ts (4 tests) 41ms
+ ✓ packages/core/src/trial/__tests__/crime.test.ts (26 tests) 67ms
+ ✓ packages/core/src/status/__tests__/effects.test.ts (53 tests) 99ms
+ ✓ packages/ui/src/__tests__/society-view.test.ts (9 tests) 39ms
+ ✓ packages/core/src/__tests__/weekly.test.ts (14 tests) 27ms
+ ✓ packages/core/src/trial/__tests__/crisis.test.ts (17 tests) 59ms
+ ✓ packages/ui/src/__tests__/lazy-panel.test.ts (3 tests) 19ms
+ ✓ packages/core/src/medal/__tests__/validation.test.ts (20 tests) 30ms
+ ✓ packages/core/src/medal/__tests__/loadout.test.ts (16 tests) 54ms
+ ✓ packages/ui/src/__tests__/milli-format.test.ts (49 tests) 33ms
+ ❯ packages/core/src/lipstick/__tests__/catalog.test.ts (9 tests | 1 failed) 74ms
+   ✓ L1.1 sells six recipe-free consumables in a separate list at the approved prices 12ms
+   × L1.1 keeps all approved TRIAL numbers in data and the scene switch off 44ms
+   ✓ L1.1 rejects invalid tuning at colours with file#path diagnostics 3ms
+   ✓ L1.1 rejects invalid tuning at regions.date.0 with file#path diagnostics 2ms
+   ✓ L1.1 rejects invalid tuning at regions.intimacy.0 with file#path diagnostics 1ms
+   ✓ L1.1 rejects invalid tuning at scene.doorPercent with file#path diagnostics 1ms
+   ✓ L1.1 rejects invalid tuning at tsundere.percent with file#path diagnostics 1ms
+   ✓ L1.1 rejects invalid tuning at scene.smeared with file#path diagnostics 2ms
+   ✓ L1.1 rejects a colour whose consumable definition is missing 4ms
+ ✓ packages/core/src/medal/__tests__/projection.test.ts (6 tests) 20ms
+ ✓ packages/ui/src/__tests__/crime-view.test.ts (41 tests) 35ms
+ ✓ packages/core/src/character/__tests__/home-robbery-tuning.test.ts (10 tests) 26ms
+ ✓ packages/core/src/domain/__tests__/domain.test.ts (8 tests) 26ms
+ ✓ packages/persistence/src/__tests__/society-v1-fixture.test.ts (3 tests) 33ms
+ ✓ packages/core/src/trial/__tests__/difficulty.test.ts (14 tests) 22ms
+ ✓ packages/core/src/social/__tests__/pop01a_resource_core.test.ts (21 tests) 40ms
+ ✓ packages/ui/src/__tests__/worker-input.test.ts (9 tests) 17ms
+ ✓ packages/ui/src/__tests__/acquisition-view.test.ts (4 tests) 27ms
+ ✓ packages/ui/src/__tests__/crisis-view.test.ts (16 tests) 33ms
+ ✓ packages/core/src/__tests__/society-world-integrity.test.ts (2 tests) 23ms
+ ✓ packages/ui/src/__tests__/clearing-workers.test.ts (10 tests) 30ms
+ ✓ packages/core/src/mansion/__tests__/needs.test.ts (15 tests) 18ms
+ ✓ packages/core/src/trial/__tests__/items-canonical.test.ts (6 tests) 21ms
+ ✓ packages/core/src/social/__tests__/effective_workforce.test.ts (19 tests) 21ms
+ ✓ packages/ui/src/__tests__/life-calendar.test.ts (12 tests) 12ms
+ ✓ packages/ui/src/__tests__/law-view.test.ts (19 tests) 48ms
+ ✓ packages/ui/src/__tests__/platform.test.ts (3 tests) 14ms
+ ✓ packages/core/src/__tests__/purse-tuning.test.ts (6 tests) 19ms
+ ✓ packages/persistence/src/__tests__/society-only-save.test.ts (4 tests) 20ms
+ ✓ packages/content/src/__tests__/city-design.test.ts (2 tests) 11ms
+ ✓ packages/ui/src/__tests__/options.test.ts (9 tests) 25ms
+ ✓ packages/core/src/world/__tests__/random.test.ts (5 tests) 18ms
+ ✓ packages/simulation/src/__tests__/society-facilities.test.ts (3 tests) 23ms
+ ✓ packages/ui/src/__tests__/version.test.ts (1 test) 7ms
+ ✓ packages/core/src/trial/__tests__/garrison.test.ts (10 tests) 11ms
+ ✓ packages/ui/src/__tests__/garrison-view.test.ts (8 tests) 21ms
+ ✓ packages/ui/src/__tests__/purse-view.test.ts (13 tests) 16ms
+ ✓ packages/ui/src/__tests__/home-robbery-view.test.ts (5 tests) 15ms
+ ✓ packages/ui/src/__tests__/wounds-end-copy.test.ts (1 test) 7ms
+ ✓ packages/simulation/src/__tests__/npc-interaction-simple.test.ts (19 tests) 323375ms
+   ✓ Talk spends one point and changes exactly familiarity3 trust2  442ms
+   ✓ Gift consumes exactly the selected single item at each shipped rarity  702ms
+   ✓ clamps every affected stat at both legal endpoints  1055ms
+   ✓ scales greedy Talk and Gift at strength0 50 100  824ms
+   ✓ scales tenderness and proud with one final truncation  745ms
+   ✓ Order rest suppresses post once and applies rest5 plus scaled extra15 at End Week  1041ms
+   ✓ Player Training Yard join spends one point and leaving refunds none  790ms
+   ✓ records one safe history increment and one recent line per completed action  393ms
+   ✓ refuses stale revision and invalid payload atomically  712ms
+   ✓ preserves deterministic complete End Week for 100 NPCs across60 weeks  315348ms
+
+ Test Files  12 failed | 239 passed (251)
+      Tests  17 failed | 6151 passed (6168)
+   Start at  14:23:07
+   Duration  329.72s (transform 90.97s, setup 0ms, import 431.14s, tests 1472.71s, environment 192ms)
+
+JSON report written to <local-path>
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U011 round trips 100 full NPC records within the unchanged 1 MiB cap
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/persistence/src/__tests__/upgrade-v17.test.ts:203:1
+    201|   expect(JSON.stringify(old)).toBe(before);
+    202| });
+    203| it('U011 round trips 100 full NPC records within the unchanged 1 MiB c…
+       | ^
+    204|   const upgrade = required<Upgrade>('upgradeV17Session');
+    205|   const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_P…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D306 round trips the exact U011 100-NPC workload with maximal condition and fourteen worn pieces below 1 MiB
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/persistence/src/__tests__/upgrade-v18.test.ts:157:1
+    155|   expect(replay()).toStrictEqual(replay()); expect(encode(source)).toB…
+    156| });
+    157| it('D306 round trips the exact U011 100-NPC workload with maximal cond…
+       | ^
+    158|   required('upgradeV18Session');
+    159|   const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_P…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot.test.ts > guard bot fixed set > seed 3 normal completes without a guard failure and reloads in Planning
+ FAIL  packages/simulation/src/__tests__/guard-bot.test.ts > guard bot fixed set > seed 3 easy completes without a guard failure and reloads in Planning
+Error: Test timed out in 20000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/guard-bot.test.ts:173:29
+    171|       printCoverage();
+    172|     });
+    173|     for (const run of runs) it(`seed ${run.seed} ${run.difficulty} com…
+       |                             ^
+    174|       measure(`fixed-${run.seed}-${run.difficulty}`, () => {
+    175|         const plain = baseline(run);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/guard-bot.test.ts > guard bot fixed set > seed 1 normal has the same commands and step hashes in a second generated run
+Error: Test timed out in 10000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/guard-bot.test.ts:216:29
+    214|       });
+    215|     }, FIXED_TIMEOUTS[`fixed-${run.seed}-${run.difficulty}`]);
+    216|     for (const seed of [1]) it(`seed ${seed} normal has the same comma…
+       |                             ^
+    217|       measure('determinism-' + seed, () => {
+    218|         const plain = cache.get(seed + '-normal');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-guard.test.ts > L2 decision 7: prepared-start random play accepts all three new commands under guard checks
+Error: Test timed out in 10000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/lipstick-guard.test.ts:53:1
+     51|   npc(opening).household.home = 'estate-1'; expect(fn!(s, opening)).no…
+     52| });
+     53| it('L2 decision 7: prepared-start random play accepts all three new co…
+       | ^
+     54|   const accepted: Record<string, number> = { APPLY_LIPSTICK: 0, BATHE:…
+     55|   let played = 0, steps = 0;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 shipped switch stays false and no new scene opens
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:31:43
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-acquisition.test.ts > P7-B weekly acquisition > round trips a 100-NPC save with 12 offers, two lots and full histories under 1 MiB
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/npc-acquisition.test.ts:120:3
+    118|   });
+    119|
+    120|   it('round trips a 100-NPC save with 12 offers, two lots and full his…
+       |   ^
+    121|     const s = town();
+    122|     populate(s, [...Array<string>(30).fill('estate-1'), ...Array<strin…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-body-balance.test.ts > 10 percent harassment wear over 200 seeds and 104 real body steps (D2_B01)
+ FAIL  packages/simulation/src/__tests__/npc-body-balance.test.ts > 50 percent harassment wear over 200 seeds and 104 real body steps (D2_B02)
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/npc-body-balance.test.ts:12:50
+     10|   return { ...real, NPC_CONDITION: { ...real.NPC_CONDITION, harassment…
+     11| });
+     12| it.each([[10, 'D2_B01'], [50, 'D2_B02']] as const)('%s percent harassm…
+       |                                                  ^
+     13|   trial.rate = rate; const finals: number[] = [];
+     14|   for (let seed = 0; seed < 200; seed++) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-body-balance.test.ts > 20 posted NPCs in rags are at most 5 points more often exhausted than without harassment (D3_B01)
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/npc-body-balance.test.ts:31:1
+     29|   if (rate === 10) expect(mean).toBeLessThan(10); else { expect(mean).…
+     30| });
+     31| it('20 posted NPCs in rags are at most 5 points more often exhausted t…
+       | ^
+     32|   trial.rate = 10;
+     33|   const share = (seed: number, harassed: boolean): number => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/replay-checkpoint.test.ts > R2-3 refuses a seed-correct extra departure that implies 101 opening residents
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/replay-checkpoint.test.ts:236:1
+    234| });
+    235|
+    236| it('R2-3 refuses a seed-correct extra departure that implies 101 openi…
+       | ^
+    237|   const start = town(7);
+    238|   populate(start, [
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  packages/ui/src/__tests__/inspector-build.test.ts > builds production itself and excludes every inspector module and marker
+Error: Test timed out in 60000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/ui/src/__tests__/inspector-build.test.ts:23:1
+     21| afterAll(async () => { await buildFinished; }, 60_000);
+     22|
+     23| it('builds production itself and excludes every inspector module and m…
+       | ^
+     24|   const start = performance.now();
+     25|   buildFinished = new Promise<void>((resolve, reject) => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-descriptions.test.ts > D5_T09 has no graphic and no youth words
+AssertionError: little: expected [ 'marker', 'trial', 'map', …(1677) ] to not include 'little'
+ ❯ packages/ui/src/__tests__/npc-descriptions.test.ts:95:278
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-descriptions.test.ts > D5_T12 never calls marked skin smooth or even, at any level, for any region and build
+Error: Test timed out in 5000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/ui/src/__tests__/npc-descriptions.test.ts:129:1
+    127|   }
+    128| });
+    129| it('D5_T12 never calls marked skin smooth or even, at any level, for a…
+       | ^
+    130|   const { npc, profile, all, text } = game(), regions = ['mouth', 'arm…
+    131|   for (const { id } of core.BUILDS) for (const wear of [0, 24, 25, 50,…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  packages/ui/src/__tests__/npc-gift-view.test.ts > C4_V10 a shop shows its goods and the Drug Store also its shelf
+AssertionError: expected { goods: [], lipsticks: [], …(1) } to deeply equal { goods: [], shelf: null }
+
+- Expected
++ Received
+
+  {
+    "goods": [],
++   "lipsticks": [],
+    "shelf": null,
+  }
+
+ ❯ packages/ui/src/__tests__/npc-gift-view.test.ts:63:34
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+ FAIL  packages/core/src/lipstick/__tests__/catalog.test.ts > L1.1 keeps all approved TRIAL numbers in data and the scene switch off
+AssertionError: expected { marker: 'TRIAL', …(7) } to strictly equal { marker: 'TRIAL', …(7) }
+
+- Expected
++ Received
+
+@@ -47,11 +47,11 @@
+        "curious": 10,
+        "willing": 20,
+      },
+      "cooldownWeeks": 4,
+      "doorPercent": 50,
+-     "enabled": false,
++     "enabled": true,
+      "excuseTrust": -3,
+      "forgottenPercent": 25,
+      "kissingPercent": 70,
+      "silentLive": 2,
+      "smeared": {
+
+ ❯ packages/core/src/lipstick/__tests__/catalog.test.ts:24:41
+     22| });
+     23| it('L1.1 keeps all approved TRIAL numbers in data and the scene switch…
+     24|   expect(feature(core, 'NPC_LIPSTICK')).toStrictEqual({ marker: 'TRIAL…
+       |                                         ^
+     25|     colours: { lychee: { closeness: 1, live: 1 }, cherry: { dateConsen…
+     26|       strawberry: { affection: 1, weeks: 2 }, peach: { stress: -2, pri…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/17]⎯
+
+
+Exit 1

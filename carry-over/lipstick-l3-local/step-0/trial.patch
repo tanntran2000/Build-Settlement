@@ -1,0 +1,754 @@
+diff --git a/packages/core/src/data/npc-lipstick.json b/packages/core/src/data/npc-lipstick.json
+index 17ec1e05..ccfcb100 100644
+--- a/packages/core/src/data/npc-lipstick.json
++++ b/packages/core/src/data/npc-lipstick.json
+@@ -14,7 +14,7 @@
+   "regions": { "date": ["cheek", "hand", "neck"], "intimacy": ["neck", "chest", "belly"] },
+   "tsundere": { "percent": 15, "consent": -5, "resentment": 2, "attraction": 1, "affection": 1 },
+   "scene": {
+-    "enabled": false,
++    "enabled": true,
+     "cooldownWeeks": 4,
+     "doorPercent": 50,
+     "awayPercent": { "curious": 10, "willing": 20, "corrupted": 35 },
+diff --git a/packages/ui/src/CharacterLifeCharacters.svelte b/packages/ui/src/CharacterLifeCharacters.svelte
+index 02d7ac09..a666249e 100644
+--- a/packages/ui/src/CharacterLifeCharacters.svelte
++++ b/packages/ui/src/CharacterLifeCharacters.svelte
+@@ -1,6 +1,6 @@
+ <script lang="ts">
+   import LazyPanel from './LazyPanel.svelte';
+-  import { EquipmentView, RolePicker } from './lazy-panel.js';
++  import { EquipmentView, RolePicker, LordPrints, SceneCard } from './lazy-panel.js';
+   import HouseholdNotice from './HouseholdNotice.svelte';
+   import { tick } from 'svelte';
+   import { departureReason } from './acquisition-view.js';
+@@ -14,6 +14,7 @@
+   export let session: CharacterLifeSessionState;
+   export let ntrContext: NtrUiContext = null;
+   export let locked: boolean;
++  export let visible = true;
+   export let onapply: (next: CharacterLifeSessionState) => void;
+   export let onpostdrafts: (entries: PostDraftEntry[]) => void;
+   let requestedCharacterId = PLAYER_CHARACTER_ID;
+@@ -67,11 +68,15 @@
+     return null;
+   }
+ 
++  let sceneFocus = false;
+   let interactionError: { npcId: string; message: string } | null = null;
+   function interact(type: string, fields: Record<string, unknown> = {}): boolean {
+     const result = executeCharacterLifeCommand(session, { type, expectedRevision: session.city.revision, ...fields });
+     interactionError = result.success ? null : { npcId: selectedCharacterId, message: result.error.message };
+-    if (result.success) onapply(result.next);
++    if (result.success) {
++      if (session.player.scene === null && result.next.player.scene?.answer === null) sceneFocus = true;
++      onapply(result.next);
++    }
+     return result.success;
+   }
+   function answer(npcId: string, choice: string, part?: SexPart, condom?: number): boolean {
+@@ -131,6 +136,8 @@
+     <button disabled={selectedIndex === roster.length - 1} onclick={() => { requestedCharacterId = roster[selectedIndex + 1].id; }}>Next</button>
+   </header>
+   {#if interactionError?.npcId === selectedCharacterId}<p role="alert">{interactionError.message}</p>{/if}
++  {#if visible && npc && session.player.scene?.npcId === npc.character.id}<LazyPanel panel={SceneCard} {session} oncommand={interact} focusOnOpen={sceneFocus} onfocused={() => { sceneFocus = false; }} />{/if}
++  {#if visible && !npc && (areas[selectedCharacterId] ?? 'description') === 'description'}<LazyPanel panel={LordPrints} {session} oncommand={interact} />{/if}
+   {#key selectedCharacterId}
+     <CharacterProfile {session} {ntrContext} oncommand={interact} {view} {npc} traitIds={npc?.traits ?? []} relationship={npc?.character.relationshipToPlayer ?? null}
+       area={areas[selectedCharacterId] ?? 'description'} onarea={area => { areas[selectedCharacterId] = area; }}>
+diff --git a/packages/ui/src/DrugStorePanel.svelte b/packages/ui/src/DrugStorePanel.svelte
+index 64601390..3664d2ae 100644
+--- a/packages/ui/src/DrugStorePanel.svelte
++++ b/packages/ui/src/DrugStorePanel.svelte
+@@ -43,6 +43,7 @@
+ {/snippet}
+ 
+ <section aria-label="Goods for NPCs"><h4 tabindex="-1" bind:this={headings.goods}>Goods for NPCs</h4>{@render rows(shop.goods, 'goods')}</section>
++{#if shop.lipsticks.length}<section aria-label="Lipsticks"><h4>Lipsticks</h4>{@render rows(shop.lipsticks, 'lipsticks')}</section>{/if}
+ {#if shop.shelf}
+   <section aria-label="Weekly shelf"><h4 tabindex="-1" bind:this={headings.shelf}>Weekly shelf · {unsold} remaining</h4>
+     {#if shop.shelf.length}{@render rows(shop.shelf, 'shelf')}{:else}<p>The shelf is empty. Return after End Week.</p>{/if}
+diff --git a/packages/ui/src/LordPrints.svelte b/packages/ui/src/LordPrints.svelte
+new file mode 100644
+index 00000000..0b93a396
+--- /dev/null
++++ b/packages/ui/src/LordPrints.svelte
+@@ -0,0 +1,22 @@
++<script lang="ts">
++  import type { CharacterLifeSessionState } from '@haven/core';
++  import { batheAvailability } from '../../simulation/src/npc-lipstick-command.js';
++  import { tick } from 'svelte';
++  let { session, oncommand }: { session: CharacterLifeSessionState; oncommand: (type: string, fields?: Record<string, unknown>) => boolean } = $props();
++  const id = $props.id();
++  const reason = $derived(batheAvailability(session, { type: 'BATHE', expectedRevision: session.city.revision })?.message ?? null);
++  let heading: HTMLElement | undefined = $state();
++  async function bathe() { if (reason || !oncommand('BATHE')) return; await tick(); heading?.focus(); }
++</script>
++<section aria-label="On you now">
++  <h4 tabindex="-1" bind:this={heading}>On you now</h4>
++  <ul>{#each session.player.prints as print, index (index)}<li>{print.region[0].toUpperCase() + print.region.slice(1)}: {print.name}'s {print.colour} print · Through week {print.untilWeek}</li>{/each}</ul>
++  <button type="button" aria-disabled={!!reason} aria-describedby={reason ? id : undefined} onclick={bathe}>Bath (1 action point)</button>
++  {#if reason}<p {id}>{reason}</p>{/if}
++</section>
++<style>
++  section { min-width: 0; overflow-wrap: anywhere; border: 1px solid var(--ink-muted); padding: 12px; margin-block: 12px; }
++  h4, p { margin: 8px 0; } ul { padding-inline-start: 20px; }
++  button { min-height: 44px; max-width: 100%; font: inherit; white-space: normal; color: var(--text-main); background: var(--bg-tertiary); border: 1px solid var(--life-control-border); }
++  :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
++</style>
+diff --git a/packages/ui/src/NpcBodyMap.svelte b/packages/ui/src/NpcBodyMap.svelte
+index e26d1502..9d770a5e 100644
+--- a/packages/ui/src/NpcBodyMap.svelte
++++ b/packages/ui/src/NpcBodyMap.svelte
+@@ -88,6 +88,8 @@
+           {#if card.warning}<p class="warning">{card.warning}</p>{/if}
+           {#if card.gearWarning}<p class="warning">{card.gearWarning}</p>{/if}
+           <p>{card.text}</p>
++          {#if card.smear}<p>{card.smear}</p>{/if}
++          {#if card.prints.length}<ul aria-label="Lip prints">{#each card.prints as print, index (index)}<li>{print}</li>{/each}</ul>{/if}
+           {#if card.marks.length}<ul aria-label="Marks">{#each card.marks as mark, index (index)}<li>{mark}</li>{/each}</ul>{/if}
+           {#if !pinned}<p>Select the mark to keep this card open.</p>{/if}
+           {@render actions(care, () => cardElement)}
+diff --git a/packages/ui/src/NpcGiftPanel.svelte b/packages/ui/src/NpcGiftPanel.svelte
+index ae11d6f7..723e64c9 100644
+--- a/packages/ui/src/NpcGiftPanel.svelte
++++ b/packages/ui/src/NpcGiftPanel.svelte
+@@ -1,18 +1,20 @@
+ <script lang="ts">
+   import type { CharacterLifeSessionState, Skill, WorldNpc } from '@haven/core';
+   import { tick } from 'svelte';
++  import { buildNpcSheetView } from './npc-sheet-view.js';
+   import { giveChoices, giveReason, type GiveChoice } from './npc-gift-view.js';
+ 
+   let { npc, session, oncommand }: {
+     npc: WorldNpc; session: CharacterLifeSessionState; oncommand: (type: string, fields?: Record<string, unknown>) => boolean;
+   } = $props();
+   const id = $props.id();
++  const currentLipstick = $derived(buildNpcSheetView(npc, session.city.world.week).lipstick);
+   const choices = $derived(giveChoices(session, npc.character.id));
+   let skill: Skill | '' = $state('');
+   let heading: HTMLElement | undefined = $state();
+   const reasonOf = (choice: GiveChoice) => giveReason(choice, skill);
+   async function give(choice: GiveChoice) {
+-    if (reasonOf(choice) || !oncommand('GIVE_ITEM', { itemId: choice.itemId, npcId: npc.character.id, ...(choice.skills.length ? { skill } : {}) })) return;
++    if (reasonOf(choice) || !oncommand(choice.type, { itemId: choice.itemId, npcId: npc.character.id, ...(choice.skills.length ? { skill } : {}) })) return;
+     // The button disappears with the last item of its kind.
+     await tick(); heading?.focus();
+   }
+@@ -20,6 +22,7 @@
+ 
+ <section aria-label={'Potions and books for ' + npc.character.name}>
+   <h4 tabindex="-1" bind:this={heading}>Potions and books</h4>
++  {#if currentLipstick}<p>{currentLipstick}</p>{/if}
+   {#each choices as choice (choice.defId)}
+     {@const reason = reasonOf(choice)}
+     <div class="choice">
+@@ -32,7 +35,7 @@
+         </select>
+       {/if}
+       <button type="button" aria-disabled={!!reason} aria-describedby={`${id}-${choice.defId}-line${reason ? ` ${id}-${choice.defId}` : ''}`}
+-        onclick={() => give(choice)}>Give {choice.name}</button>
++        onclick={() => give(choice)}>{choice.type === 'APPLY_LIPSTICK' ? 'Apply' : 'Give'} {choice.name}</button>
+       {#if reason}<p id={`${id}-${choice.defId}`}>{reason}</p>{/if}
+     </div>
+   {:else}<p>You have no potions or books. A Drug Store sells them.</p>{/each}
+diff --git a/packages/ui/src/NpcSheet.svelte b/packages/ui/src/NpcSheet.svelte
+index 5186d320..aacc88c1 100644
+--- a/packages/ui/src/NpcSheet.svelte
++++ b/packages/ui/src/NpcSheet.svelte
+@@ -29,7 +29,7 @@
+   const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History'] as const;
+   const buttons: HTMLButtonElement[] = [];
+   let selected = $state(0);
+-  const sheet = $derived(buildNpcSheetView(npc));
++  const sheet = $derived(buildNpcSheetView(npc, session?.city.world.week));
+   const profile = $derived(session?.profiles.find(row => row.id === npc.character.id));
+   // The five sections about her as a whole; the body map shows the others.
+   const looks = $derived(session && profile ? describeSections(session, npc, profile).slice(0, 5) : []);
+@@ -80,6 +80,8 @@
+     >
+       {#if selected === index}
+         {#if name === 'Profile'}
++          {#if sheet.lipstick}<p>{sheet.lipstick}</p>{/if}
++          {#if sheet.tsundere}<p>{sheet.tsundere}</p>{/if}
+           <dl class="rows">
+             <div><dt>Life origin</dt><dd>{sheet.origin}</dd></div>
+             <div><dt>Hobbies</dt><dd>{sheet.hobbies.join(' · ')}</dd></div>
+diff --git a/packages/ui/src/SceneCard.svelte b/packages/ui/src/SceneCard.svelte
+new file mode 100644
+index 00000000..0a4e69d1
+--- /dev/null
++++ b/packages/ui/src/SceneCard.svelte
+@@ -0,0 +1,41 @@
++<script lang="ts">
++  import type { CharacterLifeSessionState } from '@haven/core';
++  import { tick } from 'svelte';
++  import { sceneView } from './scene-view.js';
++  let { session, oncommand, focusOnOpen = false, onfocused = () => {} }: {
++    session: CharacterLifeSessionState; oncommand: (type: string, fields?: Record<string, unknown>) => boolean;
++    focusOnOpen?: boolean; onfocused?: () => void;
++  } = $props();
++  const id = $props.id();
++  const view = $derived(sceneView(session));
++  let heading: HTMLElement | undefined = $state(), result: HTMLElement | undefined = $state();
++  $effect(() => { if (focusOnOpen && heading && session.player.scene?.answer === null) { heading.focus(); onfocused(); } });
++  async function answer(button: NonNullable<ReturnType<typeof sceneView>>['buttons'][number]) {
++    if (button.reason || !oncommand('ANSWER_SCENE', { answer: button.answer })) return;
++    await tick(); result?.focus();
++  }
++</script>
++{#if view}
++  <section class="scene" aria-label="Clue scene">
++    <h4 tabindex="-1" bind:this={heading}>{view.title}</h4>
++    <div class="frame" aria-hidden="true"></div>
++    <p>{view.opening}</p><p>{view.clue}</p>
++    {#if view.result.length}
++      <div tabindex="-1" data-scene-result bind:this={result}>{#each view.result as line, index (index)}<p>{line}</p>{/each}</div>
++    {:else}
++      <div class="choices">{#each view.buttons as button (button.answer)}<div>
++        <button type="button" aria-disabled={!!button.reason} aria-describedby={button.reason ? id + button.answer : undefined} onclick={() => answer(button)}>{button.label}</button>
++        {#if button.reason}<p id={id + button.answer}>{button.reason}</p>{/if}
++      </div>{/each}</div>
++    {/if}
++  </section>
++{/if}
++<style>
++  .scene { min-width: 0; overflow-wrap: anywhere; padding: 16px; margin-block: 12px; border: 4px double #6b4f2e; background: #ead8ae; color: #3b2a17; }
++  h4 { font-size: 1.3rem; margin: 0 0 12px; } p { margin-block: 10px; }
++  .frame { min-height: 100px; border: 1px dashed #6b4f2e; }
++  .choices { display: flex; flex-wrap: wrap; gap: 12px; } .choices > div { flex: 1 1 180px; min-width: 0; }
++  button { min-height: 44px; width: 100%; max-width: 100%; white-space: normal; font: inherit; padding: 10px; background: #f5e7c5; color: #3b2a17; border: 1px solid #6b4f2e; }
++  button[aria-disabled='true'] { cursor: not-allowed; }
++  :focus-visible { outline: 3px solid #2d4a65; outline-offset: 3px; }
++</style>
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index 2d544fca..00b0d5b2 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -97,7 +97,7 @@
+       return false;
+     }
+     if (!result.success) {
+-      const known = ['INVALID_COMMAND', 'STALE_COMMAND', 'FORBIDDEN', 'UNSUPPORTED_RULESET', 'INVALID_STATE', 'INVALID_WORKFORCE', 'INVALID_PLAN', 'EXECUTION_ERROR', 'WEEK_MISMATCH', 'INVALID_TILE', 'INVALID_BUILDING', 'INVALID_PLACEMENT', 'OCCUPIED', 'EMPTY_TILE', 'MAX_LEVEL', 'INSUFFICIENT_RESOURCES', 'LOCKED_PLOT', 'NOT_AVAILABLE', 'WRONG_TIER', 'WALL_COMPLETE', 'PREREQUISITE_MISSING', 'UNSUPPORTED_ACTION', 'CARD_PENDING', 'CITY_FALLEN', 'UNKNOWN_CARD', 'UNKNOWN_OPTION', 'OPTION_UNAVAILABLE', 'SLOT_MISMATCH', 'KIND_MISMATCH', 'NOT_ENOUGH_GOLD', 'NOT_ENOUGH_MONEY', 'INVALID_AMOUNT', 'INVENTORY_FULL', 'NO_SHOP', 'ITEM_UNKNOWN', 'NOT_SELLABLE', 'RECIPE_UNKNOWN', 'NO_WORKSHOP', 'MISSING_INPUT', 'QUEUE_FULL', 'ORDER_UNKNOWN', 'WORKSHOP_BUSY', 'FIXED_BUILDING', 'HOME_OCCUPIED', 'ONE_PER_CITY', 'HALL_LIMIT', 'UNKNOWN_NPC', 'NO_BED', 'ROOM_LOCKED', 'ROOM_LIMIT', 'ROOM_MAX_LEVEL', 'ROOM_FULL', 'MANSION_FULL', 'SUITE_ROLE_ONLY', 'NOT_A_HOME', 'NO_BUILDING', 'OFFER_GONE', 'NPC_CAP', 'NOT_A_SLAVE', 'STORAGE_FULL', 'NO_CONDOM', 'GAGGED', 'LET_GO', 'NOTICE_MISSING', 'NOTICE_CHOICE', 'CHASE_UNAVAILABLE', 'SLOT_FULL', 'FURNITURE_LIMIT', 'BED_IN_USE', 'TRAINEE_LIMIT', 'REFUSAL_OPEN', 'NPC_LOCKED', 'NO_ACTION_POINTS', 'BAD_PART', 'WRONG_NOTICE'];
++      const known = ['INVALID_COMMAND', 'STALE_COMMAND', 'FORBIDDEN', 'UNSUPPORTED_RULESET', 'INVALID_STATE', 'INVALID_WORKFORCE', 'INVALID_PLAN', 'EXECUTION_ERROR', 'WEEK_MISMATCH', 'INVALID_TILE', 'INVALID_BUILDING', 'INVALID_PLACEMENT', 'OCCUPIED', 'EMPTY_TILE', 'MAX_LEVEL', 'INSUFFICIENT_RESOURCES', 'LOCKED_PLOT', 'NOT_AVAILABLE', 'WRONG_TIER', 'WALL_COMPLETE', 'PREREQUISITE_MISSING', 'UNSUPPORTED_ACTION', 'CARD_PENDING', 'CITY_FALLEN', 'UNKNOWN_CARD', 'UNKNOWN_OPTION', 'OPTION_UNAVAILABLE', 'SLOT_MISMATCH', 'KIND_MISMATCH', 'NOT_ENOUGH_GOLD', 'NOT_ENOUGH_MONEY', 'INVALID_AMOUNT', 'INVENTORY_FULL', 'NO_SHOP', 'ITEM_UNKNOWN', 'NOT_SELLABLE', 'RECIPE_UNKNOWN', 'NO_WORKSHOP', 'MISSING_INPUT', 'QUEUE_FULL', 'ORDER_UNKNOWN', 'WORKSHOP_BUSY', 'FIXED_BUILDING', 'HOME_OCCUPIED', 'ONE_PER_CITY', 'HALL_LIMIT', 'UNKNOWN_NPC', 'NO_BED', 'ROOM_LOCKED', 'ROOM_LIMIT', 'ROOM_MAX_LEVEL', 'ROOM_FULL', 'MANSION_FULL', 'SUITE_ROLE_ONLY', 'NOT_A_HOME', 'NO_BUILDING', 'OFFER_GONE', 'NPC_CAP', 'NOT_A_SLAVE', 'STORAGE_FULL', 'NO_CONDOM', 'GAGGED', 'LET_GO', 'NOTICE_MISSING', 'NOTICE_CHOICE', 'CHASE_UNAVAILABLE', 'SLOT_FULL', 'FURNITURE_LIMIT', 'BED_IN_USE', 'TRAINEE_LIMIT', 'REFUSAL_OPEN', 'SCENE_OPEN', 'NPC_LOCKED', 'NO_ACTION_POINTS', 'BAD_PART', 'WRONG_NOTICE'];
+       if (!known.includes(result.error.code)) {
+         error = 'The action failed. Download the error log for review.';
+         errorLog.record(type === 'END_WEEK' ? 'END_WEEK' : 'RUNTIME', 'UNKNOWN_COMMAND_FAILURE');
+@@ -340,7 +340,7 @@
+     {#snippet characters()}
+       {#if outside && npcs && player && profiles}
+         {#key uiEpoch}
+-        <CharacterLifeCharacters bind:this={lifeCharacters} ntrContext={report} session={{ city: state, outside, npcs, bonds, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
++        <CharacterLifeCharacters visible={destination === 'characters' && activeWindow === null} bind:this={lifeCharacters} ntrContext={report} session={{ city: state, outside, npcs, bonds, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
+           onapply={next => { ({ city: state, outside, npcs, bonds, player, profiles } = next); saveNotice = ''; error = ''; }} />
+         {/key}
+       {/if}
+diff --git a/packages/ui/src/__tests__/lipstick-view.test.ts b/packages/ui/src/__tests__/lipstick-view.test.ts
+new file mode 100644
+index 00000000..8c8df1f2
+--- /dev/null
++++ b/packages/ui/src/__tests__/lipstick-view.test.ts
+@@ -0,0 +1,55 @@
++import { expect, it } from 'vitest';
++import * as core from '@haven/core';
++import { applyLipstickAvailability } from '../../../simulation/src/npc-lipstick-command.js';
++import { populate, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
++import { itemError, npcItemLine } from '../items-view.js';
++import { giveChoices, drugGoods } from '../npc-gift-view.js';
++import { npcBodyMapView } from '../npc-body-map-view.js';
++import { buildNpcSheetView } from '../npc-sheet-view.js';
++function game() {
++  const s = town(42); populate(s, ['estate-2']); s.player.purse.moneyMilli = 100_000;
++  s.city.tiles.find(t => t.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
++  const items = s.city.society!.items; items.consumables = core.LIPSTICK_COLOURS.map(colour => ({ id: items.nextItemId++, defId: colour + '-lipstick' }));
++  return s;
++}
++it('L3_01 the six colours show their exact bonus, cost and duration', () => {
++  expect(core.LIPSTICK_COLOURS.map(c => npcItemLine(c + '-lipstick'))).toEqual([
++    'Closeness +1 a week · Planned event Live +1, at most once a week · 4 weeks',
++    'Date consent +5 · Harassment chance +5 points · 4 weeks',
++    'Talk and Gift affection +1 · 2 weeks', 'Stress −2 a week · Prints last 2 weeks · 4 weeks',
++    'Lust +1 a week · Light NPC Stress +2 a week · 4 weeks',
++    'Obedience +1 a week · Talk and Date affection −1, never below 0 · 4 weeks',
++  ]);
++});
++it('L3_02 the Drug Store has a separate six-colour list at the catalog prices', () => {
++  const s = game(), rows = (drugGoods(s, 'slum-1') as unknown as { lipsticks: { defId: string; priceMilli: number }[] }).lipsticks;
++  expect(rows).toEqual(core.NPC_CONDITION.drugStore.lipsticks.map(defId => expect.objectContaining({ defId, priceMilli: core.ITEM_CATALOG[defId].basePriceMilli })));
++  s.city.tiles.find(t => t.id === 'slum-1')!.building!.typeId = 'hospital';
++  expect((drugGoods(s, 'slum-1') as unknown as { lipsticks: unknown[] }).lipsticks).toEqual([]);
++});
++it('L3_03 applying a colour uses exactly the L2 availability and command', () => {
++  const s = game(), npc = s.npcs[0];
++  const choices = () => giveChoices(s, npc.character.id);
++  expect(choices()).toHaveLength(6);
++  for (const row of choices()) {
++    expect(row).toMatchObject({ type: 'APPLY_LIPSTICK', reason: null, line: npcItemLine(row.defId) + ' · ' + core.ITEM_CATALOG[row.defId].basePriceMilli / 1000 + ' Money' });
++    s.player.actions.pending = { npcId: npc.character.id, seq: 0 } as never;
++    expect(choices().find(c => c.defId === row.defId)!.reason).toBe(applyLipstickAvailability(s, { type: 'APPLY_LIPSTICK', expectedRevision: s.city.revision, npcId: npc.character.id, itemId: row.itemId })!.message);
++    s.player.actions.pending = null;
++  }
++});
++it('L3_04 the sheet names the colour, inclusive weeks left and Tsundere trait', () => {
++  const s = game(), npc = s.npcs[0]; npc.condition.lipstick = { colour: 'cherry', untilWeek: s.city.world.week + 3 }; npc.interaction.tsundere = true;
++  expect(buildNpcSheetView(npc, s.city.world.week)).toMatchObject({ lipstick: 'Cherry lipstick · 4 weeks left', tsundere: expect.stringContaining('Tsundere') });
++  npc.condition.lipstick.untilWeek = s.city.world.week;
++  expect(buildNpcSheetView(npc, s.city.world.week)).toMatchObject({ lipstick: 'Cherry lipstick · 1 week left' });
++});
++it('L3_05 the body map gives every print its stored name and colour and names the smear', () => {
++  const s = game(), npc = s.npcs[0]; npc.condition.prints = [{ from: 'departed', name: 'Mira', colour: 'cherry', region: 'hand', untilWeek: s.city.world.week }];
++  npc.condition.lipstick = { colour: 'peach', untilWeek: s.city.world.week }; npc.condition.smearWeek = s.city.world.week;
++  const view = npcBodyMapView(s, npc.character.id)!;
++  expect(view.regions.find(r => r.id === 'hand')).toMatchObject({ prints: ["Mira's cherry print, through week " + s.city.world.week] });
++  expect(view.regions.find(r => r.id === 'mouth')).toMatchObject({ smear: 'Smeared peach lipstick' });
++});
++
++it('L3_12 item controls preserve the exact shared scene refusal text', () => { expect(itemError(core.SCENE_OPEN.code)).toBe(core.SCENE_OPEN.message); });
+diff --git a/packages/ui/src/__tests__/scene-view.test.ts b/packages/ui/src/__tests__/scene-view.test.ts
+new file mode 100644
+index 00000000..9d0dbbf4
+--- /dev/null
++++ b/packages/ui/src/__tests__/scene-view.test.ts
+@@ -0,0 +1,45 @@
++import { expect, it } from 'vitest';
++import * as core from '@haven/core';
++import { answerSceneAvailability } from '../../../simulation/src/npc-lipstick-command.js';
++import { interactionReportGroups } from '../report-letters.js';
++import { fixture, npc, ok, reload } from '../../../simulation/src/__tests__/lipstick-fixture.js';
++const modules = import.meta.glob<Record<string, unknown>>('../scene-view.ts', { eager: true });
++const api = Object.values(modules)[0] ?? {};
++function view(s: core.CharacterLifeSessionState): any {
++  expect(typeof api.sceneView, 'scene view API').toBe('function');
++  return (api.sceneView as (s: core.CharacterLifeSessionState) => unknown)(s);
++}
++function open(mood: core.ClueScene['mood'] = 'middle', lips: core.ClueScene['lips'] = 'smeared') {
++  const s = fixture(); npc(s).ntr.lanes[0].live = 30; npc(s).ntr.lastSceneWeek = s.city.world.week;
++  s.player.scene = { npcId: npc(s).character.id, kind: 'away', laneId: 'strangers', week: s.city.world.week, mood, colour: lips ? 'cherry' : null, lips, act: 'kissing', answer: null, view: null };
++  return s;
++}
++it('L3_06 scenes are enabled only with the answering UI released', () => { expect(core.NPC_LIPSTICK.scene.enabled).toBe(true); });
++it.each(['light', 'middle', 'dark'] as const)('L3_07 %s opening has the exact scene and clue and does not name a man', mood => {
++  const s = open(mood), result = view(s);
++  const opening = { light: 'You come back with two warm pies. She stands too straight, and a man by the wall studies his boots.', middle: 'You come back with two warm pies. A man by the wall wipes his mouth, and she laughs before you speak.', dark: 'You come back with two warm pies. A man steps back from her, slowly. She takes her pie and holds your eyes.' };
++  const clue = { light: 'Her cherry lipstick runs past her lips. She has wiped it in haste.', middle: 'Her cherry lipstick is smudged at one corner.', dark: 'Her cherry lipstick is smeared, and she does not seem to mind.' };
++  expect(result.opening).toBe(opening[mood]); expect(result.clue).toBe(clue[mood]); expect(result.result).toEqual([]);
++  expect(result.buttons[0].label).toBe('Ask her: ' + core.truthPercent(npc(s), s.player.scene!) + ' % that she tells the truth');
++});
++it('L3_08 every answer repeats the command availability, including refusal and exhausted points', () => {
++  const s = open();
++  for (const blocked of ['none', 'points', 'refusal']) {
++    s.player.actions.entries = blocked === 'none' ? [] : Array.from({ length: 5 }, (_, seq) => ({ seq, action: 'talk' as const, npcId: npc(s).character.id, outcome: 'done' as const }));
++    s.player.actions.pending = blocked === 'refusal' ? { npcId: npc(s).character.id, seq: 4 } as never : null;
++    for (const button of view(s).buttons) expect(button.reason).toBe(answerSceneAvailability(s, { type: 'ANSWER_SCENE', expectedRevision: s.city.revision, answer: button.answer })?.message ?? null);
++  }
++});
++it('L3_09 an answer and reload preserve exact text without mutating or rolling', () => {
++  const s = open('dark', 'untouched'), next = ok(s, 'ANSWER_SCENE', { answer: 'ask' }).next, before = JSON.stringify(next);
++  expect(view(next).result).toEqual(['"A stranger," she says, as if you had asked about the weather.']);
++  expect(view(reload(next))).toStrictEqual(view(next)); expect(JSON.stringify(next)).toBe(before);
++});
++it('L3_10 follow uses the stored Peek view, and a noticed answer adds its exact line', () => {
++  const s = open(); s.player.scene!.answer = 'noticed'; s.player.scene!.view = 'both';
++  expect(view(s).result).toEqual(['You follow him in secret. It was a stranger.', core.NPC_NTR.text.view.both.replaceAll('{name}', npc(s).character.name).replaceAll('{man}', 'a stranger'), 'She saw you follow him.']);
++});
++it('L3_11 Letters keep Tsundere and unanswered-scene lines under her name', () => {
++  const s = open(), rows = [{ npcId: npc(s).character.id, line: 'tsundere' as const, text: core.LIPSTICK_TEXT.scolded.replaceAll('{name}', npc(s).character.name) }, { npcId: npc(s).character.id, line: 'scene' as const, text: core.LIPSTICK_TEXT.unanswered.replaceAll('{name}', npc(s).character.name) }];
++  expect(interactionReportGroups({ week: s.city.world.week, interactions: { body: rows } } as never, s.npcs)[0].lines).toEqual(rows.map(r => r.text));
++});
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index 18b5b38b..435808e5 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -1,6 +1,6 @@
+ import {payNpcWages} from '../../simulation/src/household-week.js';
+ import {buildItemWeekContext} from '@haven/core';
+-import { isCondom, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemInstance, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
++import { isCondom, lipstickColour, NPC_LIPSTICK, SCENE_OPEN, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemInstance, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
+ import { BASIC_PIECES, gearWeek, wornGear, takeOffPercent, NPC_BONDS, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+ import { resolveWorkshopOperation } from '@haven/simulation';
+ import { forecastWorkshopOperation } from './society-view.js';
+@@ -79,7 +79,7 @@ export function matchesItem(d:ItemDefinition,filter:string,slot:string):boolean
+ export function materialRows(items:ItemsState) {
+   return Object.entries(items.materials).map(([id,count])=>({id,name:ITEM_CATALOG[id].name,rarity:itemTitle(ITEM_CATALOG[id].rarity),count})).sort((a,b)=>a.name.localeCompare(b.name));
+ }
+-export const itemError=(code:string)=>({INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',REFUSAL_OPEN:'Answer the pending refusal first.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
++export const itemError=(code:string)=>({SCENE_OPEN:SCENE_OPEN.message,INVENTORY_FULL:'There is no room in the inventory.',KIND_MISMATCH:'Choose an item for this character.',SLOT_MISMATCH:'This item does not fit that slot.',STALE_COMMAND:'The inventory changed. Try again.',REFUSAL_OPEN:'Answer the pending refusal first.',FORBIDDEN:'Plan next week before changing items.',ITEM_UNKNOWN:'This item is no longer available.',NOT_ENOUGH_MONEY:'Not enough Money.',NO_SHOP:'This shop is not operating.',NOT_SELLABLE:'Legendary items cannot be sold.',RECIPE_UNKNOWN:'This recipe is no longer available.',NO_WORKSHOP:'Choose an enabled workshop for this recipe.',MISSING_INPUT:'The required inputs are no longer available.',QUEUE_FULL:'The workshop queue is full.',ORDER_UNKNOWN:'This order is no longer available.',WORKSHOP_BUSY:'Cancel orders and make room for ready outputs before replacing this workshop.'}[code]??'The item action could not be completed.');
+ 
+ export function parseItemCount(text:string,available:number):number|null {
+   if(!/^\d+$/.test(text))return null;const count=Number(text);
+@@ -95,6 +95,19 @@ const signed = (label: string, value: number) => `${label} ${value < 0 ? '−' :
+ const effectList = (effects: Record<string, number>) => Object.entries(effects).map(([key, value]) => signed(itemTitle(key), value)).join(' · ');
+ // What a potion, a book, a condom or a gift stone does, in the numbers of the rules. Null for every other item.
+ export function npcItemLine(defId: string): string | null {
++  const colour = lipstickColour(defId), rules = NPC_LIPSTICK.colours;
++  if (colour) {
++    const duration = colour === 'strawberry' ? rules.strawberry.weeks : NPC_LIPSTICK.weeks;
++    const lines = {
++      lychee: `Closeness +${rules.lychee.closeness} a week · Planned event Live +${rules.lychee.live}, at most once a week`,
++      cherry: `Date consent +${rules.cherry.dateConsent} · Harassment chance +${rules.cherry.harassmentPercent} points`,
++      strawberry: `Talk and Gift affection +${rules.strawberry.affection}`,
++      peach: `Stress −${Math.abs(rules.peach.stress)} a week · Prints last ${rules.peach.printWeeks} weeks`,
++      grape: `Lust +${rules.grape.lust} a week · Light NPC Stress +${rules.grape.lightStress} a week`,
++      blackberry: `Obedience +${rules.blackberry.obedience} a week · Talk and Date affection −${Math.abs(rules.blackberry.affection)}, never below 0`,
++    };
++    return lines[colour] + ` · ${duration} weeks`;
++  }
+   const { potions, books, condoms, stones } = NPC_CONDITION, { 'berserker-potion': berserker, 'love-potion': love } = potions;
+   if (defId === 'lust-potion') return effectList(potions['lust-potion']);
+   if (defId === 'love-potion') return `${signed('Affection', love.affection)} until End Week · ${signed('Consent', love.consent)} for Date and Intimacy this week`;
+diff --git a/packages/ui/src/lazy-panel.ts b/packages/ui/src/lazy-panel.ts
+index 77503200..a9aa561c 100644
+--- a/packages/ui/src/lazy-panel.ts
++++ b/packages/ui/src/lazy-panel.ts
+@@ -40,3 +40,6 @@ export const AcquisitionPanel = lazyPanel('AcquisitionPanel', () => import('./Ac
+ export const DrugStorePanel = lazyPanel('DrugStorePanel', () => import('./DrugStorePanel.svelte'));
+ export const NpcGiftPanel = lazyPanel('NpcGiftPanel', () => import('./NpcGiftPanel.svelte'));
+ export const SoloWeekReport = lazyPanel('SoloWeekReport', () => import('./SoloWeekReport.svelte'));
++
++export const LordPrints = lazyPanel('LordPrints', () => import('./LordPrints.svelte'));
++export const SceneCard = lazyPanel('SceneCard', () => import('./SceneCard.svelte'));
+diff --git a/packages/ui/src/npc-body-map-view.ts b/packages/ui/src/npc-body-map-view.ts
+index 69f2b7ac..a154bdd0 100644
+--- a/packages/ui/src/npc-body-map-view.ts
++++ b/packages/ui/src/npc-body-map-view.ts
+@@ -41,6 +41,8 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
+           : part.worn > 0 ? warning.count.replace('{weeks}', weeks(NPC_CONDITION.wear.permanentWeeks - part.worn)) : null,
+         worn: gear.filter(row => WORN_AT[row.slot] === id).map(row => ITEM_CATALOG[row.item.defId].name).join(' and ') || null, gearWarning: longWear(id),
+         marks: condition.marks.filter(mark => mark.region === id).map(mark => `${title(mark.kind)}, through week ${mark.untilWeek}`),
++        prints: condition.prints.filter(print => print.region === id && print.untilWeek >= session.city.world.week).map(print => `${print.name}'s ${print.colour} print, through week ${print.untilWeek}`),
++        smear: id === 'mouth' && condition.smearWeek === session.city.world.week && condition.lipstick ? 'Smeared ' + condition.lipstick.colour + ' lipstick' : null,
+         text: texts.get(id)!,
+       };
+     }),
+diff --git a/packages/ui/src/npc-descriptions.json b/packages/ui/src/npc-descriptions.json
+index 7c436162..df1d8c96 100644
+--- a/packages/ui/src/npc-descriptions.json
++++ b/packages/ui/src/npc-descriptions.json
+@@ -140,5 +140,6 @@
+     "scratch": "A scratch is healing here.",
+     "both": "A bruise and a scratch are healing here.",
+     "several": "Several marks are healing here."
+-  }
++  },
++  "lipstick": { "tsundere": "Tsundere: another woman’s print makes her scold you; her own makes her blush." }
+ }
+diff --git a/packages/ui/src/npc-gift-view.ts b/packages/ui/src/npc-gift-view.ts
+index 8ad76060..e2540c3c 100644
+--- a/packages/ui/src/npc-gift-view.ts
++++ b/packages/ui/src/npc-gift-view.ts
+@@ -1,13 +1,15 @@
+ import {
+-  isCondom, ITEM_CATALOG, NPC_CONDITION, REQUIRED_SKILLS, type CharacterLifeSessionState, type ItemInstance, type Skill,
++  isCondom, lipstickColour, ITEM_CATALOG, NPC_CONDITION, REQUIRED_SKILLS, type CharacterLifeSessionState, type ItemInstance, type Skill,
+ } from '@haven/core';
+ import { giftAvailability } from '@haven/simulation';
++import { applyLipstickAvailability } from '../../simulation/src/npc-lipstick-command.js';
++import { formatMilli } from './milli-format.js';
+ import { itemTitle, npcItemLine } from './items-view.js';
+ 
+ const consumables = (session: CharacterLifeSessionState) => session.city.society!.items.consumables;
+ const groups = (items: readonly ItemInstance[]) => [...new Set(items.map(item => item.defId))].map(defId => items.filter(item => item.defId === defId));
+ 
+-export interface GiveChoice { defId: string; name: string; count: number; itemId: number; line: string; reason: string | null; skills: { id: Skill; label: string; reason: string | null }[] }
++export interface GiveChoice { type: 'GIVE_ITEM' | 'APPLY_LIPSTICK'; defId: string; name: string; count: number; itemId: number; line: string; reason: string | null; skills: { id: Skill; label: string; reason: string | null }[] }
+ // A skill prompt must not hide a refusal that applies to every skill.
+ export function giveReason(choice: GiveChoice, skill: Skill | ''): string | null {
+   if (!choice.skills.length) return choice.reason;
+@@ -18,11 +20,12 @@ export function giveReason(choice: GiveChoice, skill: Skill | ''): string | null
+ }
+ // Every potion and book in the inventory. The game itself answers whether this NPC takes it now.
+ export function giveChoices(session: CharacterLifeSessionState, npcId: string): GiveChoice[] {
+-  const given = consumables(session).filter(({ defId }) => Object.hasOwn(NPC_CONDITION.potions, defId) || defId !== 'lightStress' && Object.hasOwn(NPC_CONDITION.books, defId));
++  const given = consumables(session).filter(({ defId }) => lipstickColour(defId) !== null || Object.hasOwn(NPC_CONDITION.potions, defId) || defId !== 'lightStress' && Object.hasOwn(NPC_CONDITION.books, defId));
+   return groups(given).map(([{ id: itemId, defId }, ...more]) => {
+-    const ask = (fields: { skill?: Skill } = {}) => giftAvailability(session, { type: 'GIVE_ITEM', expectedRevision: session.city.revision, itemId, npcId, ...fields })?.message ?? null;
++    const type = lipstickColour(defId) ? 'APPLY_LIPSTICK' : 'GIVE_ITEM';
++    const ask = (fields: { skill?: Skill } = {}) => (type === 'APPLY_LIPSTICK' ? applyLipstickAvailability : giftAvailability)(session, { type, expectedRevision: session.city.revision, itemId, npcId, ...fields })?.message ?? null;
+     const skills = defId === 'magic-book' ? REQUIRED_SKILLS.map(id => ({ id, label: itemTitle(id), reason: ask({ skill: id }) })) : [];
+-    return { defId, name: ITEM_CATALOG[defId].name, count: more.length + 1, itemId, line: npcItemLine(defId)!, reason: skills.length ? null : ask(), skills };
++    return { type, defId, name: ITEM_CATALOG[defId].name, count: more.length + 1, itemId, line: npcItemLine(defId)! + (type === 'APPLY_LIPSTICK' ? ' · ' + formatMilli(ITEM_CATALOG[defId].basePriceMilli) + ' Money' : ''), reason: skills.length ? null : ask(), skills };
+   });
+ }
+ 
+@@ -39,7 +42,7 @@ export function drugShelfRows(session: CharacterLifeSessionState, tileId: string
+   return { worldSeed, week, tileId, rows: offers.map((offer, index) => ({ ...offer, key: `shelf-${index}`, sold: false })) };
+ }
+ // The fixed goods of a Drug Store or a Hospital, and the weekly shelf of a Drug Store.
+-export function drugGoods(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null): { goods: ShopGood[]; shelf: ShopGood[] | null } {
++export function drugGoods(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null): { goods: ShopGood[]; lipsticks: ShopGood[]; shelf: ShopGood[] | null } {
+   const typeId = session.city.tiles.find(tile => tile.id === tileId)?.building?.typeId, { always, hospital } = NPC_CONDITION.drugStore;
+   const good = (type: ShopGood['type'], defId: string, priceMilli: number, fields: Record<string, unknown>, key: string): ShopGood => ({
+     key, defId, priceMilli, line: npcItemLine(defId), type, fields,
+@@ -48,6 +51,7 @@ export function drugGoods(session: CharacterLifeSessionState, tileId: string, pr
+   let offerIndex = 0;
+   return {
+     goods: (typeId === 'drug-store' ? always : typeId === 'hospital' ? hospital : []).map(defId => good('BUY_DRUG', defId, ITEM_CATALOG[defId].basePriceMilli, { tileId, defId }, defId)),
++    lipsticks: typeId === 'drug-store' ? NPC_CONDITION.drugStore.lipsticks.map(defId => good('BUY_DRUG', defId, ITEM_CATALOG[defId].basePriceMilli, { tileId, defId }, defId)) : [],
+     shelf: typeId === 'drug-store' ? drugShelfRows(session, tileId, previous).rows.map(row => {
+       const projected = good('BUY_SHELF', row.defId, row.priceMilli, { tileId, offerIndex: row.sold ? -1 : offerIndex++ }, row.key);
+       return row.sold ? { ...projected, reason: 'Sold' } : projected;
+diff --git a/packages/ui/src/npc-sheet-view.ts b/packages/ui/src/npc-sheet-view.ts
+index c86c8c82..3c822294 100644
+--- a/packages/ui/src/npc-sheet-view.ts
++++ b/packages/ui/src/npc-sheet-view.ts
+@@ -1,5 +1,7 @@
+ import { NPC_NTR, NPC_INTERACTION, NPC_HOBBIES, NPC_ORIGINS, P7A_TRIAL, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, type SexPart, type WorldNpc } from '@haven/core';
+ 
++import texts from './npc-descriptions.json';
++
+ const partLabels = {
+   hand: 'Hand', mouth: 'Mouth', breast: 'Breast', vagina: 'Vagina', ass: 'Ass',
+ } as const satisfies Record<SexPart, string>;
+@@ -54,7 +56,7 @@ function historyView({ counters, recent }: WorldNpc['life']['history']) {
+   };
+ }
+ 
+-export function buildNpcSheetView({ character, life, household, interaction, condition }: WorldNpc) {
++export function buildNpcSheetView({ character, life, household, interaction, condition }: WorldNpc, week = 0) {
+   const lustChange = Math.trunc(life.lust) - condition.lustOpen;
+   const { quadrantSplit } = P7B_TRIAL.household;
+   const affection = character.relationshipToPlayer.affection;
+@@ -74,6 +76,8 @@ export function buildNpcSheetView({ character, life, household, interaction, con
+       obedience: household.obedience, quadrant,
+       preference: will(household.will.preference), flaw: will(household.will.flaw),
+     },
++    lipstick: condition.lipstick && condition.lipstick.untilWeek >= week ? title(condition.lipstick.colour) + ' lipstick · ' + (condition.lipstick.untilWeek - week + 1) + ' ' + (condition.lipstick.untilWeek === week ? 'week' : 'weeks') + ' left' : null,
++    tsundere: interaction.tsundere ? texts.lipstick.tsundere : null,
+     origin: NPC_ORIGINS[life.origin].name,
+     hobbies: life.hobbies.map(id => NPC_HOBBIES[id].name),
+     affection,
+diff --git a/packages/ui/src/scene-text.json b/packages/ui/src/scene-text.json
+new file mode 100644
+index 00000000..933d6fca
+--- /dev/null
++++ b/packages/ui/src/scene-text.json
+@@ -0,0 +1,56 @@
++{
++  "title": {
++    "door": "The man at her door",
++    "away": "While you were away"
++  },
++  "opening": {
++    "door": {
++      "light": "She opens too late, one hand at her collar. Steps hurry away down the hall.",
++      "middle": "A man leaves her room as you come up the stairs. She smooths her sleeve and smiles a little too fast.",
++      "dark": "A man leaves her room and does not hurry. She leans in the doorway, quite calm, and looks at you."
++    },
++    "away": {
++      "light": "You come back with two warm pies. She stands too straight, and a man by the wall studies his boots.",
++      "middle": "You come back with two warm pies. A man by the wall wipes his mouth, and she laughs before you speak.",
++      "dark": "You come back with two warm pies. A man steps back from her, slowly. She takes her pie and holds your eyes."
++    }
++  },
++  "lips": {
++    "smeared": {
++      "light": "Her {colour} lipstick runs past her lips. She has wiped it in haste.",
++      "middle": "Her {colour} lipstick is smudged at one corner.",
++      "dark": "Her {colour} lipstick is smeared, and she does not seem to mind."
++    },
++    "forgotten": {
++      "light": "Her lips are perfect. She has not seen the {colour} print on his collar.",
++      "middle": "Her lips are perfect. So is the {colour} print on his collar.",
++      "dark": "Her lips are perfect. She sees you find the {colour} print on his collar, and raises an eyebrow."
++    },
++    "untouched": {
++      "light": "Her {colour} lipstick is untouched, and the same colour is on his cheek. She blushes, but she does not hide it.",
++      "middle": "Her {colour} lipstick is untouched, and the same colour is on his cheek. She sees you look.",
++      "dark": "Her {colour} lipstick is untouched, and the same colour is on his cheek. She hides nothing."
++    },
++    "none": {
++      "light": "Her breath is short, and her eyes avoid yours.",
++      "middle": "Her breath is a little short.",
++      "dark": "Her breath is slow, and her eyes are bright."
++    }
++  },
++  "truth": {
++    "light": "She looks down and tells you. It was {man}.",
++    "middle": "She tells you the truth. It was {man}.",
++    "dark": "\"{man},\" she says, as if you had asked about the weather."
++  },
++  "excuse": {
++    "light": "\"He only asked the way,\" she says, far too quickly.",
++    "middle": "\"An old friend,\" she says. You are not sure.",
++    "dark": "She smiles and lets you wonder."
++  },
++  "silent": "You say nothing. She waits a moment, then takes your arm.",
++  "follow": "You follow him in secret. It was {man}.",
++  "noticed": "She saw you follow him.",
++  "ask": "Ask her: {percent} % that she tells the truth",
++  "sayNothing": "Say nothing: +{live} Live",
++  "followButton": "Follow in secret: 1 action point · {percent} % she notices"
++}
+diff --git a/packages/ui/src/scene-view.ts b/packages/ui/src/scene-view.ts
+new file mode 100644
+index 00000000..863b4edc
+--- /dev/null
++++ b/packages/ui/src/scene-view.ts
+@@ -0,0 +1,30 @@
++import { NPC_LIPSTICK, NPC_NTR, truthPercent, type CharacterLifeSessionState } from '@haven/core';
++import { answerSceneAvailability } from '../../simulation/src/npc-lipstick-command.js';
++import text from './scene-text.json';
++
++export function sceneView(session: CharacterLifeSessionState) {
++  const scene = session.player.scene, npc = session.npcs.find(n => n.character.id === scene?.npcId);
++  if (!scene || !npc) return null;
++  const mood = scene.mood;
++  const man = npc.ntr.regulars.find(n => n.id === scene.laneId)?.name ?? NPC_NTR.text.stranger;
++  const fill = (template: string) => template.replaceAll('{man}', /^["“]?\{man\}/.test(template) ? man[0].toUpperCase() + man.slice(1) : man).replaceAll('{colour}', scene.colour ?? '').replaceAll('{name}', npc.character.name);
++  const result: string[] = [];
++  if (scene.answer === 'truth') result.push(fill(text.truth[mood]));
++  if (scene.answer === 'excuse') result.push(fill(text.excuse[mood]));
++  if (scene.answer === 'silent') result.push(text.silent);
++  if (scene.answer === 'followed' || scene.answer === 'noticed') {
++    result.push(fill(text.follow));
++    const spot = NPC_NTR.peek.spots[scene.kind === 'door' ? 'post' : 'tavern'];
++    if (scene.view) result.push(fill(NPC_NTR.text.view[scene.view]).replaceAll('{spot}', spot));
++    if (scene.answer === 'noticed') result.push(text.noticed);
++  }
++  const labels = {
++    ask: text.ask.replace('{percent}', String(truthPercent(npc, scene))),
++    silent: text.sayNothing.replace('{live}', String(NPC_LIPSTICK.scene.silentLive)),
++    follow: text.followButton.replace('{percent}', String(NPC_NTR.peek.caughtPercent)),
++  };
++  return {
++    title: text.title[scene.kind], opening: text.opening[scene.kind][mood], clue: fill(text.lips[scene.lips ?? 'none'][mood]), result,
++    buttons: scene.answer === null ? (['ask', 'silent', 'follow'] as const).map(answer => ({ answer, label: labels[answer], reason: answerSceneAvailability(session, { type: 'ANSWER_SCENE', expectedRevision: session.city.revision, answer })?.message ?? null })) : [],
++  };
++}
+diff --git a/tests/e2e/lipstick.spec.ts b/tests/e2e/lipstick.spec.ts
+new file mode 100644
+index 00000000..18587108
+--- /dev/null
++++ b/tests/e2e/lipstick.spec.ts
+@@ -0,0 +1,130 @@
++import { expect, test } from '@playwright/test';
++import * as core from '@haven/core';
++import { executeCharacterLifeCommand } from '@haven/simulation';
++import { ntrFixture, ntrDateFixture, ntrCodec, openNtr, openBody, bodyDot, bodyCard } from './npc-ntr.helpers.js';
++import { go, selectPerson, selectArea, keyActivate, exportLife } from './character-life-navigation.helpers.js';
++const fixture = () => {
++  const s = ntrFixture(), n = s.npcs[0], items = s.city.society!.items;
++  n.condition = core.freshCondition(); n.condition.lipstick = { colour: 'cherry', untilWeek: s.city.world.week + 3 }; n.interaction.tsundere = true;
++  s.player.purse.moneyMilli = 100_000;
++  items.consumables = core.LIPSTICK_COLOURS.map(c => ({ id: items.nextItemId++, defId: c + '-lipstick' }));
++  s.city.tiles.find(t => t.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
++  s.player.prints = [{ from: 'departed', name: 'Mira', colour: 'cherry', region: 'neck', untilWeek: s.city.world.week }];
++  n.condition.prints = [{ from: 'departed', name: 'Mira', colour: 'cherry', region: 'hand', untilWeek: s.city.world.week }];
++  n.condition.smearWeek = s.city.world.week;
++  return ntrCodec(s);
++};
++for (const width of [1280, 375]) test.describe('Lipstick at ' + width + 'px', () => {
++  test.use({ viewport: { width, height: 900 } });
++  test('L3_E01 named colours, gift application, prints and bath fit', async ({ page }, info) => {
++    const s = await openNtr(page, fixture()), n = s.npcs[0];
++    await expect(page.getByTestId('npc-sheet')).toContainText('Cherry lipstick · 4 weeks left');
++    await expect(page.getByTestId('npc-sheet')).toContainText('Tsundere');
++    await openBody(page); await keyActivate(page, bodyDot(page, 'Hand'));
++    await expect(bodyCard(page, 'Hand')).toContainText("Mira's cherry print");
++    await keyActivate(page, bodyDot(page, 'Mouth')); await expect(bodyCard(page, 'Mouth')).toContainText('Smeared cherry lipstick');
++    const gift = page.getByRole('region', { name: 'Potions and books for ' + n.character.name, exact: true });
++    await expect(gift.getByRole('button', { name: /^Apply .* Lipstick$/ })).toHaveCount(6);
++    await expect(gift).toContainText('5 Money'); await expect(gift).toContainText('15 Money'); await expect(gift).toContainText('Cherry lipstick · 4 weeks left');
++    if (width === 1280) await gift.screenshot({ path: info.outputPath('gift-1280.png') });
++    await keyActivate(page, gift.getByRole('button', { name: 'Apply Peach Lipstick', exact: true }));
++    await expect(gift.getByRole('button', { name: 'Apply Peach Lipstick', exact: true })).toHaveCount(0);
++    await selectPerson(page, s.player.character.id); await selectArea(page, 'Description');
++    const lord = page.getByRole('region', { name: 'On you now', exact: true }); await expect(lord).toContainText("Neck: Mira's cherry print");
++    if (width === 1280) await lord.screenshot({ path: info.outputPath('lord-1280.png') });
++    await keyActivate(page, lord.getByRole('button', { name: 'Bath (1 action point)', exact: true }));
++    await expect(lord).not.toContainText("Mira's cherry print"); await expect(lord).toContainText('There are no lip prints to wash off.');
++    await go(page, 'city'); await page.getByRole('button', { name: 'Select slum-1', exact: true }).click();
++    const shop = page.getByRole('region', { name: 'Lipsticks', exact: true }); await expect(shop.getByRole('listitem')).toHaveCount(6);
++    await expect(shop).toContainText('Blackberry Lipstick'); await expect(shop).toContainText('15 Money');
++    if (width === 1280) await shop.screenshot({ path: info.outputPath('shop-1280.png') });
++    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
++    await keyActivate(page, shop.getByRole('button', { name: 'Buy Cherry Lipstick', exact: true }));
++    expect((await exportLife(page)).player.actions.entries.at(-1)?.action).toBe('bathe');
++  });
++});
++
++function sceneFixture() {
++  const s = fixture(), n = s.npcs[0]; n.character.relationshipToPlayer.trust = 50;
++  s.player.scene = { npcId: n.character.id, kind: 'away', laneId: 'strangers', week: s.city.world.week, mood: 'middle', colour: 'cherry', lips: 'untouched', act: 'kissing', answer: null, view: null };
++  n.ntr.lastSceneWeek = s.city.world.week; return ntrCodec(s);
++}
++for (const width of [1280, 375]) test.describe('Clue scenes at ' + width + 'px', () => {
++  test.use({ viewport: { width, height: 900 }, hasTouch: true });
++  test('L3_E02 open and answered cards survive reload; focus stays with the answer', async ({ page }, info) => {
++    const s = await openNtr(page, sceneFixture()), n = s.npcs[0];
++    const card = page.getByRole('region', { name: 'Clue scene', exact: true }); await expect(card).toBeVisible();
++    const heading = card.getByRole('heading'); await expect(heading).not.toBeFocused();
++    await go(page, 'session'); await page.getByRole('button', { name: 'Save locally', exact: true }).click(); await expect(page.getByRole('status').filter({ hasText: 'Saved in this browser.' })).toBeVisible();
++    await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click(); await selectPerson(page, n.character.id); await selectArea(page, 'Description');
++    await expect(card).toBeVisible(); await expect(heading).not.toBeFocused();
++    await expect(card.getByRole('button')).toHaveCount(3); await expect(card.getByRole('img')).toHaveCount(0); await expect(card.locator('.frame')).toBeEmpty();
++    const ask = card.getByRole('button', { name: 'Ask her: 100 % that she tells the truth', exact: true }); await expect(ask).toBeVisible();
++    await page.keyboard.press('Escape'); await expect(card).toBeVisible();
++    await expect(page.getByRole('button', { name: 'Talk (1 action)', exact: true })).toHaveAccessibleDescription('Answer the scene with her first.');
++    if (width === 1280 || width === 375) await card.screenshot({ path: info.outputPath('scene-open-' + width + '.png') });
++    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
++    if (width === 375) await ask.tap(); else await keyActivate(page, ask);
++    const result = card.locator('[data-scene-result]'); await expect(result).toBeFocused(); await expect(result).toContainText('She tells you the truth. It was a stranger.');
++    await expect(card.getByRole('button')).toHaveCount(0);
++    if (width === 1280) await card.screenshot({ path: info.outputPath('scene-answered-1280.png') });
++    const answered = await exportLife(page); await page.getByRole('button', { name: 'Save locally', exact: true }).click(); await expect(page.getByRole('status').filter({ hasText: 'Saved in this browser.' })).toBeVisible(); await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click(); await selectPerson(page, n.character.id); await selectArea(page, 'Description');
++    await expect(card).toContainText('She tells you the truth. It was a stranger.'); await expect(heading).not.toBeFocused();
++    expect(await exportLife(page)).toStrictEqual(answered);
++  });
++  test('L3_E03 Follow is disabled with its exact reason for refusal or no action point', async ({ page }) => {
++    for (const refusal of [false, true]) {
++      const s = sceneFixture(), n = s.npcs[0];
++      s.player.actions.entries = Array.from({ length: refusal ? 1 : 5 }, (_, seq) => ({ seq, npcId: n.character.id, action: refusal ? 'date' as const : 'talk' as const, outcome: refusal ? 'refused' as const : 'done' as const }));
++      if (refusal) s.player.actions.pending = { seq: 0, npcId: n.character.id, action: 'date', part: null, venue: 'tavern' };
++      await openNtr(page, ntrCodec(s)); const card = page.getByRole('region', { name: 'Clue scene', exact: true }), follow = card.getByRole('button', { name: /^Follow in secret/ });
++      await expect(follow).toHaveAttribute('aria-disabled', 'true'); await expect(follow).toHaveAccessibleDescription(refusal ? 'Answer the pending refusal first.' : 'No action points remain this week.');
++      await keyActivate(page, follow); await expect(card.getByRole('button')).toHaveCount(3);
++      await keyActivate(page, card.getByRole('button', { name: /^Say nothing/ })); await expect(card.locator('[data-scene-result]')).toBeFocused();
++      await expect(card).toContainText('You say nothing. She waits a moment, then takes your arm.');
++    }
++  });
++});
++
++for (const width of [1280, 375]) test.describe('Live scene focus at ' + width + 'px', () => {
++  test.use({ viewport: { width, height: 900 } });
++  for (const action of ['talk', 'gift', 'orderRest', 'date'] as const) test('L3_E04 ' + action + ' moves focus to the new scene heading', async ({ page }) => {
++    const s = action === 'date' ? ntrDateFixture() : fixture(), n = s.npcs[0], items = s.city.society!.items;
++    n.ntr.lastSceneWeek = null; n.ntr.discovered = []; n.ntr.lanes[0].live = 75;
++    if (action !== 'date') n.ntr.doorstep = { week: s.city.world.week - 1, laneId: 'strangers', colour: 'cherry' };
++    const gift = { id: items.nextItemId++, defId: 'common-ring' }; items.inventory = [gift]; items.storage = [];
++    if (action === 'orderRest') { s.city.tiles.find(t => t.id === 'field-1')!.building = { typeId: 'farm', level: 1, workers: 0, enabled: true }; n.postTileId = 'field-1'; }
++    const fields = { npcId: n.character.id, action, ...(action === 'gift' ? { itemId: gift.id } : {}), ...(action === 'date' ? { venue: 'tavern' } : {}) };
++    let found = false;
++    for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }
++    expect(found, 'fixture has a real L2 scene trigger').toBe(true);
++    await openNtr(page, ntrCodec(s));
++    await keyActivate(page, page.locator('[data-npc-action="' + action + '"]'));
++    if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));
++    const card = page.getByRole('region', { name: 'Clue scene', exact: true });
++    await expect(card.getByRole('heading')).toBeFocused();
++    await page.keyboard.press('Escape'); await expect(card).toBeVisible();
++    await keyActivate(page, card.getByRole('button', { name: /^Say nothing/ })); await expect(card.locator('[data-scene-result]')).toBeFocused();
++  });
++});
++
++for (const width of [1280, 375]) test('L3_E05 another page keeps End Week available at ' + width + 'px', async ({ page }) => {
++  await page.setViewportSize({ width, height: 900 }); const s = await openNtr(page, sceneFixture());
++  await selectPerson(page, s.player.character.id); await selectArea(page, 'Description');
++  await expect(page.getByRole('region', { name: 'Clue scene', exact: true })).toHaveCount(0);
++  await expect(page.getByTestId('character-' + s.npcs[0].character.id)).toHaveText(s.npcs[0].character.name + ' · Unassigned');
++  await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
++  await keyActivate(page, page.getByTestId('life-end-week'));
++  await expect(page.locator('[data-life-view="reports"]')).toBeVisible();
++  await expect(page.locator('[data-life-view="reports"]')).toContainText('You never asked ' + s.npcs[0].character.name + ' about the man. She noticed.');
++});
++
++test('L3_E06 moving her home preserves the scene refusal and the checkpoint', async ({ page }) => {
++  const s = await openNtr(page, sceneFixture()), n = s.npcs[0]; await go(page, 'city');
++  await page.getByRole('button', { name: 'Select estate-2', exact: true }).click();
++  await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');
++  await page.getByRole('button', { name: 'Move', exact: true }).click();
++  await expect(page.locator('#trial-management-error')).toHaveText(core.SCENE_OPEN.message);
++  await expect(page.locator('#trial-management-error')).toBeVisible();
++  expect(await exportLife(page)).toStrictEqual(s);
++});

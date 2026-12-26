@@ -1,0 +1,119 @@
+UTC 2026-12-26T07:20:25.405Z
+Command npm test -- packages/ui/src/__tests__/scene-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/scene-view.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/ui/src/__tests__/scene-view.test.ts (8 tests | 7 failed) 162ms
+   × L3_06 scenes are enabled only with the answering UI released 14ms
+   × L3_07 light opening has the exact scene and clue and does not name a man 38ms
+   × L3_07 middle opening has the exact scene and clue and does not name a man 13ms
+   × L3_07 dark opening has the exact scene and clue and does not name a man 11ms
+   × L3_08 every answer repeats the command availability, including refusal and exhausted points 16ms
+   × L3_09 an answer and reload preserve exact text without mutating or rolling 44ms
+   × L3_10 follow uses the stored Peek view, and a noticed answer adds its exact line 12ms
+   ✓ L3_11 Letters keep Tsundere and unanswered-scene lines under her name 12ms
+
+ Test Files  1 failed (1)
+      Tests  7 failed | 1 passed (8)
+   Start at  14:20:20
+   Duration  4.40s (transform 2.88s, setup 0ms, import 3.70s, tests 162ms, environment 0ms)
+
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 7 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_06 scenes are enabled only with the answering UI released
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:17:116
+     15|   return s;
+     16| }
+     17| it('L3_06 scenes are enabled only with the answering UI released', () …
+       |                                                                                                                    ^
+     18| it.each(['light', 'middle', 'dark'] as const)('L3_07 %s opening has th…
+     19|   const s = open(mood), result = view(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/7]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_07 light opening has the exact scene and clue and does not name a man
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_07 middle opening has the exact scene and clue and does not name a man
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_07 dark opening has the exact scene and clue and does not name a man
+AssertionError: scene view API: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ view packages/ui/src/__tests__/scene-view.test.ts:9:50
+      7| const api = Object.values(modules)[0] ?? {};
+      8| function view(s: core.CharacterLifeSessionState): any {
+      9|   expect(typeof api.sceneView, 'scene view API').toBe('function');
+       |                                                  ^
+     10|   return (api.sceneView as (s: core.CharacterLifeSessionState) => unkn…
+     11| }
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:19:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/7]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_08 every answer repeats the command availability, including refusal and exhausted points
+AssertionError: scene view API: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ view packages/ui/src/__tests__/scene-view.test.ts:9:50
+      7| const api = Object.values(modules)[0] ?? {};
+      8| function view(s: core.CharacterLifeSessionState): any {
+      9|   expect(typeof api.sceneView, 'scene view API').toBe('function');
+       |                                                  ^
+     10|   return (api.sceneView as (s: core.CharacterLifeSessionState) => unkn…
+     11| }
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:30:26
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/7]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_09 an answer and reload preserve exact text without mutating or rolling
+AssertionError: scene view API: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ view packages/ui/src/__tests__/scene-view.test.ts:9:50
+      7| const api = Object.values(modules)[0] ?? {};
+      8| function view(s: core.CharacterLifeSessionState): any {
+      9|   expect(typeof api.sceneView, 'scene view API').toBe('function');
+       |                                                  ^
+     10|   return (api.sceneView as (s: core.CharacterLifeSessionState) => unkn…
+     11| }
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:35:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/7]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_10 follow uses the stored Peek view, and a noticed answer adds its exact line
+AssertionError: scene view API: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ view packages/ui/src/__tests__/scene-view.test.ts:9:50
+      7| const api = Object.values(modules)[0] ?? {};
+      8| function view(s: core.CharacterLifeSessionState): any {
+      9|   expect(typeof api.sceneView, 'scene view API').toBe('function');
+       |                                                  ^
+     10|   return (api.sceneView as (s: core.CharacterLifeSessionState) => unkn…
+     11| }
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:40:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/7]⎯
+
+
+Exit 1

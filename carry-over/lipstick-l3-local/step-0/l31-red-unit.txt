@@ -1,0 +1,418 @@
+UTC 2026-12-26T07:16:54.213Z
+Command npm test -- packages/ui/src/__tests__/lipstick-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/lipstick-view.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts (5 tests | 5 failed) 148ms
+   × L3_01 the six colours show their exact bonus, cost and duration 32ms
+   × L3_02 the Drug Store has a separate six-colour list at the catalog prices 42ms
+   × L3_03 applying a colour uses exactly the L2 availability and command 17ms
+   × L3_04 the sheet names the colour, inclusive weeks left and Tsundere trait 29ms
+   × L3_05 the body map gives every print its stored name and colour and names the smear 25ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed (5)
+   Start at  14:16:49
+   Duration  4.30s (transform 2.79s, setup 0ms, import 3.54s, tests 148ms, environment 0ms)
+
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_01 the six colours show their exact bonus, cost and duration
+AssertionError: expected [ null, null, null, null, null, null ] to deeply equal [ …(6) ]
+
+- Expected
++ Received
+
+  [
+-   "Closeness +1 a week · Planned event Live +1, at most once a week · 4 weeks",
+-   "Date consent +5 · Harassment chance +5 points · 4 weeks",
+-   "Talk and Gift affection +1 · 2 weeks",
+-   "Stress −2 a week · Prints last 2 weeks · 4 weeks",
+-   "Lust +1 a week · Light NPC Stress +2 a week · 4 weeks",
+-   "Obedience +1 a week · Talk and Date affection −1, never below 0 · 4 weeks",
++   null,
++   null,
++   null,
++   null,
++   null,
++   null,
+  ]
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:16:72
+     14| }
+     15| it('L3_01 the six colours show their exact bonus, cost and duration', …
+     16|   expect(core.LIPSTICK_COLOURS.map(c => npcItemLine(c + '-lipstick')))…
+       |                                                                        ^
+     17|     'Closeness +1 a week · Planned event Live +1, at most once a week …
+     18|     'Date consent +5 · Harassment chance +5 points · 4 weeks',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_02 the Drug Store has a separate six-colour list at the catalog prices
+AssertionError: expected undefined to deeply equal [ ObjectContaining{…}, …(5) ]
+
+- Expected:
+[
+  ObjectContaining {
+    "defId": "lychee-lipstick",
+    "priceMilli": 5000,
+  },
+  ObjectContaining {
+    "defId": "cherry-lipstick",
+    "priceMilli": 5000,
+  },
+  ObjectContaining {
+    "defId": "strawberry-lipstick",
+    "priceMilli": 5000,
+  },
+  ObjectContaining {
+    "defId": "peach-lipstick",
+    "priceMilli": 5000,
+  },
+  ObjectContaining {
+    "defId": "grape-lipstick",
+    "priceMilli": 15000,
+  },
+  ObjectContaining {
+    "defId": "blackberry-lipstick",
+    "priceMilli": 15000,
+  },
+]
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:26:16
+     24| it('L3_02 the Drug Store has a separate six-colour list at the catalog…
+     25|   const s = game(), rows = (drugGoods(s, 'slum-1') as unknown as { lip…
+     26|   expect(rows).toEqual(core.NPC_CONDITION.drugStore.lipsticks.map(defI…
+       |                ^
+     27|   s.city.tiles.find(t => t.id === 'slum-1')!.building!.typeId = 'hospi…
+     28|   expect((drugGoods(s, 'slum-1') as unknown as { lipsticks: unknown[] …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_03 applying a colour uses exactly the L2 availability and command
+AssertionError: expected [] to have a length of 6 but got +0
+
+- Expected
++ Received
+
+- 6
++ 0
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:33:21
+     31|   const s = game(), npc = s.npcs[0];
+     32|   const choices = () => giveChoices(s, npc.character.id);
+     33|   expect(choices()).toHaveLength(6);
+       |                     ^
+     34|   for (const row of choices()) {
+     35|     expect(row).toMatchObject({ type: 'APPLY_LIPSTICK', reason: null, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_04 the sheet names the colour, inclusive weeks left and Tsundere trait
+AssertionError: expected { household: { …(7) }, …(14) } to match object { …(2) }
+(31 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "lipstick": "Cherry lipstick · 4 weeks left",
+-   "tsundere": StringContaining "Tsundere",
++   "affection": 31,
++   "arousal": 0,
++   "beauty": 62,
++   "experience": [
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Hand",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 2,
++       "label": "Mouth",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Breast",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Vagina",
++       "level": "Novice",
++     },
++     {
++       "cap": 100,
++       "exp": 0,
++       "label": "Ass",
++       "level": "Novice",
++     },
++   ],
++   "history": {
++     "groups": [
++       {
++         "counters": [
++           {
++             "count": 0,
++             "label": "Post assigned",
++           },
++           {
++             "count": 0,
++             "label": "Post cleared",
++           },
++         ],
++         "label": "Posts",
++       },
++       {
++         "counters": [
++           {
++             "count": 0,
++             "label": "Exhausted",
++           },
++           {
++             "count": 0,
++             "label": "Recovered",
++           },
++         ],
++         "label": "Wellbeing",
++       },
++       {
++         "counters": [
++           {
++             "count": 0,
++             "label": "Birthday",
++           },
++         ],
++         "label": "Milestones",
++       },
++       {
++         "counters": [
++           {
++             "count": 2,
++             "label": "Outsider partners",
++           },
++           {
++             "count": 2,
++             "label": "Brothel customers",
++           },
++           {
++             "count": 0,
++             "label": "Threesome",
++           },
++           {
++             "count": 0,
++             "label": "With another NPC",
++           },
++         ],
++         "label": "Starting past",
++       },
++     ],
++     "recent": [
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++       {
++         "label": "Birthday",
++         "week": 1,
++       },
++     ],
++   },
++   "hobbies": [
++     "Gardening",
++     "Board Games",
++   ],
++   "household": {
++     "contract": {
++       "wageMilli": 2000,
++       "weeksLeft": 20,
++     },
++     "flaw": {
++       "label": "Greedy",
++       "strength": 53,
++     },
++     "home": "Retainers' Hall (estate-2)",
++     "obedience": 63,
++     "preference": {
++       "label": "Roleplay",
++       "strength": 64,
++     },
++     "quadrant": "Submissive out of fear",
++     "status": "Servant",
++   },
++   "jealousy": {
++     "band": "Low",
++     "value": 0,
++   },
++   "lust": 23,
++   "lustWeek": null,
++   "mind": {
++     "band": "Dark",
++     "value": 70,
++   },
++   "origin": "Frontier",
++   "skills": [
++     {
++       "label": "Management",
++       "score": 36,
++     },
++     {
++       "label": "Technical",
++       "score": 35,
++     },
++     {
++       "label": "Medical",
++       "score": 39,
++     },
++     {
++       "label": "Combat",
++       "score": 22,
++     },
++     {
++       "label": "Negotiation",
++       "score": 26,
++     },
++   ],
++   "stress": {
++     "band": "Calm",
++     "notWorking": false,
++     "value": 0,
++   },
++   "weeksNeglected": 0,
+  }
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:43:53
+     41| it('L3_04 the sheet names the colour, inclusive weeks left and Tsunder…
+     42|   const s = game(), npc = s.npcs[0]; npc.condition.lipstick = { colour…
+     43|   expect(buildNpcSheetView(npc, s.city.world.week)).toMatchObject({ li…
+       |                                                     ^
+     44|   npc.condition.lipstick.untilWeek = s.city.world.week;
+     45|   expect(buildNpcSheetView(npc, s.city.world.week)).toMatchObject({ li…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_05 the body map gives every print its stored name and colour and names the smear
+AssertionError: expected { id: 'hand', name: 'Hand', …(8) } to match object { Object (prints) }
+(13 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "prints": [
+-     "Mira's cherry print, through week 2",
+-   ],
++   "gearWarning": null,
++   "id": "hand",
++   "level": {
++     "index": 1,
++     "label": "Fresh",
++     "wear": 0,
++   },
++   "marks": [],
++   "name": "Hand",
++   "text": "Her porcelain hands are soft and show no strain.",
++   "warning": null,
++   "worn": null,
++   "x": 14,
++   "y": 54,
+  }
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:51:51
+     49|   npc.condition.lipstick = { colour: 'peach', untilWeek: s.city.world.…
+     50|   const view = npcBodyMapView(s, npc.character.id)!;
+     51|   expect(view.regions.find(r => r.id === 'hand')).toMatchObject({ prin…
+       |                                                   ^
+     52|   expect(view.regions.find(r => r.id === 'mouth')).toMatchObject({ sme…
+     53| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/5]⎯
+
+
+Exit 1

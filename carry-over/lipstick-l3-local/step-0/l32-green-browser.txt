@@ -1,0 +1,78 @@
+UTC 2026-12-26T07:26:33.505Z
+Command npm exec -- playwright test tests/e2e/lipstick.spec.ts --trace off --output <packet>/browser-trial
+
+Running 6 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\lipstick.spec.ts:18:3 › Lipstick at 1280px › L3_E01 named colours, gift application, prints and bath fit (8.2s)
+  ok 2 [chromium] › tests\e2e\lipstick.spec.ts:18:3 › Lipstick at 375px › L3_E01 named colours, gift application, prints and bath fit (28.6s)
+  x  3 [chromium] › tests\e2e\lipstick.spec.ts:52:3 › Clue scenes at 1280px › L3_E02 open and answered cards survive reload; focus stays with the answer (1.0m)
+  ok 4 [chromium] › tests\e2e\lipstick.spec.ts:70:3 › Clue scenes at 1280px › L3_E03 Follow is disabled with its exact reason for refusal or no action point (14.8s)
+  x  5 [chromium] › tests\e2e\lipstick.spec.ts:52:3 › Clue scenes at 375px › L3_E02 open and answered cards survive reload; focus stays with the answer (1.0m)
+  ok 6 [chromium] › tests\e2e\lipstick.spec.ts:70:3 › Clue scenes at 375px › L3_E03 Follow is disabled with its exact reason for refusal or no action point (7.2s)
+
+
+  1) [chromium] › tests\e2e\lipstick.spec.ts:52:3 › Clue scenes at 1280px › L3_E02 open and answered cards survive reload; focus stays with the answer 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('#life-nav-characters')
+
+
+       at character-life-navigation.helpers.ts:142
+
+      140 | export async function go(page: Page, destination: LifeDestination): Promise<void> {
+      141 |   if (await page.locator('dialog:modal').count()) await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
+    > 142 |   await page.locator(`#life-nav-${destination === 'reports' ? 'report' : destination}`).click();
+          |                                                                                         ^
+      143 |   await expect(page.locator(`[data-life-view="${destination}"]`)).toBeVisible();
+      144 | }
+      145 |
+        at go (<worktree>\tests\e2e\character-life-navigation.helpers.ts:142:89)
+        at selectPerson (<worktree>\tests\e2e\character-life-navigation.helpers.ts:103:3)
+        at <worktree>\tests\e2e\lipstick.spec.ts:66:67
+
+    Error Context: <packet>\browser-trial\lipstick-Clue-scenes-at-12-a1e35-focus-stays-with-the-answer-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\lipstick.spec.ts:52:3 › Clue scenes at 375px › L3_E02 open and answered cards survive reload; focus stays with the answer 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('#life-nav-characters')
+
+
+       at character-life-navigation.helpers.ts:142
+
+      140 | export async function go(page: Page, destination: LifeDestination): Promise<void> {
+      141 |   if (await page.locator('dialog:modal').count()) await page.getByRole('dialog').getByRole('button', { name: 'Close', exact: true }).click();
+    > 142 |   await page.locator(`#life-nav-${destination === 'reports' ? 'report' : destination}`).click();
+          |                                                                                         ^
+      143 |   await expect(page.locator(`[data-life-view="${destination}"]`)).toBeVisible();
+      144 | }
+      145 |
+        at go (<worktree>\tests\e2e\character-life-navigation.helpers.ts:142:89)
+        at selectPerson (<worktree>\tests\e2e\character-life-navigation.helpers.ts:103:3)
+        at <worktree>\tests\e2e\lipstick.spec.ts:66:67
+
+    Error Context: <packet>\browser-trial\lipstick-Clue-scenes-at-37-cef2a-focus-stays-with-the-answer-chromium\error-context.md
+
+  2 failed
+    [chromium] › tests\e2e\lipstick.spec.ts:52:3 › Clue scenes at 1280px › L3_E02 open and answered cards survive reload; focus stays with the answer 
+    [chromium] › tests\e2e\lipstick.spec.ts:52:3 › Clue scenes at 375px › L3_E02 open and answered cards survive reload; focus stays with the answer 
+  4 passed (3.8m)
+
+[WebServer] (node:24240) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:14236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:24476) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:20284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:19184) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit 1

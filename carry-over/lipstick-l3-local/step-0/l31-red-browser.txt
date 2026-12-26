@@ -1,0 +1,49 @@
+UTC 2026-12-26T07:17:53.219Z
+Command npm exec -- playwright test tests/e2e/lipstick.spec.ts --trace off --output <packet>\browser-red --max-failures 1
+
+Running 2 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\lipstick.spec.ts:18:3 › Lipstick at 1280px › L3_E01 named colours, gift application, prints and bath fit (10.0s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) [chromium] › tests\e2e\lipstick.spec.ts:18:3 › Lipstick at 1280px › L3_E01 named colours, gift application, prints and bath fit 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: getByTestId('npc-sheet')
+    Expected substring: "Cherry lipstick · 4 weeks left"
+    Received string:    "   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   "
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" getByTestId('npc-sheet') with timeout 5000ms
+      - waiting for getByTestId('npc-sheet')
+        14 × locator resolved to <div data-testid="npc-sheet" class="npc-sheet ledger-parchment svelte-g8hst5">…</div>
+           - unexpected value "   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   "
+
+
+      18 |   test('L3_E01 named colours, gift application, prints and bath fit', async ({ page }, info) => {
+      19 |     const s = await openNtr(page, fixture()), n = s.npcs[0];
+    > 20 |     await expect(page.getByTestId('npc-sheet')).toContainText('Cherry lipstick · 4 weeks left');
+         |                                                 ^
+      21 |     await expect(page.getByTestId('npc-sheet')).toContainText('Tsundere');
+      22 |     await openBody(page); await keyActivate(page, bodyDot(page, 'Hand'));
+      23 |     await expect(bodyCard(page, 'Hand')).toContainText("Mira's cherry print");
+        at <worktree>\tests\e2e\lipstick.spec.ts:20:49
+
+    Error Context: <packet>\browser-red\lipstick-Lipstick-at-1280p-09dad-ication-prints-and-bath-fit-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\lipstick.spec.ts:18:3 › Lipstick at 1280px › L3_E01 named colours, gift application, prints and bath fit 
+  1 did not run
+  1 error was not a part of any test, see above for details
+
+[WebServer] (node:30956) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:25044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:24008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit 1

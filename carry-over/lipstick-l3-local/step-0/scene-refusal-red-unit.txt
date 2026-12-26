@@ -1,0 +1,44 @@
+UTC 2026-12-26T07:56:48.896Z
+Head e4a298b2019469905852dc25535fcbf144d11adc
+Tree d4c48a5692278ef282331d0ad6758dcb1505d522
+Command npm test -- packages/ui/src/__tests__/lipstick-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/lipstick-view.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts (6 tests | 1 failed) 91ms
+   ✓ L3_01 the six colours show their exact bonus, cost and duration 4ms
+   ✓ L3_02 the Drug Store has a separate six-colour list at the catalog prices 34ms
+   ✓ L3_03 applying a colour uses exactly the L2 availability and command 14ms
+   ✓ L3_04 the sheet names the colour, inclusive weeks left and Tsundere trait 7ms
+   ✓ L3_05 the body map gives every print its stored name and colour and names the smear 13ms
+   × L3_12 item controls preserve the exact shared scene refusal text 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_12 item controls preserve the exact shared scene refusal text
+AssertionError: expected 'The item action could not be complete…' to be 'Answer the scene with her first.' // Object.is equality
+
+Expected: "Answer the scene with her first."
+Received: "The item action could not be completed."
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:55:120
+     53| });
+     54|
+     55| it('L3_12 item controls preserve the exact shared scene refusal text',…
+       |                                                                                                                        ^
+     56|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  14:56:51
+   Duration  3.78s (transform 2.57s, setup 0ms, import 3.23s, tests 91ms, environment 0ms)
+
+
+Exit 1

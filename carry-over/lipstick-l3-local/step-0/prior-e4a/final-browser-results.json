@@ -1,0 +1,1176 @@
+{
+  "config": {
+    "argv": [
+      "<local-path>",
+      "<worktree>\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/lipstick.spec.ts",
+      "tests/e2e/first-download.spec.ts",
+      "--trace",
+      "off",
+      "--output",
+      "<packet>\\browser-final-head",
+      "--reporter=list,json"
+    ],
+    "configFile": "<worktree>\\playwright.config.ts",
+    "rootDir": "<worktree>/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<packet>/browser-final-head",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "<worktree>/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<packet>\\browser-final-head",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "<worktree>\\tests\\e2e",
+        "snapshotDir": "<worktree>\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "first-download.spec.ts",
+      "file": "first-download.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "the first download is under 250,000 B gzip",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [
+                {
+                  "type": "first-download",
+                  "description": "239381 B gzip: assets/index-DVruBgUv.js, assets/index-DoJjWli4.css"
+                }
+              ],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 70,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:56:51.349Z",
+                  "annotations": [
+                    {
+                      "type": "first-download",
+                      "description": "239381 B gzip: assets/index-DVruBgUv.js, assets/index-DoJjWli4.css"
+                    }
+                  ],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-ac661c759c64cb56ad47",
+          "file": "first-download.spec.ts",
+          "line": 49,
+          "column": 1
+        },
+        {
+          "title": "the game screen requests no file beyond the first download until a panel opens",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4172,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:56:51.484Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-33816f7ed5583f680819",
+          "file": "first-download.spec.ts",
+          "line": 62,
+          "column": 1
+        },
+        {
+          "title": "opening a panel loads its own file",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1759,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:56:55.875Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-488fc7486d5ffdd5a27d",
+          "file": "first-download.spec.ts",
+          "line": 68,
+          "column": 1
+        },
+        {
+          "title": "a panel that fails to load shows a message, logs once and the game keeps working",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1911,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:56:57.658Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-f26570f5729a4e88b647",
+          "file": "first-download.spec.ts",
+          "line": 85,
+          "column": 1
+        },
+        {
+          "title": "a report file that fails to load logs once and leaves next week saving and End Week usable",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 4788,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:56:59.587Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-f8657b330354501c2c1c",
+          "file": "first-download.spec.ts",
+          "line": 104,
+          "column": 1
+        },
+        {
+          "title": "a held report load focuses its heading after loading at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1461,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:57:04.397Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-dc6be95535388d95fd9a",
+          "file": "first-download.spec.ts",
+          "line": 201,
+          "column": 3
+        },
+        {
+          "title": "a held report load keeps the next-week control focused at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1372,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:57:05.873Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-0ae26ce695ab85fe39b9",
+          "file": "first-download.spec.ts",
+          "line": 201,
+          "column": 3
+        },
+        {
+          "title": "a held report load keeps body focus after success at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1598,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:57:07.261Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-e40fca102aae755e19e0",
+          "file": "first-download.spec.ts",
+          "line": 201,
+          "column": 3
+        },
+        {
+          "title": "a held report load keeps body focus after failure at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1512,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:57:08.873Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-16fb4a804b34730fca29",
+          "file": "first-download.spec.ts",
+          "line": 201,
+          "column": 3
+        },
+        {
+          "title": "a held report load keeps focus inside the Information dialog at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1605,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:57:10.403Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-7cc90db862bd9eeb3156",
+          "file": "first-download.spec.ts",
+          "line": 259,
+          "column": 1
+        },
+        {
+          "title": "a held report load followed by End Week uses the resolved report and focus at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 2651,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:57:12.028Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "ecf3043844a01657d8cd-455c50218b521e4cd0c3",
+          "file": "first-download.spec.ts",
+          "line": 291,
+          "column": 1
+        }
+      ]
+    },
+    {
+      "title": "lipstick.spec.ts",
+      "file": "lipstick.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "L3_E05 another page keeps End Week available at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1614,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:57:54.107Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c4fb833fa46b6cd68f6-0b459ac1349de703a02d",
+          "file": "lipstick.spec.ts",
+          "line": 111,
+          "column": 34
+        },
+        {
+          "title": "L3_E05 another page keeps End Week available at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1649,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:57:55.743Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c4fb833fa46b6cd68f6-9cdbfe8108f00359105b",
+          "file": "lipstick.spec.ts",
+          "line": 111,
+          "column": 34
+        },
+        {
+          "title": "L3_E06 moving her home preserves the scene refusal and the checkpoint",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 1479,
+                  "error": {
+                    "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Answer the scene with her first.', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('Answer the scene with her first.', { exact: true }) resolved to 7 elements:\n    1) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-talk\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-talk')\n    2) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-gift\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-gift')\n    3) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-date\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-date')\n    4) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-intimacy\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-intimacy')\n    5) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-praise\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-praise')\n    6) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-discipline\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-discipline')\n    7) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-orderRest\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-orderRest')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Answer the scene with her first.', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Answer the scene with her first.', { exact: true })\u001b[22m\n",
+                    "stack": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Answer the scene with her first.', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('Answer the scene with her first.', { exact: true }) resolved to 7 elements:\n    1) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-talk\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-talk')\n    2) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-gift\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-gift')\n    3) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-date\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-date')\n    4) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-intimacy\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-intimacy')\n    5) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-praise\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-praise')\n    6) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-discipline\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-discipline')\n    7) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-orderRest\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-orderRest')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Answer the scene with her first.', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Answer the scene with her first.', { exact: true })\u001b[22m\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:127:85",
+                    "location": {
+                      "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                      "column": 85,
+                      "line": 127
+                    },
+                    "snippet": " \u001b[90m 125 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByLabel(\u001b[32m'Destination for '\u001b[39m \u001b[33m+\u001b[39m n\u001b[33m.\u001b[39mcharacter\u001b[33m.\u001b[39mname\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mselectOption(\u001b[32m'house-5'\u001b[39m)\u001b[33m;\u001b[39m\n \u001b[90m 126 |\u001b[39m   \u001b[36mawait\u001b[39m page\u001b[33m.\u001b[39mgetByRole(\u001b[32m'button'\u001b[39m\u001b[33m,\u001b[39m { name\u001b[33m:\u001b[39m \u001b[32m'Move'\u001b[39m\u001b[33m,\u001b[39m exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m })\u001b[33m.\u001b[39mclick()\u001b[33m;\u001b[39m\n\u001b[31m\u001b[1m>\u001b[22m\u001b[39m\u001b[90m 127 |\u001b[39m   \u001b[36mawait\u001b[39m expect(page\u001b[33m.\u001b[39mgetByText(\u001b[32m'Answer the scene with her first.'\u001b[39m\u001b[33m,\u001b[39m { exact\u001b[33m:\u001b[39m \u001b[36mtrue\u001b[39m }))\u001b[33m.\u001b[39mtoBeVisible()\u001b[33m;\u001b[39m\n \u001b[90m     |\u001b[39m                                                                                     \u001b[31m\u001b[1m^\u001b[22m\u001b[39m\n \u001b[90m 128 |\u001b[39m   expect(\u001b[36mawait\u001b[39m exportLife(page))\u001b[33m.\u001b[39mtoStrictEqual(s)\u001b[33m;\u001b[39m\n \u001b[90m 129 |\u001b[39m })\u001b[33m;\u001b[39m\n \u001b[90m 130 |\u001b[39m"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 85,
+                        "line": 127
+                      },
+                      "message": "Error: \u001b[2mexpect(\u001b[22m\u001b[31mlocator\u001b[39m\u001b[2m).\u001b[22mtoBeVisible\u001b[2m(\u001b[22m\u001b[2m)\u001b[22m failed\n\nLocator: getByText('Answer the scene with her first.', { exact: true })\nExpected: visible\nError: strict mode violation: getByText('Answer the scene with her first.', { exact: true }) resolved to 7 elements:\n    1) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-talk\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-talk')\n    2) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-gift\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-gift')\n    3) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-date\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-date')\n    4) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-intimacy\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-intimacy')\n    5) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-praise\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-praise')\n    6) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-discipline\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-discipline')\n    7) <p class=\"svelte-bms1wb\" id=\"action-npc_w1_guild_0-orderRest\">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-orderRest')\n\nCall log:\n\u001b[2m  - Expect \"toBeVisible\" getByText('Answer the scene with her first.', { exact: true }) with timeout 5000ms\u001b[22m\n\u001b[2m  - waiting for getByText('Answer the scene with her first.', { exact: true })\u001b[22m\n\n\n  125 |   await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');\n  126 |   await page.getByRole('button', { name: 'Move', exact: true }).click();\n> 127 |   await expect(page.getByText('Answer the scene with her first.', { exact: true })).toBeVisible();\n      |                                                                                     ^\n  128 |   expect(await exportLife(page)).toStrictEqual(s);\n  129 | });\n  130 |\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:127:85"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T07:57:57.411Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<packet>\\browser-final-head\\lipstick-L3-E06-moving-her-df26e--refusal-and-the-checkpoint-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                    "column": 85,
+                    "line": 127
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3c4fb833fa46b6cd68f6-d723266134311a8f347b",
+          "file": "lipstick.spec.ts",
+          "line": 122,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "Lipstick at 1280px",
+          "file": "lipstick.spec.ts",
+          "line": 17,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E01 named colours, gift application, prints and bath fit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5376,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:14.775Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-8ab0d1297db21ff8b387",
+              "file": "lipstick.spec.ts",
+              "line": 19,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Lipstick at 375px",
+          "file": "lipstick.spec.ts",
+          "line": 17,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E01 named colours, gift application, prints and bath fit",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5054,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:20.174Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-7b73dda460966da6eb3b",
+              "file": "lipstick.spec.ts",
+              "line": 19,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Clue scenes at 1280px",
+          "file": "lipstick.spec.ts",
+          "line": 52,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E02 open and answered cards survive reload; focus stays with the answer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 3610,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:25.244Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-3dda0937b701f2a7afa7",
+              "file": "lipstick.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "L3_E03 Follow is disabled with its exact reason for refusal or no action point",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4700,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:28.876Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-7d8dece26267066ee78e",
+              "file": "lipstick.spec.ts",
+              "line": 75,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Clue scenes at 375px",
+          "file": "lipstick.spec.ts",
+          "line": 52,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E02 open and answered cards survive reload; focus stays with the answer",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2821,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:33.595Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-70095c128d06c9519fdb",
+              "file": "lipstick.spec.ts",
+              "line": 54,
+              "column": 3
+            },
+            {
+              "title": "L3_E03 Follow is disabled with its exact reason for refusal or no action point",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4838,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:36.433Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-e89ae58060eb21358d46",
+              "file": "lipstick.spec.ts",
+              "line": 75,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Live scene focus at 1280px",
+          "file": "lipstick.spec.ts",
+          "line": 89,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E04 talk moves focus to the new scene heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1480,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:41.289Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-882de0c5b36625af7ec3",
+              "file": "lipstick.spec.ts",
+              "line": 91,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 gift moves focus to the new scene heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1675,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:42.785Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-43fcfd7ae25dbcbfad0a",
+              "file": "lipstick.spec.ts",
+              "line": 91,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 orderRest moves focus to the new scene heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1528,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:44.479Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-43c7de6c2b20be37f888",
+              "file": "lipstick.spec.ts",
+              "line": 91,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 date moves focus to the new scene heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1620,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:46.021Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-559529fb14ff8215a711",
+              "file": "lipstick.spec.ts",
+              "line": 91,
+              "column": 72
+            }
+          ]
+        },
+        {
+          "title": "Live scene focus at 375px",
+          "file": "lipstick.spec.ts",
+          "line": 89,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E04 talk moves focus to the new scene heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1508,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:47.662Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-7b8719dcf78d96f3bad5",
+              "file": "lipstick.spec.ts",
+              "line": 91,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 gift moves focus to the new scene heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1713,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:49.187Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-b98a179e3df815c0ae9b",
+              "file": "lipstick.spec.ts",
+              "line": 91,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 orderRest moves focus to the new scene heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1518,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:50.919Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-2a02a96e2d875b8ca25b",
+              "file": "lipstick.spec.ts",
+              "line": 91,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 date moves focus to the new scene heading",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1638,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T07:57:52.451Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-c45dfeaa4cc2433ff153",
+              "file": "lipstick.spec.ts",
+              "line": 91,
+              "column": 72
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-26T07:56:40.030Z",
+    "duration": 79862.465,
+    "expected": 27,
+    "skipped": 0,
+    "unexpected": 1,
+    "flaky": 0
+  }
+}

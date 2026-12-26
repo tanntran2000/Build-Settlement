@@ -1,0 +1,47 @@
+UTC 2026-12-26T07:31:05.400Z
+Head f017c90aca4c2feecb12281ba915e36e31eb9482
+Tree dcb70ba5747ff58b506ff67d57416a405cb0e496
+Command npm test -- packages/ui/src/__tests__/lipstick-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/lipstick-view.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts (5 tests | 1 failed) 86ms
+   ✓ L3_01 the six colours show their exact bonus, cost and duration 4ms
+   ✓ L3_02 the Drug Store has a separate six-colour list at the catalog prices 27ms
+   × L3_03 applying a colour uses exactly the L2 availability and command 30ms
+   ✓ L3_04 the sheet names the colour, inclusive weeks left and Tsundere trait 9ms
+   ✓ L3_05 the body map gives every print its stored name and colour and names the smear 13ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_03 applying a colour uses exactly the L2 availability and command
+AssertionError: expected { type: 'APPLY_LIPSTICK', …(7) } to match object { type: 'APPLY_LIPSTICK', …(2) }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "line": "Closeness +1 a week · Planned event Live +1, at most once a week · 4 weeks · 5 Money",
++   "line": "Closeness +1 a week · Planned event Live +1, at most once a week · 4 weeks",
+    "reason": null,
+    "type": "APPLY_LIPSTICK",
+  }
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:35:17
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  14:31:07
+   Duration  3.44s (transform 2.33s, setup 0ms, import 2.99s, tests 86ms, environment 0ms)
+
+
+Exit 1

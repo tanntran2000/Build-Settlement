@@ -1,0 +1,45 @@
+UTC 2026-12-26T07:58:22.020Z
+Head e4a298b2019469905852dc25535fcbf144d11adc
+Tree d4c48a5692278ef282331d0ad6758dcb1505d522
+Command npm exec -- playwright test tests/e2e/lipstick.spec.ts --grep L3_E06 --trace off --output <packet>\browser-refusal-red
+[WebServer] (node:21996) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:10284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 1 test using 1 worker
+
+(node:6688) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › tests\e2e\lipstick.spec.ts:122:1 › L3_E06 moving her home preserves the scene refusal and the checkpoint (6.7s)
+
+
+  1) [chromium] › tests\e2e\lipstick.spec.ts:122:1 › L3_E06 moving her home preserves the scene refusal and the checkpoint 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('#trial-management-error')
+    Expected: "Answer the scene with her first."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('#trial-management-error') with timeout 5000ms
+      - waiting for locator('#trial-management-error')
+
+
+      125 |   await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');
+      126 |   await page.getByRole('button', { name: 'Move', exact: true }).click();
+    > 127 |   await expect(page.locator('#trial-management-error')).toHaveText(core.SCENE_OPEN.message);
+          |                                                         ^
+      128 |   await expect(page.locator('#trial-management-error')).toBeVisible();
+      129 |   expect(await exportLife(page)).toStrictEqual(s);
+      130 | });
+        at <worktree>\tests\e2e\lipstick.spec.ts:127:57
+
+    Error Context: <packet>\browser-refusal-red\lipstick-L3-E06-moving-her-df26e--refusal-and-the-checkpoint-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\lipstick.spec.ts:122:1 › L3_E06 moving her home preserves the scene refusal and the checkpoint 
+
+Exit 1

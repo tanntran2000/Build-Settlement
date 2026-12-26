@@ -1,0 +1,47 @@
+UTC 2026-12-26T07:21:28.609Z
+Command npm exec -- playwright test tests/e2e/lipstick.spec.ts --grep L3_E02 --trace off --output <packet>\browser-scene-red --max-failures 1
+
+Running 2 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\lipstick.spec.ts:52:3 › Clue scenes at 1280px › L3_E02 open and answered cards survive reload; focus stays with the answer (6.9s)
+Testing stopped early after 1 maximum allowed failures.
+
+
+  1) [chromium] › tests\e2e\lipstick.spec.ts:52:3 › Clue scenes at 1280px › L3_E02 open and answered cards survive reload; focus stays with the answer 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'Clue scene', exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'Clue scene', exact: true }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'Clue scene', exact: true })
+
+
+      52 |   test('L3_E02 open and answered cards survive reload; focus stays with the answer', async ({ page }, info) => {
+      53 |     const s = await openNtr(page, sceneFixture()), n = s.npcs[0];
+    > 54 |     const card = page.getByRole('region', { name: 'Clue scene', exact: true }); await expect(card).toBeVisible();
+         |                                                                                                    ^
+      55 |     const heading = card.getByRole('heading'); await expect(heading).not.toBeFocused();
+      56 |     await expect(card.getByRole('button')).toHaveCount(3); await expect(card.getByRole('img')).toHaveCount(0); await expect(card.locator('.frame')).toBeEmpty();
+      57 |     const ask = card.getByRole('button', { name: 'Ask her: 100 % that she tells the truth', exact: true }); await expect(ask).toBeVisible();
+        at <worktree>\tests\e2e\lipstick.spec.ts:54:100
+
+    Error Context: <packet>\browser-scene-red\lipstick-Clue-scenes-at-12-a1e35-focus-stays-with-the-answer-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\lipstick.spec.ts:52:3 › Clue scenes at 1280px › L3_E02 open and answered cards survive reload; focus stays with the answer 
+  1 did not run
+  1 error was not a part of any test, see above for details
+
+[WebServer] (node:20916) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:10684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:22780) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit 1

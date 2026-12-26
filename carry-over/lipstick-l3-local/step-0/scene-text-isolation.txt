@@ -1,0 +1,24 @@
+UTC 2026-12-26T07:30:36.180Z
+Head f017c90aca4c2feecb12281ba915e36e31eb9482
+Tree dcb70ba5747ff58b506ff67d57416a405cb0e496
+Command npm test -- packages/ui/src/__tests__/scene-view.test.ts packages/ui/src/__tests__/npc-descriptions.test.ts --maxWorkers=1
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/scene-view.test.ts packages/ui/src/__tests__/npc-descriptions.test.ts --maxWorkers=1
+
+
+ RUN  v4.1.12 <worktree>
+
+ ✓ packages/ui/src/__tests__/npc-descriptions.test.ts (12 tests) 4307ms
+   ✓ D5_T02 fills every template for every catalog value  542ms
+   ✓ D5_T10 renders every wear-part variant at every level, with stable filled text of one or two sentences  367ms
+   ✓ D5_T12 never calls marked skin smooth or even, at any level, for any region and build  3234ms
+ ✓ packages/ui/src/__tests__/scene-view.test.ts (8 tests) 175ms
+
+ Test Files  2 passed (2)
+      Tests  20 passed (20)
+   Start at  14:30:39
+   Duration  10.49s (transform 3.43s, setup 0ms, import 4.95s, tests 4.48s, environment 0ms)
+
+
+Exit 0

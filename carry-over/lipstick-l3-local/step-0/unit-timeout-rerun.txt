@@ -1,0 +1,85 @@
+UTC 2026-12-26T07:31:29.927Z
+Head f017c90aca4c2feecb12281ba915e36e31eb9482
+Tree dcb70ba5747ff58b506ff67d57416a405cb0e496
+Command npm test -- packages/persistence/src/__tests__/upgrade-v17.test.ts packages/persistence/src/__tests__/upgrade-v18.test.ts packages/simulation/src/__tests__/guard-bot.test.ts packages/simulation/src/__tests__/lipstick-guard.test.ts packages/simulation/src/__tests__/npc-acquisition.test.ts packages/simulation/src/__tests__/npc-body-balance.test.ts packages/simulation/src/__tests__/replay-checkpoint.test.ts packages/ui/src/__tests__/npc-descriptions.test.ts --maxWorkers=1
+
+> build-settlement@0.1.0 test
+> vitest run packages/persistence/src/__tests__/upgrade-v17.test.ts packages/persistence/src/__tests__/upgrade-v18.test.ts packages/simulation/src/__tests__/guard-bot.test.ts packages/simulation/src/__tests__/lipstick-guard.test.ts packages/simulation/src/__tests__/npc-acquisition.test.ts packages/simulation/src/__tests__/npc-body-balance.test.ts packages/simulation/src/__tests__/replay-checkpoint.test.ts packages/ui/src/__tests__/npc-descriptions.test.ts --maxWorkers=1
+
+
+ RUN  v4.1.12 <worktree>
+
+GUARD_FIXED_SUMMARY {"mode":"fixed","milliseconds":47550.9415,"baselineRuns":6,"testTimes":[{"name":"fixed-1-normal","milliseconds":5175.0653},{"name":"fixed-1-easy","milliseconds":8633.538700000001},{"name":"fixed-2-normal","milliseconds":6389.482400000001},{"name":"fixed-2-easy","milliseconds":6694.052100000001},{"name":"fixed-3-normal","milliseconds":7972.0458},{"name":"fixed-3-easy","milliseconds":8916.5153},{"name":"determinism-1","milliseconds":3736.254200000003},{"name":"coverage","milliseconds":6.775699999998324},{"name":"committed-replays","milliseconds":0.21049999999377178}],"coverage":{"BUILD":{"tried":59,"accepted":26},"REPLACE":{"tried":32,"accepted":29},"UPGRADE":{"tried":42,"accepted":10},"NPC_ACTION":{"tried":4,"accepted":3},"ANSWER_REFUSAL":{"tried":14,"accepted":0},"ANSWER_SECRET":{"tried":5,"accepted":0},"SET_BASIC":{"tried":6,"accepted":0},"APPLY_LIPSTICK":{"tried":3,"accepted":0},"BATHE":{"tried":16,"accepted":0},"ANSWER_SCENE":{"tried":7,"accepted":0},"NTR_CHOOSE":{"tried":7,"accepted":0},"NTR_CONFRONT":{"tried":12,"accepted":0},"NTR_BOUNDARY":{"tried":12,"accepted":0},"NTR_LET_GO":{"tried":6,"accepted":0},"SET_WORKERS":{"tried":19,"accepted":16},"SET_ENABLED":{"tried":16,"accepted":15},"END_WEEK":{"tried":76,"accepted":72},"NEXT_WEEK":{"tried":73,"accepted":66},"ENACT_LAW":{"tried":3,"accepted":0},"REPEAL_LAW":{"tried":7,"accepted":0},"CHOOSE_CARD_OPTION":{"tried":6,"accepted":0},"ASSIGN_NPC":{"tried":13,"accepted":3},"UNASSIGN_NPC":{"tried":5,"accepted":0},"MOVE_NPC_HOME":{"tried":13,"accepted":3},"ANSWER_NOTICE":{"tried":9,"accepted":0},"EXTEND_WALL":{"tried":5,"accepted":0},"SET_TRAINING":{"tried":29,"accepted":17},"CLEAR":{"tried":5,"accepted":0},"SET_RESEARCH":{"tried":28,"accepted":28},"BUILD_DEEP_SHAFT":{"tried":9,"accepted":0},"BUY_ITEM":{"tried":9,"accepted":0},"SELL_ITEM":{"tried":14,"accepted":6},"SELL_MATERIAL":{"tried":7,"accepted":0},"DESTROY_ITEM":{"tried":11,"accepted":9},"EQUIP_ITEM":{"tried":12,"accepted":4},"UNEQUIP_ITEM":{"tried":7,"accepted":3},"USE_CONSUMABLE":{"tried":13,"accepted":0},"BUY_POTION":{"tried":3,"accepted":0},"BUY_CARE":{"tried":9,"accepted":0},"APPLY_CARE":{"tried":6,"accepted":0},"SURGERY":{"tried":10,"accepted":0},"BUY_DRUG":{"tried":14,"accepted":2},"BUY_SHELF":{"tried":13,"accepted":0},"GIVE_ITEM":{"tried":8,"accepted":0},"CLAIM_STORED_ITEM":{"tried":17,"accepted":0},"PLACE_CRAFT_ORDER":{"tried":6,"accepted":0},"CANCEL_CRAFT_ORDER":{"tried":7,"accepted":0},"BUY_NPC":{"tried":22,"accepted":7},"BID_NPC":{"tried":11,"accepted":1},"WITHDRAW_BID":{"tried":4,"accepted":1},"SELL_NPC":{"tried":13,"accepted":1},"RELEASE_NPC":{"tried":5,"accepted":3},"SET_LEVY":{"tried":23,"accepted":21},"DONATE_MONEY":{"tried":23,"accepted":17},"ANSWER_ROBBERY":{"tried":3,"accepted":0},"BUILD_ROOM":{"tried":22,"accepted":12},"UPGRADE_ROOM":{"tried":14,"accepted":3},"MOVE_TO_ROOM":{"tried":3,"accepted":1},"SET_ROLE":{"tried":4,"accepted":2},"BUY_FURNITURE":{"tried":20,"accepted":10},"MOVE_FURNITURE":{"tried":14,"accepted":5},"SELL_FURNITURE":{"tried":13,"accepted":5},"MALFORMED":{"tried":30,"accepted":0}},"records":[{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":2439.2709999999997,"steps":160,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":2733.0993,"steps":160,"weeksPlayed":12,"fallen":false,"reloadAt":91,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":4866.944599999999,"steps":159,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":3765.3703000000005,"steps":159,"weeksPlayed":12,"fallen":false,"reloadAt":91,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":3563.4156000000003,"steps":137,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":2825.179400000001,"steps":137,"weeksPlayed":12,"fallen":false,"reloadAt":24,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":3234.9092999999993,"steps":136,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":3456.248200000002,"steps":136,"weeksPlayed":12,"fallen":false,"reloadAt":24,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":4243.812899999997,"steps":168,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":3727.4665000000023,"steps":168,"weeksPlayed":12,"fallen":false,"reloadAt":82,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":4182.964499999995,"steps":171,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":4731.989600000001,"steps":171,"weeksPlayed":12,"fallen":false,"reloadAt":83,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"determinism","milliseconds":3735.2500999999975,"steps":160,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null}],"refusals":{"ENACT_LAW":{"TOWN_HALL_CLOSED":{"count":6,"first":{"seed":2,"difficulty":"easy","weeks":12,"step":72,"message":"Staff the Town Hall to call a vote."}}},"REPEAL_LAW":{"LAW_INACTIVE":{"count":14,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":94,"message":"This law is not in force."}}},"EXTEND_WALL":{"PREREQUISITE_MISSING":{"count":9,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":66,"message":"An operating prerequisite building is required."}},"INVALID_COMMAND":{"count":2,"first":{"seed":3,"difficulty":"normal","weeks":12,"step":48,"message":"Unknown command or fields."}}},"CLEAR":{"LOCKED_PLOT":{"count":12,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":85,"message":"Extend the wall first."}}},"BUILD_DEEP_SHAFT":{"RESEARCH_REQUIRED":{"count":14,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":50,"message":"Complete Deep Mining first."}},"INVALID_COMMAND":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":63,"message":"Unknown command or fields."}},"STALE_COMMAND":{"count":2,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":104,"message":"The plan changed. Refresh the action before retrying."}}},"PLACE_CRAFT_ORDER":{"RECIPE_UNKNOWN":{"count":8,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":114,"message":"RECIPE_UNKNOWN"}},"FORBIDDEN":{"count":4,"first":{"seed":3,"difficulty":"easy","weeks":12,"step":53,"message":"FORBIDDEN"}}},"CANCEL_CRAFT_ORDER":{"ORDER_UNKNOWN":{"count":14,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":35,"message":"ORDER_UNKNOWN"}},"FORBIDDEN":{"count":2,"first":{"seed":1,"difficulty":"easy","weeks":12,"step":100,"message":"FORBIDDEN"}}},"MOVE_TO_ROOM":{"UNKNOWN_NPC":{"count":4,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":70,"message":"Select a known NPC."}}},"SET_ROLE":{"STALE_COMMAND":{"count":5,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":30,"message":"The plan changed. Refresh the action before retrying."}}}}}
+COMMAND	TRIED	ACCEPTED
+BUILD	59	26
+REPLACE	32	29
+UPGRADE	42	10
+NPC_ACTION	4	3
+ANSWER_REFUSAL	14	0
+ANSWER_SECRET	5	0
+SET_BASIC	6	0
+APPLY_LIPSTICK	3	0
+BATHE	16	0
+ANSWER_SCENE	7	0
+NTR_CHOOSE	7	0
+NTR_CONFRONT	12	0
+NTR_BOUNDARY	12	0
+NTR_LET_GO	6	0
+SET_WORKERS	19	16
+SET_ENABLED	16	15
+END_WEEK	76	72
+NEXT_WEEK	73	66
+ENACT_LAW	3	0
+REPEAL_LAW	7	0
+CHOOSE_CARD_OPTION	6	0
+ASSIGN_NPC	13	3
+UNASSIGN_NPC	5	0
+MOVE_NPC_HOME	13	3
+ANSWER_NOTICE	9	0
+EXTEND_WALL	5	0
+SET_TRAINING	29	17
+CLEAR	5	0
+SET_RESEARCH	28	28
+BUILD_DEEP_SHAFT	9	0
+BUY_ITEM	9	0
+SELL_ITEM	14	6
+SELL_MATERIAL	7	0
+DESTROY_ITEM	11	9
+EQUIP_ITEM	12	4
+UNEQUIP_ITEM	7	3
+USE_CONSUMABLE	13	0
+BUY_POTION	3	0
+BUY_CARE	9	0
+APPLY_CARE	6	0
+SURGERY	10	0
+BUY_DRUG	14	2
+BUY_SHELF	13	0
+GIVE_ITEM	8	0
+CLAIM_STORED_ITEM	17	0
+PLACE_CRAFT_ORDER	6	0
+CANCEL_CRAFT_ORDER	7	0
+BUY_NPC	22	7
+BID_NPC	11	1
+WITHDRAW_BID	4	1
+SELL_NPC	13	1
+RELEASE_NPC	5	3
+SET_LEVY	23	21
+DONATE_MONEY	23	17
+ANSWER_ROBBERY	3	0
+BUILD_ROOM	22	12
+UPGRADE_ROOM	14	3
+MOVE_TO_ROOM	3	1
+SET_ROLE	4	2
+BUY_FURNITURE	20	10
+MOVE_FURNITURE	14	5
+SELL_FURNITURE	13	5
+MALFORMED	30	0
+L2_PREPARED_GAME {"played":8,"steps":116,"accepted":{"APPLY_LIPSTICK":12,"BATHE":1,"ANSWER_SCENE":1}}
+
+ Test Files  8 passed (8)
+      Tests  109 passed (109)
+   Start at  14:31:31
+   Duration  101.47s (transform 2.90s, setup 0ms, import 9.20s, tests 87.90s, environment 3ms)
+
+
+Exit 0

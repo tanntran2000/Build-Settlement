@@ -1,0 +1,3 @@
+import path from 'node:path'; import { fileURLToPath } from 'node:url';
+const packet=path.dirname(fileURLToPath(import.meta.url)), root=process.cwd();
+export default { root, resolve:{ alias:{ '@trial/core':path.join(root,'packages/core/src/index.ts'),'@trial/command':path.join(root,'packages/simulation/src/character-life-command.ts'),'@trial/fixture':path.join(root,'packages/simulation/src/__tests__/acquisition-fixture.ts'),'@trial/body-view':path.join(root,'packages/ui/src/npc-body-map-view.ts'),'@trial/lipstick-fixture':path.join(root,'packages/simulation/src/__tests__/lipstick-fixture.ts'),'@trial/lipstick-data':path.join(root,'packages/core/src/data/npc-lipstick.json') } }, test:{dir:packet,include:['question-cases.trial.ts'],testTimeout:600000,maxWorkers:1} };

@@ -1,0 +1,79 @@
+UTC 2026-12-26T07:56:36.802Z
+Head e4a298b2019469905852dc25535fcbf144d11adc
+Tree d4c48a5692278ef282331d0ad6758dcb1505d522
+Command npm exec -- playwright test tests/e2e/lipstick.spec.ts tests/e2e/first-download.spec.ts --trace off --output <packet>\browser-final-head --reporter=list,json
+[WebServer] (node:24228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:27596) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 28 tests using 1 worker
+
+(node:10724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ok  1 [chromium] › tests\e2e\first-download.spec.ts:49:1 › the first download is under 250,000 B gzip (70ms)
+  ok  2 [chromium] › tests\e2e\first-download.spec.ts:62:1 › the game screen requests no file beyond the first download until a panel opens (4.2s)
+  ok  3 [chromium] › tests\e2e\first-download.spec.ts:68:1 › opening a panel loads its own file (1.8s)
+  ok  4 [chromium] › tests\e2e\first-download.spec.ts:85:1 › a panel that fails to load shows a message, logs once and the game keeps working (1.9s)
+  ok  5 [chromium] › tests\e2e\first-download.spec.ts:104:1 › a report file that fails to load logs once and leaves next week saving and End Week usable (4.8s)
+  ok  6 [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load focuses its heading after loading at 1280px (1.5s)
+  ok  7 [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps the next-week control focused at 1280px (1.4s)
+  ok  8 [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps body focus after success at 1280px (1.6s)
+  ok  9 [chromium] › tests\e2e\first-download.spec.ts:201:3 › a held report load keeps body focus after failure at 1280px (1.5s)
+  ok 10 [chromium] › tests\e2e\first-download.spec.ts:259:1 › a held report load keeps focus inside the Information dialog at 1280px (1.6s)
+  ok 11 [chromium] › tests\e2e\first-download.spec.ts:291:1 › a held report load followed by End Week uses the resolved report and focus at 1280px (2.7s)
+  ok 12 [chromium] › tests\e2e\lipstick.spec.ts:19:3 › Lipstick at 1280px › L3_E01 named colours, gift application, prints and bath fit (5.4s)
+  ok 13 [chromium] › tests\e2e\lipstick.spec.ts:19:3 › Lipstick at 375px › L3_E01 named colours, gift application, prints and bath fit (5.1s)
+  ok 14 [chromium] › tests\e2e\lipstick.spec.ts:54:3 › Clue scenes at 1280px › L3_E02 open and answered cards survive reload; focus stays with the answer (3.6s)
+  ok 15 [chromium] › tests\e2e\lipstick.spec.ts:75:3 › Clue scenes at 1280px › L3_E03 Follow is disabled with its exact reason for refusal or no action point (4.7s)
+  ok 16 [chromium] › tests\e2e\lipstick.spec.ts:54:3 › Clue scenes at 375px › L3_E02 open and answered cards survive reload; focus stays with the answer (2.8s)
+  ok 17 [chromium] › tests\e2e\lipstick.spec.ts:75:3 › Clue scenes at 375px › L3_E03 Follow is disabled with its exact reason for refusal or no action point (4.8s)
+  ok 18 [chromium] › tests\e2e\lipstick.spec.ts:91:72 › Live scene focus at 1280px › L3_E04 talk moves focus to the new scene heading (1.5s)
+  ok 19 [chromium] › tests\e2e\lipstick.spec.ts:91:72 › Live scene focus at 1280px › L3_E04 gift moves focus to the new scene heading (1.7s)
+  ok 20 [chromium] › tests\e2e\lipstick.spec.ts:91:72 › Live scene focus at 1280px › L3_E04 orderRest moves focus to the new scene heading (1.5s)
+  ok 21 [chromium] › tests\e2e\lipstick.spec.ts:91:72 › Live scene focus at 1280px › L3_E04 date moves focus to the new scene heading (1.6s)
+  ok 22 [chromium] › tests\e2e\lipstick.spec.ts:91:72 › Live scene focus at 375px › L3_E04 talk moves focus to the new scene heading (1.5s)
+  ok 23 [chromium] › tests\e2e\lipstick.spec.ts:91:72 › Live scene focus at 375px › L3_E04 gift moves focus to the new scene heading (1.7s)
+  ok 24 [chromium] › tests\e2e\lipstick.spec.ts:91:72 › Live scene focus at 375px › L3_E04 orderRest moves focus to the new scene heading (1.5s)
+  ok 25 [chromium] › tests\e2e\lipstick.spec.ts:91:72 › Live scene focus at 375px › L3_E04 date moves focus to the new scene heading (1.6s)
+  ok 26 [chromium] › tests\e2e\lipstick.spec.ts:111:34 › L3_E05 another page keeps End Week available at 1280px (1.6s)
+  ok 27 [chromium] › tests\e2e\lipstick.spec.ts:111:34 › L3_E05 another page keeps End Week available at 375px (1.6s)
+  x  28 [chromium] › tests\e2e\lipstick.spec.ts:122:1 › L3_E06 moving her home preserves the scene refusal and the checkpoint (1.5s)
+
+
+  1) [chromium] › tests\e2e\lipstick.spec.ts:122:1 › L3_E06 moving her home preserves the scene refusal and the checkpoint 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Answer the scene with her first.', { exact: true })
+    Expected: visible
+    Error: strict mode violation: getByText('Answer the scene with her first.', { exact: true }) resolved to 7 elements:
+        1) <p class="svelte-bms1wb" id="action-npc_w1_guild_0-talk">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-talk')
+        2) <p class="svelte-bms1wb" id="action-npc_w1_guild_0-gift">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-gift')
+        3) <p class="svelte-bms1wb" id="action-npc_w1_guild_0-date">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-date')
+        4) <p class="svelte-bms1wb" id="action-npc_w1_guild_0-intimacy">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-intimacy')
+        5) <p class="svelte-bms1wb" id="action-npc_w1_guild_0-praise">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-praise')
+        6) <p class="svelte-bms1wb" id="action-npc_w1_guild_0-discipline">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-discipline')
+        7) <p class="svelte-bms1wb" id="action-npc_w1_guild_0-orderRest">Answer the scene with her first.</p> aka locator('#action-npc_w1_guild_0-orderRest')
+
+    Call log:
+      - Expect "toBeVisible" getByText('Answer the scene with her first.', { exact: true }) with timeout 5000ms
+      - waiting for getByText('Answer the scene with her first.', { exact: true })
+
+
+      125 |   await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');
+      126 |   await page.getByRole('button', { name: 'Move', exact: true }).click();
+    > 127 |   await expect(page.getByText('Answer the scene with her first.', { exact: true })).toBeVisible();
+          |                                                                                     ^
+      128 |   expect(await exportLife(page)).toStrictEqual(s);
+      129 | });
+      130 |
+        at <worktree>\tests\e2e\lipstick.spec.ts:127:85
+
+    Error Context: <packet>\browser-final-head\lipstick-L3-E06-moving-her-df26e--refusal-and-the-checkpoint-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\lipstick.spec.ts:122:1 › L3_E06 moving her home preserves the scene refusal and the checkpoint 
+  27 passed (1.3m)
+
+Exit 1
