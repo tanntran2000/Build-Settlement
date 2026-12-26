@@ -1,0 +1,535 @@
+# Instructions
+
+- Following Playwright test failed.
+- Explain why, be concise, respect Playwright best practices.
+- Provide a snippet of code with the fix, if possible.
+
+# Test info
+
+- Name: lipstick.spec.ts >> TASK-58 other controls at 1280px >> L3_F02 Unassign and her building Replace say why; other building controls stay usable
+- Location: tests\e2e\lipstick.spec.ts:251:3
+
+# Error details
+
+```
+Test timeout of 60000ms exceeded.
+```
+
+# Page snapshot
+
+```yaml
+- main [ref=e3]:
+  - complementary "Life status and navigation" [ref=e4]:
+    - navigation "Main" [ref=e5]:
+      - generic [ref=e6]:
+        - heading "Character Life" [level=1] [ref=e7]
+        - paragraph [ref=e8]: Week 2 · Year 1 · Planning
+        - button "Actions 5/5" [ref=e10] [cursor=pointer]
+        - paragraph [ref=e11]: Health 100 / 100 · Regen +1/week
+        - generic [ref=e12]:
+          - generic [ref=e13]: Gold 1,000
+          - generic [ref=e14]: Money 100
+        - button "End Week" [ref=e15] [cursor=pointer]
+        - status
+        - button "Information" [ref=e16] [cursor=pointer]
+      - generic [ref=e17]:
+        - button "Player" [ref=e18] [cursor=pointer]
+        - button "Population" [ref=e19] [cursor=pointer]
+      - generic [ref=e20]:
+        - button "Session" [ref=e21] [cursor=pointer]
+        - button "Help" [ref=e22] [cursor=pointer]
+        - button "Options" [ref=e23] [cursor=pointer]
+        - button "Main menu" [ref=e24] [cursor=pointer]
+  - generic [ref=e25]:
+    - generic [ref=e26]:
+      - heading "City" [level=2] [ref=e27]
+      - navigation "Views" [ref=e28]:
+        - button "City" [ref=e29] [cursor=pointer]
+        - button "Characters" [ref=e30] [cursor=pointer]
+        - button "Report" [ref=e31] [cursor=pointer]
+    - region "City" [ref=e32]:
+      - region "City Requirements" [ref=e33]:
+        - generic [ref=e34]:
+          - heading "City Requirements" [level=3] [ref=e35]
+          - paragraph [ref=e36]: No resolved week yet
+        - generic [ref=e37]:
+          - generic [ref=e38]:
+            - heading "Food" [level=4] [ref=e39]
+            - group [ref=e40]:
+              - generic "Food requirements" [ref=e41] [cursor=pointer]
+          - generic [ref=e42]:
+            - heading "Goods" [level=4] [ref=e43]
+            - group [ref=e44]:
+              - generic "Goods requirements" [ref=e45] [cursor=pointer]
+      - region "Inside City" [ref=e46]:
+        - heading "Inside City" [level=3] [ref=e47]
+        - paragraph [ref=e48]: "Wall: Ring 2 of 4 · 22 / 43 plots open"
+        - button "Extend wall to Ring 3" [ref=e49] [cursor=pointer]
+        - paragraph [ref=e50]: "Needs an operating Town Hall. Cost: 60 Gold, 40 Wood, 20 Iron, 30 Stone."
+        - generic [ref=e51]: Training target
+        - combobox "Training target" [ref=e52]:
+          - option "None" [selected]
+          - option "Makers"
+          - option "Luminaries"
+          - option "Merchants"
+        - button "Set training" [ref=e53] [cursor=pointer]
+        - paragraph [ref=e54]: "Current target: None. Each operating Academy level trains up to 2 Free residents per week for 1 Gold each, while the target has housing room."
+        - region "Estates" [ref=e55]:
+          - heading "Estates" [level=4] [ref=e56]
+          - generic [ref=e57]:
+            - button "Select estate-1" [ref=e58] [cursor=pointer]:
+              - strong [ref=e59]: estate-1
+              - generic [ref=e60]: Mansion
+              - generic [ref=e62]: Level 3 · 0 WF · No staff
+              - generic [ref=e63]: Enabled
+              - generic [ref=e64]: 30 NPC beds
+            - button "Select estate-2" [ref=e65] [cursor=pointer]:
+              - strong [ref=e66]: estate-2
+              - generic [ref=e67]: Retainers' Hall
+              - generic [ref=e69]: Level 2 · 0 WF · No staff
+              - generic [ref=e70]: Enabled
+              - generic [ref=e71]: 50 NPC beds
+        - region "Housing" [ref=e72]:
+          - heading "Housing" [level=4] [ref=e73]
+          - generic [ref=e74]:
+            - button "Select house-1" [ref=e75] [cursor=pointer]:
+              - strong [ref=e76]: house-1
+              - generic [ref=e77]: Common Housing
+              - generic [ref=e79]: Level 3 · 0 WF · No staff
+              - generic [ref=e80]: Enabled
+              - generic [ref=e81]: Houses 70 Free residents
+            - button "Select house-2" [ref=e82] [cursor=pointer]:
+              - strong [ref=e83]: house-2
+              - generic [ref=e84]: Makers' Rowhouses
+              - generic [ref=e86]: Level 2 · 0 WF · No staff
+              - generic [ref=e87]: Enabled
+              - generic [ref=e88]: Houses 25 Makers
+            - button "Select house-3" [ref=e89] [cursor=pointer]:
+              - strong [ref=e90]: house-3
+              - generic [ref=e91]: Scholars' Quarters
+              - generic [ref=e93]: Level 2 · 0 WF · No staff
+              - generic [ref=e94]: Enabled
+              - generic [ref=e95]: Houses 18 Luminaries
+            - button "Select house-4" [ref=e96] [cursor=pointer]:
+              - strong [ref=e97]: house-4
+              - generic [ref=e98]: Merchant Townhouses
+              - generic [ref=e100]: Level 1 · 0 WF · No staff
+              - generic [ref=e101]: Enabled
+              - generic [ref=e102]: Houses 15 Merchants
+            - button "Select house-5" [ref=e103] [cursor=pointer]:
+              - strong [ref=e104]: house-5
+              - generic [ref=e105]: Retainers' Hall
+              - generic [ref=e107]: Level 2 · 0 WF · No staff
+              - generic [ref=e108]: Enabled
+              - generic [ref=e109]: 50 NPC beds
+            - button "Select house-6" [ref=e110] [cursor=pointer]:
+              - strong [ref=e111]: house-6
+              - generic [ref=e112]: Empty
+            - button "Select house-7" [ref=e113] [cursor=pointer]:
+              - strong [ref=e114]: house-7
+              - generic [ref=e115]: Empty
+            - button "Select house-8" [ref=e116] [cursor=pointer]:
+              - strong [ref=e117]: house-8
+              - generic [ref=e118]: Empty
+            - generic [ref=e119]:
+              - strong [ref=e120]: house-9
+              - paragraph [ref=e121]: Locked · opens with Ring 3
+            - generic [ref=e122]:
+              - strong [ref=e123]: house-10
+              - paragraph [ref=e124]: Locked · opens with Ring 3
+            - generic [ref=e125]:
+              - strong [ref=e126]: house-11
+              - paragraph [ref=e127]: Locked · opens with Ring 3
+            - generic [ref=e128]:
+              - strong [ref=e129]: house-12
+              - paragraph [ref=e130]: Locked · opens with Ring 4
+            - generic [ref=e131]:
+              - strong [ref=e132]: house-13
+              - paragraph [ref=e133]: Locked · opens with Ring 4
+            - generic [ref=e134]:
+              - strong [ref=e135]: house-14
+              - paragraph [ref=e136]: Locked · opens with Ring 4
+        - region "Services" [ref=e137]:
+          - heading "Services" [level=4] [ref=e138]
+          - generic [ref=e139]:
+            - button "Select service-1" [ref=e140] [cursor=pointer]:
+              - strong [ref=e141]: service-1
+              - generic [ref=e142]: Empty
+            - button "Select service-2" [ref=e143] [cursor=pointer]:
+              - strong [ref=e144]: service-2
+              - generic [ref=e145]: Empty
+            - button "Select service-3" [ref=e146] [cursor=pointer]:
+              - strong [ref=e147]: service-3
+              - generic [ref=e148]: Empty
+            - button "Select service-4" [ref=e149] [cursor=pointer]:
+              - strong [ref=e150]: service-4
+              - generic [ref=e151]: Empty
+            - generic [ref=e152]:
+              - strong [ref=e153]: service-5
+              - paragraph [ref=e154]: Locked · opens with Ring 3
+            - generic [ref=e155]:
+              - strong [ref=e156]: service-6
+              - paragraph [ref=e157]: Locked · opens with Ring 3
+            - generic [ref=e158]:
+              - strong [ref=e159]: service-7
+              - paragraph [ref=e160]: Locked · opens with Ring 4
+            - generic [ref=e161]:
+              - strong [ref=e162]: service-8
+              - paragraph [ref=e163]: Locked · opens with Ring 4
+        - region "Specialist" [ref=e164]:
+          - heading "Specialist" [level=4] [ref=e165]
+          - generic [ref=e166]:
+            - button "Select spec-1" [ref=e167] [cursor=pointer]:
+              - strong [ref=e168]: spec-1
+              - generic [ref=e169]: Market
+              - generic [ref=e171]: Level 1 · 0 WF · Merchants
+              - generic [ref=e172]: Enabled
+              - generic [ref=e173]: Distributes up to 2 Goods per week
+            - button "Select spec-2" [ref=e174] [cursor=pointer]:
+              - strong [ref=e175]: spec-2
+              - generic [ref=e176]: Empty
+            - button "Select spec-3" [ref=e177] [cursor=pointer]:
+              - strong [ref=e178]: spec-3
+              - generic [ref=e179]: Empty
+            - button "Select spec-4" [ref=e180] [cursor=pointer]:
+              - strong [ref=e181]: spec-4
+              - generic [ref=e182]: Empty
+            - button "Select spec-5" [ref=e183] [cursor=pointer]:
+              - strong [ref=e184]: spec-5
+              - generic [ref=e185]: Empty
+            - button "Select spec-6" [ref=e186] [cursor=pointer]:
+              - strong [ref=e187]: spec-6
+              - generic [ref=e188]: Empty
+            - button "Select spec-7" [ref=e189] [cursor=pointer]:
+              - strong [ref=e190]: spec-7
+              - generic [ref=e191]: Empty
+            - generic [ref=e192]:
+              - strong [ref=e193]: spec-8
+              - paragraph [ref=e194]: Locked · opens with Ring 3
+            - generic [ref=e195]:
+              - strong [ref=e196]: spec-9
+              - paragraph [ref=e197]: Locked · opens with Ring 3
+            - generic [ref=e198]:
+              - strong [ref=e199]: spec-10
+              - paragraph [ref=e200]: Locked · opens with Ring 3
+            - generic [ref=e201]:
+              - strong [ref=e202]: spec-11
+              - paragraph [ref=e203]: Locked · opens with Ring 4
+            - generic [ref=e204]:
+              - strong [ref=e205]: spec-12
+              - paragraph [ref=e206]: Locked · opens with Ring 4
+        - region "Slum" [ref=e207]:
+          - heading "Slum" [level=4] [ref=e208]
+          - generic [ref=e209]:
+            - button "Select slum-1" [ref=e210] [cursor=pointer]:
+              - strong [ref=e211]: slum-1
+              - generic [ref=e212]: Drug Store
+              - generic [ref=e214]: Level 1 · 0 WF · No staff
+              - generic [ref=e215]: Enabled
+            - button "Select slum-2" [ref=e216] [cursor=pointer]:
+              - strong [ref=e217]: slum-2
+              - generic [ref=e218]: Empty
+            - button "Select slum-3" [ref=e219] [cursor=pointer]:
+              - strong [ref=e220]: slum-3
+              - generic [ref=e221]: Empty
+            - generic [ref=e222]:
+              - strong [ref=e223]: slum-4
+              - paragraph [ref=e224]: Locked · opens with Ring 3
+            - generic [ref=e225]:
+              - strong [ref=e226]: slum-5
+              - paragraph [ref=e227]: Locked · opens with Ring 3
+            - generic [ref=e228]:
+              - strong [ref=e229]: slum-6
+              - paragraph [ref=e230]: Locked · opens with Ring 3
+            - generic [ref=e231]:
+              - strong [ref=e232]: slum-7
+              - paragraph [ref=e233]: Locked · opens with Ring 4
+            - generic [ref=e234]:
+              - strong [ref=e235]: slum-8
+              - paragraph [ref=e236]: Locked · opens with Ring 4
+            - generic [ref=e237]:
+              - strong [ref=e238]: slum-9
+              - paragraph [ref=e239]: Locked · opens with Ring 4
+        - region "Items for NPCs" [ref=e240]:
+          - heading "Items for NPCs" [level=4] [ref=e241]
+          - paragraph [ref=e242]: Give potions and books on her Body tab, stones as a gift, and choose a condom with Intimacy.
+          - list [ref=e243]:
+            - listitem [ref=e244]:
+              - strong [ref=e245]: Lychee Lipstick
+              - generic [ref=e246]: Closeness +1 a week · Planned event Live +1, at most once a week · 4 weeks
+            - listitem [ref=e247]:
+              - strong [ref=e248]: Cherry Lipstick
+              - generic [ref=e249]: Date consent +5 · Harassment chance +5 points · 4 weeks
+            - listitem [ref=e250]:
+              - strong [ref=e251]: Strawberry Lipstick
+              - generic [ref=e252]: Talk and Gift affection +1 · 2 weeks
+            - listitem [ref=e253]:
+              - strong [ref=e254]: Peach Lipstick
+              - generic [ref=e255]: Stress −2 a week · Prints last 2 weeks · 4 weeks
+            - listitem [ref=e256]:
+              - strong [ref=e257]: Grape Lipstick
+              - generic [ref=e258]: Lust +1 a week · Stress +2 a week while her Mind is below 40 · 4 weeks
+            - listitem [ref=e259]:
+              - strong [ref=e260]: Blackberry Lipstick
+              - generic [ref=e261]: Obedience +1 a week · Talk and Date affection −1, never below 0 · 4 weeks
+      - region "Library" [ref=e262]:
+        - heading "Library" [level=3] [ref=e263]
+        - generic [ref=e264]: Research topic
+        - combobox "Research topic" [ref=e265]:
+          - option "None" [selected]
+          - option "Deep Mining"
+          - option "Watch Patrols"
+          - option "Barracks Drill"
+        - button "Set research" [ref=e266] [cursor=pointer]
+        - paragraph [ref=e267]: "Completed topics: None"
+      - generic [ref=e268]:
+        - region "Outside tiles" [ref=e269]:
+          - heading "Outside tiles" [level=3] [ref=e270]
+          - region "Outside Ring 1" [ref=e271]:
+            - heading "Ring 1" [level=4] [ref=e272]
+            - generic [ref=e273]:
+              - button "Select field-1" [pressed] [ref=e275] [cursor=pointer]:
+                - generic [ref=e276]: fertile
+                - strong [ref=e277]: field-1
+                - generic [ref=e278]: Farm
+                - generic [ref=e279]: Level 1 · 0 WF · Enabled
+                - generic [ref=e280]: Ardis Frostmere
+              - button "Select plain-1" [ref=e282] [cursor=pointer]:
+                - generic [ref=e283]: plain
+                - strong [ref=e284]: plain-1
+                - generic [ref=e285]: Food Processor
+                - generic [ref=e286]: Level 1 · 2 WF · Enabled
+                - generic [ref=e287]: Unassigned
+              - generic [ref=e288]:
+                - button "Select forest-1" [ref=e289] [cursor=pointer]:
+                  - generic [ref=e290]: forest
+                  - strong [ref=e291]: forest-1
+                  - generic [ref=e292]: Empty
+                  - generic [ref=e293]: No manager post
+                - paragraph [ref=e294]: Wood 60 / 60
+              - generic [ref=e295]:
+                - button "Select ore-1" [ref=e296] [cursor=pointer]:
+                  - generic [ref=e297]: ore
+                  - strong [ref=e298]: ore-1
+                  - generic [ref=e299]: Empty
+                  - generic [ref=e300]: No manager post
+                - paragraph [ref=e301]: Iron 80 / 80
+              - button "Select plain-2" [ref=e303] [cursor=pointer]:
+                - generic [ref=e304]: plain
+                - strong [ref=e305]: plain-2
+                - generic [ref=e306]: Empty
+                - generic [ref=e307]: No manager post
+              - button "Select plain-3" [ref=e309] [cursor=pointer]:
+                - generic [ref=e310]: plain
+                - strong [ref=e311]: plain-3
+                - generic [ref=e312]: Empty
+                - generic [ref=e313]: No manager post
+              - generic [ref=e314]:
+                - button "Select forest-2" [ref=e315] [cursor=pointer]:
+                  - generic [ref=e316]: forest
+                  - strong [ref=e317]: forest-2
+                  - generic [ref=e318]: Empty
+                  - generic [ref=e319]: No manager post
+                - paragraph [ref=e320]: Wood 60 / 60
+              - generic [ref=e321]:
+                - button "Select ore-2" [ref=e322] [cursor=pointer]:
+                  - generic [ref=e323]: ore
+                  - strong [ref=e324]: ore-2
+                  - generic [ref=e325]: Empty
+                  - generic [ref=e326]: No manager post
+                - paragraph [ref=e327]: Iron 80 / 80
+              - button "Select field-2" [ref=e329] [cursor=pointer]:
+                - generic [ref=e330]: fertile
+                - strong [ref=e331]: field-2
+                - generic [ref=e332]: Empty
+                - generic [ref=e333]: No manager post
+              - button "Select plain-4" [ref=e335] [cursor=pointer]:
+                - generic [ref=e336]: plain
+                - strong [ref=e337]: plain-4
+                - generic [ref=e338]: Empty
+                - generic [ref=e339]: No manager post
+          - region "Outside Ring 2" [ref=e340]:
+            - heading "Ring 2" [level=4] [ref=e341]
+            - generic [ref=e342]:
+              - generic [ref=e343]:
+                - button "Select field-3" [ref=e344] [cursor=pointer]:
+                  - generic [ref=e345]: fertile
+                  - strong [ref=e346]: field-3
+                  - generic [ref=e347]: Empty
+                  - generic [ref=e348]: No manager post
+                - paragraph [ref=e349]: Clearing 0 / 4
+                - generic [ref=e350]: Clearing workers (WF)
+                - textbox "Clearing workers (WF)" [ref=e351]: "0"
+                - button "Clear" [ref=e352] [cursor=pointer]
+              - generic [ref=e353]:
+                - button "Select field-4" [ref=e354] [cursor=pointer]:
+                  - generic [ref=e355]: fertile
+                  - strong [ref=e356]: field-4
+                  - generic [ref=e357]: Empty
+                  - generic [ref=e358]: No manager post
+                - paragraph [ref=e359]: Clearing 0 / 4
+                - generic [ref=e360]: Clearing workers (WF)
+                - textbox "Clearing workers (WF)" [ref=e361]: "0"
+                - button "Clear" [ref=e362] [cursor=pointer]
+              - generic [ref=e363]:
+                - button "Select pasture-1" [ref=e364] [cursor=pointer]:
+                  - generic [ref=e365]: pasture
+                  - strong [ref=e366]: pasture-1
+                  - generic [ref=e367]: Empty
+                  - generic [ref=e368]: No manager post
+                - paragraph [ref=e369]: Clearing 0 / 4
+                - generic [ref=e370]: Clearing workers (WF)
+                - textbox "Clearing workers (WF)" [ref=e371]: "0"
+                - button "Clear" [ref=e372] [cursor=pointer]
+              - generic [ref=e373]:
+                - button "Select pasture-2" [ref=e374] [cursor=pointer]:
+                  - generic [ref=e375]: pasture
+                  - strong [ref=e376]: pasture-2
+                  - generic [ref=e377]: Empty
+                  - generic [ref=e378]: No manager post
+                - paragraph [ref=e379]: Clearing 0 / 4
+                - generic [ref=e380]: Clearing workers (WF)
+                - textbox "Clearing workers (WF)" [ref=e381]: "0"
+                - button "Clear" [ref=e382] [cursor=pointer]
+              - generic [ref=e383]:
+                - button "Select meadow-1" [ref=e384] [cursor=pointer]:
+                  - generic [ref=e385]: meadow
+                  - strong [ref=e386]: meadow-1
+                  - generic [ref=e387]: Empty
+                  - generic [ref=e388]: No manager post
+                - paragraph [ref=e389]: Clearing 0 / 4
+                - generic [ref=e390]: Clearing workers (WF)
+                - textbox "Clearing workers (WF)" [ref=e391]: "0"
+                - button "Clear" [ref=e392] [cursor=pointer]
+              - generic [ref=e393]:
+                - button "Select meadow-2" [ref=e394] [cursor=pointer]:
+                  - generic [ref=e395]: meadow
+                  - strong [ref=e396]: meadow-2
+                  - generic [ref=e397]: Empty
+                  - generic [ref=e398]: No manager post
+                - paragraph [ref=e399]: Clearing 0 / 4
+                - generic [ref=e400]: Clearing workers (WF)
+                - textbox "Clearing workers (WF)" [ref=e401]: "0"
+                - button "Clear" [ref=e402] [cursor=pointer]
+              - generic [ref=e403]:
+                - button "Select forest-3" [ref=e404] [cursor=pointer]:
+                  - generic [ref=e405]: forest
+                  - strong [ref=e406]: forest-3
+                  - generic [ref=e407]: Empty
+                  - generic [ref=e408]: No manager post
+                - paragraph [ref=e409]: Clearing 0 / 6
+                - generic [ref=e410]: Clearing workers (WF)
+                - textbox "Clearing workers (WF)" [ref=e411]: "0"
+                - button "Clear" [ref=e412] [cursor=pointer]
+                - paragraph [ref=e413]: Wood 60 / 60
+              - generic [ref=e414]:
+                - button "Select rock-1" [ref=e415] [cursor=pointer]:
+                  - generic [ref=e416]: rock
+                  - strong [ref=e417]: rock-1
+                  - generic [ref=e418]: Empty
+                  - generic [ref=e419]: No manager post
+                - paragraph [ref=e420]: Clearing 0 / 8
+                - generic [ref=e421]: Clearing workers (WF)
+                - textbox "Clearing workers (WF)" [ref=e422]: "0"
+                - button "Clear" [ref=e423] [cursor=pointer]
+                - paragraph [ref=e424]: Stone 100 / 100
+              - generic [ref=e425]:
+                - button "Select rock-2" [ref=e426] [cursor=pointer]:
+                  - generic [ref=e427]: rock
+                  - strong [ref=e428]: rock-2
+                  - generic [ref=e429]: Empty
+                  - generic [ref=e430]: No manager post
+                - paragraph [ref=e431]: Clearing 0 / 8
+                - generic [ref=e432]: Clearing workers (WF)
+                - textbox "Clearing workers (WF)" [ref=e433]: "0"
+                - button "Clear" [ref=e434] [cursor=pointer]
+                - paragraph [ref=e435]: Stone 100 / 100
+              - generic [ref=e436]:
+                - button "Select plain-5" [ref=e437] [cursor=pointer]:
+                  - generic [ref=e438]: plain
+                  - strong [ref=e439]: plain-5
+                  - generic [ref=e440]: Empty
+                  - generic [ref=e441]: No manager post
+                - paragraph [ref=e442]: Clearing 0 / 4
+                - generic [ref=e443]: Clearing workers (WF)
+                - textbox "Clearing workers (WF)" [ref=e444]: "0"
+                - button "Clear" [ref=e445] [cursor=pointer]
+          - region "Outside Ring 3" [ref=e446]:
+            - heading "Ring 3" [level=4] [ref=e447]
+            - generic [ref=e448]:
+              - generic [ref=e449]:
+                - strong [ref=e450]: field-5
+                - paragraph [ref=e451]: fertile
+                - paragraph [ref=e452]: Locked · opens with Ring 3
+              - generic [ref=e453]:
+                - strong [ref=e454]: pasture-3
+                - paragraph [ref=e455]: pasture
+                - paragraph [ref=e456]: Locked · opens with Ring 3
+              - generic [ref=e457]:
+                - strong [ref=e458]: meadow-3
+                - paragraph [ref=e459]: meadow
+                - paragraph [ref=e460]: Locked · opens with Ring 3
+              - generic [ref=e461]:
+                - strong [ref=e462]: forest-4
+                - paragraph [ref=e463]: forest
+                - paragraph [ref=e464]: Locked · opens with Ring 3
+              - generic [ref=e465]:
+                - strong [ref=e466]: forest-5
+                - paragraph [ref=e467]: forest
+                - paragraph [ref=e468]: Locked · opens with Ring 3
+              - generic [ref=e469]:
+                - strong [ref=e470]: ore-3
+                - paragraph [ref=e471]: ore
+                - paragraph [ref=e472]: Locked · opens with Ring 3
+              - generic [ref=e473]:
+                - strong [ref=e474]: ore-4
+                - paragraph [ref=e475]: ore
+                - paragraph [ref=e476]: Locked · opens with Ring 3
+              - generic [ref=e477]:
+                - strong [ref=e478]: rock-3
+                - paragraph [ref=e479]: rock
+                - paragraph [ref=e480]: Locked · opens with Ring 3
+              - generic [ref=e481]:
+                - strong [ref=e482]: plain-6
+                - paragraph [ref=e483]: plain
+                - paragraph [ref=e484]: Locked · opens with Ring 3
+              - generic [ref=e485]:
+                - strong [ref=e486]: plain-7
+                - paragraph [ref=e487]: plain
+                - paragraph [ref=e488]: Locked · opens with Ring 3
+        - region "Manage tile" [ref=e489]:
+          - heading "field-1 · fertile" [active] [level=3] [ref=e490]
+          - heading "Farm · Level 1" [level=3] [ref=e491]
+          - paragraph [ref=e492]: "Upkeep: 1 Gold/week. Farm batch Gold credits this Farm's upkeep."
+          - paragraph [ref=e493]:
+            - text: "Assigned:"
+            - strong [ref=e494]: 0 WF
+            - text: . Kept for future weeks until changed.
+          - generic [ref=e495]: Assigned workers (WF)
+          - textbox "Assigned workers (WF)" [ref=e496]: "0"
+          - paragraph [ref=e497]: "Capacity: 5 WF."
+          - group [ref=e498]:
+            - generic "Building limits" [ref=e499] [cursor=pointer]
+          - button "Assign workers" [ref=e500] [cursor=pointer]
+          - button "Pause" [ref=e501] [cursor=pointer]
+          - paragraph [ref=e502]: Maximum trial level.
+          - paragraph [ref=e503]: Replace pays full cost and resets level and workers; no refund
+          - generic [ref=e504]: Building type
+          - combobox "Building type" [ref=e505]:
+            - option "Sheep Pasture"
+            - option "Herb Garden"
+            - option "Quarry"
+            - option "Weaver"
+            - option "Farm"
+            - option "Food Processor"
+            - option "Logging Camp" [selected]
+            - option "Iron Mine"
+            - option "Goods Workshop"
+          - paragraph [ref=e506]: "Requires forest terrain. Cost: 2 Gold, 0 Wood, 0 Iron. Upkeep: 7.5 Gold/week at level 1."
+          - button "Replace" [ref=e507] [cursor=pointer]
+      - group [ref=e508]:
+        - generic "Planning settings" [ref=e509] [cursor=pointer]
+      - region "Outside world" [ref=e510]:
+        - group [ref=e511]:
+          - generic "Outside world" [ref=e512] [cursor=pointer]
+```

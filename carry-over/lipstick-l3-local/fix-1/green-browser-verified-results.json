@@ -1,0 +1,935 @@
+{
+  "config": {
+    "argv": [
+      "<local-tool-path>",
+      "<worktree>\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/lipstick.spec.ts",
+      "--grep",
+      "L3_F0|L3_E06",
+      "--trace",
+      "off",
+      "--output",
+      "<delivery>/green-browser-verified",
+      "--reporter=list,json"
+    ],
+    "configFile": "<worktree>\\playwright.config.ts",
+    "rootDir": "<worktree>/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<delivery>/green-browser-verified",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "<worktree>/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<delivery>\\green-browser-verified",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "<worktree>\\tests\\e2e",
+        "snapshotDir": "<worktree>\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "lipstick.spec.ts",
+      "file": "lipstick.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "L3_E06 moving her home preserves the scene refusal and the checkpoint",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 0,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1492,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T11:25:32.345Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c4fb833fa46b6cd68f6-d723266134311a8f347b",
+          "file": "lipstick.spec.ts",
+          "line": 124,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "TASK-58 at 1280px with keyboard",
+          "file": "lipstick.spec.ts",
+          "line": 199,
+          "column": 91,
+          "specs": [
+            {
+              "title": "L3_F01 relationship is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1878,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:33.927Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-f40bff1ddd314017c7ed",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 release is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1619,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:35.813Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-1231917caefae57b8265",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 equipment is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2193,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:37.439Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-2202907f0d77fc0c079e",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 secret is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1539,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:39.640Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-165557d8d2d77014a042",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            }
+          ]
+        },
+        {
+          "title": "TASK-58 at 1280px with touch",
+          "file": "lipstick.spec.ts",
+          "line": 199,
+          "column": 91,
+          "specs": [
+            {
+              "title": "L3_F01 relationship is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1365,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:41.188Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-f7759bef0d2f25c1da1d",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 release is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1341,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:42.560Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-ca519812ad61732ada20",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 equipment is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1509,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:43.909Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-84cd60f276ed08876897",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 secret is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1260,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:45.427Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-f1acea2631f09a278ea5",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            }
+          ]
+        },
+        {
+          "title": "TASK-58 at 375px with keyboard",
+          "file": "lipstick.spec.ts",
+          "line": 199,
+          "column": 91,
+          "specs": [
+            {
+              "title": "L3_F01 relationship is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1767,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:46.694Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-3b7ba7d547245fa34fa7",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 release is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1460,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:48.469Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-649c543e00a65627d5a0",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 equipment is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 2198,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:49.936Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-5740074a7ab36edb5824",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 secret is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1545,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:52.141Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-251a10ec1d1e2a25fc9c",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            }
+          ]
+        },
+        {
+          "title": "TASK-58 at 375px with touch",
+          "file": "lipstick.spec.ts",
+          "line": 199,
+          "column": 91,
+          "specs": [
+            {
+              "title": "L3_F01 relationship is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1476,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:53.694Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-1f3c15e695ed868601d5",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 release is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1341,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:55.177Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-8cf0fcc5a5546da9f862",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 equipment is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1475,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:56.528Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-0eb66fd2d3129ad33cac",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            },
+            {
+              "title": "L3_F01 secret is blocked before press and works after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 1275,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:58.011Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-fdaa7da458c5c71a03a5",
+              "file": "lipstick.spec.ts",
+              "line": 201,
+              "column": 83
+            }
+          ]
+        },
+        {
+          "title": "TASK-58 other controls at 1280px",
+          "file": "lipstick.spec.ts",
+          "line": 249,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_F02 Unassign and her building Replace say why; other building controls stay usable",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60058,
+                      "error": {
+                        "message": "Test timeout of 60000ms exceeded.",
+                        "stack": "Test timeout of 60000ms exceeded."
+                      },
+                      "errors": [
+                        {
+                          "message": "Test timeout of 60000ms exceeded."
+                        },
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 61,
+                            "line": 265
+                          },
+                          "message": "Error: locator.selectOption: Test timeout of 60000ms exceeded.\nBrowser logs:\n\n<launching> <home>\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1255\\chrome-headless-shell-win64\\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=<home>\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-d0DzzM --remote-debugging-pipe --no-startup-window\n<launched> pid=19184\n[pid=19184] <gracefully close start>\nCall log:\n  - waiting for getByLabel('Building type', { exact: true })\n    - locator resolved to <select id=\"trial-type\" class=\"svelte-18isbut\">…</select>\n  - attempting select option action\n    2 × waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n    - waiting 20ms\n    2 × waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n      - waiting 100ms\n    115 × waiting for element to be visible and enabled\n        - did not find some options\n      - retrying select option action\n        - waiting 500ms\n    - waiting for element to be visible and enabled\n\n\n  263 |     await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();\n  264 |     await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();\n> 265 |     await page.getByLabel('Building type', { exact: true }).selectOption('ranch');\n      |                                                             ^\n  266 |     await expect(replace).toBeEnabled(); await expect(replace).not.toHaveAccessibleDescription(core.SCENE_OPEN.message); await replace.click();\n  267 |     expect((await exportLife(page)).city.tiles.find(row => row.id === 'field-1')!.building!.typeId).toBe('ranch');\n  268 |   });\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:265:61"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:25:59.293Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\green-browser-verified\\lipstick-TASK-58-other-con-345e8-ilding-controls-stay-usable-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-06c306e5c7e7a3d6e740",
+              "file": "lipstick.spec.ts",
+              "line": 251,
+              "column": 3
+            },
+            {
+              "title": "L3_F03 renew, release, accept and decline notices unblock immediately after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 5870,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:27:00.614Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-bd9f3a44c17b6be46dea",
+              "file": "lipstick.spec.ts",
+              "line": 269,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "TASK-58 other controls at 375px",
+          "file": "lipstick.spec.ts",
+          "line": 249,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_F02 Unassign and her building Replace say why; other building controls stay usable",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60053,
+                      "error": {
+                        "message": "Test timeout of 60000ms exceeded.",
+                        "stack": "Test timeout of 60000ms exceeded."
+                      },
+                      "errors": [
+                        {
+                          "message": "Test timeout of 60000ms exceeded."
+                        },
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 61,
+                            "line": 265
+                          },
+                          "message": "Error: locator.selectOption: Test timeout of 60000ms exceeded.\nBrowser logs:\n\n<launching> <home>\\AppData\\Local\\ms-playwright\\chromium_headless_shell-1255\\chrome-headless-shell-win64\\chrome-headless-shell.exe --disable-field-trial-config --disable-background-networking --disable-background-timer-throttling --disable-backgrounding-occluded-windows --disable-back-forward-cache --disable-breakpad --disable-component-extensions-with-background-pages --disable-component-update --no-default-browser-check --disable-default-apps --disable-dev-shm-usage --disable-edgeupdater --disable-extensions --disable-features=AvoidUnnecessaryBeforeUnloadCheckSync,DestroyProfileOnBrowserClose,HttpsUpgrades,HttpsFirstBalancedModeAutoEnable,LensOverlay,MediaRouter,PaintHolding,ThirdPartyStoragePartitioning,AvoidCorsURLLoaderRestartOnRedirect,TcpPortRandomizationWin,OptimizationHints,NetworkTimeServiceQuerying,AimEnabled,PreconnectToSearch,msForceBrowserSignIn,msEdgeUpdateLaunchServicesPreferredVersion --enable-features=CDPScreenshotNewSurface,SkipListAccountsWithoutGaiaCookies --allow-pre-commit-input --disable-hang-monitor --disable-ipc-flooding-protection --disable-popup-blocking --disable-prompt-on-repost --disable-renderer-backgrounding --disable-updater-scheduler --force-color-profile=srgb --metrics-recording-only --no-first-run --password-store=basic --use-mock-keychain --no-service-autorun --disable-search-engine-choice-screen --unsafely-disable-devtools-self-xss-warnings --enable-unsafe-swiftshader --edge-skip-compat-layer-relaunch --disable-stack-profiler --disable-infobars --disable-sync --do-not-de-elevate --headless --hide-scrollbars --mute-audio --blink-settings=primaryHoverType=2,availableHoverTypes=2,primaryPointerType=4,availablePointerTypes=4 --no-sandbox --user-data-dir=<home>\\AppData\\Local\\Temp\\playwright_chromiumdev_profile-3v9Fbi --remote-debugging-pipe --no-startup-window\n<launched> pid=1824\n[pid=1824] <gracefully close start>\nCall log:\n  - waiting for getByLabel('Building type', { exact: true })\n    - locator resolved to <select id=\"trial-type\" class=\"svelte-18isbut\">…</select>\n  - attempting select option action\n    2 × waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n    - waiting 20ms\n    2 × waiting for element to be visible and enabled\n      - did not find some options\n    - retrying select option action\n      - waiting 100ms\n    115 × waiting for element to be visible and enabled\n        - did not find some options\n      - retrying select option action\n        - waiting 500ms\n    - waiting for element to be visible and enabled\n\n\n  263 |     await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();\n  264 |     await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();\n> 265 |     await page.getByLabel('Building type', { exact: true }).selectOption('ranch');\n      |                                                             ^\n  266 |     await expect(replace).toBeEnabled(); await expect(replace).not.toHaveAccessibleDescription(core.SCENE_OPEN.message); await replace.click();\n  267 |     expect((await exportLife(page)).city.tiles.find(row => row.id === 'field-1')!.building!.typeId).toBe('ranch');\n  268 |   });\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:265:61"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:27:06.571Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\green-browser-verified\\lipstick-TASK-58-other-con-50063-ilding-controls-stay-usable-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-367c97eeae06287a01a0",
+              "file": "lipstick.spec.ts",
+              "line": 251,
+              "column": 3
+            },
+            {
+              "title": "L3_F03 renew, release, accept and decline notices unblock immediately after Silent",
+              "ok": true,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "passed",
+                      "duration": 4217,
+                      "errors": [],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:28:07.911Z",
+                      "annotations": [],
+                      "attachments": []
+                    }
+                  ],
+                  "status": "expected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-3e2b90443624b3efd3e2",
+              "file": "lipstick.spec.ts",
+              "line": 269,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-26T11:25:27.394Z",
+    "duration": 165824.64800000002,
+    "expected": 19,
+    "skipped": 0,
+    "unexpected": 2,
+    "flaky": 0
+  }
+}

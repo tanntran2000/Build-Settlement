@@ -1,0 +1,35 @@
+{"utc":"2026-12-26T11:17:18.207Z","head":"0769ce2b0deeee7b8b7118e781896ecf0687383e","tree":"cbdddd46eba073ed0d4cd586ea5a9d6d98acef8a","indexTree":"cbdddd46eba073ed0d4cd586ea5a9d6d98acef8a","worktreeStatus":"M packages/simulation/src/npc-lipstick-command.ts\n M packages/ui/src/AcquisitionPanel.svelte\n M packages/ui/src/CharacterLifeCharacters.svelte\n M packages/ui/src/CharacterLifeCity.svelte\n M packages/ui/src/EquipmentView.svelte\n M packages/ui/src/HouseholdNotice.svelte\n M packages/ui/src/InsideCity.svelte\n M packages/ui/src/ItemCard.svelte\n M packages/ui/src/MansionPanel.svelte\n M packages/ui/src/RolePicker.svelte\n M packages/ui/src/acquisition-view.ts\n M packages/ui/src/mansion-view.ts\n M packages/ui/src/npc-bonds-view.ts\n M packages/ui/src/npc-ntr-view.ts","command":["npm","run","typecheck"]}
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: <worktree>\packages\ui
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+{"exit":0,"utc":"2026-12-26T11:17:39.301Z"}

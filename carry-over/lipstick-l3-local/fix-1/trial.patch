@@ -1,0 +1,786 @@
+diff --git a/packages/simulation/src/__tests__/lipstick-scenes.test.ts b/packages/simulation/src/__tests__/lipstick-scenes.test.ts
+index cc65798f..b6dde28e 100644
+--- a/packages/simulation/src/__tests__/lipstick-scenes.test.ts
++++ b/packages/simulation/src/__tests__/lipstick-scenes.test.ts
+@@ -164,3 +164,21 @@ it.each(['ask', 'silent', 'follow'] as const)('L2 decision 3c: %s while another
+     expect(JSON.stringify(s)).toBe(bytes);
+   }
+ });
++
++it.each([false, true])('L3_FIX1 History names an allowed regular only after discovery (%s), including reload', known => {
++  let s = route(); const n = npc(s);
++  n.ntr.regulars.push({ id: 'r1', name: 'Aldric', socialClass: 'makers' }); n.ntr.lanes.push({ id: 'r1', live: 100, core: 0 });
++  if (known) n.ntr.discovered.push('r1');
++  s = ok(s, 'NTR_BOUNDARY', { npcId: n.character.id, laneId: 'r1', kind: 'encounter', allowed: true }).next;
++  s.city.world.worldMetadata.worldSeed = 9;
++  const next = ok(s, 'NPC_ACTION', { npcId: n.character.id, action: 'date', venue: 'tavern' }).next;
++  const text = known ? 'With Aldric while you were away, as you allowed.' : 'With a stranger while you were away, as you allowed.';
++  expect(next.player.actions.entries.at(-1)?.outcome).toBe('done');
++  expect(npc(next).life.history.recent).toContainEqual({ week: s.city.world.week, kind: text });
++  expect(npc(reload(next)).life.history.recent).toStrictEqual(npc(next).life.history.recent);
++  expect(npc(next).ntr.discovered.includes('r1')).toBe(known);
++});
++it('L3_FIX1 a saved History line is preserved without rewriting', () => {
++  const s = route(); npc(s).life.history.recent.push({ week: s.city.world.week, kind: 'With Aldric while you were away, as you allowed.' });
++  expect(npc(reload(s)).life.history.recent).toStrictEqual(npc(s).life.history.recent);
++});
+diff --git a/packages/simulation/src/npc-lipstick-command.ts b/packages/simulation/src/npc-lipstick-command.ts
+index 54309358..e9cd155a 100644
+--- a/packages/simulation/src/npc-lipstick-command.ts
++++ b/packages/simulation/src/npc-lipstick-command.ts
+@@ -53,7 +53,7 @@ export function maybeAwayScene(session: CharacterLifeSessionState, npc: WorldNpc
+   meter.live = clamp(meter.live + rules.awayLive);
+   addBody(npc.body, 'mouth', act, laneId, allowed ? 'shared' : 'cheating');
+   if (allowed) {
+-    addRecent(npc.life, week, LIPSTICK_TEXT.allowed.replaceAll('{man}', npc.ntr.regulars.find(man => man.id === laneId)?.name ?? 'a stranger'));
++    addRecent(npc.life, week, LIPSTICK_TEXT.allowed.replaceAll('{man}', npc.ntr.discovered.includes(laneId) ? npc.ntr.regulars.find(man => man.id === laneId)?.name ?? 'a stranger' : 'a stranger'));
+     return;
+   }
+   openScene(session, npc, { npcId: npc.character.id, kind: 'away', laneId, week, mood: mood(npc), colour, lips, act, answer: null, view: null });
+diff --git a/packages/ui/src/AcquisitionPanel.svelte b/packages/ui/src/AcquisitionPanel.svelte
+index b5444122..7a7c8a18 100644
+--- a/packages/ui/src/AcquisitionPanel.svelte
++++ b/packages/ui/src/AcquisitionPanel.svelte
+@@ -1,9 +1,10 @@
+ <script lang="ts">
+   import { tick } from 'svelte';
+-  import { AUCTION_TRIAL, type AcquisitionSource, type TileTrialState, type WorldNpc } from '@haven/core';
++  import { AUCTION_TRIAL, type CharacterLifeSessionState, type AcquisitionSource, type TileTrialState, type WorldNpc } from '@haven/core';
+   import { ACQUISITION_MESSAGES, isAcquisitionCommand } from '@haven/simulation';
+   import { acquisitionView, departureReason, goldLabel, recruitReason, saleGold, sourceLabel, type cardFor } from './acquisition-view.js';
+ 
++  export let session: CharacterLifeSessionState | undefined = undefined;
+   export let state: TileTrialState;
+   export let npcs: readonly WorldNpc[];
+   export let source: AcquisitionSource;
+@@ -88,7 +89,7 @@
+         <h5>Sell an NPC</h5>
+         <ul>
+           {#each npcs as npc (npc.character.id)}
+-            {@const reason = departureReason(state, npc, locked, true)}
++            {@const reason = departureReason(state, npc, locked, true, session)}
+             <li><span>{npc.character.name}{npc.household.status === 'slave' ? ` · ${saleGold(npc)}` : ''}</span>
+               <button type="button" data-acquisition-action="SELL_NPC" aria-label={`Sell ${npc.character.name}`} aria-disabled={!!reason}
+                 aria-describedby={reason ? `acq-sell-${npc.character.id}-reason` : undefined}
+diff --git a/packages/ui/src/CharacterLifeCharacters.svelte b/packages/ui/src/CharacterLifeCharacters.svelte
+index a666249e..71876b7d 100644
+--- a/packages/ui/src/CharacterLifeCharacters.svelte
++++ b/packages/ui/src/CharacterLifeCharacters.svelte
+@@ -4,7 +4,7 @@
+   import HouseholdNotice from './HouseholdNotice.svelte';
+   import { tick } from 'svelte';
+   import { departureReason } from './acquisition-view.js';
+-  import { homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
++  import { SCENE_OPEN, sceneOpen, homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
+     type CharacterLifeSessionState, type CharacterView, type MansionRole, type SexPart } from '@haven/core';
+   import { executeCharacterLifeCommand } from '@haven/simulation';
+   import CharacterProfile from './CharacterProfile.svelte';
+@@ -31,6 +31,7 @@
+   $: selectedCharacterId = roster.some(person => person.id === requestedCharacterId) ? requestedCharacterId : PLAYER_CHARACTER_ID;
+   $: selectedIndex = roster.findIndex(person => person.id === selectedCharacterId);
+   $: npc = session.npcs.find(person => person.character.id === selectedCharacterId);
++  $: sceneReason = !locked && npc && sceneOpen(session, npc.character.id) ? SCENE_OPEN.message : '';
+   $: view = (npc ? {
+     character: { ...npc.character, age: npcAge(npc.life, session.city.world.week) },
+     profile: session.profiles.find(profile => profile.id === npc.character.id)!,
+@@ -144,7 +145,7 @@
+       {#snippet notice()}
+         {#if npc?.household.home === MANSION_TILE_ID}
+           {@const id = npc.character.id}
+-          <LazyPanel panel={RolePicker} city={session.city} npcs={session.npcs} {npc} {locked} onassign={(role: MansionRole | null) => assignRole(id, role)} />
++          <LazyPanel panel={RolePicker} {session} city={session.city} npcs={session.npcs} {npc} {locked} onassign={(role: MansionRole | null) => assignRole(id, role)} />
+         {/if}
+         {#if npc?.household.notice}
+           {@const id = npc.character.id}
+@@ -165,25 +166,26 @@
+           {:else}
+             <p>Not working{npc.postTileId ? ' · Post inactive at End Week.' : ''}</p>
+           {/if}
++          {#if sceneReason}<p id="npc-post-scene-reason">{sceneReason}</p>{/if}
+           {#if assignError?.npcId === npc.character.id}<p id="life-assign-error" role="alert">{assignError.message}</p>{/if}
+           {#if !inHall}
+             <p>Only Retainers' Hall residents can hold a city post.</p>
+           {:else if npc.postTileId}
+-            <button disabled={locked} aria-describedby={assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
++            <button disabled={locked || !!sceneReason} aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
+               onclick={() => run('UNASSIGN_NPC', npc.character.id)}>Unassign</button>
+           {:else if freeSlots.length || Object.hasOwn(drafts, npc.character.id)}
+             <label for={`npc-slot-${npc.character.id}`}>Manager post for {npc.character.name}</label>
+-            <select id={`npc-slot-${npc.character.id}`} value={displayedPost} disabled={locked}
+-              aria-describedby={assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
++            <select id={`npc-slot-${npc.character.id}`} value={displayedPost} disabled={locked || !!sceneReason}
++              aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
+               onchange={event => { drafts[npc.character.id] = event.currentTarget.value; }}>
+               {#if !freeSlots.includes(displayedPost)}<option value={displayedPost}>Unavailable — {slotName(displayedPost)}</option>{/if}
+               {#each freeSlots as id}<option value={id}>{slotName(id)}</option>{/each}
+             </select>
+-            <button disabled={locked} aria-describedby={assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
++            <button disabled={locked || !!sceneReason} aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
+               onclick={() => run('ASSIGN_NPC', npc.character.id)}>Assign</button>
+           {/if}
+           {#if inHall && !npc.postTileId && !freeSlots.length}<p>No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.</p>{/if}
+-          {@const reason = departureReason(session.city, npc, locked, false)}
++          {@const reason = departureReason(session.city, npc, locked, false, session)}
+           <button type="button" data-acquisition-action="RELEASE_NPC" aria-disabled={!!reason}
+             aria-describedby={reason ? 'npc-release-reason' : undefined}
+             onclick={() => release(npc!.character.id, reason)}>Release</button>
+diff --git a/packages/ui/src/CharacterLifeCity.svelte b/packages/ui/src/CharacterLifeCity.svelte
+index 70bbbe20..77928905 100644
+--- a/packages/ui/src/CharacterLifeCity.svelte
++++ b/packages/ui/src/CharacterLifeCity.svelte
+@@ -2,7 +2,7 @@
+   import LazyPanel from './LazyPanel.svelte';
+   import { AcquisitionPanel, MansionPanel } from './lazy-panel.js';
+   import { tick } from 'svelte';
+-  import { applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
++  import { SCENE_OPEN, sceneOpen, applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
+   import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
+   import OutsideCity from './OutsideCity.svelte';
+   import CouncilPanel from './CouncilPanel.svelte';
+@@ -62,6 +62,7 @@
+   $: if (!options.some(o=>o.typeId===typeId&&o.available)) typeId=options.find(o=>o.available)?.typeId??'';
+   $: chosen = TRIAL_BUILDINGS[typeId];
+   $: locked = state.phase === 'report';
++  $: replaceReason = !locked && selected.building && npcs.some(npc => npc.postTileId === selectedId && sceneOpen(session, npc.character.id)) ? SCENE_OPEN.message : '';
+   $: slots = managerSlotTileIds(state);
+   $: outsideSummary = summarizeOutside(outside, 'player');
+ 
+@@ -124,8 +125,9 @@
+                   {@const id = resident.character.id}
+                   {@const destination = moveDrafts[id] ?? ''}
+                   {@const roomId = roomDrafts[id] ?? ''}
+-                  {@const rooms = destination === MANSION_TILE_ID ? mansionRoomChoices(state, npcs, resident).filter(option => !option.reason) : []}
++                  {@const rooms = destination === MANSION_TILE_ID ? mansionRoomChoices(state, npcs, resident, session).filter(option => !option.reason) : []}
+                   {@const reason = locked ? 'Plan next week to move residents.'
++                    : sceneOpen(session, id) ? SCENE_OPEN.message
+                     : !hasDestination ? 'No other home has a free bed.'
+                     : !destination ? 'Choose a destination home.'
+                     : !destinations.some(option => option.id === destination && option.free) ? 'That home has no free bed.'
+@@ -213,8 +215,9 @@
+         {#each options as option}<option value={option.typeId} disabled={!option.available}>{option.label}</option>{/each}
+       </select>
+       {#if chosen}<p>Requires {chosen.terrain.join(' or ')} terrain. Cost: {units(chosen.cost.gold)} Gold, {units(chosen.cost.wood)} Wood, {units(chosen.cost.iron)} Iron. Upkeep: {units(applyDifficulty(chosen.upkeepMilli, upkeepBps))} Gold/week at level 1.</p>{/if}
+-      <button disabled={locked || !chosen || !options.some(o=>o.typeId===typeId&&o.available)} aria-describedby={managementError?.action === 'BUILD' || managementError?.action === 'REPLACE' ? 'trial-management-error' : undefined}
++      <button disabled={locked || !!replaceReason || !chosen || !options.some(o=>o.typeId===typeId&&o.available)} aria-describedby={replaceReason ? 'trial-replace-scene-reason' : managementError?.action === 'BUILD' || managementError?.action === 'REPLACE' ? 'trial-management-error' : undefined}
+         onclick={() => oncommand(selected.building ? 'REPLACE' : 'BUILD', { tileId: selectedId, typeId })}>{selected.building ? 'Replace' : 'Build'}</button>
++      {#if replaceReason}<p id="trial-replace-scene-reason">{replaceReason}</p>{/if}
+       {/if}
+       {#if managementError?.action === 'BUILD' || managementError?.action === 'REPLACE'}<p id="trial-management-error" role="alert" use:revealManagementError={managementError}>{managementError.message}</p>{/if}
+     </section>
+diff --git a/packages/ui/src/EquipmentView.svelte b/packages/ui/src/EquipmentView.svelte
+index 401dd78a..e634a4db 100644
+--- a/packages/ui/src/EquipmentView.svelte
++++ b/packages/ui/src/EquipmentView.svelte
+@@ -1,6 +1,6 @@
+ <script lang="ts">
+  import { tick } from 'svelte';
+- import { ITEM_CATALOG, ITEM_TRIAL, NPC_ONLY_SLOTS, type CharacterLifeSessionState, type ItemDefinition, type ItemInstance, type Slot } from '@haven/core';
++ import { ITEM_CATALOG, ITEM_TRIAL, NPC_ONLY_SLOTS, SCENE_OPEN, sceneOpen, type CharacterLifeSessionState, type ItemDefinition, type ItemInstance, type Slot } from '@haven/core';
+  import { executeCharacterLifeCommand } from '@haven/simulation';
+  import ItemCard from './ItemCard.svelte';
+  import { allGearLine, basicSet, equipmentSlots, characterTotals, gearLine, itemPreview, matchesItem, materialRows, itemTitle, itemError } from './items-view.js';
+@@ -16,6 +16,8 @@
+  $: totals=characterTotals(session,characterId);
+  $: worn=items.equipped[characterId]??{};
+  $: basics=basicSet(session,characterId);
++ $: sceneReason=!locked&&sceneOpen(session,characterId)?session.player.actions.pending?.npcId===characterId?itemError('REFUSAL_OPEN'):SCENE_OPEN.message:'';
++ $: sceneReasonId='equipment-scene-reason-'+characterId;
+  $: slots=equipmentSlots(kind);
+  $: combined=allGearLine(session,characterId);
+  // An intimate piece changes no skill, so its card shows the weekly effect in place of the skill list.
+@@ -62,20 +64,22 @@
+    </div>{/if}
+   </div>
+   <section aria-label="Effective skills" class="totals"><h5>Effective skills</h5>{#each totals.skills as row}<p>{row.skill} {row.value} ({row.bonus>=0?'+':''}{row.bonus})</p>{/each}{#if totals.regen!==null}<p>Regen +{totals.regen}/week</p>{/if}
+-   {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{@const effect=gearLine(session,characterId,item,false)}{#if effect}<p>{effect}</p>{/if}{/each}
++   {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked||!!sceneReason} aria-describedby={sceneReason?sceneReasonId:undefined} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{@const effect=gearLine(session,characterId,item,false)}{#if effect}<p>{effect}</p>{/if}{/each}
+    {#if combined}<p>{combined}</p>{/if}
+   </section>
+  </div>
+  {#if basics}<section aria-label="Basic set"><h5>Basic set</h5><p>{basics.line}</p>{#if basics.week}<p>{basics.week}</p>{/if}<p>Rags, bra and panties are her own. They take no inventory space.</p>
+-  <div class="switches">{#each basics.pieces as row}<button disabled={locked} onclick={()=>run('SET_BASIC',{npcId:characterId,piece:row.piece,on:!row.on})}>{row.on?'Take off':'Put on'} {row.piece}</button>{/each}</div>
++  <div class="switches">{#each basics.pieces as row}<button disabled={locked||!!sceneReason} aria-describedby={sceneReason?sceneReasonId:undefined} onclick={()=>run('SET_BASIC',{npcId:characterId,piece:row.piece,on:!row.on})}>{row.on?'Take off':'Put on'} {row.piece}</button>{/each}</div>
+  </section>{/if}
++ <div class="equipment-items">
++ {#if sceneReason}<p id={sceneReasonId}>{sceneReason}</p>{/if}
+  <div class="switches" role="group" aria-label="Item sections">{#each ['Inventory','Materials','Temporary storage'] as name}<button aria-pressed={view===name} onclick={()=>view=name}>{name}</button>{/each}</div>
+  {#if view==='Inventory'}
+   <h5>Inventory {items.inventory.length} / {ITEM_TRIAL.inventoryCap}</h5>
+   <div class="switches" role="group" aria-label="Inventory filters">{#each ['All','Player','NPC','This slot','Equipment','Accessory','Outfit'] as name}<button aria-pressed={filter===name} onclick={()=>filter=name}>{name}</button>{/each}</div>
+   <div class="cards">{#each items.inventory.filter(i=>matchesItem(ITEM_CATALOG[i.defId],filter,slot)) as item (item.id)}
+    {@const d=ITEM_CATALOG[item.defId]}
+-   <ItemCard definition={d} {locked} preview={skills(d)} effect={gearLine(session,characterId,item)} onequip={d.kind===kind?()=>run('EQUIP_ITEM',{characterId,itemId:item.id}):undefined} ondestroy={()=>{void confirm(item,{currentTarget:document.activeElement} as unknown as MouseEvent);}} />
++   <ItemCard definition={d} {locked} equipReasonId={sceneReason?sceneReasonId:undefined} preview={skills(d)} effect={gearLine(session,characterId,item)} onequip={d.kind===kind?()=>run('EQUIP_ITEM',{characterId,itemId:item.id}):undefined} ondestroy={()=>{void confirm(item,{currentTarget:document.activeElement} as unknown as MouseEvent);}} />
+   {:else}<p>No items match this view.</p>{/each}</div>
+  {:else if view==='Materials'}
+   <h5>Materials</h5><table><caption>Material stacks</caption><thead><tr><th scope="col">Material</th><th scope="col">Rarity</th><th scope="col">Count</th></tr></thead><tbody>{#each materialRows(items) as row}<tr><th scope="row">{row.name}</th><td>{row.rarity}</td><td>{row.count}</td></tr>{/each}</tbody></table>
+@@ -84,6 +88,7 @@
+   <h5>Temporary storage {items.storage.length} / {ITEM_TRIAL.storageCap}</h5><p>Claim items before they expire. Space is shared by all characters.</p>
+   <div class="cards">{#each items.storage as entry (entry.item.id)}<div><p>Expires after week {entry.expiresWeek}</p><ItemCard definition={ITEM_CATALOG[entry.item.defId]} {locked} effect={gearLine(session,characterId,entry.item)} onclaim={()=>run('CLAIM_STORED_ITEM',{itemId:entry.item.id})} /></div>{:else}<p>Temporary storage is empty.</p>{/each}</div>
+  {/if}
++ </div>
+  <dialog bind:this={dialog} aria-labelledby="destroy-item-heading" oncancel={()=>destroyTarget=null} onclose={restoreFocus}><h4 id="destroy-item-heading">Destroy item?</h4><p>{destroyTarget?ITEM_CATALOG[destroyTarget.defId].name:''} will be lost permanently.</p><button onclick={close}>Cancel</button><button disabled={locked} onclick={()=>{if(destroyTarget)focusInventoryOnClose=run('DESTROY_ITEM',{itemId:destroyTarget.id});close();}}>Destroy</button></dialog>
+ </section>
+ <style>
+diff --git a/packages/ui/src/HouseholdNotice.svelte b/packages/ui/src/HouseholdNotice.svelte
+index 7fcb82a8..4e391ab7 100644
+--- a/packages/ui/src/HouseholdNotice.svelte
++++ b/packages/ui/src/HouseholdNotice.svelte
+@@ -1,5 +1,5 @@
+ <script lang="ts">
+-  import type { CharacterLifeSessionState, SexPart, TileTrialState, WorldNpc } from '@haven/core';
++  import { sceneOpen, type CharacterLifeSessionState, type SexPart, type TileTrialState, type WorldNpc } from '@haven/core';
+   import { departureReason } from './acquisition-view.js';
+   import { requestAnswerAvailability } from '../../simulation/src/household-week.js';
+   import { condomChoices } from './npc-gift-view.js';
+@@ -21,6 +21,7 @@
+     ? [{ value: 'renew', label: 'Renew contract' }, { value: 'release', label: 'Let her go' }]
+     : [{ value: 'accept', label: 'Accept lifelong service' }, { value: 'decline', label: 'Decline lifelong service' }]);
+   const phaseReason = $derived(locked ? 'Plan next week to answer notices.' : '');
++  const sceneReason = $derived(sceneOpen(session, npc.character.id) ? requestAnswerAvailability(session, npc.character.id, notice === 'renewal' ? 'renew' : 'accept')?.message ?? '' : '');
+   const releaseReason = $derived(departureReason(city, npc, false, false));
+   const acceptReason = $derived(phaseReason || request.accept.reason);
+   const partReason = $derived(acceptReason || (notice === 'request' ? requestAnswerAvailability(session, npc.character.id, 'accept', part, true, chosen ? Number(chosen) : undefined)?.message ?? null : null));
+@@ -51,7 +52,7 @@
+       <p>If she leaves at End Week, she takes equipped gear that cannot be stored together.</p>
+     {/if}
+     {#each choices as choice (choice.value)}
+-      {@const reason = phaseReason || (choice.value === 'release' ? releaseReason : '')}
++      {@const reason = sceneReason || phaseReason || (choice.value === 'release' ? releaseReason : '')}
+       <button type="button" data-notice-choice={choice.value} aria-disabled={!!reason}
+         aria-describedby={reason ? id + '-' + choice.value : undefined}
+         onclick={() => answer(choice.value, reason)}>{choice.label}</button>
+diff --git a/packages/ui/src/InsideCity.svelte b/packages/ui/src/InsideCity.svelte
+index 17610808..2a11edf6 100644
+--- a/packages/ui/src/InsideCity.svelte
++++ b/packages/ui/src/InsideCity.svelte
+@@ -58,7 +58,7 @@
+  {#if state.tiles.find(t=>t.id===selectedId)?.building?.typeId==='smithy'}<LazyPanel panel={WorkshopPanel} {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />{/if}
+  {#if source}
+   {#key `${selectedId}:${uiEpoch}`}
+-   <LazyPanel panel={AcquisitionPanel} {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
++   <LazyPanel panel={AcquisitionPanel} {session} {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
+   {/key}
+  {/if}
+  <PotionPanel {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />
+diff --git a/packages/ui/src/ItemCard.svelte b/packages/ui/src/ItemCard.svelte
+index f46d543e..4835ee91 100644
+--- a/packages/ui/src/ItemCard.svelte
++++ b/packages/ui/src/ItemCard.svelte
+@@ -7,6 +7,7 @@
+   // What the piece does to the NPC on this page.
+   export let effect:string|null=null;
+   export let locked=false;
++  export let equipReasonId:string|undefined=undefined;
+   export let onequip:(()=>void)|undefined=undefined;
+   export let ondestroy:(()=>void)|undefined=undefined;
+   export let onclaim:(()=>void)|undefined=undefined;
+@@ -31,7 +32,7 @@
+   {#if preview.length}<p>Before → After</p><dl>{#each preview as row}<div><dt>{itemTitle(row.skill)}</dt><dd>{row.before} → {row.after}</dd></div>{/each}</dl>{/if}
+   {#if priceMilli!==undefined}<p>{formatMilli(priceMilli)} Money</p>{/if}
+   <div class="actions">
+-    {#if onequip}<button disabled={locked} onclick={onequip}>Equip</button>{/if}
++    {#if onequip}<button disabled={locked||!!equipReasonId} aria-describedby={equipReasonId} onclick={onequip}>Equip</button>{/if}
+     {#if onclaim}<button disabled={locked} onclick={onclaim}>Claim</button>{/if}
+     {#if onbuy}<button disabled={locked} aria-disabled={buyReasonId?true:undefined} aria-describedby={buyReasonId}
+       onclick={() => { if (!buyReasonId) onbuy?.(); }}>Buy</button>{/if}
+diff --git a/packages/ui/src/MansionPanel.svelte b/packages/ui/src/MansionPanel.svelte
+index 152abed8..a8d016c8 100644
+--- a/packages/ui/src/MansionPanel.svelte
++++ b/packages/ui/src/MansionPanel.svelte
+@@ -1,7 +1,7 @@
+ <script lang="ts">
+   import { tick } from 'svelte';
+   import { MANSION_CATALOG, furnitureSlotsUsed, isSkillKey, trainingYard, type CharacterLifeSessionState, type MansionRoomTypeId, type PlayerCharacter, type SkillKey, type TileTrialState, type WorldNpc } from '@haven/core';
+-  import { mansionRoomChoices, mansionTrainingView, mansionView } from './mansion-view.js';
++  import { mansionRoomChoices, mansionSceneReason, mansionTrainingView, mansionView } from './mansion-view.js';
+   import FurnishPanel from './FurnishPanel.svelte';
+ 
+   export let session: CharacterLifeSessionState | undefined = undefined;
+@@ -20,7 +20,7 @@
+ 
+   $: model = mansionView(city, npcs, session);
+   $: build = model.builds.find(option => option.id === buildType)!;
+-  $: training = mansionTrainingView(city, npcs, player, locked);
++  $: training = mansionTrainingView(city, npcs, player, locked, session);
+   $: yard = trainingYard(city);
+ 
+   async function moveNpc(npcId: string, roomId: string) {
+@@ -79,10 +79,10 @@
+           {#each room.residents as resident (resident.character.id)}
+             {@const name = resident.character.name}
+             {@const id = resident.character.id}
+-            {@const options = mansionRoomChoices(city, npcs, resident).filter(choice => !choice.reason && choice.id !== room.id)}
++            {@const options = mansionRoomChoices(city, npcs, resident, session).filter(choice => !choice.reason && choice.id !== room.id)}
+             {@const choice = assignments[id] ?? ''}
+-            {@const reason = locked ? 'Plan next week to move residents.' : !options.length ? 'No other eligible room has a free bed.'
+-              : options.some(option => option.id === choice) ? '' : 'Choose a destination room.'}
++            {@const reason = mansionSceneReason(session, resident) || (locked ? 'Plan next week to move residents.' : !options.length ? 'No other eligible room has a free bed.'
++              : options.some(option => option.id === choice) ? '' : 'Choose a destination room.')}
+             <li>
+               <strong>{name}</strong>
+               <label for={'mansion-room-for-' + id}>Move to room for {name}</label>
+@@ -118,7 +118,7 @@
+               <strong>{trainee.name}</strong>
+               <p>{trainee.tenure}</p>
+               <label for={'training-' + trainee.id}>Training skill for {trainee.name}</label>
+-              <select id={'training-' + trainee.id} value={chosen ?? ''} disabled={locked}
++              <select id={'training-' + trainee.id} value={chosen ?? ''} disabled={locked || !!(trainee.npc && mansionSceneReason(session, trainee.npc))}
+                 aria-describedby={option.reason ? 'training-reason-' + trainee.id : undefined}
+                 onchange={event => { const value = event.currentTarget.value; skills = { ...skills, [trainee.id]: isSkillKey(value) ? value : null }; }}>
+                 {#each trainee.options as choice}<option value={choice.skill ?? ''} disabled={!!choice.reason}>{choice.name}{choice.reason ? ' · ' + choice.reason : ''}</option>{/each}
+diff --git a/packages/ui/src/RolePicker.svelte b/packages/ui/src/RolePicker.svelte
+index 81b0d8e8..7d8b4b91 100644
+--- a/packages/ui/src/RolePicker.svelte
++++ b/packages/ui/src/RolePicker.svelte
+@@ -1,14 +1,16 @@
+ <script lang="ts">
+-  import { isMansionRole, mansionResidentRole, type MansionRole, type TileTrialState, type WorldNpc } from '@haven/core';
+-  import { mansionRoleOptions } from './mansion-view.js';
++  import { isMansionRole, mansionResidentRole, type CharacterLifeSessionState, type MansionRole, type TileTrialState, type WorldNpc } from '@haven/core';
++  import { mansionRoleOptions, mansionSceneReason } from './mansion-view.js';
+ 
++  export let session: CharacterLifeSessionState | undefined = undefined;
+   export let city: TileTrialState;
+   export let npcs: readonly WorldNpc[];
+   export let npc: WorldNpc;
+   export let locked: boolean;
+   export let onassign: (role: MansionRole | null) => string | null;
+   let error: string | null = null;
+-  $: choices = mansionRoleOptions(city, npcs, npc);
++  $: choices = mansionRoleOptions(city, npcs, npc, session);
++  $: sceneReason = mansionSceneReason(session, npc);
+   $: selected = mansionResidentRole(npc.household) ?? '';
+   $: selectId = 'mansion-role-' + npc.character.id;
+ 
+@@ -22,15 +24,15 @@
+ 
+ <div class="role-picker">
+   <label for={selectId}>Role</label>
+-  <select id={selectId} value={selected} disabled={locked}
+-    aria-describedby={locked ? selectId + '-reason' : undefined} onchange={event => change(event.currentTarget)}>
++  <select id={selectId} value={selected} disabled={locked || !!sceneReason}
++    aria-describedby={locked || sceneReason ? selectId + '-reason' : undefined} onchange={event => change(event.currentTarget)}>
+     {#each choices as option (option.role)}
+       <option value={option.role ?? ''} disabled={!!option.reason}>
+         {option.name}{option.fitRoom ? ' · ' + option.fitRoom : ''}{option.reason ? ' · ' + option.reason : ''}
+       </option>
+     {/each}
+   </select>
+-  {#if locked}<p id={selectId + '-reason'}>Plan next week to change roles.</p>{/if}
++  {#if locked || sceneReason}<p id={selectId + '-reason'}>{sceneReason || 'Plan next week to change roles.'}</p>{/if}
+   {#if error}<p role="alert">{error}</p>{/if}
+ </div>
+ 
+diff --git a/packages/ui/src/__tests__/lipstick-view.test.ts b/packages/ui/src/__tests__/lipstick-view.test.ts
+index 01caed81..f901708c 100644
+--- a/packages/ui/src/__tests__/lipstick-view.test.ts
++++ b/packages/ui/src/__tests__/lipstick-view.test.ts
+@@ -1,7 +1,7 @@
+ import { expect, it } from 'vitest';
+ import * as core from '@haven/core';
+ import { applyLipstickAvailability } from '../../../simulation/src/npc-lipstick-command.js';
+-import { fixture, item, npc, ok } from '../../../simulation/src/__tests__/lipstick-fixture.js';
++import { call, fixture, item, npc, ok } from '../../../simulation/src/__tests__/lipstick-fixture.js';
+ import { populate, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
+ import { itemError, npcItemLine } from '../items-view.js';
+ import { giveChoices, drugGoods } from '../npc-gift-view.js';
+@@ -70,3 +70,51 @@ it('L3_13 an answered scene keeps its smear colour after new lipstick, only for
+   s = ok(s, 'END_WEEK', { expectedWeek: week }).next;
+   expect(npcBodyMapView(s, id)!.regions.find(r => r.id === 'mouth')).toMatchObject({ smear: null });
+ });
++
++import { departureReason } from '../acquisition-view.js';
++import { mansionRoleOptions, mansionRoomChoices, mansionTrainingView } from '../mansion-view.js';
++function guardedItems(mode: 'open' | 'answered' | 'other', mansion = false) {
++  let s = fixture(2);
++  if (mansion) {
++    for (const n of s.npcs) Object.assign(n.household, { home: 'estate-1', room: 'room-3' });
++    s = ok(s, 'BUILD_ROOM', { typeId: 'training-yard' }).next;
++  } else {
++    s.city.tiles.find(t => t.id === 'slum-1')!.building = { typeId: 'slave-market', level: 1, workers: 0, enabled: true };
++  }
++  npc(s).ntr.lanes[0].live = 30; npc(s).ntr.lastSceneWeek = s.city.world.week;
++  s.player.scene = { npcId: npc(s).character.id, kind: 'away', laneId: 'strangers', week: s.city.world.week, mood: 'middle', colour: null, lips: null, act: 'kissing', answer: null, view: null };
++  if (mode === 'answered') s = ok(s, 'ANSWER_SCENE', { answer: 'silent' }).next;
++  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
++  return { s, n: npc(s, mode === 'other' ? 1 : 0) };
++}
++const commandReason = (s: core.CharacterLifeSessionState, type: string, fields: Record<string, unknown>) => { const r = call(s, type, fields); return r.success ? '' : r.error.message; };
++for (const mode of ['open', 'answered', 'other'] as const) {
++  it('L3_FIX1 departure reasons match Release and Sell for ' + mode, () => {
++    const { s, n } = guardedItems(mode);
++    for (const selling of [false, true]) expect(departureReason(s.city, n, false, selling, s)).toBe(commandReason(s, selling ? 'SELL_NPC' : 'RELEASE_NPC', { npcId: n.character.id }));
++  });
++  it('L3_FIX1 Mansion role reasons match the real command for ' + mode, () => {
++    const { s, n } = guardedItems(mode, true), row = mansionRoleOptions(s.city, s.npcs, n, s).find(row => row.role === null)!;
++    expect(row.reason).toBe(commandReason(s, 'SET_ROLE', { npcId: n.character.id, role: null }));
++  });
++  it('L3_FIX1 Mansion room reasons match the real command for ' + mode, () => {
++    const { s, n } = guardedItems(mode, true), row = mansionRoomChoices(s.city, s.npcs, n, s).find(row => row.id === 'room-3')!;
++    expect(row.reason).toBe(commandReason(s, 'MOVE_TO_ROOM', { npcId: n.character.id, roomId: row.id }));
++  });
++  it('L3_FIX1 training reasons match the real command for ' + mode, () => {
++    const { s, n } = guardedItems(mode, true), row = mansionTrainingView(s.city, s.npcs, s.player, false, s).candidates.find(row => row.id === n.character.id)!.options.find(row => row.skill === 'combat')!;
++    expect(row.reason).toBe(commandReason(s, 'SET_TRAINING', { npcId: n.character.id, skill: row.skill }));
++  });
++}
++it('L3_FIX1 departure and Mansion reasons retain refusal precedence with an open scene', () => {
++  for (const mansion of [false, true]) {
++    const { s, n } = guardedItems('open', mansion), npcId = n.character.id;
++    s.player.actions.entries = [{ seq: 0, action: 'date', npcId, outcome: 'refused' }]; s.player.actions.pending = { seq: 0, action: 'date', npcId, part: null };
++    if (!mansion) expect(departureReason(s.city, n, false, false, s)).toBe(commandReason(s, 'RELEASE_NPC', { npcId }));
++    else {
++      expect(mansionRoleOptions(s.city, s.npcs, n, s).find(row => row.role === null)!.reason).toBe(commandReason(s, 'SET_ROLE', { npcId, role: null }));
++      expect(mansionRoomChoices(s.city, s.npcs, n, s).find(row => row.id === 'room-3')!.reason).toBe(commandReason(s, 'MOVE_TO_ROOM', { npcId, roomId: 'room-3' }));
++      expect(mansionTrainingView(s.city, s.npcs, s.player, false, s).candidates.find(row => row.id === npcId)!.options[0].reason).toBe(commandReason(s, 'SET_TRAINING', { npcId, skill: null }));
++    }
++  }
++});
+diff --git a/packages/ui/src/__tests__/scene-view.test.ts b/packages/ui/src/__tests__/scene-view.test.ts
+index 9d0dbbf4..117352bc 100644
+--- a/packages/ui/src/__tests__/scene-view.test.ts
++++ b/packages/ui/src/__tests__/scene-view.test.ts
+@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
+ import * as core from '@haven/core';
+ import { answerSceneAvailability } from '../../../simulation/src/npc-lipstick-command.js';
+ import { interactionReportGroups } from '../report-letters.js';
+-import { fixture, npc, ok, reload } from '../../../simulation/src/__tests__/lipstick-fixture.js';
++import { call, fixture, npc, ok, reload } from '../../../simulation/src/__tests__/lipstick-fixture.js';
+ const modules = import.meta.glob<Record<string, unknown>>('../scene-view.ts', { eager: true });
+ const api = Object.values(modules)[0] ?? {};
+ function view(s: core.CharacterLifeSessionState): any {
+@@ -43,3 +43,45 @@ it('L3_11 Letters keep Tsundere and unanswered-scene lines under her name', () =
+   const s = open(), rows = [{ npcId: npc(s).character.id, line: 'tsundere' as const, text: core.LIPSTICK_TEXT.scolded.replaceAll('{name}', npc(s).character.name) }, { npcId: npc(s).character.id, line: 'scene' as const, text: core.LIPSTICK_TEXT.unanswered.replaceAll('{name}', npc(s).character.name) }];
+   expect(interactionReportGroups({ week: s.city.world.week, interactions: { body: rows } } as never, s.npcs)[0].lines).toEqual(rows.map(r => r.text));
+ });
++
++import { npcNtrView } from '../npc-ntr-view.js';
++import { npcBondsView } from '../npc-bonds-view.js';
++function guarded(mode: 'open' | 'answered' | 'other') {
++  let s = fixture(2);
++  for (const n of s.npcs) {
++    n.ntr.lanes[0].live = 100; n.secret = { id: 'spy', sinceWeek: s.city.world.week - 1, revealed: true, answer: null };
++    n.ntr.planned = { week: s.city.world.week, kind: 'encounter', laneId: 'strangers', venue: 'slum', part: 'mouth', absent: true };
++    n.ntr.confrontations = [{ id: 'prior', week: s.city.world.week, laneId: 'strangers', kind: 'encounter' }];
++  }
++  npc(s).ntr.lastSceneWeek = s.city.world.week;
++  s.player.scene = { npcId: npc(s).character.id, kind: 'away', laneId: 'strangers', week: s.city.world.week, mood: 'middle', colour: null, lips: null, act: 'kissing', answer: null, view: null };
++  if (mode === 'answered') s = ok(s, 'ANSWER_SCENE', { answer: 'silent' }).next;
++  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
++  return { s, id: npc(s, mode === 'other' ? 1 : 0).character.id };
++}
++const dispatchReason = (s: core.CharacterLifeSessionState, type: string, fields: Record<string, unknown>) => { const r = call(s, type, fields); return r.success ? null : r.error.message; };
++for (const mode of ['open', 'answered', 'other'] as const) {
++  it('L3_FIX1 NTR choices match the real command for ' + mode, () => {
++    const { s, id } = guarded(mode), v = npcNtrView(s, id)!;
++    for (const row of v.choices) expect(row.reason).toBe(dispatchReason(s, 'NTR_CHOOSE', { npcId: id, choice: row.choice }));
++  });
++  it('L3_FIX1 confrontations match the real command for ' + mode, () => {
++    const { s, id } = guarded(mode), v = npcNtrView(s, id)!;
++    for (const card of v.confrontations) for (const row of card.choices) expect(row.reason).toBe(dispatchReason(s, 'NTR_CONFRONT', { npcId: id, confrontationId: card.id, answer: row.answer }));
++  });
++  it('L3_FIX1 boundaries and let go match the real command for ' + mode, () => {
++    const { s, id } = guarded(mode), v = npcNtrView(s, id)!;
++    for (const row of v.boundaries) for (const kind of ['harassment', 'encounter'] as const) expect(row[kind].reason).toBe(dispatchReason(s, 'NTR_BOUNDARY', { npcId: id, laneId: row.laneId, kind, allowed: true }));
++    expect(v.controls.letGo.reason).toBe(dispatchReason(s, 'NTR_LET_GO', { npcId: id }));
++  });
++  it('L3_FIX1 secret choices match the real command for ' + mode, () => {
++    const { s, id } = guarded(mode);
++    for (const row of npcBondsView(s, id)!.secret!.choices) expect(row.reason).toBe(dispatchReason(s, 'ANSWER_SECRET', { npcId: id, answer: row.answer }));
++  });
++}
++it('L3_FIX1 scene precedes NTR pending checks while Secret keeps its earlier refusal', () => {
++  const { s, id } = guarded('open'); s.player.actions.entries = [{ seq: 0, action: 'date', npcId: id, outcome: 'refused' }];
++  s.player.actions.pending = { seq: 0, action: 'date', npcId: id, part: null };
++  expect(npcNtrView(s, id)!.controls.letGo.reason).toBe(dispatchReason(s, 'NTR_LET_GO', { npcId: id }));
++  for (const row of npcBondsView(s, id)!.secret!.choices) expect(row.reason).toBe(dispatchReason(s, 'ANSWER_SECRET', { npcId: id, answer: row.answer }));
++});
+diff --git a/packages/ui/src/acquisition-view.ts b/packages/ui/src/acquisition-view.ts
+index 0a1f0fd1..7738311b 100644
+--- a/packages/ui/src/acquisition-view.ts
++++ b/packages/ui/src/acquisition-view.ts
+@@ -1,7 +1,7 @@
+ import {
+   acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, CARD_TRIAL, homeBeds, homeResidents, hasRoomFor, mansionRecruitment, MANSION_TILE_ID,
+-  npcAgeTitle, npcScent, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, wearLevel,
+-  type AcquisitionSource, type AuctionLot, type TileTrialState, type WorldNpc,
++  SCENE_OPEN, sceneOpen, npcAgeTitle, npcScent, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, wearLevel,
++  type CharacterLifeSessionState, type AcquisitionSource, type AuctionLot, type TileTrialState, type WorldNpc,
+ } from '@haven/core';
+ import { ACQUISITION_MESSAGES, auctionTranscript } from '@haven/simulation';
+ import { formatMilli } from './milli-format.js';
+@@ -74,7 +74,11 @@ export function recruitReason(locked: boolean, open: boolean, goldMilli: number,
+   return '';
+ }
+ 
+-export function departureReason(city: TileTrialState, npc: WorldNpc, locked: boolean, selling: boolean): string {
++export function departureReason(city: TileTrialState, npc: WorldNpc, locked: boolean, selling: boolean, session?: CharacterLifeSessionState): string {
++  if (session && sceneOpen(session, npc.character.id)) {
++    if (city.phase !== 'planning') return 'Read the report, then choose Plan next week.';
++    return session.player.actions.pending?.npcId === npc.character.id ? 'Answer the pending refusal first.' : SCENE_OPEN.message;
++  }
+   if (locked) return 'Plan next week to make changes.';
+   if (selling && npc.household.status !== 'slave') return ACQUISITION_MESSAGES.NOT_A_SLAVE;
+   const { items } = city.society!, { equipped } = items;
+diff --git a/packages/ui/src/mansion-view.ts b/packages/ui/src/mansion-view.ts
+index 2a403d63..98c8a3c7 100644
+--- a/packages/ui/src/mansion-view.ts
++++ b/packages/ui/src/mansion-view.ts
+@@ -1,7 +1,7 @@
+ import { projectMansionWeek } from './mansion-projection.js';
+ import {
+   canMoveToMansionRoom, isIntimateMansionRole, lustRequirement, mansionLevel, mansionPlanningEffects, mansionResidentRole, mansionRoleRefusal, mansionRoomUpkeepMilli, mansionTerms,
+-  MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROLES, MANSION_ROOM_TYPES, MANSION_TILE_ID, roomBeds, safeAmountMilli, SUITE_MOVE_REFUSAL,
++  SCENE_OPEN, sceneOpen, MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROLES, MANSION_ROOM_TYPES, MANSION_TILE_ID, roomBeds, safeAmountMilli, SUITE_MOVE_REFUSAL,
+   type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc,
+ } from '@haven/core';
+ import { formatMilli } from './milli-format.js';
+@@ -51,7 +51,13 @@ export function mansionFurnitureView(city: TileTrialState, npcs: readonly WorldN
+   };
+ }
+ 
+-export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, locked: boolean) {
++export function mansionSceneReason(session: CharacterLifeSessionState | undefined, npc: WorldNpc): string {
++  if (!session || !sceneOpen(session, npc.character.id)) return '';
++  if (session.city.phase !== 'planning') return 'Read the report, then choose Plan next week.';
++  return session.player.actions.pending?.npcId === npc.character.id ? 'Answer the pending refusal first.' : SCENE_OPEN.message;
++}
++
++export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, locked: boolean, session?: CharacterLifeSessionState) {
+   const limit = trainingLimit(city);
+   if (!limit) return { limit, used: 0, candidates: [] };
+   const used = trainingCount(npcs, player.needs.trainingSkill);
+@@ -61,7 +67,7 @@ export function mansionTrainingView(city: TileTrialState, npcs: readonly WorldNp
+     { id: 'player', name: 'Player', skill: player.needs.trainingSkill, npc: null, tenure: 'Trains until changed or cleared. Costs 1 action each week.' }]
+       .map(candidate => ({ ...candidate, options: [null, ...REQUIRED_SKILLS].map(skill => {
+         const refusal = trainingCandidateRefusal(used, limit, player.needs.trainingSkill, candidate.npc, skill);
+-        return { skill, name: skill ? title(skill) : 'None', reason: locked ? 'Plan next week to change training.' : refusal ? TRAINING_REFUSALS[refusal] : '' };
++        return { skill, name: skill ? title(skill) : 'None', reason: (candidate.npc ? mansionSceneReason(session, candidate.npc) : '') || (locked ? 'Plan next week to change training.' : refusal ? TRAINING_REFUSALS[refusal] : '') };
+       }) })),
+   };
+ }
+@@ -74,7 +80,7 @@ const moveMessages = {
+   ROOM_FULL: 'That room has no free bed.',
+ };
+ 
+-export function mansionRoleOptions(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc) {
++export function mansionRoleOptions(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, session?: CharacterLifeSessionState) {
+   return [null, ...MANSION_ROLES].map(role => {
+     const definition = role === null ? undefined : MANSION_CATALOG.roles[role];
+     const refusal = mansionRoleRefusal(city, npcs, npc, role);
+@@ -82,7 +88,7 @@ export function mansionRoleOptions(city: TileTrialState, npcs: readonly WorldNpc
+       role,
+       name: definition?.name ?? 'None',
+       fitRoom: definition ? MANSION_CATALOG.roomTypes[definition.fitRoom].name : null,
+-      reason: refusal ? MANSION_ROLE_REFUSALS[refusal] : '',
++      reason: mansionSceneReason(session, npc) || (refusal ? MANSION_ROLE_REFUSALS[refusal] : ''),
+     };
+   });
+ }
+@@ -130,10 +136,10 @@ function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[], session
+   };
+ }
+ 
+-export function mansionRoomChoices(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc) {
++export function mansionRoomChoices(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, session?: CharacterLifeSessionState) {
+   return (city.society?.mansion.rooms ?? []).map(room => {
+     const code = canMoveToMansionRoom(city, npcs, npc, room);
+-    return { id: room.id, label: MANSION_CATALOG.roomTypes[room.typeId].name + ' · ' + room.id, reason: code ? moveMessages[code] : '' };
++    return { id: room.id, label: MANSION_CATALOG.roomTypes[room.typeId].name + ' · ' + room.id, reason: mansionSceneReason(session, npc) || (code ? moveMessages[code] : '') };
+   });
+ }
+ 
+diff --git a/packages/ui/src/npc-bonds-view.ts b/packages/ui/src/npc-bonds-view.ts
+index a8d5a80d..d3e61741 100644
+--- a/packages/ui/src/npc-bonds-view.ts
++++ b/packages/ui/src/npc-bonds-view.ts
+@@ -1,5 +1,5 @@
+ import {
+-  arcStageName, arcTemplate, bondBand, canSpendMoney, nextGate, NPC_BONDS, NPC_HOBBIES, P7B_TRIAL,
++  arcStageName, arcTemplate, bondBand, canSpendMoney, nextGate, NPC_BONDS, NPC_HOBBIES, P7B_TRIAL, SCENE_OPEN, sceneOpen,
+   type CharacterLifeSessionState, type SecretAnswer, type WorldNpc,
+ } from '@haven/core';
+ import { formatMilli } from './milli-format.js';
+@@ -36,7 +36,8 @@ function secretView(session: CharacterLifeSessionState, npc: WorldNpc): NpcSecre
+   const text = NPC_BONDS.secrets.reveal[secret.id];
+   if (secret.answer !== null) return { text, answered: 'Secret: ' + secret.id + ' — you ' + verbs[secret.answer] + '.', choices: [] };
+   const blocked = session.city.phase !== 'planning' ? 'Read the report, then choose Plan next week.'
+-    : session.player.actions.pending?.npcId === npc.character.id ? 'Answer the pending refusal first.' : null;
++    : session.player.actions.pending?.npcId === npc.character.id ? 'Answer the pending refusal first.'
++    : sceneOpen(session, npc.character.id) ? SCENE_OPEN.message : null;
+   const choices = (['accept', 'punish', 'use'] as const).map(answer => {
+     const effects = NPC_BONDS.secrets.answers[secret.id][answer];
+     const cost = -(effects.wages ?? 0) * P7B_TRIAL.wageMilli[0];
+diff --git a/packages/ui/src/npc-ntr-view.ts b/packages/ui/src/npc-ntr-view.ts
+index 3f305585..f63f58c5 100644
+--- a/packages/ui/src/npc-ntr-view.ts
++++ b/packages/ui/src/npc-ntr-view.ts
+@@ -1,5 +1,5 @@
+ import {
+-  actionPointsLeft, arcStageName, isPublic, npcLevel, ntrTier, NPC_NTR, TRIAL_BUILDINGS,
++  actionPointsLeft, arcStageName, isPublic, npcLevel, ntrTier, NPC_NTR, SCENE_OPEN, sceneOpen, TRIAL_BUILDINGS,
+   type CharacterLifeSessionState, type LaneId, type SexPart, type TileTrialReport, type WorldNpc,
+ } from '@haven/core';
+ 
+@@ -30,13 +30,14 @@ export function npcNtrView(session: CharacterLifeSessionState, npcId: string, co
+   if (!npc) return null;
+   const ntr = npc.ntr;
+   const phaseReason = session.city.phase !== 'planning' ? 'Read the report, then choose Plan next week.' : null;
+-  const baseReason = phaseReason ?? (ntr.letGo ? 'She is no longer your partner.' : null);
++  const sceneReason = sceneOpen(session, npcId) ? SCENE_OPEN.message : null;
++  const baseReason = phaseReason ?? sceneReason ?? (ntr.letGo ? 'She is no longer your partner.' : null);
+   const boundaryReason = baseReason ?? (session.player.actions.pending || npc.household.notice !== null ? pendingReason : null);
+   const choiceReason = baseReason ?? (session.player.actions.pending ? 'Answer the pending refusal first.'
+     : !ntr.planned || ntr.planned.week !== session.player.actions.week ? 'There is no warned event.'
+     : ntr.choice !== null ? 'This event already has a choice.'
+     : actionPointsLeft(session) === 0 ? 'No action points remain this week.' : null);
+-  const letGoReason = phaseReason ?? (ntr.letGo ? 'She has already been let go.'
++  const letGoReason = phaseReason ?? sceneReason ?? (ntr.letGo ? 'She has already been let go.'
+     : session.player.actions.pending?.npcId === npcId ? pendingReason
+     : npcLevel(ntr).tier !== 'corrupted' ? 'Let her go is available only at Corrupted.' : null);
+   const lanes = ntr.lanes.filter(lane => ntr.discovered.includes(lane.id))
+diff --git a/tests/e2e/lipstick.spec.ts b/tests/e2e/lipstick.spec.ts
+index 4067823b..3d11d6e0 100644
+--- a/tests/e2e/lipstick.spec.ts
++++ b/tests/e2e/lipstick.spec.ts
+@@ -1,8 +1,9 @@
+-import { expect, test } from '@playwright/test';
++import { readFile } from 'node:fs/promises';
++import { expect, test, type Locator, type Page } from '@playwright/test';
+ import * as core from '@haven/core';
+ import { executeCharacterLifeCommand } from '@haven/simulation';
+ import { ntrFixture, ntrDateFixture, ntrCodec, openNtr, openBody, bodyDot, bodyCard } from './npc-ntr.helpers.js';
+-import { go, selectPerson, selectArea, keyActivate, exportLife } from './character-life-navigation.helpers.js';
++import { go, selectPerson, selectArea, keyActivate, exportLife, tabTo } from './character-life-navigation.helpers.js';
+ const fixture = () => {
+   const s = ntrFixture(), n = s.npcs[0], items = s.city.society!.items;
+   n.condition = core.freshCondition(); n.condition.lipstick = { colour: 'cherry', untilWeek: s.city.world.week + 3 }; n.interaction.tsundere = true;
+@@ -124,10 +125,15 @@ test('L3_E06 moving her home preserves the scene refusal and the checkpoint', as
+   const s = await openNtr(page, sceneFixture()), n = s.npcs[0]; await go(page, 'city');
+   await page.getByRole('button', { name: 'Select estate-2', exact: true }).click();
+   await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');
+-  await page.getByRole('button', { name: 'Move', exact: true }).click();
+-  await expect(page.locator('#trial-management-error')).toHaveText(core.SCENE_OPEN.message);
+-  await expect(page.locator('#trial-management-error')).toBeVisible();
++  const move = page.getByRole('button', { name: 'Move', exact: true });
++  await expect(move).toBeDisabled(); await expect(move).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+   expect(await exportLife(page)).toStrictEqual(s);
++  await selectPerson(page, n.character.id); await selectArea(page, 'Description');
++  await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
++  await go(page, 'city'); await page.getByRole('button', { name: 'Select estate-2', exact: true }).click();
++  await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');
++  await expect(move).toBeEnabled(); await expect(move).not.toHaveAccessibleDescription(core.SCENE_OPEN.message); await move.click();
++  expect((await exportLife(page)).npcs.find(row => row.character.id === n.character.id)!.household.home).toBe('house-5');
+ });
+ 
+ for (const width of [1280, 375]) test.describe('Approved L3 decisions at ' + width + 'px', () => {
+@@ -172,3 +178,108 @@ for (const width of [1280, 375]) test.describe('Approved L3 decisions at ' + wid
+     await expect(bodyCard(page, 'Mouth')).not.toContainText('Smeared');
+   });
+ });
++
++function controlFixture() {
++  const s = sceneFixture(), n = s.npcs[0], items = s.city.society!.items;
++  n.character.name = core.acquisitionNpc(s.city.world.worldMetadata.worldSeed, n.household.boughtWeek, n.household.source, 0, 0).npc.character.name;
++  n.ntr.lanes.find(row => row.id === 'r1')!.live = 100;
++  n.secret = { id: 'spy', sinceWeek: s.city.world.week - 1, revealed: true, answer: null };
++  items.inventory = ['lace-bra', 'common-ring'].map(defId => ({ id: items.nextItemId++, defId }));
++  items.equipped[n.character.id] = { panties: { id: items.nextItemId++, defId: 'lace-panties' } };
++  items.storage = [{ item: { id: items.nextItemId++, defId: 'common-ring' }, expiresWeek: s.city.world.week + 2 }];
++  s.city.tiles.find(row => row.id === 'field-1')!.building = { typeId: 'farm', level: 1, workers: 0, enabled: true };
++  return ntrCodec(s);
++}
++async function deviceTab(page: Page, list: Locator, name: string, index: number, touch: boolean) {
++  const target = list.getByRole('tab', { name, exact: true });
++  if (touch) await target.tap();
++  else { await tabTo(page, list.getByRole('tab', { selected: true })); await page.keyboard.press('Home'); for (let i = 0; i < index; i++) await page.keyboard.press('ArrowRight'); await expect(target).toBeFocused(); }
++  await expect(target).toHaveAttribute('aria-selected', 'true');
++}
++for (const width of [1280, 375]) for (const input of ['keyboard', 'touch'] as const) test.describe('TASK-58 at ' + width + 'px with ' + input, () => {
++  test.use({ viewport: { width, height: 900 }, hasTouch: true });
++  for (const kind of ['relationship', 'release', 'equipment', 'secret'] as const) test('L3_F01 ' + kind + ' is blocked before press and works after Silent', async ({ page }, info) => {
++    const s = await openNtr(page, controlFixture()), n = s.npcs[0], touch = input === 'touch';
++    const activate = async (target: Locator, blocked = false) => { if (touch) await target.tap({ force: blocked }); else await keyActivate(page, target); };
++    const profile = page.getByRole('tablist', { name: n.character.name + ' profile', exact: true });
++    const area = (name: string, index: number) => deviceTab(page, profile, name, index, touch);
++    const checkpoint = async () => {
++      await activate(page.locator('#life-nav-session')); const pending = page.waitForEvent('download');
++      await activate(page.getByRole('button', { name: 'Export checkpoint', exact: true }));
++      const download = await pending, result = JSON.parse(await readFile((await download.path())!, 'utf8')).state as core.CharacterLifeSessionState;
++      expect(core.isLiveCharacterLifeSessionState(result)).toBe(true); await activate(page.locator('#life-nav-characters')); return result;
++    };
++    let target: Locator;
++    if (kind === 'relationship') {
++      await deviceTab(page, page.getByRole('tablist', { name: 'NPC sheet', exact: true }), 'Relationship', 3, touch);
++      target = page.getByRole('region', { name: 'Relationship for ' + n.character.name, exact: true }).getByRole('button', { name: 'Let her go', exact: true });
++    } else if (kind === 'release') {
++      await area('Work', 2); target = page.locator('[data-acquisition-action="RELEASE_NPC"]');
++      await expect(page.getByRole('button', { name: 'Assign', exact: true })).toBeDisabled();
++      await expect(page.getByRole('button', { name: 'Assign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);
++    } else if (kind === 'equipment') {
++      await area('Inventory', 1); const panel = page.getByRole('region', { name: 'Equipment', exact: true });
++      target = panel.getByRole('article', { name: 'Lace Bra', exact: true }).getByRole('button', { name: 'Equip', exact: true });
++      for (const button of await panel.getByRole('region', { name: 'Basic set', exact: true }).getByRole('button').all()) { await expect(button).toBeDisabled(); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message); }
++      await expect(panel.getByRole('button', { name: /^Unequip/ })).toBeDisabled();
++      await expect(panel.getByRole('article', { name: 'Lace Bra', exact: true }).getByRole('button', { name: 'Destroy', exact: true })).toBeEnabled();
++      await activate(panel.getByRole('button', { name: 'Temporary storage', exact: true })); await expect(panel.getByRole('button', { name: 'Claim', exact: true })).toBeEnabled();
++      await activate(panel.getByRole('button', { name: 'Inventory', exact: true }));
++    } else target = page.getByRole('region', { name: 'Secret for ' + n.character.name, exact: true }).getByRole('button', { name: 'Accept', exact: true });
++    await expect(target).toHaveAccessibleDescription(core.SCENE_OPEN.message);
++    expect(await target.isDisabled() || await target.getAttribute('aria-disabled') === 'true').toBe(true);
++    if (await target.getAttribute('disabled') === null) await activate(target, true);
++    await expect(page.getByRole('dialog', { name: 'Let her go?', exact: true })).toHaveCount(0);
++    if (input === 'keyboard' && kind === 'relationship') await page.getByRole('region', { name: 'Relationship for ' + n.character.name, exact: true }).screenshot({ path: info.outputPath('blocked-relationship-' + width + '.png') });
++    if (input === 'keyboard' && kind === 'equipment') await page.getByRole('region', { name: 'Equipment', exact: true }).locator('.equipment-items').screenshot({ path: info.outputPath('blocked-equipment-' + width + '.png') });
++    expect(await checkpoint()).toStrictEqual(s);
++    await activate(page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }));
++    await expect(target).not.toHaveAccessibleDescription(core.SCENE_OPEN.message);
++    await expect(target).toBeEnabled(); await expect(target).not.toHaveAttribute('aria-disabled', 'true');
++    await activate(target);
++    if (kind === 'relationship') { await expect(page.getByRole('dialog', { name: 'Let her go?', exact: true })).toBeVisible(); await activate(page.getByRole('button', { name: 'Confirm let go', exact: true })); }
++    const after = await checkpoint(), next = after.npcs.find(row => row.character.id === n.character.id);
++    if (kind === 'release') expect(next).toBeUndefined();
++    if (kind === 'relationship') expect(next!.ntr.letGo).toBe(true);
++    if (kind === 'secret') expect(next!.secret!.answer).toBe('accept');
++    if (kind === 'equipment') expect(after.city.society!.items.equipped[n.character.id].bra?.defId).toBe('lace-bra');
++  });
++});
++
++for (const width of [1280, 375]) test.describe('TASK-58 other controls at ' + width + 'px', () => {
++  test.use({ viewport: { width, height: 900 }, hasTouch: true });
++  test('L3_F02 Unassign and her building Replace say why; other building controls stay usable', async ({ page }) => {
++    const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'field-1';
++    const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');
++    await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();
++    await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);
++    await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
++    const replace = page.getByRole('button', { name: 'Replace', exact: true });
++    await expect(replace).toBeDisabled(); await expect(replace).toHaveAccessibleDescription(core.SCENE_OPEN.message);
++    await expect(page.getByRole('button', { name: 'Assign workers', exact: true })).toBeEnabled();
++    await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeEnabled();
++    expect(await exportLife(page)).toStrictEqual(s);
++    await selectPerson(page, n.character.id); await selectArea(page, 'Description');
++    await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
++    await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
++    await page.getByLabel('Building type', { exact: true }).selectOption('ranch');
++    await expect(replace).toBeEnabled(); await expect(replace).not.toHaveAccessibleDescription(core.SCENE_OPEN.message); await replace.click();
++    expect((await exportLife(page)).city.tiles.find(row => row.id === 'field-1')!.building!.typeId).toBe('ranch');
++  });
++  test('L3_F03 renew, release, accept and decline notices unblock immediately after Silent', async ({ page }) => {
++    for (const [notice, choices] of [['renewal', ['renew', 'release']], ['lifelong', ['accept', 'decline']]] as const) for (const choice of choices) {
++      const initial = controlFixture(), n = initial.npcs[0]; n.household.notice = notice;
++      const s = await openNtr(page, ntrCodec(initial));
++      const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for ' + n.character.name, exact: true });
++      const button = group.locator('[data-notice-choice="' + choice + '"]');
++      await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message);
++      if (width === 375) await button.tap({ force: true }); else await keyActivate(page, button);
++      expect(await exportLife(page)).toStrictEqual(s); await selectPerson(page, n.character.id); await selectArea(page, 'Description');
++      await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
++      await expect(button).toHaveAttribute('aria-disabled', 'false'); await expect(button).not.toHaveAccessibleDescription(core.SCENE_OPEN.message);
++      if (width === 375) await button.tap(); else await keyActivate(page, button);
++      const next = (await exportLife(page)).npcs.find(row => row.character.id === n.character.id);
++      if (choice === 'release') expect(next).toBeUndefined(); else { expect(next!.household.notice).toBeNull(); if (choice === 'accept') expect(next!.household.status).toBe('lifelong'); }
++    }
++  });
++});

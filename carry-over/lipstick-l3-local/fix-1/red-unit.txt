@@ -1,0 +1,333 @@
+{"utc":"2026-12-26T11:09:07.363Z","head":"3dd4d932be587a9350dd87376faae9441db5a6b4","tree":"f5fb882b69828bd344b8e498b2a40ee58e5c624a","indexTree":"f5fb882b69828bd344b8e498b2a40ee58e5c624a","worktreeStatus":"M packages/simulation/src/__tests__/lipstick-scenes.test.ts\n M packages/ui/src/__tests__/lipstick-view.test.ts\n M packages/ui/src/__tests__/scene-view.test.ts","command":["npm","test","--","packages/ui/src/__tests__/lipstick-view.test.ts","packages/ui/src/__tests__/scene-view.test.ts","packages/simulation/src/__tests__/lipstick-scenes.test.ts","--maxWorkers=2","--reporter=default","--reporter=json","--outputFile=@OUT@/red-unit-results.json"]}
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/lipstick-view.test.ts packages/ui/src/__tests__/scene-view.test.ts packages/simulation/src/__tests__/lipstick-scenes.test.ts --maxWorkers=2 --reporter=default --reporter=json --outputFile=<delivery>/red-unit-results.json
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts (20 tests | 7 failed) 203ms
+   ✓ L3_01 the six colours show their exact bonus, cost and duration 2ms
+   ✓ L3_02 the Drug Store has a separate six-colour list at the catalog prices 14ms
+   ✓ L3_03 applying a colour uses exactly the L2 availability and command 6ms
+   ✓ L3_04 the sheet names the colour, inclusive weeks left and Tsundere trait 4ms
+   ✓ L3_05 the body map gives every print its stored name and colour and names the smear 5ms
+   ✓ L3_12 item controls preserve the exact shared scene refusal text 0ms
+   ✓ L3_13 an answered scene keeps its smear colour after new lipstick, only for her and only this week 43ms
+   × L3_FIX1 departure reasons match Release and Sell for open 10ms
+   × L3_FIX1 Mansion role reasons match the real command for open 14ms
+   × L3_FIX1 Mansion room reasons match the real command for open 12ms
+   × L3_FIX1 training reasons match the real command for open 11ms
+   × L3_FIX1 departure reasons match Release and Sell for answered 6ms
+   ✓ L3_FIX1 Mansion role reasons match the real command for answered 13ms
+   ✓ L3_FIX1 Mansion room reasons match the real command for answered 13ms
+   ✓ L3_FIX1 training reasons match the real command for answered 14ms
+   × L3_FIX1 departure reasons match Release and Sell for other 5ms
+   ✓ L3_FIX1 Mansion role reasons match the real command for other 10ms
+   ✓ L3_FIX1 Mansion room reasons match the real command for other 9ms
+   ✓ L3_FIX1 training reasons match the real command for other 9ms
+   × L3_FIX1 departure and Mansion reasons retain refusal precedence with an open scene 4ms
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts (40 tests | 1 failed) 390ms
+   ✓ L2.3 lipsState at Mind 0 has the exact distribution 3ms
+   ✓ L2.3 lipsState at Mind 100 has the exact distribution 1ms
+   ✓ L2.3 no away scene for pure 15ms
+   ✓ L2.3 no away scene for mansion 5ms
+   ✓ L2.3 no away scene for off-route 4ms
+   ✓ L2.3 no away scene for let-go 5ms
+   ✓ L2.3 no away scene for same-week 5ms
+   ✓ L2.3 no away scene for cooldown 5ms
+   ✓ L2.3 no away scene for loyal 4ms
+   ✓ L2.3 no away scene for gag 4ms
+   ✓ L2.3 away records one act as cheating, gives only that lane 3 Live and keeps the Date result 14ms
+   ✓ L2.3 allowed man has shared history, sharing 3 Live and exactly the approved History line 5ms
+   ✓ L2.3 Review Focus 1: a fresh colour after Encounter cannot invent a smear 9ms
+   ✓ L2.3 door consumes only the first Talk/Gift/Order rest opportunity 11ms
+   ✓ L2.3 only an undiscovered harassment can leave a doorstep memory 5ms
+   ✓ L2.3 only an undiscovered encounter can leave a doorstep memory 3ms
+   ✓ L2.3 Ask truth percent for null is 55 at Trust 50 4ms
+   ✓ L2.3 Ask truth percent for smeared is 65 at Trust 50 3ms
+   ✓ L2.3 Ask truth percent for forgotten is 75 at Trust 50 4ms
+   ✓ L2.3 Ask truth percent for untouched is 100 at Trust 50 3ms
+   ✓ L2.3 Ask truth true opens the card or costs exactly 3 Trust without an action point 9ms
+   ✓ L2.3 Ask truth false opens the card or costs exactly 3 Trust without an action point 7ms
+   ✓ L2.3 silent affects one lane only; a forgotten regular becomes known even after an excuse 11ms
+   ✓ L2.3 Follow costs 1, preserves one view and its Arousal through reload, and caps caught at 3 21ms
+   ✓ L2.3 smear lasts for the open week; End Week closes scene first, emits one Letters line and clears it 23ms
+   ✓ L2.3 Review Focus 2: answered Date card does not suppress the next End Week event card 14ms
+   ✓ L2.3 Review Focus 3: open and answered saves retain the exact scene without another roll 34ms
+   ✓ L2.3 Review Focus 4: automatic departure happens after close, and answered departed scenes clear 19ms
+   ✓ L2.3 scene answers refuse atomically without a scene, with extra keys, stale revision or no points 37ms
+   ✓ L2.3 four-week cooldown boundary and another NPC in an answered week 4ms
+   ✓ L2.3 real successful Date opens Away using tier and affection before the Date 8ms
+   ✓ L2.3 Follow notices at the 15 percent draw rule (true) 6ms
+   ✓ L2.3 Follow notices at the 15 percent draw rule (false) 6ms
+   ✓ L2.3 discovered or allowed Encounter never leaves a doorstep clue 7ms
+   ✓ L2 decision 3c: ask while another NPC has a pending refusal 9ms
+   ✓ L2 decision 3c: silent while another NPC has a pending refusal 9ms
+   ✓ L2 decision 3c: follow while another NPC has a pending refusal 11ms
+   × L3_FIX1 History names an allowed regular only after discovery (false), including reload 18ms
+   ✓ L3_FIX1 History names an allowed regular only after discovery (true), including reload 16ms
+   ✓ L3_FIX1 a saved History line is preserved without rewriting 7ms
+ ❯ packages/ui/src/__tests__/scene-view.test.ts (21 tests | 5 failed) 228ms
+   ✓ L3_06 scenes are enabled only with the answering UI released 1ms
+   ✓ L3_07 light opening has the exact scene and clue and does not name a man 14ms
+   ✓ L3_07 middle opening has the exact scene and clue and does not name a man 5ms
+   ✓ L3_07 dark opening has the exact scene and clue and does not name a man 5ms
+   ✓ L3_08 every answer repeats the command availability, including refusal and exhausted points 5ms
+   ✓ L3_09 an answer and reload preserve exact text without mutating or rolling 18ms
+   ✓ L3_10 follow uses the stored Peek view, and a noticed answer adds its exact line 4ms
+   ✓ L3_11 Letters keep Tsundere and unanswered-scene lines under her name 4ms
+   × L3_FIX1 NTR choices match the real command for open 13ms
+   × L3_FIX1 confrontations match the real command for open 8ms
+   × L3_FIX1 boundaries and let go match the real command for open 7ms
+   × L3_FIX1 secret choices match the real command for open 7ms
+   ✓ L3_FIX1 NTR choices match the real command for answered 17ms
+   ✓ L3_FIX1 confrontations match the real command for answered 17ms
+   ✓ L3_FIX1 boundaries and let go match the real command for answered 19ms
+   ✓ L3_FIX1 secret choices match the real command for answered 19ms
+   ✓ L3_FIX1 NTR choices match the real command for other 12ms
+   ✓ L3_FIX1 confrontations match the real command for other 12ms
+   ✓ L3_FIX1 boundaries and let go match the real command for other 16ms
+   ✓ L3_FIX1 secret choices match the real command for other 16ms
+   × L3_FIX1 scene precedes NTR pending checks while Secret keeps its earlier refusal 9ms
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_FIX1 departure reasons match Release and Sell for open
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_FIX1 departure reasons match Release and Sell for other
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ guardedItems packages/ui/src/__tests__/lipstick-view.test.ts:88:51
+     86|   s.player.scene = { npcId: npc(s).character.id, kind: 'away', laneId:…
+     87|   if (mode === 'answered') s = ok(s, 'ANSWER_SCENE', { answer: 'silent…
+     88|   expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+       |                                                   ^
+     89|   return { s, n: npc(s, mode === 'other' ? 1 : 0) };
+     90| }
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:94:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_FIX1 Mansion role reasons match the real command for open
+AssertionError: expected '' to be 'Answer the scene with her first.' // Object.is equality
+
+- Expected
++ Received
+
+- Answer the scene with her first.
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:99:24
+     97|   it('L3_FIX1 Mansion role reasons match the real command for ' + mode…
+     98|     const { s, n } = guardedItems(mode, true), row = mansionRoleOption…
+     99|     expect(row.reason).toBe(commandReason(s, 'SET_ROLE', { npcId: n.ch…
+       |                        ^
+    100|   });
+    101|   it('L3_FIX1 Mansion room reasons match the real command for ' + mode…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_FIX1 Mansion room reasons match the real command for open
+AssertionError: expected '' to be 'Answer the scene with her first.' // Object.is equality
+
+- Expected
++ Received
+
+- Answer the scene with her first.
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:103:24
+    101|   it('L3_FIX1 Mansion room reasons match the real command for ' + mode…
+    102|     const { s, n } = guardedItems(mode, true), row = mansionRoomChoice…
+    103|     expect(row.reason).toBe(commandReason(s, 'MOVE_TO_ROOM', { npcId: …
+       |                        ^
+    104|   });
+    105|   it('L3_FIX1 training reasons match the real command for ' + mode, ()…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_FIX1 training reasons match the real command for open
+AssertionError: expected '' to be 'Answer the scene with her first.' // Object.is equality
+
+- Expected
++ Received
+
+- Answer the scene with her first.
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:107:24
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_FIX1 departure reasons match Release and Sell for answered
+AssertionError: ANSWER_SCENE: INVALID_STATE: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ guardedItems packages/ui/src/__tests__/lipstick-view.test.ts:87:32
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:94:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_FIX1 departure and Mansion reasons retain refusal precedence with an open scene
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ guardedItems packages/ui/src/__tests__/lipstick-view.test.ts:88:51
+     86|   s.player.scene = { npcId: npc(s).character.id, kind: 'away', laneId:…
+     87|   if (mode === 'answered') s = ok(s, 'ANSWER_SCENE', { answer: 'silent…
+     88|   expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+       |                                                   ^
+     89|   return { s, n: npc(s, mode === 'other' ? 1 : 0) };
+     90| }
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:112:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_FIX1 NTR choices match the real command for open
+AssertionError: expected null to be 'Answer the scene with her first.' // Object.is equality
+
+- Expected:
+"Answer the scene with her first."
+
++ Received:
+null
+
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:66:53
+     64|   it('L3_FIX1 NTR choices match the real command for ' + mode, () => {
+     65|     const { s, id } = guarded(mode), v = npcNtrView(s, id)!;
+     66|     for (const row of v.choices) expect(row.reason).toBe(dispatchReaso…
+       |                                                     ^
+     67|   });
+     68|   it('L3_FIX1 confrontations match the real command for ' + mode, () =…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_FIX1 confrontations match the real command for open
+AssertionError: expected null to be 'Answer the scene with her first.' // Object.is equality
+
+- Expected:
+"Answer the scene with her first."
+
++ Received:
+null
+
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:70:93
+     68|   it('L3_FIX1 confrontations match the real command for ' + mode, () =…
+     69|     const { s, id } = guarded(mode), v = npcNtrView(s, id)!;
+     70|     for (const card of v.confrontations) for (const row of card.choice…
+       |                                                                                             ^
+     71|   });
+     72|   it('L3_FIX1 boundaries and let go match the real command for ' + mod…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_FIX1 boundaries and let go match the real command for open
+AssertionError: expected null to be 'Answer the scene with her first.' // Object.is equality
+
+- Expected:
+"Answer the scene with her first."
+
++ Received:
+null
+
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:74:119
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_FIX1 secret choices match the real command for open
+AssertionError: expected null to be 'Answer the scene with her first.' // Object.is equality
+
+- Expected:
+"Answer the scene with her first."
+
++ Received:
+null
+
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:79:80
+     77|   it('L3_FIX1 secret choices match the real command for ' + mode, () =…
+     78|     const { s, id } = guarded(mode);
+     79|     for (const row of npcBondsView(s, id)!.secret!.choices) expect(row…
+       |                                                                                ^
+     80|   });
+     81| }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/13]⎯
+
+ FAIL  packages/ui/src/__tests__/scene-view.test.ts > L3_FIX1 scene precedes NTR pending checks while Secret keeps its earlier refusal
+AssertionError: expected 'Answer the pending refusal or notice …' to be 'Answer the scene with her first.' // Object.is equality
+
+Expected: "Answer the scene with her first."
+Received: "Answer the pending refusal or notice first."
+
+ ❯ packages/ui/src/__tests__/scene-view.test.ts:85:52
+     83|   const { s, id } = guarded('open'); s.player.actions.entries = [{ seq…
+     84|   s.player.actions.pending = { seq: 0, action: 'date', npcId: id, part…
+     85|   expect(npcNtrView(s, id)!.controls.letGo.reason).toBe(dispatchReason…
+       |                                                    ^
+     86|   for (const row of npcBondsView(s, id)!.secret!.choices) expect(row.r…
+     87| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/13]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L3_FIX1 History names an allowed regular only after discovery (false), including reload
+AssertionError: expected [ Array(2) ] to deep equally contain { week: 2, …(1) }
+
+- Expected:
+{
+  "kind": "With a stranger while you were away, as you allowed.",
+  "week": 2,
+}
+
++ Received:
+[
+  {
+    "kind": "You spent time together at the Tavern.",
+    "week": 2,
+  },
+  {
+    "kind": "With Aldric while you were away, as you allowed.",
+    "week": 2,
+  },
+]
+
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:177:41
+    175|   const text = known ? 'With Aldric while you were away, as you allowe…
+    176|   expect(next.player.actions.entries.at(-1)?.outcome).toBe('done');
+    177|   expect(npc(next).life.history.recent).toContainEqual({ week: s.city.…
+       |                                         ^
+    178|   expect(npc(reload(next)).life.history.recent).toStrictEqual(npc(next…
+    179|   expect(npc(next).ntr.discovered.includes('r1')).toBe(known);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/13]⎯
+
+
+ Test Files  3 failed (3)
+      Tests  13 failed | 68 passed (81)
+   Start at  18:09:08
+   Duration  2.33s (transform 1.98s, setup 0ms, import 2.75s, tests 822ms, environment 0ms)
+
+JSON report written to <delivery>/red-unit-results.json
+
+{"exit":1,"utc":"2026-12-26T11:09:10.505Z"}

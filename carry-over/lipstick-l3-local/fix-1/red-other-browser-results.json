@@ -1,0 +1,400 @@
+{
+  "config": {
+    "argv": [
+      "<local-tool-path>",
+      "<worktree>\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/lipstick.spec.ts",
+      "--grep",
+      "L3_F02|L3_F03",
+      "--trace",
+      "off",
+      "--output",
+      "<delivery>/red-other-browser",
+      "--reporter=list,json"
+    ],
+    "configFile": "<worktree>\\playwright.config.ts",
+    "rootDir": "<worktree>/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<delivery>/red-other-browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "<worktree>/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<delivery>\\red-other-browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "<worktree>\\tests\\e2e",
+        "snapshotDir": "<worktree>\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "lipstick.spec.ts",
+      "file": "lipstick.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [],
+      "suites": [
+        {
+          "title": "TASK-58 other controls at 1280px",
+          "file": "lipstick.spec.ts",
+          "line": 248,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_F02 Unassign and her building Replace say why; other building controls stay usable",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6020,
+                      "error": {
+                        "message": "Error: expect(locator).toBeDisabled() failed\n\nLocator:  getByRole('button', { name: 'Unassign', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeDisabled\" getByRole('button', { name: 'Unassign', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: 'Unassign', exact: true })\n    14 × locator resolved to <button class=\"svelte-1s9p84\">Unassign</button>\n       - unexpected value \"enabled\"\n",
+                        "stack": "Error: expect(locator).toBeDisabled() failed\n\nLocator:  getByRole('button', { name: 'Unassign', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeDisabled\" getByRole('button', { name: 'Unassign', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: 'Unassign', exact: true })\n    14 × locator resolved to <button class=\"svelte-1s9p84\">Unassign</button>\n       - unexpected value \"enabled\"\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:253:79",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 79,
+                          "line": 253
+                        },
+                        "snippet": "  251 |     const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'field-1';\n  252 |     const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');\n> 253 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();\n      |                                                                               ^\n  254 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);\n  255 |     await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();\n  256 |     const replace = page.getByRole('button', { name: 'Replace', exact: true });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 79,
+                            "line": 253
+                          },
+                          "message": "Error: expect(locator).toBeDisabled() failed\n\nLocator:  getByRole('button', { name: 'Unassign', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeDisabled\" getByRole('button', { name: 'Unassign', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: 'Unassign', exact: true })\n    14 × locator resolved to <button class=\"svelte-1s9p84\">Unassign</button>\n       - unexpected value \"enabled\"\n\n\n  251 |     const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'field-1';\n  252 |     const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');\n> 253 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();\n      |                                                                               ^\n  254 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);\n  255 |     await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();\n  256 |     const replace = page.getByRole('button', { name: 'Replace', exact: true });\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:253:79"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:14:36.813Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-other-browser\\lipstick-TASK-58-other-con-345e8-ilding-controls-stay-usable-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 79,
+                        "line": 253
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-06c306e5c7e7a3d6e740",
+              "file": "lipstick.spec.ts",
+              "line": 250,
+              "column": 3
+            },
+            {
+              "title": "L3_F03 renew, release, accept and decline notices unblock immediately after Silent",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6034,
+                      "error": {
+                        "message": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\nExpected: \"true\"\nReceived: \"false\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]') with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\n    14 × locator resolved to <button type=\"button\" class=\"svelte-4fb0ho\" aria-disabled=\"false\" data-notice-choice=\"renew\">Renew contract</button>\n       - unexpected value \"false\"\n",
+                        "stack": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\nExpected: \"true\"\nReceived: \"false\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]') with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\n    14 × locator resolved to <button type=\"button\" class=\"svelte-4fb0ho\" aria-disabled=\"false\" data-notice-choice=\"renew\">Renew contract</button>\n       - unexpected value \"false\"\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:274:28",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 28,
+                          "line": 274
+                        },
+                        "snippet": "  272 |       const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });\n  273 |       const button = group.locator('[data-notice-choice=\"' + choice + '\"]');\n> 274 |       await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message);\n      |                            ^\n  275 |       if (width === 375) await button.tap(); else await keyActivate(page, button);\n  276 |       expect(await exportLife(page)).toStrictEqual(s); await selectPerson(page, n.character.id); await selectArea(page, 'Description');\n  277 |       await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 28,
+                            "line": 274
+                          },
+                          "message": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\nExpected: \"true\"\nReceived: \"false\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]') with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\n    14 × locator resolved to <button type=\"button\" class=\"svelte-4fb0ho\" aria-disabled=\"false\" data-notice-choice=\"renew\">Renew contract</button>\n       - unexpected value \"false\"\n\n\n  272 |       const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });\n  273 |       const button = group.locator('[data-notice-choice=\"' + choice + '\"]');\n> 274 |       await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message);\n      |                            ^\n  275 |       if (width === 375) await button.tap(); else await keyActivate(page, button);\n  276 |       expect(await exportLife(page)).toStrictEqual(s); await selectPerson(page, n.character.id); await selectArea(page, 'Description');\n  277 |       await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:274:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:14:44.189Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-other-browser\\lipstick-TASK-58-other-con-fdbba-ck-immediately-after-Silent-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 28,
+                        "line": 274
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-bd9f3a44c17b6be46dea",
+              "file": "lipstick.spec.ts",
+              "line": 268,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "TASK-58 other controls at 375px",
+          "file": "lipstick.spec.ts",
+          "line": 248,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_F02 Unassign and her building Replace say why; other building controls stay usable",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6021,
+                      "error": {
+                        "message": "Error: expect(locator).toBeDisabled() failed\n\nLocator:  getByRole('button', { name: 'Unassign', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeDisabled\" getByRole('button', { name: 'Unassign', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: 'Unassign', exact: true })\n    14 × locator resolved to <button class=\"svelte-1s9p84\">Unassign</button>\n       - unexpected value \"enabled\"\n",
+                        "stack": "Error: expect(locator).toBeDisabled() failed\n\nLocator:  getByRole('button', { name: 'Unassign', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeDisabled\" getByRole('button', { name: 'Unassign', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: 'Unassign', exact: true })\n    14 × locator resolved to <button class=\"svelte-1s9p84\">Unassign</button>\n       - unexpected value \"enabled\"\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:253:79",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 79,
+                          "line": 253
+                        },
+                        "snippet": "  251 |     const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'field-1';\n  252 |     const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');\n> 253 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();\n      |                                                                               ^\n  254 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);\n  255 |     await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();\n  256 |     const replace = page.getByRole('button', { name: 'Replace', exact: true });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 79,
+                            "line": 253
+                          },
+                          "message": "Error: expect(locator).toBeDisabled() failed\n\nLocator:  getByRole('button', { name: 'Unassign', exact: true })\nExpected: disabled\nReceived: enabled\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toBeDisabled\" getByRole('button', { name: 'Unassign', exact: true }) with timeout 5000ms\n  - waiting for getByRole('button', { name: 'Unassign', exact: true })\n    14 × locator resolved to <button class=\"svelte-1s9p84\">Unassign</button>\n       - unexpected value \"enabled\"\n\n\n  251 |     const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'field-1';\n  252 |     const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');\n> 253 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();\n      |                                                                               ^\n  254 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);\n  255 |     await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();\n  256 |     const replace = page.getByRole('button', { name: 'Replace', exact: true });\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:253:79"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:14:51.572Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-other-browser\\lipstick-TASK-58-other-con-50063-ilding-controls-stay-usable-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 79,
+                        "line": 253
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-367c97eeae06287a01a0",
+              "file": "lipstick.spec.ts",
+              "line": 250,
+              "column": 3
+            },
+            {
+              "title": "L3_F03 renew, release, accept and decline notices unblock immediately after Silent",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 6011,
+                      "error": {
+                        "message": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\nExpected: \"true\"\nReceived: \"false\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]') with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\n    14 × locator resolved to <button type=\"button\" class=\"svelte-4fb0ho\" aria-disabled=\"false\" data-notice-choice=\"renew\">Renew contract</button>\n       - unexpected value \"false\"\n",
+                        "stack": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\nExpected: \"true\"\nReceived: \"false\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]') with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\n    14 × locator resolved to <button type=\"button\" class=\"svelte-4fb0ho\" aria-disabled=\"false\" data-notice-choice=\"renew\">Renew contract</button>\n       - unexpected value \"false\"\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:274:28",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 28,
+                          "line": 274
+                        },
+                        "snippet": "  272 |       const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });\n  273 |       const button = group.locator('[data-notice-choice=\"' + choice + '\"]');\n> 274 |       await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message);\n      |                            ^\n  275 |       if (width === 375) await button.tap(); else await keyActivate(page, button);\n  276 |       expect(await exportLife(page)).toStrictEqual(s); await selectPerson(page, n.character.id); await selectArea(page, 'Description');\n  277 |       await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 28,
+                            "line": 274
+                          },
+                          "message": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator:  getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\nExpected: \"true\"\nReceived: \"false\"\nTimeout:  5000ms\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]') with timeout 5000ms\n  - waiting for getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice=\"renew\"]')\n    14 × locator resolved to <button type=\"button\" class=\"svelte-4fb0ho\" aria-disabled=\"false\" data-notice-choice=\"renew\">Renew contract</button>\n       - unexpected value \"false\"\n\n\n  272 |       const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });\n  273 |       const button = group.locator('[data-notice-choice=\"' + choice + '\"]');\n> 274 |       await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message);\n      |                            ^\n  275 |       if (width === 375) await button.tap(); else await keyActivate(page, button);\n  276 |       expect(await exportLife(page)).toStrictEqual(s); await selectPerson(page, n.character.id); await selectArea(page, 'Description');\n  277 |       await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:274:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T11:14:58.965Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-other-browser\\lipstick-TASK-58-other-con-79044-ck-immediately-after-Silent-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 28,
+                        "line": 274
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-3e2b90443624b3efd3e2",
+              "file": "lipstick.spec.ts",
+              "line": 268,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-26T11:14:31.909Z",
+    "duration": 34072.619,
+    "expected": 0,
+    "skipped": 0,
+    "unexpected": 4,
+    "flaky": 0
+  }
+}
