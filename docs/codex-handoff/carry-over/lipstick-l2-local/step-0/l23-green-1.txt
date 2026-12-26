@@ -1,0 +1,73 @@
+UTC 2026-12-26T01:06:28.172Z
+HEAD 7348716313c78b38fae2b462c83c3c0544944c2e
+TREE cb5e16ff1369cd556a11811a68cb3cf8c4dbe954
+COMMAND npm test -- packages/simulation/src/__tests__/lipstick-scenes.test.ts packages/simulation/src/__tests__/lipstick-scene-block.test.ts packages/simulation/src/__tests__/lipstick-colours.test.ts packages/simulation/src/__tests__/lipstick-prints.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/lipstick-scenes.test.ts packages/simulation/src/__tests__/lipstick-scene-block.test.ts packages/simulation/src/__tests__/lipstick-colours.test.ts packages/simulation/src/__tests__/lipstick-prints.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts (29 tests | 1 failed) 378ms
+   × L2.3 door consumes only the first Talk/Gift/Order rest opportunity 12ms
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts (23 tests | 1 failed) 487ms
+   × L2.3 SURGERY blocks only the scene NPC with the fixed sentence 22ms
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  2 failed | 93 passed (95)
+   Start at  08:06:28
+   Duration  1.95s (transform 3.49s, setup 0ms, import 5.02s, tests 1.57s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 SURGERY blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "INVALID_COMMAND",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 door consumes only the first Talk/Gift/Order rest opportunity
+AssertionError: NPC_ACTION: NO_CITY_POST: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Module.ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:68:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+EXIT 1
+END 2026-12-26T01:06:30.906Z

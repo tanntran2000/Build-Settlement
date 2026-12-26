@@ -1,0 +1,772 @@
+UTC 2026-12-26T01:04:12.724Z
+HEAD 7348716313c78b38fae2b462c83c3c0544944c2e
+TREE cb5e16ff1369cd556a11811a68cb3cf8c4dbe954
+COMMAND npm test -- packages/simulation/src/__tests__/lipstick-scenes.test.ts packages/simulation/src/__tests__/lipstick-scene-block.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/lipstick-scenes.test.ts packages/simulation/src/__tests__/lipstick-scene-block.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts (29 tests | 28 failed) 650ms
+   × L2.3 lipsState at Mind 0 has the exact distribution 34ms
+   × L2.3 lipsState at Mind 100 has the exact distribution 10ms
+   × L2.3 no away scene for pure 93ms
+   × L2.3 no away scene for mansion 40ms
+   × L2.3 no away scene for off-route 26ms
+   × L2.3 no away scene for let-go 28ms
+   × L2.3 no away scene for same-week 17ms
+   × L2.3 no away scene for cooldown 18ms
+   × L2.3 no away scene for loyal 20ms
+   × L2.3 no away scene for gag 18ms
+   × L2.3 away records one act as cheating, gives only that lane 3 Live and keeps the Date result 13ms
+   × L2.3 allowed man has shared history, sharing 3 Live and exactly the approved History line 18ms
+   × L2.3 Review Focus 1: a fresh colour after Encounter cannot invent a smear 45ms
+   × L2.3 door consumes only the first Talk/Gift/Order rest opportunity 20ms
+   × L2.3 only an undiscovered encounter can leave a doorstep memory 10ms
+   × L2.3 Ask truth percent for null is 55 at Trust 50 10ms
+   × L2.3 Ask truth percent for smeared is 65 at Trust 50 10ms
+   × L2.3 Ask truth percent for forgotten is 75 at Trust 50 6ms
+   × L2.3 Ask truth percent for untouched is 100 at Trust 50 9ms
+   × L2.3 Ask truth true opens the card or costs exactly 3 Trust without an action point 15ms
+   × L2.3 Ask truth false opens the card or costs exactly 3 Trust without an action point 15ms
+   × L2.3 silent affects one lane only; a forgotten regular becomes known even after an excuse 17ms
+   × L2.3 Follow costs 1, preserves one view and its Arousal through reload, and caps caught at 3 10ms
+   × L2.3 smear lasts for the open week; End Week closes scene first, emits one Letters line and clears it 9ms
+   × L2.3 Review Focus 2: answered Date card does not suppress the next End Week event card 13ms
+   × L2.3 Review Focus 3: open and answered saves retain the exact scene without another roll 12ms
+   × L2.3 Review Focus 4: automatic departure happens after close, and answered departed scenes clear 56ms
+   × L2.3 scene answers refuse atomically without a scene, with extra keys, stale revision or no points 32ms
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts (23 tests | 22 failed) 859ms
+   × L2.3 NPC_ACTION blocks only the scene NPC with the fixed sentence 199ms
+   × L2.3 APPLY_LIPSTICK blocks only the scene NPC with the fixed sentence 61ms
+   × L2.3 SET_BASIC blocks only the scene NPC with the fixed sentence 56ms
+   × L2.3 ANSWER_SECRET blocks only the scene NPC with the fixed sentence 33ms
+   × L2.3 APPLY_CARE blocks only the scene NPC with the fixed sentence 34ms
+   × L2.3 SURGERY blocks only the scene NPC with the fixed sentence 24ms
+   × L2.3 GIVE_ITEM blocks only the scene NPC with the fixed sentence 21ms
+   × L2.3 NTR_CHOOSE blocks only the scene NPC with the fixed sentence 17ms
+   × L2.3 NTR_CONFRONT blocks only the scene NPC with the fixed sentence 17ms
+   × L2.3 NTR_BOUNDARY blocks only the scene NPC with the fixed sentence 38ms
+   × L2.3 NTR_LET_GO blocks only the scene NPC with the fixed sentence 17ms
+   × L2.3 SET_TRAINING blocks only the scene NPC with the fixed sentence 30ms
+   × L2.3 SET_ROLE blocks only the scene NPC with the fixed sentence 29ms
+   × L2.3 MOVE_TO_ROOM blocks only the scene NPC with the fixed sentence 27ms
+   × L2.3 SELL_NPC blocks only the scene NPC with the fixed sentence 27ms
+   × L2.3 RELEASE_NPC blocks only the scene NPC with the fixed sentence 34ms
+   × L2.3 ASSIGN_NPC blocks only the scene NPC with the fixed sentence 31ms
+   × L2.3 UNASSIGN_NPC blocks only the scene NPC with the fixed sentence 37ms
+   × L2.3 MOVE_NPC_HOME blocks only the scene NPC with the fixed sentence 33ms
+   × L2.3 EQUIP_ITEM checks the NPC characterId, not the Lord or another NPC 23ms
+   × L2.3 UNEQUIP_ITEM checks the NPC characterId, not the Lord or another NPC 15ms
+   × L2.3 ANSWER_NOTICE and REPLACE cannot remove or alter her while the scene is open 21ms
+
+ Test Files  2 failed (2)
+      Tests  50 failed | 2 passed (52)
+   Start at  08:04:13
+   Duration  3.97s (transform 4.31s, setup 0ms, import 5.63s, tests 1.51s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 50 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 NPC_ACTION blocks only the scene NPC with the fixed sentence
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 APPLY_LIPSTICK blocks only the scene NPC with the fixed sentence
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 SET_BASIC blocks only the scene NPC with the fixed sentence
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 NTR_BOUNDARY blocks only the scene NPC with the fixed sentence
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 SET_TRAINING blocks only the scene NPC with the fixed sentence
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 ASSIGN_NPC blocks only the scene NPC with the fixed sentence
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 UNASSIGN_NPC blocks only the scene NPC with the fixed sentence
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 MOVE_NPC_HOME blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: true, next: { …(6) } } to match object { success: false, …(1) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "SCENE_OPEN",
+-   },
+-   "success": false,
++   "success": true,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 ANSWER_SECRET blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "NO_SECRET",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 APPLY_CARE blocks only the scene NPC with the fixed sentence
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 GIVE_ITEM blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "ITEM_UNKNOWN",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 SURGERY blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "INVALID_COMMAND",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 NTR_CHOOSE blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "NO_EVENT",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 NTR_CONFRONT blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "NO_CONFRONTATION",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 NTR_LET_GO blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "NOT_CORRUPTED",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 SET_ROLE blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "ROLE_NOT_RESIDENT",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 MOVE_TO_ROOM blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "NOT_A_HOME",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 SELL_NPC blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "NO_BUILDING",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 RELEASE_NPC blocks only the scene NPC with the fixed sentence
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "EXECUTION_ERROR",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:16:41
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 EQUIP_ITEM checks the NPC characterId, not the Lord or another NPC
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "KIND_MISMATCH",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:22:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 UNEQUIP_ITEM checks the NPC characterId, not the Lord or another NPC
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "ITEM_UNKNOWN",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:22:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scene-block.test.ts > L2.3 ANSWER_NOTICE and REPLACE cannot remove or alter her while the scene is open
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "SCENE_OPEN",
++     "code": "EXECUTION_ERROR",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scene-block.test.ts:26:58
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 lipsState at Mind 0 has the exact distribution
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 lipsState at Mind 100 has the exact distribution
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:27:120
+     25| }
+     26| it.each([[0, [7500, 2500, 0]], [100, [1500, 2500, 6000]]] as const)('L…
+     27|   const fn = Reflect.get(core, 'lipsState') as ((mind: number, draw: n…
+       |                                                                                                                        ^
+     28|   const counts = { smeared: 0, forgotten: 0, untouched: 0 };
+     29|   for (let i = 0; i < 10000; i++) counts[fn!(mind, (i + 0.5) / 10000) …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 no away scene for pure
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 no away scene for mansion
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 no away scene for off-route
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 no away scene for let-go
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 no away scene for same-week
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 no away scene for cooldown
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 no away scene for loyal
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 no away scene for gag
+AssertionError: scene API maybeAwayScene: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/lipstick-scenes.test.ts:15:42
+     13| function api(name: string, ...args: unknown[]) {
+     14|   const fn = Reflect.get(scenes, name) as ((...v: unknown[]) => unknow…
+     15|   expect(typeof fn, 'scene API ' + name).toBe('function'); return fn!(…
+       |                                          ^
+     16| }
+     17| function route(count = 1) { const s = tavern(fixture(count)); for (con…
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:43:36
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 away records one act as cheating, gives only that lane 3 Live and keeps the Date result
+AssertionError: scene API maybeAwayScene: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/lipstick-scenes.test.ts:15:42
+     13| function api(name: string, ...args: unknown[]) {
+     14|   const fn = Reflect.get(scenes, name) as ((...v: unknown[]) => unknow…
+     15|   expect(typeof fn, 'scene API ' + name).toBe('function'); return fn!(…
+       |                                          ^
+     16| }
+     17| function route(count = 1) { const s = tavern(fixture(count)); for (con…
+ ❯ away packages/simulation/src/__tests__/lipstick-scenes.test.ts:20:3
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:46:89
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 allowed man has shared history, sharing 3 Live and exactly the approved History line
+AssertionError: scene API maybeAwayScene: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/lipstick-scenes.test.ts:15:42
+     13| function api(name: string, ...args: unknown[]) {
+     14|   const fn = Reflect.get(scenes, name) as ((...v: unknown[]) => unknow…
+     15|   expect(typeof fn, 'scene API ' + name).toBe('function'); return fn!(…
+       |                                          ^
+     16| }
+     17| function route(count = 1) { const s = tavern(fixture(count)); for (con…
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:54:94
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Review Focus 1: a fresh colour after Encounter cannot invent a smear
+AssertionError: expected null to match object { kind: 'door', colour: null, …(3) }
+
+- Expected:
+{
+  "act": null,
+  "colour": null,
+  "kind": "door",
+  "lips": null,
+  "week": 1,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:63:29
+     61|   seedFor(s, seed => core.npcLifeRandom(seed, `scene-door:${s.city.wor…
+     62|   const next = ok(s, 'NPC_ACTION', { npcId: npc(s).character.id, actio…
+     63|   expect(next.player.scene).toMatchObject({ kind: 'door', colour: null…
+       |                             ^
+     64| });
+     65| it('L2.3 door consumes only the first Talk/Gift/Order rest opportunity…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 door consumes only the first Talk/Gift/Order rest opportunity
+AssertionError: NPC_ACTION: NO_CITY_POST: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Module.ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:68:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 only an undiscovered encounter can leave a doorstep memory
+AssertionError: expected null to strictly equal { week: 2, laneId: 'strangers', …(1) }
+
+- Expected:
+{
+  "colour": "peach",
+  "laneId": "strangers",
+  "week": 2,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:74:31
+     72|   const s = route(); npc(s).ntr.planned = { week: s.city.world.week, k…
+     73|   wear(s, 'peach'); s.city.world.week++; s.city.phase = 'report'; runN…
+     74|   expect(npc(s).ntr.doorstep).toStrictEqual(kind === 'encounter' ? { w…
+       |                               ^
+     75| });
+     76| it.each([[null, 55], ['smeared', 65], ['forgotten', 75], ['untouched',…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Ask truth percent for null is 55 at Trust 50
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Ask truth percent for smeared is 65 at Trust 50
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Ask truth percent for forgotten is 75 at Trust 50
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Ask truth percent for untouched is 100 at Trust 50
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:77:161
+     75| });
+     76| it.each([[null, 55], ['smeared', 65], ['forgotten', 75], ['untouched',…
+     77|   const s = open(route(), lips), fn = Reflect.get(core, 'truthPercent'…
+       |                                                                                                                                                                 ^
+     78|   expect(fn!(npc(s), s.player.scene!)).toBe(percent); npc(s).character…
+     79| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Ask truth true opens the card or costs exactly 3 Trust without an action point
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Ask truth false opens the card or costs exactly 3 Trust without an action point
+AssertionError: ANSWER_SCENE: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Module.ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:82:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 silent affects one lane only; a forgotten regular becomes known even after an excuse
+AssertionError: ANSWER_SCENE: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Module.ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:89:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Follow costs 1, preserves one view and its Arousal through reload, and caps caught at 3
+AssertionError: ANSWER_SCENE: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Module.ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:95:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 smear lasts for the open week; End Week closes scene first, emits one Letters line and clears it
+AssertionError: scene API maybeAwayScene: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/lipstick-scenes.test.ts:15:42
+     13| function api(name: string, ...args: unknown[]) {
+     14|   const fn = Reflect.get(scenes, name) as ((...v: unknown[]) => unknow…
+     15|   expect(typeof fn, 'scene API ' + name).toBe('function'); return fn!(…
+       |                                          ^
+     16| }
+     17| function route(count = 1) { const s = tavern(fixture(count)); for (con…
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:102:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Review Focus 2: answered Date card does not suppress the next End Week event card
+AssertionError: ANSWER_SCENE: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Module.ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:109:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Review Focus 3: open and answered saves retain the exact scene without another roll
+AssertionError: scene API maybeAwayScene: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ api packages/simulation/src/__tests__/lipstick-scenes.test.ts:15:42
+     13| function api(name: string, ...args: unknown[]) {
+     14|   const fn = Reflect.get(scenes, name) as ((...v: unknown[]) => unknow…
+     15|   expect(typeof fn, 'scene API ' + name).toBe('function'); return fn!(…
+       |                                          ^
+     16| }
+     17| function route(count = 1) { const s = tavern(fixture(count)); for (con…
+ ❯ away packages/simulation/src/__tests__/lipstick-scenes.test.ts:20:3
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:114:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 Review Focus 4: automatic departure happens after close, and answered departed scenes clear
+AssertionError: END_WEEK: EXECUTION_ERROR: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ Module.ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:120:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/50]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-scenes.test.ts > L2.3 scene answers refuse atomically without a scene, with extra keys, stale revision or no points
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "NO_SCENE",
++     "code": "UNSUPPORTED_ACTION",
+    },
+    "success": false,
+  }
+
+ ❯ Module.denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-scenes.test.ts:125:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[30/50]⎯
+
+
+EXIT 1
+END 2026-12-26T01:04:17.519Z

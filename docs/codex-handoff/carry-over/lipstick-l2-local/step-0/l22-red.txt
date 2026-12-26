@@ -1,0 +1,228 @@
+UTC 2026-12-26T01:00:22.129Z
+HEAD 7348716313c78b38fae2b462c83c3c0544944c2e
+TREE cb5e16ff1369cd556a11811a68cb3cf8c4dbe954
+COMMAND npm test -- packages/simulation/src/__tests__/lipstick-prints.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/lipstick-prints.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/simulation/src/__tests__/lipstick-prints.test.ts (14 tests | 13 failed) 162ms
+   × L2.2 agreed date leaves one named print in the allowed regions 35ms
+   × L2.2 agreed intimacy leaves one named print in the allowed regions 13ms
+   × L2.2 agreed request leaves one named print in the allowed regions 12ms
+   × L2.2 a gag, forced action and refused action leave no print; the seventh removes only the oldest 16ms
+   × L2.2 lovers with 1 wearers print independently without touching bruises 4ms
+   × L2.2 lovers with 2 wearers print independently without touching bruises 5ms
+   × L2.2 End Week removes expired Lord and NPC prints but keeps Peach one more week 25ms
+   × L2.2 Tsundere foreign print changes talk once and keeps preview equal to the roll 5ms
+   × L2.2 Tsundere foreign print changes date once and keeps preview equal to the roll 4ms
+   × L2.2 Tsundere foreign print changes intimacy once and keeps preview equal to the roll 5ms
+   × L2.2 Tsundere own print gives 1 affection, foreign wins, Gift and other NPCs ignore it 8ms
+   × L2.2 Bath spends one action, clears all prints, and refuses atomically without prints or points 12ms
+   × L2.2 End Week reports Tsundere once, resets notice and hides bath from action report 11ms
+
+ Test Files  1 failed (1)
+      Tests  13 failed | 1 passed (14)
+   Start at  08:00:22
+   Duration  1.74s (transform 1.06s, setup 0ms, import 1.35s, tests 162ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 agreed date leaves one named print in the allowed regions
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 agreed intimacy leaves one named print in the allowed regions
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 agreed request leaves one named print in the allowed regions
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ packages/simulation/src/__tests__/lipstick-prints.test.ts:16:30
+     14|   const next = action === 'request' ? ok(s, 'ANSWER_NOTICE', { npcId: …
+     15|     : ok(s, 'NPC_ACTION', { npcId: npc(s).character.id, action, ...(ac…
+     16|   expect(next.player.prints).toHaveLength(1); expect(next.player.print…
+       |                              ^
+     17|   expect((action === 'date' ? ['cheek', 'hand', 'neck'] : ['neck', 'ch…
+     18|   expect(reload(next).player.prints).toStrictEqual(next.player.prints);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/13]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 a gag, forced action and refused action leave no print; the seventh removes only the oldest
+AssertionError: expected [ 'old-0', 'old-1', 'old-2', …(3) ] to strictly equal [ 'old-1', 'old-2', 'old-3', …(3) ]
+
+- Expected
++ Received
+
+  [
++   "old-0",
+    "old-1",
+    "old-2",
+    "old-3",
+    "old-4",
+    "old-5",
+-   "npc_w1_guild_0",
+  ]
+
+ ❯ packages/simulation/src/__tests__/lipstick-prints.test.ts:26:44
+     24|   const s = wear(tavern(), 'peach'); s.player.prints = Array.from({ le…
+     25|   completeConsentAction(s, npc(s), 'date', null, 0);
+     26|   expect(s.player.prints.map(p => p.from)).toStrictEqual(['old-1', 'ol…
+       |                                            ^
+     27|   expect(s.player.prints.at(-1)?.untilWeek).toBe(s.city.world.week + 1…
+     28|   const refused = wear(tavern(), 'cherry'); seedFor(refused, seed => c…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/13]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 lovers with 1 wearers print independently without touching bruises
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 lovers with 2 wearers print independently without touching bruises
+AssertionError: expected [] to have a length of 1 but got +0
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ packages/simulation/src/__tests__/lipstick-prints.test.ts:37:38
+     35|   npc(s).condition.marks = [{ region: 'hand', kind: 'bruise', untilWee…
+     36|   runBondStep(s, { week: week + 1, seed: 42 });
+     37|   expect(npc(s, 1).condition.prints).toHaveLength(count > 0 ? 1 : 0); …
+       |                                      ^
+     38|   if (count > 0) expect(npc(s, 1).condition.prints[0]).toMatchObject({…
+     39|   if (count === 2) expect(npc(s).condition.prints[0].untilWeek).toBe(w…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/13]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 End Week removes expired Lord and NPC prints but keeps Peach one more week
+AssertionError: END_WEEK: EXECUTION_ERROR: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ packages/simulation/src/__tests__/lipstick-prints.test.ts:45:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/13]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 Tsundere foreign print changes talk once and keeps preview equal to the roll
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 Tsundere foreign print changes date once and keeps preview equal to the roll
+AssertionError: expected 62 to be 57 // Object.is equality
+
+- Expected
++ Received
+
+- 57
++ 62
+
+ ❯ packages/simulation/src/__tests__/lipstick-prints.test.ts:52:86
+     50|   const plain = core.consentChance(s, npc(s), action === 'talk' ? 'dat…
+     51|   s.player.prints = [print(s)];
+     52|   expect(core.consentChance(s, npc(s), action === 'talk' ? 'date' : ac…
+       |                                                                                      ^
+     53|   if (action !== 'talk') seedFor(s, seed => { const roll = core.action…
+     54|   const before = JSON.stringify(s), result = ok(s, 'NPC_ACTION', { npc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/13]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 Tsundere foreign print changes intimacy once and keeps preview equal to the roll
+AssertionError: expected 47 to be 42 // Object.is equality
+
+- Expected
++ Received
+
+- 42
++ 47
+
+ ❯ packages/simulation/src/__tests__/lipstick-prints.test.ts:52:86
+     50|   const plain = core.consentChance(s, npc(s), action === 'talk' ? 'dat…
+     51|   s.player.prints = [print(s)];
+     52|   expect(core.consentChance(s, npc(s), action === 'talk' ? 'date' : ac…
+       |                                                                                      ^
+     53|   if (action !== 'talk') seedFor(s, seed => { const roll = core.action…
+     54|   const before = JSON.stringify(s), result = ok(s, 'NPC_ACTION', { npc…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/13]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 Tsundere own print gives 1 affection, foreign wins, Gift and other NPCs ignore it
+AssertionError: expected 50 to be 51 // Object.is equality
+
+- Expected
++ Received
+
+- 51
++ 50
+
+ ❯ packages/simulation/src/__tests__/lipstick-prints.test.ts:67:65
+     65|   const own = fixture(); npc(own).interaction.tsundere = true; own.pla…
+     66|   const pleased = ok(own, 'NPC_ACTION', { npcId: npc(own).character.id…
+     67|   expect(npc(pleased).character.relationshipToPlayer.affection).toBe(5…
+       |                                                                 ^
+     68|   const foreign = structuredClone(own); foreign.player.prints.push(pri…
+     69|   const scold = ok(foreign, 'NPC_ACTION', { npcId: npc(foreign).charac…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/13]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 Bath spends one action, clears all prints, and refuses atomically without prints or points
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "NO_PRINTS",
++     "code": "UNSUPPORTED_ACTION",
+    },
+    "success": false,
+  }
+
+ ❯ denied packages/simulation/src/__tests__/lipstick-fixture.ts:39:18
+     37| export function denied(s: S, type: string, fields: Record<string, unkn…
+     38|   const before = JSON.stringify(s), saved = serializeCharacterLifeSave…
+     39|   expect(result).toMatchObject({ success: false, error: { code } });
+       |                  ^
+     40|   expect(JSON.stringify(s)).toBe(before); expect(serializeCharacterLif…
+     41| }
+ ❯ packages/simulation/src/__tests__/lipstick-prints.test.ts:75:24
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/13]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-prints.test.ts > L2.2 End Week reports Tsundere once, resets notice and hides bath from action report
+AssertionError: BATHE: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ packages/simulation/src/__tests__/lipstick-prints.test.ts:83:85
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/13]⎯
+
+
+EXIT 1
+END 2026-12-26T01:00:24.706Z

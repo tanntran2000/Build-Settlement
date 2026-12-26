@@ -1,0 +1,108 @@
+UTC 2026-12-26T00:58:01.987Z
+HEAD 7348716313c78b38fae2b462c83c3c0544944c2e
+TREE cb5e16ff1369cd556a11811a68cb3cf8c4dbe954
+COMMAND npm test -- packages/simulation/src/__tests__/lipstick-colours.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/lipstick-colours.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts (29 tests | 5 failed) 371ms
+   × L2.1 Cherry adds 5 Date points, no Intimacy points, and 5 harassment points under the 60 cap 11ms
+   × L2.1 Strawberry adds exactly 1 affection to talk 6ms
+   × L2.1 Strawberry adds exactly 1 affection to gift 5ms
+   × L2.1 Strawberry expires after exactly two closed weeks through real End Week 32ms
+   × L2.1 Lychee on 1 partner(s) adds 1 to every bond without doubling 11ms
+
+ Test Files  1 failed (1)
+      Tests  5 failed | 24 passed (29)
+   Start at  07:58:02
+   Duration  1.86s (transform 1.02s, setup 0ms, import 1.31s, tests 371ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 5 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Cherry adds 5 Date points, no Intimacy points, and 5 harassment points under the 60 cap
+AssertionError: expected 95 to be 97 // Object.is equality
+
+- Expected
++ Received
+
+- 97
++ 95
+
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:40:71
+     38| it('L2.1 Cherry adds 5 Date points, no Intimacy points, and 5 harassme…
+     39|   const s = fixture(), n = npc(s), date = core.consentChance(s, n, 'da…
+     40|   wear(s, 'cherry'); expect(core.consentChance(s, n, 'date').percent).…
+       |                                                                       ^
+     41|   expect(core.harassmentPercent(s, n)).toBe(harass + 5); s.city.societ…
+     42|   expect(core.harassmentPercent(s, n)).toBe(60);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Strawberry adds exactly 1 affection to talk
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Strawberry adds exactly 1 affection to gift
+AssertionError: NPC_ACTION: INVALID_STATE: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ gain packages/simulation/src/__tests__/lipstick-colours.test.ts:47:19
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:48:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Strawberry expires after exactly two closed weeks through real End Week
+AssertionError: END_WEEK: CARD_PENDING: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/lipstick-fixture.ts:33:83
+     31| export function ok(s: S, type: string, fields: Record<string, unknown>…
+     32|   const result = call(s, type, fields);
+     33|   expect(result.success, type + (result.success ? '' : ': ' + result.e…
+       |                                                                                   ^
+     34|   if (!result.success) throw Error(result.error.message);
+     35|   return result;
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:68:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/5]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Lychee on 1 partner(s) adds 1 to every bond without doubling
+AssertionError: expected [ 34, 34, 10 ] to strictly equal [ 34, 34, 11 ]
+
+- Expected
++ Received
+
+  [
+    34,
+    34,
+-   11,
++   10,
+  ]
+
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:73:46
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/5]⎯
+
+
+EXIT 1
+END 2026-12-26T00:58:04.635Z

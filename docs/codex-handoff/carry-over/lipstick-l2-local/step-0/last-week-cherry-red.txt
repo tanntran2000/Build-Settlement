@@ -1,0 +1,44 @@
+UTC 2026-12-26T01:07:14.674Z
+HEAD 7348716313c78b38fae2b462c83c3c0544944c2e
+TREE cb5e16ff1369cd556a11811a68cb3cf8c4dbe954
+COMMAND npm test -- packages/simulation/src/__tests__/lipstick-colours.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/lipstick-colours.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts (30 tests | 1 failed) 354ms
+   × L2.1 Cherry harassment counts in its last closed week before expiry 24ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+   Start at  08:07:15
+   Duration  1.75s (transform 955ms, setup 0ms, import 1.23s, tests 354ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Cherry harassment counts in its last closed week before expiry
+AssertionError: expected +0 to be 1 // Object.is equality
+
+- Expected
++ Received
+
+- 1
++ 0
+
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:99:49
+     97|     return Object.keys(n.life.history.counters).filter(key => key.star…
+     98|   };
+     99|   expect(run(false)).toBe(0); expect(run(true)).toBe(1);
+       |                                                 ^
+    100| });
+    101|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1
+END 2026-12-26T01:07:17.177Z

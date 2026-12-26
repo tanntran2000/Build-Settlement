@@ -1,0 +1,78 @@
+UTC 2026-12-26T01:25:04.894Z
+HEAD d83848c1036e461c08d0a9e264820150854619dd
+TREE cc7792a93cbe6fe2e527c1c0c97e4361f45791dc
+COMMAND npm test -- --config C:/Users/ADMIN/.t3/local-drafts/lipstick-l2/step-0/trial-copy.config.mjs
+
+> build-settlement@0.1.0 test
+> vitest run --config C:/Users/ADMIN/.t3/local-drafts/lipstick-l2/step-0/trial-copy.config.mjs
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/local-drafts/lipstick-l2/step-0
+
+C3_F12_ACCEPTED ["BUY_ITEM","EQUIP_ITEM","UPGRADE","BUY_SHELF","SET_RESEARCH","DESTROY_ITEM","SET_BASIC","UPGRADE_ROOM","UNEQUIP_ITEM","NPC_ACTION","SET_LEVY","MOVE_NPC_HOME","BUY_CARE","UNASSIGN_NPC","BUY_DRUG","BUY_FURNITURE","SELL_FURNITURE","MOVE_TO_ROOM","NTR_BOUNDARY","RELEASE_NPC","BUILD","CLEAR","SET_ROLE","DONATE_MONEY","SET_ENABLED","END_WEEK","NEXT_WEEK","ASSIGN_NPC","APPLY_LIPSTICK","SELL_ITEM","BUILD_ROOM","SET_TRAINING","MOVE_FURNITURE"]
+ ❯ npc-gift-command.local-copy.test.ts (55 tests | 1 failed | 54 skipped) 1452ms
+   × C3_F12 no command of any type is read twice, and none answers differently for it 1450ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 54 skipped (55)
+   Start at  08:25:05
+   Duration  2.85s (transform 974ms, setup 0ms, import 1.23s, tests 1.45s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  npc-gift-command.local-copy.test.ts > C3_F12 no command of any type is read twice, and none answers differently for it
+AssertionError: expected [ 'BUY_ITEM', 'EQUIP_ITEM', …(31) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   "ASSIGN_NPC",
+-   "BUILD",
++ [
++   "BUY_ITEM",
++   "EQUIP_ITEM",
++   "UPGRADE",
++   "BUY_SHELF",
++   "SET_RESEARCH",
++   "DESTROY_ITEM",
++   "SET_BASIC",
++   "UPGRADE_ROOM",
++   "UNEQUIP_ITEM",
++   "NPC_ACTION",
++   "SET_LEVY",
++   "MOVE_NPC_HOME",
++   "BUY_CARE",
++   "UNASSIGN_NPC",
+    "BUY_DRUG",
++   "BUY_FURNITURE",
++   "SELL_FURNITURE",
++   "MOVE_TO_ROOM",
++   "NTR_BOUNDARY",
++   "RELEASE_NPC",
++   "BUILD",
++   "CLEAR",
++   "SET_ROLE",
++   "DONATE_MONEY",
++   "SET_ENABLED",
+    "END_WEEK",
+-   "ENACT_LAW",
+    "NEXT_WEEK",
+-   "REPLACE",
++   "ASSIGN_NPC",
++   "APPLY_LIPSTICK",
++   "SELL_ITEM",
++   "BUILD_ROOM",
++   "SET_TRAINING",
++   "MOVE_FURNITURE",
+  ]
+
+ ❯ npc-gift-command.local-copy.test.ts:348:184
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1
+END 2026-12-26T01:25:08.469Z

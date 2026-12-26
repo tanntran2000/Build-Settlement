@@ -1,0 +1,44 @@
+UTC 2026-12-26T00:58:35.686Z
+HEAD 7348716313c78b38fae2b462c83c3c0544944c2e
+TREE cb5e16ff1369cd556a11811a68cb3cf8c4dbe954
+COMMAND npm test -- packages/simulation/src/__tests__/lipstick-colours.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/lipstick-colours.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts (29 tests | 1 failed) 330ms
+   × L2.1 Cherry adds 5 Date points, no Intimacy points, and 5 harassment points under the 60 cap 9ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 28 passed (29)
+   Start at  07:58:36
+   Duration  1.56s (transform 849ms, setup 0ms, import 1.08s, tests 330ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Cherry adds 5 Date points, no Intimacy points, and 5 harassment points under the 60 cap
+AssertionError: expected 55 to be 60 // Object.is equality
+
+- Expected
++ Received
+
+- 60
++ 55
+
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:44:40
+     42|   expect(core.harassmentPercent(s, n)).toBe(harass + 5); gag(s); expec…
+     43|   delete s.city.society!.items.equipped[n.character.id]; s.city.societ…
+     44|   expect(core.harassmentPercent(s, n)).toBe(60);
+       |                                        ^
+     45| });
+     46| it.each(['talk', 'gift'] as const)('L2.1 Strawberry adds exactly 1 aff…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1
+END 2026-12-26T00:58:37.951Z

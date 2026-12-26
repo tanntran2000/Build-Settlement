@@ -1,0 +1,316 @@
+UTC 2026-12-26T00:54:49.987Z
+HEAD 7348716313c78b38fae2b462c83c3c0544944c2e
+TREE cb5e16ff1369cd556a11811a68cb3cf8c4dbe954
+COMMAND npm test -- packages/simulation/src/__tests__/lipstick-colours.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/lipstick-colours.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts (29 tests | 29 failed) 136ms
+   × L2.1 applies and consumes lychee with its own duration, without an action point 20ms
+   × L2.1 applies and consumes cherry with its own duration, without an action point 7ms
+   × L2.1 applies and consumes strawberry with its own duration, without an action point 6ms
+   × L2.1 applies and consumes peach with its own duration, without an action point 6ms
+   × L2.1 applies and consumes grape with its own duration, without an action point 5ms
+   × L2.1 applies and consumes blackberry with its own duration, without an action point 9ms
+   × L2.1 replacing a colour restarts its duration 4ms
+   × L2.1 Drug Store sells lychee independently of its shelf 4ms
+   × L2.1 Drug Store sells cherry independently of its shelf 4ms
+   × L2.1 Drug Store sells strawberry independently of its shelf 4ms
+   × L2.1 Drug Store sells peach independently of its shelf 4ms
+   × L2.1 Drug Store sells grape independently of its shelf 4ms
+   × L2.1 Drug Store sells blackberry independently of its shelf 3ms
+   × L2.1 gag, missing item, unknown NPC, pending refusal and stale revision are atomic 3ms
+   × L2.1 Cherry adds 5 Date points, no Intimacy points, and 5 harassment points under the 60 cap 3ms
+   × L2.1 Strawberry adds exactly 1 affection to talk 3ms
+   × L2.1 Strawberry adds exactly 1 affection to gift 3ms
+   × L2.1 Blackberry reduces Date affection by 1 with a zero floor and leaves Talk at zero 4ms
+   × L2.1 peach at Mind 50 has exact weekly deltas, also in its last week 4ms
+   × L2.1 grape at Mind 39 has exact weekly deltas, also in its last week 3ms
+   × L2.1 grape at Mind 40 has exact weekly deltas, also in its last week 3ms
+   × L2.1 blackberry at Mind 50 has exact weekly deltas, also in its last week 3ms
+   × L2.1 Strawberry expires after exactly two closed weeks through real End Week 4ms
+   × L2.1 Lychee on 1 partner(s) adds 1 to every bond without doubling 4ms
+   × L2.1 Lychee on 2 partner(s) adds 1 to every bond without doubling 4ms
+   × L2.1 planned harassment neglect 0 has only the one Lychee Live 3ms
+   × L2.1 planned harassment neglect 20 has only the one Lychee Live 3ms
+   × L2.1 planned encounter neglect 0 has only the one Lychee Live 3ms
+   × L2.1 Lychee never increases a stray 3ms
+
+ Test Files  1 failed (1)
+      Tests  29 failed (29)
+   Start at  07:54:51
+   Duration  1.72s (transform 881ms, setup 0ms, import 1.12s, tests 136ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 29 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 applies and consumes lychee with its own duration, without an action point
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 applies and consumes cherry with its own duration, without an action point
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 applies and consumes strawberry with its own duration, without an action point
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 applies and consumes peach with its own duration, without an action point
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 applies and consumes grape with its own duration, without an action point
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 applies and consumes blackberry with its own duration, without an action point
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:12:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 replacing a colour restarts its duration
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:18:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Drug Store sells lychee independently of its shelf
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Drug Store sells cherry independently of its shelf
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Drug Store sells strawberry independently of its shelf
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Drug Store sells peach independently of its shelf
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Drug Store sells grape independently of its shelf
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Drug Store sells blackberry independently of its shelf
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:22:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 gag, missing item, unknown NPC, pending refusal and stale revision are atomic
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:29:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Cherry adds 5 Date points, no Intimacy points, and 5 harassment points under the 60 cap
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:39:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Strawberry adds exactly 1 affection to talk
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Strawberry adds exactly 1 affection to gift
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ gain packages/simulation/src/__tests__/lipstick-colours.test.ts:46:49
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:48:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Blackberry reduces Date affection by 1 with a zero floor and leaves Talk at zero
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ tavern packages/simulation/src/__tests__/lipstick-fixture.ts:53:28
+ ❯ gain packages/simulation/src/__tests__/lipstick-colours.test.ts:51:49
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:53:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 peach at Mind 50 has exact weekly deltas, also in its last week
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 grape at Mind 39 has exact weekly deltas, also in its last week
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 grape at Mind 40 has exact weekly deltas, also in its last week
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 blackberry at Mind 50 has exact weekly deltas, also in its last week
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ run packages/simulation/src/__tests__/lipstick-colours.test.ts:58:64
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:60:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Strawberry expires after exactly two closed weeks through real End Week
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:66:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Lychee on 1 partner(s) adds 1 to every bond without doubling
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Lychee on 2 partner(s) adds 1 to every bond without doubling
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ run packages/simulation/src/__tests__/lipstick-colours.test.ts:71:49
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:73:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 planned harassment neglect 0 has only the one Lychee Live
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 planned harassment neglect 20 has only the one Lychee Live
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 planned encounter neglect 0 has only the one Lychee Live
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ run packages/simulation/src/__tests__/lipstick-colours.test.ts:77:52
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:80:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/29]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-colours.test.ts > L2.1 Lychee never increases a stray
+AssertionError: valid L2 fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ fixture packages/simulation/src/__tests__/lipstick-fixture.ts:24:71
+     22|     n.life.history = { counters: {}, recent: [] };
+     23|   }
+     24|   expect(core.isLiveCharacterLifeSessionState(s), 'valid L2 fixture').…
+       |                                                                       ^
+     25|   return s;
+     26| }
+ ❯ packages/simulation/src/__tests__/lipstick-colours.test.ts:83:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/29]⎯
+
+
+EXIT 1
+END 2026-12-26T00:54:53.350Z

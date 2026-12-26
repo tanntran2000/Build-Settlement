@@ -1,0 +1,124 @@
+UTC 2026-12-26T01:08:41.692Z
+HEAD 7348716313c78b38fae2b462c83c3c0544944c2e
+TREE cb5e16ff1369cd556a11811a68cb3cf8c4dbe954
+COMMAND npm test -- packages/simulation/src/__tests__/lipstick-guard.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/lipstick-guard.test.ts
+
+
+ RUN  v4.1.12 C:/Users/ADMIN/.t3/worktrees/Build-Settlement/p6c-c1
+
+ ❯ packages/simulation/src/__tests__/lipstick-guard.test.ts (2 tests | 2 failed) 13ms
+   × L2.4 guard generates the three new command shapes 10ms
+   × L2.4 independent lipstick property rejects overflow, expiry and an opening Pure or Mansion scene 2ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+   Start at  08:08:42
+   Duration  1.72s (transform 1.17s, setup 0ms, import 1.50s, tests 13ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-guard.test.ts > L2.4 guard generates the three new command shapes
+AssertionError: expected [ Array(59) ] to deeply equal ArrayContaining{…}
+
+- Expected
++ Received
+
+- ArrayContaining [
+-   "APPLY_LIPSTICK",
+-   "BATHE",
+-   "ANSWER_SCENE",
++ [
++   "BUILD",
++   "REPLACE",
++   "UPGRADE",
++   "NPC_ACTION",
++   "ANSWER_REFUSAL",
++   "ANSWER_SECRET",
++   "SET_BASIC",
++   "NTR_CHOOSE",
++   "NTR_CONFRONT",
++   "NTR_BOUNDARY",
++   "NTR_LET_GO",
++   "SET_WORKERS",
++   "SET_ENABLED",
++   "END_WEEK",
++   "NEXT_WEEK",
++   "ENACT_LAW",
++   "REPEAL_LAW",
++   "CHOOSE_CARD_OPTION",
++   "ASSIGN_NPC",
++   "UNASSIGN_NPC",
++   "MOVE_NPC_HOME",
++   "ANSWER_NOTICE",
++   "EXTEND_WALL",
++   "SET_TRAINING",
++   "CLEAR",
++   "SET_RESEARCH",
++   "BUILD_DEEP_SHAFT",
++   "BUY_ITEM",
++   "SELL_ITEM",
++   "SELL_MATERIAL",
++   "DESTROY_ITEM",
++   "EQUIP_ITEM",
++   "UNEQUIP_ITEM",
++   "USE_CONSUMABLE",
++   "BUY_POTION",
++   "BUY_CARE",
++   "APPLY_CARE",
++   "SURGERY",
++   "BUY_DRUG",
++   "BUY_SHELF",
++   "GIVE_ITEM",
++   "CLAIM_STORED_ITEM",
++   "PLACE_CRAFT_ORDER",
++   "CANCEL_CRAFT_ORDER",
++   "BUY_NPC",
++   "BID_NPC",
++   "WITHDRAW_BID",
++   "SELL_NPC",
++   "RELEASE_NPC",
++   "SET_LEVY",
++   "DONATE_MONEY",
++   "ANSWER_ROBBERY",
++   "BUILD_ROOM",
++   "UPGRADE_ROOM",
++   "MOVE_TO_ROOM",
++   "SET_ROLE",
++   "BUY_FURNITURE",
++   "MOVE_FURNITURE",
++   "SELL_FURNITURE",
+  ]
+
+ ❯ packages/simulation/src/__tests__/lipstick-guard.test.ts:8:29
+      6|
+      7| it('L2.4 guard generates the three new command shapes', () => {
+      8|   expect(ALL_COMMAND_TYPES).toEqual(expect.arrayContaining(['APPLY_LIP…
+       |                             ^
+      9|   const s = fixture(), random = core.createSeededRandom(42), seen = ne…
+     10|   for (let i = 0; i < 10000 && seen.size < 3; i++) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/lipstick-guard.test.ts > L2.4 independent lipstick property rejects overflow, expiry and an opening Pure or Mansion scene
+AssertionError: expected 'undefined' to be 'function' // Object.is equality
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/simulation/src/__tests__/lipstick-guard.test.ts:18:21
+     16| it('L2.4 independent lipstick property rejects overflow, expiry and an…
+     17|   const fn = Reflect.get(properties, 'checkLipstick') as ((before: cor…
+     18|   expect(typeof fn).toBe('function'); const s = fixture(); expect(fn!(…
+       |                     ^
+     19|   const p = { from: 'gone', name: 'Mira', colour: 'cherry' as const, r…
+     20|   const overflow = structuredClone(s); overflow.player.prints = Array.…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+EXIT 1
+END 2026-12-26T01:08:44.290Z
