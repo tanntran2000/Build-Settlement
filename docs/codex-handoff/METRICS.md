@@ -58,6 +58,7 @@ Maintained by Claude. One row per task. Reviewed with Tân every 5 tasks to prop
 | TASK-54 | review (PR #165 lipstick L1 @ 66b0f157) | T3 Claude on TUF (2), new thread `6b2e7ec9-697c-83ee-b2b4-52ebf2c69082`; launched 2026-12-25T14:33:38Z, ended 14:39:29Z | ~5.9 min | yes | 1 P2, 3 P3, all confirmed; Claude had seen the P2 in the Step 0 audit and let it pass; review `reviews/TASK-54.md` | fixed inside the approved files | FAIL → fix-1 |
 | TASK-55 | re-review (PR #165 fix-1 @ 225725f5) | T3 Claude on TUF (2), resumed thread `6b2e7ec9-697c-83ee-b2b4-52ebf2c69082`; times in `carry-over/lipstick-l1-local/LAUNCHES.md` | report 14:59Z | yes | all four findings closed, no new finding; review `reviews/TASK-55.md` | 164 states, 63 archived saves | **PASS** |
 | TASK-56 | review (PR #166 lipstick L2 @ 69040c5f) | T3 Claude on TUF (2), new thread; launch record in `carry-over/lipstick-l2-local/LAUNCHES.md` | task 05:53Z, report 05:59:36Z | yes | 1 P2, 1 P3, both confirmed; the P2 was missed in Claude's Step 0 audit; review `reviews/TASK-56.md` | 24 scene states, consent probes at the exact percent | FAIL → fix-1 |
+| TASK-57 | re-review (PR #166 fix-1 @ bfaeeb03) | T3 Claude on TUF (2), resumed thread `6b2f5677-b0ec-83ee-b087-2bc28982d12d`; times in `carry-over/lipstick-l2-local/LAUNCHES.md` | report 06:17Z | yes | both findings closed, no new finding; review `reviews/TASK-57.md` | 1,525 bond cases, 62 wearables, 216 weekly limits | **PASS** |
 
 ## Assessment set: product PRs since TASK-03
 
