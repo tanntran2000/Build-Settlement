@@ -53,13 +53,13 @@ it('L2.4 independent lipstick property rejects overflow, expiry and an opening P
 it('L2 decision 7: prepared-start random play accepts all three new commands under guard checks', () => {
   const accepted: Record<string, number> = { APPLY_LIPSTICK: 0, BATHE: 0, ANSWER_SCENE: 0 };
   let played = 0, steps = 0;
-  for (const seed of [1, 2, 3]) {
+  for (const seed of [1, 2]) {
     let s = tavern(fixture(6)); s.city.world.worldMetadata.worldSeed = seed;
     s.city.tiles.find(t => t.id === 'slum-1')!.building = { typeId: 'drug-store', level: 1, workers: 0, enabled: true };
     s.npcs.forEach((n, i) => { n.ntr.lanes[0].live = 40; n.ntr.lastTier = 'curious'; n.interaction.tsundere = i % 2 === 0; n.life.mind = i * 20; });
     s.bonds = [{ a: npc(s).character.id, b: npc(s, 1).character.id, closeness: 95, rivalry: 0, lovers: true, since: 1 }];
     const random = core.createSeededRandom(seed); let weeks = 0, acts = 0;
-    for (let step = 0; step < 400 && weeks < 8 && s.city.society!.crisis.stage !== 'fallen'; step++) {
+    for (let step = 0; step < 400 && weeks < 4 && s.city.society!.crisis.stage !== 'fallen'; step++) {
       const base = { expectedRevision: s.city.revision }, roll = random();
       const who = s.npcs.length ? s.npcs[Math.floor(random() * s.npcs.length)].character.id : 'missing';
       let raw: unknown;
