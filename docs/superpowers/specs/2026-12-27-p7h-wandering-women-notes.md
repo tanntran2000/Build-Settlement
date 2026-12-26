@@ -18,9 +18,10 @@ Placement: "Ngay sau P7-DESC (Recommended)" (2026-12-07); P6-C and lipstick were
 ## Decisions
 
 1. **How a meeting starts** (2026-12-27): "A. Tự chọn nơi đi". An outing costs 1 action point; the Player picks the place (market, Tavern, street); each place tends to bring a different kind of woman; an outing can also meet nobody.
+2. **The husband** (2026-12-27): "A. Có thanh nghi ngờ". A suspicion meter rises with meetings, gifts and lipstick prints and falls while the Lord stays away. When it is full he confronts the Lord, who pays, threatens him or backs off.
 
 ## Open
 
-- How the husband reacts.
+- What the husband does after his wife leaves him.
 - How many wandering women at once; whether one can leave or be lost.
 - Which meter carries 50 and 80, and what the persuasion costs when it fails.
