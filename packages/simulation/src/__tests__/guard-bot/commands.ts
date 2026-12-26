@@ -8,7 +8,7 @@ import {
 import type { CharacterLifeActionType } from '../../character-life-command.js';
 
 export const ALL_COMMAND_TYPES = [
-  'BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC',
+  'BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC', 'APPLY_LIPSTICK', 'BATHE', 'ANSWER_SCENE',
   'NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO',
   'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
   'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
@@ -326,6 +326,12 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
     }
     case 'END_WEEK': return { expectedWeek: c.city.world.week };
     case 'NEXT_WEEK': case 'EXTEND_WALL': return {};
+    case 'BATHE': return {};
+    case 'ANSWER_SCENE': return { answer: pick(actionPointsLeft(s) > 0 ? ['ask', 'silent', 'follow'] : ['ask', 'silent'], random, 'silent') };
+    case 'APPLY_LIPSTICK': {
+      const lipstick = pick(c.items.consumables.filter(row => NPC_CONDITION.drugStore.lipsticks.includes(row.defId)), random, c.items.consumables[0]);
+      return { npcId, itemId: lipstick?.id ?? 0 };
+    }
     case 'CHOOSE_CARD_OPTION': {
       const card = c.society.pendingCard;
       const options = card ? crisisOptions(card.kind, { population: societyPopulation(c.society), goldMilli: c.stock.gold,
@@ -432,7 +438,7 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
       return { itemId: item?.id ?? 0, npcId, part: item?.defId.endsWith('perfume') ? null : pick(parts, random, 'hand') };
     }
     case 'SURGERY': return { tileId: pick(c.buildings.filter(t => t.building!.typeId === 'hospital'), random, c.city.tiles[0]).id, npcId, part: pick(parts, random, 'hand') };
-    case 'BUY_DRUG': return { tileId: pick(c.buildings.filter(t => ['hospital', 'drug-store'].includes(t.building!.typeId)), random, c.city.tiles[0]).id, defId: pick(NPC_CONDITION.drugStore.always, random, 'condom') };
+    case 'BUY_DRUG': return { tileId: pick(c.buildings.filter(t => ['hospital', 'drug-store'].includes(t.building!.typeId)), random, c.city.tiles[0]).id, defId: pick([...NPC_CONDITION.drugStore.always, ...NPC_CONDITION.drugStore.lipsticks], random, 'condom') };
     case 'BUY_SHELF': return { tileId: pick(c.buildings.filter(t => t.building!.typeId === 'drug-store'), random, c.city.tiles[0]).id, offerIndex: c.items.drugShelf.length ? Math.floor(random() * c.items.drugShelf.length) : 0 };
     case 'GIVE_ITEM': {
       const item = pick(c.items.consumables.filter(row => gifts.includes(row.defId)), random, c.items.consumables[0]);
@@ -454,6 +460,9 @@ function ready(s: S, c: Context, type: CommandType): boolean {
     case 'CHOOSE_CARD_OPTION': return c.society.pendingCard !== null;
     case 'ANSWER_ROBBERY': return s.player.purse.robbery !== null && !c.society.pendingCard;
     case 'ANSWER_REFUSAL': return s.player.actions.pending !== null;
+    case 'APPLY_LIPSTICK': return npc && c.items.consumables.some(row => NPC_CONDITION.drugStore.lipsticks.includes(row.defId));
+    case 'BATHE': return s.player.prints.length > 0 && actionPointsLeft(s) > 0;
+    case 'ANSWER_SCENE': return s.player.scene !== null && s.player.scene.answer === null;
     case 'ANSWER_SECRET': return s.npcs.some(n => n.secret?.revealed && n.secret.answer === null);
     case 'NTR_CHOOSE': return !s.player.actions.pending && actionPointsLeft(s) > 0 && s.npcs.some(n => !n.ntr.letGo && n.ntr.planned && n.ntr.choice === null);
     case 'NTR_CONFRONT': return s.npcs.some(n => !n.ntr.letGo && n.ntr.confrontations.length > 0);

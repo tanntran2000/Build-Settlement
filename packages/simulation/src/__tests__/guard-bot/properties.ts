@@ -80,6 +80,8 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
       return failure('P1', 'Successful command returned an invalid live session.');
     const ntrFailure = checkNtrInvariants(result.next);
     if (ntrFailure) return ntrFailure;
+    const lipstickFailure = checkLipstick(before, result.next);
+    if (lipstickFailure) return lipstickFailure;
     const gearFailure = result.next.city.world.week === before.city.world.week + 1 ? checkGear(before, result.next) : null;
     if (gearFailure) return gearFailure;
     if (result.next.city.phase === 'planning') {
@@ -105,6 +107,22 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
   if (observe) {
     try { observation.observeCharacterLife(result.next, result.report ?? null); }
     catch (error) { return failure('P6', 'Observation threw: ' + String(error)); }
+  }
+  return null;
+}
+
+// Independent oracle for bounds and opening eligibility; no production lipstick rules.
+export function checkLipstick(before: CharacterLifeSessionState, next: CharacterLifeSessionState): GuardFailure | null {
+  const week = next.city.world.week, invalid = () => failure('P1', 'Lipstick invariant failed.');
+  for (const prints of [next.player.prints, ...next.npcs.map(npc => npc.condition.prints)]) {
+    if (prints.length > 6 || prints.some(print => !Number.isSafeInteger(print.untilWeek) || print.untilWeek < week ||
+        print.untilWeek > week + (print.colour === 'peach' ? 1 : 0))) return invalid();
+  }
+  const scene = next.player.scene;
+  if (scene && scene.answer === null && before.player.scene === null) {
+    const npc = next.npcs.find(npc => npc.character.id === scene.npcId);
+    const home = npc && next.city.tiles.find(tile => tile.id === npc.household.home)?.building?.typeId;
+    if (!npc || npc.ntr.letGo || home !== 'retainers-hall' || Math.max(...npc.ntr.lanes.map(lane => lane.live)) < 25) return invalid();
   }
   return null;
 }

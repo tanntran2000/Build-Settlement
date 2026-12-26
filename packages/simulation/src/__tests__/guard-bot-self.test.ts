@@ -485,7 +485,7 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () => 
   expect(out.commands.length).toBeGreaterThan(0);
   for (const command of out.commands) expect(command).toEqual(JSON.parse(snapshot(command)));
   expect(out.hashes).toHaveLength(out.commands.length);
-  const all = ['BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC',
+  const all = ['BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC', 'APPLY_LIPSTICK', 'BATHE', 'ANSWER_SCENE',
     'NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO',
     'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
     'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
@@ -496,7 +496,7 @@ it('real executor seed 1 normal survives four weeks and replays exactly', () => 
     'SET_LEVY', 'DONATE_MONEY', 'ANSWER_ROBBERY', 'BUILD_ROOM', 'UPGRADE_ROOM', 'MOVE_TO_ROOM',
     'SET_ROLE', 'BUY_FURNITURE', 'MOVE_FURNITURE', 'SELL_FURNITURE'];
   expect(commands.ALL_COMMAND_TYPES).toEqual(all);
-  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(59);
+  expect(new Set(commands.ALL_COMMAND_TYPES).size).toBe(62);
   expect(Object.keys(out.coverage).sort()).toEqual([...all, 'MALFORMED'].sort());
   for (const count of Object.values(out.coverage)) {
     expect(Number.isSafeInteger(count.tried)).toBe(true);

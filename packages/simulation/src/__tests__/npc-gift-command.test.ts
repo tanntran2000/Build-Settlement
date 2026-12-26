@@ -340,7 +340,7 @@ it('C3_F11 a post with an open refusal stays when the command names another tile
   expect([go('field-1'), go('field-1', 'plain-1'), go('plain-1', 'field-1'), go('plain-1')]).toStrictEqual(['REFUSAL_OPEN', 'REFUSAL_OPEN', ['farm', 'processor'], ['farm', 'processor']]);
 });
 it('C3_F12 no command of any type is read twice, and none answers differently for it', () => {
-  const random = core.createSeededRandom(11), tried = new Set<string>(), accepted = new Set<string>(); let s = clinic(6);
+  const random = core.createSeededRandom(13), tried = new Set<string>(), accepted = new Set<string>(); let s = clinic(6);
   const go = (raw: unknown) => { const plain = executeCharacterLifeCommand(s, raw); expect(executeCharacterLifeCommand(s, once(raw)), JSON.stringify(raw)).toStrictEqual(plain);
     const type = (raw as { type?: string } | null)?.type; if (type) { tried.add(type); if (plain.success) accepted.add(type); } return plain; };
   for (let step = 0; step < 160; step++) { const r = go(s.city.phase === 'report' ? { type: 'NEXT_WEEK', expectedRevision: s.city.revision } : drawCommand(s, random)); if (r.success) s = r.next; }

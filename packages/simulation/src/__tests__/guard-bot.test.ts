@@ -30,6 +30,7 @@ const committed = import.meta.glob<ReplayFile>('./fixtures/guard-bot/*.json', { 
 const FIXED_TIMEOUTS: Record<string, number> = {
   'fixed-1-normal': 20_000, 'fixed-1-easy': 20_000,
   'fixed-2-normal': 20_000, 'fixed-2-easy': 20_000,
+  'fixed-3-normal': 20_000, 'fixed-3-easy': 20_000,
   'determinism-1': 10_000,
   coverage: 10_000, 'committed-replays': 10_000,
 };
@@ -154,7 +155,7 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
 } else {
   const start = performance.now();
   const output = outputFolder();
-  const runs: GuardRun[] = [1, 2].flatMap(seed => (['normal', 'easy'] as DifficultyId[])
+  const runs: GuardRun[] = [1, 2, 3].flatMap(seed => (['normal', 'easy'] as DifficultyId[])
     .map(difficulty => ({ seed, difficulty, weeks: 12 })));
   const cache = new Map<string, ReturnType<typeof baseline>>();
   let extraReloadChosen = false;
@@ -225,10 +226,10 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
         expect(difference).toBeNull();
       });
     }, FIXED_TIMEOUTS[`determinism-${seed}`]);
-    it('tries all 59 command types across the four fixed baselines', () => {
+    it('tries all 62 command types across the six fixed baselines', () => {
       measure('coverage', () => {
-        expect(ALL_COMMAND_TYPES).toHaveLength(59);
-        expect(cache.size).toBe(4);
+        expect(ALL_COMMAND_TYPES).toHaveLength(62);
+        expect(cache.size).toBe(6);
         expect(Object.keys(coverage).sort()).toEqual([...ALL_COMMAND_TYPES, 'MALFORMED'].sort());
         for (const type of ALL_COMMAND_TYPES) expect(coverage[type].tried, type).toBeGreaterThanOrEqual(1);
       });
