@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-27-p7h-wandering-women-design.md` v0.1 on `docs/p7-npc-design`, approved by the owner (Tân) on 2026-12-27, verbatim: "Duyệt spec P7-H".
 
-**Plan approval:** waiting for the owner.
+**Plan approval:** the owner (Tân) approved this plan on 2026-12-27, verbatim: "Duyệt kế hoạch P7-H". This includes the 6 differences from the spec below. Changes to existing tests and files outside the allowlist still need one owner answer per PR (Step 0).
 
 **Branches:** `feat/wander-rules` (H1), then `feat/wander-screens` (H2), each from the latest `main`.
 
