@@ -22,7 +22,7 @@ Placement: "Ngay sau P7-DESC (Recommended)" (2026-12-07); P6-C and lipstick were
 3. **After she leaves him** (2026-12-27): "A. Chồng thành tình địch". The husband becomes her first regular in the NTR lanes, with some old attachment, and can win her back if the Lord neglects her.
 4. **A failed persuasion** (2026-12-27): "A. Có giá phải trả". Affection falls by about 10, suspicion rises sharply, and she can be asked again after 2 weeks.
 
-## Proposed by Claude, told to the owner, not objected to so far
+## Proposed by Claude, approved with the frame
 
 - The 50 and 80 marks use Affection.
 - At most 3 wandering women known at once.
@@ -35,4 +35,4 @@ Placement: "Ngay sau P7-DESC (Recommended)" (2026-12-07); P6-C and lipstick were
 
 ## Frame
 
-Sent to the owner on 2026-12-27; waiting for an answer.
+Approved by the owner on 2026-12-27, verbatim: "Duyệt khung P7-H". The spec is `2026-12-27-p7h-wandering-women-design.md`.
