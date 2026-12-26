@@ -1,0 +1,22 @@
+{"utc":"2026-12-26T09:55:25.246Z","head":"e116d8f9b96638139bc94436d95465f63dca7eff","tree":"7263018653ba7391804247226daf0edd575f27e5","indexTree":"e85f0d6334040d904887485c6c9d42938c7c3300","worktreeStatus":"M  packages/core/src/data/npc-lipstick.json\nM  packages/ui/src/CharacterLifeCharacters.svelte\nM  packages/ui/src/CharacterLifeShell.svelte\nA  packages/ui/src/SceneCard.svelte\nM  packages/ui/src/lazy-panel.ts\nA  packages/ui/src/scene-text.json\nA  packages/ui/src/scene-view.ts","command":["npm","test","--","packages/ui/src/__tests__/lipstick-view.test.ts","packages/ui/src/__tests__/scene-view.test.ts","packages/core/src/lipstick/__tests__/catalog.test.ts","packages/simulation/src/__tests__/lipstick-scene-block.test.ts","packages/ui/src/__tests__/npc-gift-view.test.ts","--maxWorkers=2","--reporter=default","--reporter=json","--outputFile=@OUT@/green2-unit-results.json"]}
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/lipstick-view.test.ts packages/ui/src/__tests__/scene-view.test.ts packages/core/src/lipstick/__tests__/catalog.test.ts packages/simulation/src/__tests__/lipstick-scene-block.test.ts packages/ui/src/__tests__/npc-gift-view.test.ts --maxWorkers=2 --reporter=default --reporter=json --outputFile=<delivery>/green2-unit-results.json
+
+
+ RUN  v4.1.12 <worktree>
+
+ ✓ packages/ui/src/__tests__/scene-view.test.ts (8 tests) 68ms
+ ✓ packages/simulation/src/__tests__/lipstick-scene-block.test.ts (23 tests) 427ms
+ ✓ packages/core/src/lipstick/__tests__/catalog.test.ts (9 tests) 8ms
+ ✓ packages/ui/src/__tests__/lipstick-view.test.ts (7 tests) 64ms
+ ✓ packages/ui/src/__tests__/npc-gift-view.test.ts (12 tests) 253ms
+
+ Test Files  5 passed (5)
+      Tests  59 passed (59)
+   Start at  16:55:26
+   Duration  3.02s (transform 1.74s, setup 0ms, import 3.52s, tests 821ms, environment 0ms)
+
+JSON report written to <delivery>/green2-unit-results.json
+
+{"exit":0,"utc":"2026-12-26T09:55:29.073Z"}

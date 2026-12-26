@@ -1,0 +1,35 @@
+{"utc":"2026-12-26T09:55:34.327Z","head":"e116d8f9b96638139bc94436d95465f63dca7eff","tree":"7263018653ba7391804247226daf0edd575f27e5","indexTree":"e85f0d6334040d904887485c6c9d42938c7c3300","worktreeStatus":"M  packages/core/src/data/npc-lipstick.json\nM  packages/ui/src/CharacterLifeCharacters.svelte\nM  packages/ui/src/CharacterLifeShell.svelte\nA  packages/ui/src/SceneCard.svelte\nM  packages/ui/src/lazy-panel.ts\nA  packages/ui/src/scene-text.json\nA  packages/ui/src/scene-view.ts","command":["npm","run","typecheck"]}
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: <worktree>\packages\ui
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+{"exit":0,"utc":"2026-12-26T09:55:55.188Z"}

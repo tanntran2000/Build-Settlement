@@ -1,0 +1,1459 @@
+{
+  "config": {
+    "argv": [
+      "<local-tool-path>",
+      "<worktree>\\node_modules\\@playwright\\test\\cli.js",
+      "test",
+      "tests/e2e/lipstick.spec.ts",
+      "--trace",
+      "off",
+      "--output",
+      "<delivery>/red-browser",
+      "--reporter=list,json"
+    ],
+    "configFile": "<worktree>\\playwright.config.ts",
+    "rootDir": "<worktree>/tests/e2e",
+    "failOnFlakyTests": false,
+    "forbidOnly": false,
+    "fullyParallel": true,
+    "globalSetup": null,
+    "globalTeardown": null,
+    "globalTimeout": 0,
+    "grep": {},
+    "grepInvert": null,
+    "maxFailures": 0,
+    "metadata": {
+      "actualWorkers": 1
+    },
+    "preserveOutput": "always",
+    "projects": [
+      {
+        "outputDir": "<delivery>/red-browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "id": "chromium",
+        "name": "chromium",
+        "testDir": "<worktree>/tests/e2e",
+        "testIgnore": [],
+        "testMatch": [
+          "**/*.@(spec|test).?(c|m)[jt]s?(x)"
+        ],
+        "timeout": 60000
+      }
+    ],
+    "filteredProjects": [
+      {
+        "grep": {},
+        "grepInvert": null,
+        "outputDir": "<delivery>\\red-browser",
+        "repeatEach": 1,
+        "retries": 0,
+        "metadata": {
+          "actualWorkers": 1
+        },
+        "name": "chromium",
+        "testDir": "<worktree>\\tests\\e2e",
+        "snapshotDir": "<worktree>\\tests\\e2e",
+        "testIgnore": [],
+        "testMatch": "**/*.@(spec|test).?(c|m)[jt]s?(x)",
+        "timeout": 60000,
+        "use": {
+          "baseURL": "http://localhost:4173",
+          "trace": "off",
+          "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/159.0.8154.6 Safari/537.36",
+          "viewport": {
+            "width": 1280,
+            "height": 720
+          },
+          "screen": {
+            "width": 1920,
+            "height": 1080
+          },
+          "deviceScaleFactor": 1,
+          "isMobile": false,
+          "hasTouch": false,
+          "defaultBrowserType": "chromium"
+        },
+        "dependencies": [],
+        "ignoreSnapshots": false,
+        "__projectId": "chromium"
+      }
+    ],
+    "quiet": false,
+    "reporter": [
+      [
+        "list"
+      ],
+      [
+        "json"
+      ]
+    ],
+    "reportSlowTests": {
+      "max": 5,
+      "threshold": 300000
+    },
+    "shard": null,
+    "tags": [],
+    "updateSnapshots": "default",
+    "updateSourceMethod": "patch",
+    "version": "1.65.1",
+    "workers": 1,
+    "webServer": null
+  },
+  "suites": [
+    {
+      "title": "lipstick.spec.ts",
+      "file": "lipstick.spec.ts",
+      "column": 0,
+      "line": 0,
+      "specs": [
+        {
+          "title": "L3_E05 another page keeps End Week available at 1280px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 1202,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T09:51:41.853Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c4fb833fa46b6cd68f6-0b459ac1349de703a02d",
+          "file": "lipstick.spec.ts",
+          "line": 112,
+          "column": 34
+        },
+        {
+          "title": "L3_E05 another page keeps End Week available at 375px",
+          "ok": true,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "passed",
+                  "duration": 974,
+                  "errors": [],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T09:51:43.141Z",
+                  "annotations": [],
+                  "attachments": []
+                }
+              ],
+              "status": "expected"
+            }
+          ],
+          "id": "3c4fb833fa46b6cd68f6-9cdbfe8108f00359105b",
+          "file": "lipstick.spec.ts",
+          "line": 112,
+          "column": 34
+        },
+        {
+          "title": "L3_E06 moving her home preserves the scene refusal and the checkpoint",
+          "ok": false,
+          "tags": [],
+          "tests": [
+            {
+              "timeout": 60000,
+              "annotations": [],
+              "expectedStatus": "passed",
+              "projectId": "chromium",
+              "projectName": "chromium",
+              "results": [
+                {
+                  "workerIndex": 14,
+                  "parallelIndex": 0,
+                  "status": "failed",
+                  "duration": 5834,
+                  "error": {
+                    "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: locator('#trial-management-error')\nExpected: \"Answer the scene with her first.\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveText\" locator('#trial-management-error') with timeout 5000ms\n  - waiting for locator('#trial-management-error')\n",
+                    "stack": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: locator('#trial-management-error')\nExpected: \"Answer the scene with her first.\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveText\" locator('#trial-management-error') with timeout 5000ms\n  - waiting for locator('#trial-management-error')\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:128:57",
+                    "location": {
+                      "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                      "column": 57,
+                      "line": 128
+                    },
+                    "snippet": "  126 |   await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');\n  127 |   await page.getByRole('button', { name: 'Move', exact: true }).click();\n> 128 |   await expect(page.locator('#trial-management-error')).toHaveText(core.SCENE_OPEN.message);\n      |                                                         ^\n  129 |   await expect(page.locator('#trial-management-error')).toBeVisible();\n  130 |   expect(await exportLife(page)).toStrictEqual(s);\n  131 | });"
+                  },
+                  "errors": [
+                    {
+                      "location": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 57,
+                        "line": 128
+                      },
+                      "message": "Error: expect(locator).toHaveText(expected) failed\n\nLocator: locator('#trial-management-error')\nExpected: \"Answer the scene with her first.\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveText\" locator('#trial-management-error') with timeout 5000ms\n  - waiting for locator('#trial-management-error')\n\n\n  126 |   await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');\n  127 |   await page.getByRole('button', { name: 'Move', exact: true }).click();\n> 128 |   await expect(page.locator('#trial-management-error')).toHaveText(core.SCENE_OPEN.message);\n      |                                                         ^\n  129 |   await expect(page.locator('#trial-management-error')).toBeVisible();\n  130 |   expect(await exportLife(page)).toStrictEqual(s);\n  131 | });\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:128:57"
+                    }
+                  ],
+                  "stdout": [],
+                  "stderr": [],
+                  "retry": 0,
+                  "startTime": "2026-12-26T09:51:44.123Z",
+                  "annotations": [],
+                  "attachments": [
+                    {
+                      "name": "error-context",
+                      "contentType": "text/markdown",
+                      "path": "<delivery>\\red-browser\\lipstick-L3-E06-moving-her-df26e--refusal-and-the-checkpoint-chromium\\error-context.md"
+                    }
+                  ],
+                  "errorLocation": {
+                    "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                    "column": 57,
+                    "line": 128
+                  }
+                }
+              ],
+              "status": "unexpected"
+            }
+          ],
+          "id": "3c4fb833fa46b6cd68f6-d723266134311a8f347b",
+          "file": "lipstick.spec.ts",
+          "line": 123,
+          "column": 1
+        }
+      ],
+      "suites": [
+        {
+          "title": "Lipstick at 1280px",
+          "file": "lipstick.spec.ts",
+          "line": 17,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E01 named colours, gift application, prints and bath fit",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 0,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 9004,
+                      "error": {
+                        "message": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('npc-sheet')\nExpected substring: \"Cherry lipstick · 4 weeks left\"\nReceived string:    \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" getByTestId('npc-sheet') with timeout 5000ms\n  - waiting for getByTestId('npc-sheet')\n    14 × locator resolved to <div data-testid=\"npc-sheet\" class=\"npc-sheet ledger-parchment svelte-g8hst5\">…</div>\n       - unexpected value \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\n",
+                        "stack": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('npc-sheet')\nExpected substring: \"Cherry lipstick · 4 weeks left\"\nReceived string:    \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" getByTestId('npc-sheet') with timeout 5000ms\n  - waiting for getByTestId('npc-sheet')\n    14 × locator resolved to <div data-testid=\"npc-sheet\" class=\"npc-sheet ledger-parchment svelte-g8hst5\">…</div>\n       - unexpected value \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:21:49",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 49,
+                          "line": 21
+                        },
+                        "snippet": "  19 |   test('L3_E01 named colours, gift application, prints and bath fit', async ({ page }, info) => {\n  20 |     const s = await openNtr(page, fixture()), n = s.npcs[0];\n> 21 |     await expect(page.getByTestId('npc-sheet')).toContainText('Cherry lipstick · 4 weeks left');\n     |                                                 ^\n  22 |     await expect(page.getByTestId('npc-sheet')).toContainText('Tsundere');\n  23 |     await openBody(page); await keyActivate(page, bodyDot(page, 'Hand'));\n  24 |     await expect(bodyCard(page, 'Hand')).toContainText(\"Mira's cherry print\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 49,
+                            "line": 21
+                          },
+                          "message": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('npc-sheet')\nExpected substring: \"Cherry lipstick · 4 weeks left\"\nReceived string:    \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" getByTestId('npc-sheet') with timeout 5000ms\n  - waiting for getByTestId('npc-sheet')\n    14 × locator resolved to <div data-testid=\"npc-sheet\" class=\"npc-sheet ledger-parchment svelte-g8hst5\">…</div>\n       - unexpected value \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\n\n\n  19 |   test('L3_E01 named colours, gift application, prints and bath fit', async ({ page }, info) => {\n  20 |     const s = await openNtr(page, fixture()), n = s.npcs[0];\n> 21 |     await expect(page.getByTestId('npc-sheet')).toContainText('Cherry lipstick · 4 weeks left');\n     |                                                 ^\n  22 |     await expect(page.getByTestId('npc-sheet')).toContainText('Tsundere');\n  23 |     await openBody(page); await keyActivate(page, bodyDot(page, 'Hand'));\n  24 |     await expect(bodyCard(page, 'Hand')).toContainText(\"Mira's cherry print\");\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:21:49"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:50:18.581Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Lipstick-at-1280p-09dad-ication-prints-and-bath-fit-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 49,
+                        "line": 21
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-8ab0d1297db21ff8b387",
+              "file": "lipstick.spec.ts",
+              "line": 19,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Lipstick at 375px",
+          "file": "lipstick.spec.ts",
+          "line": 17,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E01 named colours, gift application, prints and bath fit",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 1,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5993,
+                      "error": {
+                        "message": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('npc-sheet')\nExpected substring: \"Cherry lipstick · 4 weeks left\"\nReceived string:    \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" getByTestId('npc-sheet') with timeout 5000ms\n  - waiting for getByTestId('npc-sheet')\n    14 × locator resolved to <div data-testid=\"npc-sheet\" class=\"npc-sheet ledger-parchment svelte-g8hst5\">…</div>\n       - unexpected value \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\n",
+                        "stack": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('npc-sheet')\nExpected substring: \"Cherry lipstick · 4 weeks left\"\nReceived string:    \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" getByTestId('npc-sheet') with timeout 5000ms\n  - waiting for getByTestId('npc-sheet')\n    14 × locator resolved to <div data-testid=\"npc-sheet\" class=\"npc-sheet ledger-parchment svelte-g8hst5\">…</div>\n       - unexpected value \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:21:49",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 49,
+                          "line": 21
+                        },
+                        "snippet": "  19 |   test('L3_E01 named colours, gift application, prints and bath fit', async ({ page }, info) => {\n  20 |     const s = await openNtr(page, fixture()), n = s.npcs[0];\n> 21 |     await expect(page.getByTestId('npc-sheet')).toContainText('Cherry lipstick · 4 weeks left');\n     |                                                 ^\n  22 |     await expect(page.getByTestId('npc-sheet')).toContainText('Tsundere');\n  23 |     await openBody(page); await keyActivate(page, bodyDot(page, 'Hand'));\n  24 |     await expect(bodyCard(page, 'Hand')).toContainText(\"Mira's cherry print\");"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 49,
+                            "line": 21
+                          },
+                          "message": "Error: expect(locator).toContainText(expected) failed\n\nLocator: getByTestId('npc-sheet')\nExpected substring: \"Cherry lipstick · 4 weeks left\"\nReceived string:    \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\nTimeout: 5000ms\n\nCall log:\n  - Expect \"toContainText\" getByTestId('npc-sheet') with timeout 5000ms\n  - waiting for getByTestId('npc-sheet')\n    14 × locator resolved to <div data-testid=\"npc-sheet\" class=\"npc-sheet ledger-parchment svelte-g8hst5\">…</div>\n       - unexpected value \"   ProfileSkills18+RelationshipBodyHistory Life originFrontier HobbiesGardening · Board Games Affection80 Jealousy0 · Low StatusServant HomeRetainers' Hall (estate-2) Weeks left100 Weekly wage1 Gold Obedience40 · Willful lover PreferencePrivacy · 0 FlawImpatient · 0 Weeks without your attention: 0  Bond arc: Retainer — Not started (0/5) · Road: None Next: familiarity 20; 1 more week Bonds No bonds yet.  FigureShe has a heavy-set build and is of average height, with a small bust and narrow hips.FaceHer oval face has a strong jaw. Her eyes are amber.Hair and skinShe has porcelain skin. Her short wavy black hair is worn tied back.OutfitShe wears rags. The cloth is thin and has been mended often.ScentSomething in her scent makes people turn their heads. Rhea · 34 · Worker from Northreach · average height, heavy-set · porcelain skin · short wavy black hair · amber eyes · attractive · steady learner · friendly Rhea, 34, grew up on the frontier in Northreach. She is of average height with a heavy-set build, porcelain skin and short wavy black hair tied back. Her oval face has a strong jaw; she wears rags. She is attractive, a steady learner and friendly toward most people. Trained as a worker, she currently holds no post. Identity and appearance Age 34 · Mature · Background: worker · common · contract bound NameRheaAge34ProfessionWorkerCurrent postNoneBirthplaceKestrel FordOriginNorthreach (frontier)Current locationHavenHeight162 cmWeight89 kgBuildheavy-setSkinporcelainHairshort wavy black, tied backEyesamberFaceoval, strong jawMeasurementsUnknownAttractiveness62 (attractive)Learning Aptitude33 (steady learner)Warmth61 (friendly) Steady HandsCalm, precise hands. Intended: better medical work. (effect not active yet)  Attributes  Needs: Safety 70 · Nutrition 80 · Autonomy 60 · Recognition 100 · Intimacy 100 · Purpose 50 Emotions: Joy 0 · Fear 0 · Anger 0 · Sadness 0 · Shame 0 · Jealousy 0 · Hope 0  Private (adult) Intimacy Knowledge: Not recorded Intimate history: Not recorded Actions Actions 5/5 Date venue Tavern A built Brothel is required for a Date. Talk (1 action)   Gift (1 action)   Date (1 action)  An operating Tavern is required for a Date. UnlikelyaffectionresentmentattractionIntimacy (1 action)   UnlikelyaffectionresentmentattractionPraise (1 action)   Discipline (1 action)   Order rest (1 action)  This NPC has no city post.   \"\n\n\n  19 |   test('L3_E01 named colours, gift application, prints and bath fit', async ({ page }, info) => {\n  20 |     const s = await openNtr(page, fixture()), n = s.npcs[0];\n> 21 |     await expect(page.getByTestId('npc-sheet')).toContainText('Cherry lipstick · 4 weeks left');\n     |                                                 ^\n  22 |     await expect(page.getByTestId('npc-sheet')).toContainText('Tsundere');\n  23 |     await openBody(page); await keyActivate(page, bodyDot(page, 'Hand'));\n  24 |     await expect(bodyCard(page, 'Hand')).toContainText(\"Mira's cherry print\");\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:21:49"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:50:29.309Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Lipstick-at-375px-bc1b5-ication-prints-and-bath-fit-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 49,
+                        "line": 21
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-7b73dda460966da6eb3b",
+              "file": "lipstick.spec.ts",
+              "line": 19,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Clue scenes at 1280px",
+          "file": "lipstick.spec.ts",
+          "line": 53,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E02 open and answered cards survive reload; focus stays with the answer",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 2,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5974,
+                      "error": {
+                        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: 'Clue scene', exact: true }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true })\n",
+                        "stack": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: 'Clue scene', exact: true }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true })\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:57:100",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 100,
+                          "line": 57
+                        },
+                        "snippet": "  55 |   test('L3_E02 open and answered cards survive reload; focus stays with the answer', async ({ page }, info) => {\n  56 |     const s = await openNtr(page, sceneFixture()), n = s.npcs[0];\n> 57 |     const card = page.getByRole('region', { name: 'Clue scene', exact: true }); await expect(card).toBeVisible();\n     |                                                                                                    ^\n  58 |     const heading = card.getByRole('heading'); await expect(heading).not.toBeFocused();\n  59 |     await go(page, 'session'); await page.getByRole('button', { name: 'Save locally', exact: true }).click(); await expect(page.getByRole('status').filter({ hasText: 'Saved in this browser.' })).toBeVisible();\n  60 |     await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click(); await selectPerson(page, n.character.id); await selectArea(page, 'Description');"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 100,
+                            "line": 57
+                          },
+                          "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: 'Clue scene', exact: true }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true })\n\n\n  55 |   test('L3_E02 open and answered cards survive reload; focus stays with the answer', async ({ page }, info) => {\n  56 |     const s = await openNtr(page, sceneFixture()), n = s.npcs[0];\n> 57 |     const card = page.getByRole('region', { name: 'Clue scene', exact: true }); await expect(card).toBeVisible();\n     |                                                                                                    ^\n  58 |     const heading = card.getByRole('heading'); await expect(heading).not.toBeFocused();\n  59 |     await go(page, 'session'); await page.getByRole('button', { name: 'Save locally', exact: true }).click(); await expect(page.getByRole('status').filter({ hasText: 'Saved in this browser.' })).toBeVisible();\n  60 |     await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click(); await selectPerson(page, n.character.id); await selectArea(page, 'Description');\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:57:100"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:50:36.687Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Clue-scenes-at-12-a1e35-focus-stays-with-the-answer-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 100,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-3dda0937b701f2a7afa7",
+              "file": "lipstick.spec.ts",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "L3_E03 Follow is disabled with its exact reason for refusal or no action point",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 3,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5990,
+                      "error": {
+                        "message": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\nExpected: \"true\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\n",
+                        "stack": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\nExpected: \"true\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:82:28",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 28,
+                          "line": 82
+                        },
+                        "snippet": "  80 |       if (refusal) s.player.actions.pending = { seq: 0, npcId: n.character.id, action: 'date', part: null, venue: 'tavern' };\n  81 |       await openNtr(page, ntrCodec(s)); const card = page.getByRole('region', { name: 'Clue scene', exact: true }), follow = card.getByRole('button', { name: /^Follow in secret/ });\n> 82 |       await expect(follow).toHaveAttribute('aria-disabled', 'true'); await expect(follow).toHaveAccessibleDescription(refusal ? 'Answer the pending refusal first.' : 'No action points remain this week.');\n     |                            ^\n  83 |       await keyActivate(page, follow); await expect(card.getByRole('button')).toHaveCount(3);\n  84 |       await keyActivate(page, card.getByRole('button', { name: /^Say nothing/ })); await expect(card.locator('[data-scene-result]')).toBeFocused();\n  85 |       await expect(card).toContainText('You say nothing. She waits a moment, then takes your arm.');"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 28,
+                            "line": 82
+                          },
+                          "message": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\nExpected: \"true\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\n\n\n  80 |       if (refusal) s.player.actions.pending = { seq: 0, npcId: n.character.id, action: 'date', part: null, venue: 'tavern' };\n  81 |       await openNtr(page, ntrCodec(s)); const card = page.getByRole('region', { name: 'Clue scene', exact: true }), follow = card.getByRole('button', { name: /^Follow in secret/ });\n> 82 |       await expect(follow).toHaveAttribute('aria-disabled', 'true'); await expect(follow).toHaveAccessibleDescription(refusal ? 'Answer the pending refusal first.' : 'No action points remain this week.');\n     |                            ^\n  83 |       await keyActivate(page, follow); await expect(card.getByRole('button')).toHaveCount(3);\n  84 |       await keyActivate(page, card.getByRole('button', { name: /^Say nothing/ })); await expect(card.locator('[data-scene-result]')).toBeFocused();\n  85 |       await expect(card).toContainText('You say nothing. She waits a moment, then takes your arm.');\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:82:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:50:43.996Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Clue-scenes-at-12-5a9d6--refusal-or-no-action-point-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 28,
+                        "line": 82
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-7d8dece26267066ee78e",
+              "file": "lipstick.spec.ts",
+              "line": 76,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Clue scenes at 375px",
+          "file": "lipstick.spec.ts",
+          "line": 53,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E02 open and answered cards survive reload; focus stays with the answer",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 4,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5970,
+                      "error": {
+                        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: 'Clue scene', exact: true }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true })\n",
+                        "stack": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: 'Clue scene', exact: true }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true })\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:57:100",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 100,
+                          "line": 57
+                        },
+                        "snippet": "  55 |   test('L3_E02 open and answered cards survive reload; focus stays with the answer', async ({ page }, info) => {\n  56 |     const s = await openNtr(page, sceneFixture()), n = s.npcs[0];\n> 57 |     const card = page.getByRole('region', { name: 'Clue scene', exact: true }); await expect(card).toBeVisible();\n     |                                                                                                    ^\n  58 |     const heading = card.getByRole('heading'); await expect(heading).not.toBeFocused();\n  59 |     await go(page, 'session'); await page.getByRole('button', { name: 'Save locally', exact: true }).click(); await expect(page.getByRole('status').filter({ hasText: 'Saved in this browser.' })).toBeVisible();\n  60 |     await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click(); await selectPerson(page, n.character.id); await selectArea(page, 'Description');"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 100,
+                            "line": 57
+                          },
+                          "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByRole('region', { name: 'Clue scene', exact: true }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true })\n\n\n  55 |   test('L3_E02 open and answered cards survive reload; focus stays with the answer', async ({ page }, info) => {\n  56 |     const s = await openNtr(page, sceneFixture()), n = s.npcs[0];\n> 57 |     const card = page.getByRole('region', { name: 'Clue scene', exact: true }); await expect(card).toBeVisible();\n     |                                                                                                    ^\n  58 |     const heading = card.getByRole('heading'); await expect(heading).not.toBeFocused();\n  59 |     await go(page, 'session'); await page.getByRole('button', { name: 'Save locally', exact: true }).click(); await expect(page.getByRole('status').filter({ hasText: 'Saved in this browser.' })).toBeVisible();\n  60 |     await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click(); await selectPerson(page, n.character.id); await selectArea(page, 'Description');\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:57:100"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:50:51.305Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Clue-scenes-at-37-cef2a-focus-stays-with-the-answer-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 100,
+                        "line": 57
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-70095c128d06c9519fdb",
+              "file": "lipstick.spec.ts",
+              "line": 55,
+              "column": 3
+            },
+            {
+              "title": "L3_E03 Follow is disabled with its exact reason for refusal or no action point",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 5,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5995,
+                      "error": {
+                        "message": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\nExpected: \"true\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\n",
+                        "stack": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\nExpected: \"true\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:82:28",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 28,
+                          "line": 82
+                        },
+                        "snippet": "  80 |       if (refusal) s.player.actions.pending = { seq: 0, npcId: n.character.id, action: 'date', part: null, venue: 'tavern' };\n  81 |       await openNtr(page, ntrCodec(s)); const card = page.getByRole('region', { name: 'Clue scene', exact: true }), follow = card.getByRole('button', { name: /^Follow in secret/ });\n> 82 |       await expect(follow).toHaveAttribute('aria-disabled', 'true'); await expect(follow).toHaveAccessibleDescription(refusal ? 'Answer the pending refusal first.' : 'No action points remain this week.');\n     |                            ^\n  83 |       await keyActivate(page, follow); await expect(card.getByRole('button')).toHaveCount(3);\n  84 |       await keyActivate(page, card.getByRole('button', { name: /^Say nothing/ })); await expect(card.locator('[data-scene-result]')).toBeFocused();\n  85 |       await expect(card).toContainText('You say nothing. She waits a moment, then takes your arm.');"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 28,
+                            "line": 82
+                          },
+                          "message": "Error: expect(locator).toHaveAttribute(expected) failed\n\nLocator: getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\nExpected: \"true\"\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toHaveAttribute\" getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ }) with timeout 5000ms\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Follow in secret/ })\n\n\n  80 |       if (refusal) s.player.actions.pending = { seq: 0, npcId: n.character.id, action: 'date', part: null, venue: 'tavern' };\n  81 |       await openNtr(page, ntrCodec(s)); const card = page.getByRole('region', { name: 'Clue scene', exact: true }), follow = card.getByRole('button', { name: /^Follow in secret/ });\n> 82 |       await expect(follow).toHaveAttribute('aria-disabled', 'true'); await expect(follow).toHaveAccessibleDescription(refusal ? 'Answer the pending refusal first.' : 'No action points remain this week.');\n     |                            ^\n  83 |       await keyActivate(page, follow); await expect(card.getByRole('button')).toHaveCount(3);\n  84 |       await keyActivate(page, card.getByRole('button', { name: /^Say nothing/ })); await expect(card.locator('[data-scene-result]')).toBeFocused();\n  85 |       await expect(card).toContainText('You say nothing. She waits a moment, then takes your arm.');\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:82:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:50:58.569Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Clue-scenes-at-37-f8970--refusal-or-no-action-point-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 28,
+                        "line": 82
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-e89ae58060eb21358d46",
+              "file": "lipstick.spec.ts",
+              "line": 76,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Live scene focus at 1280px",
+          "file": "lipstick.spec.ts",
+          "line": 90,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E04 talk moves focus to the new scene heading",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 6,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3091,
+                      "error": {
+                        "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+                        "stack": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 58,
+                          "line": 101
+                        },
+                        "snippet": "   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 58,
+                            "line": 101
+                          },
+                          "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:51:05.913Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Live-scene-focus--94f52-us-to-the-new-scene-heading-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 58,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-882de0c5b36625af7ec3",
+              "file": "lipstick.spec.ts",
+              "line": 92,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 gift moves focus to the new scene heading",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 7,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3304,
+                      "error": {
+                        "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+                        "stack": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 58,
+                          "line": 101
+                        },
+                        "snippet": "   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 58,
+                            "line": 101
+                          },
+                          "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:51:10.359Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Live-scene-focus--7e802-us-to-the-new-scene-heading-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 58,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-43fcfd7ae25dbcbfad0a",
+              "file": "lipstick.spec.ts",
+              "line": 92,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 orderRest moves focus to the new scene heading",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 8,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3104,
+                      "error": {
+                        "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+                        "stack": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 58,
+                          "line": 101
+                        },
+                        "snippet": "   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 58,
+                            "line": 101
+                          },
+                          "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:51:14.964Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Live-scene-focus--3201f-us-to-the-new-scene-heading-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 58,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-43c7de6c2b20be37f888",
+              "file": "lipstick.spec.ts",
+              "line": 92,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 date moves focus to the new scene heading",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 9,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3117,
+                      "error": {
+                        "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+                        "stack": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 58,
+                          "line": 101
+                        },
+                        "snippet": "   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 58,
+                            "line": 101
+                          },
+                          "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:51:19.384Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Live-scene-focus--93794-us-to-the-new-scene-heading-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 58,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-559529fb14ff8215a711",
+              "file": "lipstick.spec.ts",
+              "line": 92,
+              "column": 72
+            }
+          ]
+        },
+        {
+          "title": "Live scene focus at 375px",
+          "file": "lipstick.spec.ts",
+          "line": 90,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E04 talk moves focus to the new scene heading",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 10,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3094,
+                      "error": {
+                        "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+                        "stack": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 58,
+                          "line": 101
+                        },
+                        "snippet": "   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 58,
+                            "line": 101
+                          },
+                          "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:51:23.835Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Live-scene-focus--bd1ad-us-to-the-new-scene-heading-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 58,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-7b8719dcf78d96f3bad5",
+              "file": "lipstick.spec.ts",
+              "line": 92,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 gift moves focus to the new scene heading",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 11,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3148,
+                      "error": {
+                        "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+                        "stack": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 58,
+                          "line": 101
+                        },
+                        "snippet": "   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 58,
+                            "line": 101
+                          },
+                          "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:51:28.240Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Live-scene-focus--7f0d5-us-to-the-new-scene-heading-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 58,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-b98a179e3df815c0ae9b",
+              "file": "lipstick.spec.ts",
+              "line": 92,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 orderRest moves focus to the new scene heading",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 12,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3275,
+                      "error": {
+                        "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+                        "stack": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 58,
+                          "line": 101
+                        },
+                        "snippet": "   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 58,
+                            "line": 101
+                          },
+                          "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:51:32.718Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Live-scene-focus--39ade-us-to-the-new-scene-heading-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 58,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-2a02a96e2d875b8ca25b",
+              "file": "lipstick.spec.ts",
+              "line": 92,
+              "column": 72
+            },
+            {
+              "title": "L3_E04 date moves focus to the new scene heading",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 13,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 3215,
+                      "error": {
+                        "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false",
+                        "stack": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 58,
+                          "line": 101
+                        },
+                        "snippet": "   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 58,
+                            "line": 101
+                          },
+                          "message": "Error: fixture has a real L2 scene trigger\n\nexpect(received).toBe(expected) // Object.is equality\n\nExpected: true\nReceived: false\n\n   99 |     let found = false;\n  100 |     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }\n> 101 |     expect(found, 'fixture has a real L2 scene trigger').toBe(true);\n      |                                                          ^\n  102 |     await openNtr(page, ntrCodec(s));\n  103 |     await keyActivate(page, page.locator('[data-npc-action=\"' + action + '\"]'));\n  104 |     if (action === 'gift') await keyActivate(page, page.getByRole('button', { name: 'Give gift (1 action)', exact: true }));\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:101:58"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:51:37.310Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Live-scene-focus--be941-us-to-the-new-scene-heading-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 58,
+                        "line": 101
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-c45dfeaa4cc2433ff153",
+              "file": "lipstick.spec.ts",
+              "line": 92,
+              "column": 72
+            }
+          ]
+        },
+        {
+          "title": "Approved L3 decisions at 1280px",
+          "file": "lipstick.spec.ts",
+          "line": 133,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E07 the unanswered reminder describes End Week on every page and survives reload",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 15,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5990,
+                      "error": {
+                        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true }) with timeout 5000ms\n  - waiting for getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\n",
+                        "stack": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true }) with timeout 5000ms\n  - waiting for getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:139:28",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 28,
+                          "line": 139
+                        },
+                        "snippet": "  137 |     const line = 'A scene with ' + n.character.name + ' is unanswered. End Week counts as saying nothing.';\n  138 |     const reminder = page.getByText(line, { exact: true }), end = page.getByTestId('life-end-week');\n> 139 |     await expect(reminder).toBeVisible(); await expect(end).toHaveAccessibleDescription(line);\n      |                            ^\n  140 |     await expect(end).toHaveAttribute('aria-disabled', 'false'); await expect(end).toBeEnabled();\n  141 |     await expect(end.locator('..')).toContainText(line);\n  142 |     await end.locator('..').screenshot({ path: info.outputPath('end-week-reminder-' + width + '.png') });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 28,
+                            "line": 139
+                          },
+                          "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true }) with timeout 5000ms\n  - waiting for getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\n\n\n  137 |     const line = 'A scene with ' + n.character.name + ' is unanswered. End Week counts as saying nothing.';\n  138 |     const reminder = page.getByText(line, { exact: true }), end = page.getByTestId('life-end-week');\n> 139 |     await expect(reminder).toBeVisible(); await expect(end).toHaveAccessibleDescription(line);\n      |                            ^\n  140 |     await expect(end).toHaveAttribute('aria-disabled', 'false'); await expect(end).toBeEnabled();\n  141 |     await expect(end.locator('..')).toContainText(line);\n  142 |     await end.locator('..').screenshot({ path: info.outputPath('end-week-reminder-' + width + '.png') });\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:139:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:51:51.190Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Approved-L3-decis-91737-ry-page-and-survives-reload-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 28,
+                        "line": 139
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-8e3b88739aed8a676ffc",
+              "file": "lipstick.spec.ts",
+              "line": 135,
+              "column": 3
+            },
+            {
+              "title": "L3_E08 a cherry scene smear survives Peach until End Week",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 16,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60049,
+                      "error": {
+                        "message": "Test timeout of 60000ms exceeded.",
+                        "stack": "Test timeout of 60000ms exceeded."
+                      },
+                      "errors": [
+                        {
+                          "message": "Test timeout of 60000ms exceeded."
+                        },
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 119,
+                            "line": 160
+                          },
+                          "message": "Error: locator.click: Test timeout of 60000ms exceeded.\nCall log:\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ })\n\n\n  158 |     const initial = sceneFixture(); initial.player.scene!.lips = 'smeared';\n  159 |     const s = await openNtr(page, ntrCodec(initial)), n = s.npcs[0];\n> 160 |     await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();\n      |                                                                                                                       ^\n  161 |     const gift = page.getByRole('region', { name: 'Potions and books for ' + n.character.name, exact: true });\n  162 |     await gift.getByRole('button', { name: 'Apply Peach Lipstick', exact: true }).click();\n  163 |     await expect(page.getByTestId('npc-sheet')).toContainText('Peach lipstick · 4 weeks left');\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:160:119"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:51:58.497Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Approved-L3-decis-cf8be-rvives-Peach-until-End-Week-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-91e3444eb82c376102ed",
+              "file": "lipstick.spec.ts",
+              "line": 157,
+              "column": 3
+            }
+          ]
+        },
+        {
+          "title": "Approved L3 decisions at 375px",
+          "file": "lipstick.spec.ts",
+          "line": 133,
+          "column": 39,
+          "specs": [
+            {
+              "title": "L3_E07 the unanswered reminder describes End Week on every page and survives reload",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 17,
+                      "parallelIndex": 0,
+                      "status": "failed",
+                      "duration": 5955,
+                      "error": {
+                        "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true }) with timeout 5000ms\n  - waiting for getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\n",
+                        "stack": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true }) with timeout 5000ms\n  - waiting for getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\n\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:139:28",
+                        "location": {
+                          "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                          "column": 28,
+                          "line": 139
+                        },
+                        "snippet": "  137 |     const line = 'A scene with ' + n.character.name + ' is unanswered. End Week counts as saying nothing.';\n  138 |     const reminder = page.getByText(line, { exact: true }), end = page.getByTestId('life-end-week');\n> 139 |     await expect(reminder).toBeVisible(); await expect(end).toHaveAccessibleDescription(line);\n      |                            ^\n  140 |     await expect(end).toHaveAttribute('aria-disabled', 'false'); await expect(end).toBeEnabled();\n  141 |     await expect(end.locator('..')).toContainText(line);\n  142 |     await end.locator('..').screenshot({ path: info.outputPath('end-week-reminder-' + width + '.png') });"
+                      },
+                      "errors": [
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 28,
+                            "line": 139
+                          },
+                          "message": "Error: expect(locator).toBeVisible() failed\n\nLocator: getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\nExpected: visible\nTimeout: 5000ms\nError: element(s) not found\n\nCall log:\n  - Expect \"toBeVisible\" getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true }) with timeout 5000ms\n  - waiting for getByText('A scene with Rhea is unanswered. End Week counts as saying nothing.', { exact: true })\n\n\n  137 |     const line = 'A scene with ' + n.character.name + ' is unanswered. End Week counts as saying nothing.';\n  138 |     const reminder = page.getByText(line, { exact: true }), end = page.getByTestId('life-end-week');\n> 139 |     await expect(reminder).toBeVisible(); await expect(end).toHaveAccessibleDescription(line);\n      |                            ^\n  140 |     await expect(end).toHaveAttribute('aria-disabled', 'false'); await expect(end).toBeEnabled();\n  141 |     await expect(end.locator('..')).toContainText(line);\n  142 |     await end.locator('..').screenshot({ path: info.outputPath('end-week-reminder-' + width + '.png') });\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:139:28"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:52:59.859Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Approved-L3-decis-f99cf-ry-page-and-survives-reload-chromium\\error-context.md"
+                        }
+                      ],
+                      "errorLocation": {
+                        "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                        "column": 28,
+                        "line": 139
+                      }
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-27726acd6501dceb9697",
+              "file": "lipstick.spec.ts",
+              "line": 135,
+              "column": 3
+            },
+            {
+              "title": "L3_E08 a cherry scene smear survives Peach until End Week",
+              "ok": false,
+              "tags": [],
+              "tests": [
+                {
+                  "timeout": 60000,
+                  "annotations": [],
+                  "expectedStatus": "passed",
+                  "projectId": "chromium",
+                  "projectName": "chromium",
+                  "results": [
+                    {
+                      "workerIndex": 18,
+                      "parallelIndex": 0,
+                      "status": "timedOut",
+                      "duration": 60048,
+                      "error": {
+                        "message": "Test timeout of 60000ms exceeded.",
+                        "stack": "Test timeout of 60000ms exceeded."
+                      },
+                      "errors": [
+                        {
+                          "message": "Test timeout of 60000ms exceeded."
+                        },
+                        {
+                          "location": {
+                            "file": "<worktree>\\tests\\e2e\\lipstick.spec.ts",
+                            "column": 119,
+                            "line": 160
+                          },
+                          "message": "Error: locator.click: Test timeout of 60000ms exceeded.\nCall log:\n  - waiting for getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ })\n\n\n  158 |     const initial = sceneFixture(); initial.player.scene!.lips = 'smeared';\n  159 |     const s = await openNtr(page, ntrCodec(initial)), n = s.npcs[0];\n> 160 |     await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();\n      |                                                                                                                       ^\n  161 |     const gift = page.getByRole('region', { name: 'Potions and books for ' + n.character.name, exact: true });\n  162 |     await gift.getByRole('button', { name: 'Apply Peach Lipstick', exact: true }).click();\n  163 |     await expect(page.getByTestId('npc-sheet')).toContainText('Peach lipstick · 4 weeks left');\n    at <worktree>\\tests\\e2e\\lipstick.spec.ts:160:119"
+                        }
+                      ],
+                      "stdout": [],
+                      "stderr": [],
+                      "retry": 0,
+                      "startTime": "2026-12-26T09:53:07.140Z",
+                      "annotations": [],
+                      "attachments": [
+                        {
+                          "name": "error-context",
+                          "contentType": "text/markdown",
+                          "path": "<delivery>\\red-browser\\lipstick-Approved-L3-decis-00ee5-rvives-Peach-until-End-Week-chromium\\error-context.md"
+                        }
+                      ]
+                    }
+                  ],
+                  "status": "unexpected"
+                }
+              ],
+              "id": "3c4fb833fa46b6cd68f6-130745579a3e19b78160",
+              "file": "lipstick.spec.ts",
+              "line": 157,
+              "column": 3
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "errors": [],
+  "stats": {
+    "startTime": "2026-12-26T09:50:13.660Z",
+    "duration": 234512.929,
+    "expected": 2,
+    "skipped": 0,
+    "unexpected": 19,
+    "flaky": 0
+  }
+}

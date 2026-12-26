@@ -1,0 +1,76 @@
+{"utc":"2026-12-26T09:54:25.514Z","head":"ca3966cc021b74bbb013559afe8d16cea5c298c1","tree":"bfbc502131933c5db958a828ab68d656e8e7c5f5","command":["npm","test","--","packages/ui/src/__tests__/lipstick-view.test.ts","--maxWorkers=2","--reporter=default","--reporter=json","--outputFile=@OUT@/delta-red-unit-results.json"]}
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/lipstick-view.test.ts --maxWorkers=2 --reporter=default --reporter=json --outputFile=<delivery>/delta-red-unit-results.json
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts (7 tests | 2 failed) 49ms
+   × L3_01 the six colours show their exact bonus, cost and duration 7ms
+   ✓ L3_02 the Drug Store has a separate six-colour list at the catalog prices 12ms
+   ✓ L3_03 applying a colour uses exactly the L2 availability and command 5ms
+   ✓ L3_04 the sheet names the colour, inclusive weeks left and Tsundere trait 3ms
+   ✓ L3_05 the body map gives every print its stored name and colour and names the smear 4ms
+   ✓ L3_12 item controls preserve the exact shared scene refusal text 0ms
+   × L3_13 an answered scene keeps its smear colour after new lipstick, only for her and only this week 18ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_01 the six colours show their exact bonus, cost and duration
+AssertionError: expected [ …(6) ] to deeply equal [ …(6) ]
+
+- Expected
++ Received
+
+  [
+    "Closeness +1 a week · Planned event Live +1, at most once a week · 4 weeks",
+    "Date consent +5 · Harassment chance +5 points · 4 weeks",
+    "Talk and Gift affection +1 · 2 weeks",
+    "Stress −2 a week · Prints last 2 weeks · 4 weeks",
+-   "Lust +1 a week · Stress +2 a week while her Mind is below 40 · 4 weeks",
++   "Lust +1 a week · Light NPC Stress +2 a week · 4 weeks",
+    "Obedience +1 a week · Talk and Date affection −1, never below 0 · 4 weeks",
+  ]
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:17:72
+     15| }
+     16| it('L3_01 the six colours show their exact bonus, cost and duration', …
+     17|   expect(core.LIPSTICK_COLOURS.map(c => npcItemLine(c + '-lipstick')))…
+       |                                                                        ^
+     18|     'Closeness +1 a week · Planned event Live +1, at most once a week …
+     19|     'Date consent +5 · Harassment chance +5 points · 4 weeks',
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/ui/src/__tests__/lipstick-view.test.ts > L3_13 an answered scene keeps its smear colour after new lipstick, only for her and only this week
+AssertionError: expected { id: 'mouth', name: 'Mouth', …(10) } to match object { smear: 'Smeared cherry lipstick' }
+(14 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "smear": "Smeared cherry lipstick",
++   "smear": "Smeared peach lipstick",
+  }
+
+ ❯ packages/ui/src/__tests__/lipstick-view.test.ts:68:70
+     66|   s = ok(s, 'APPLY_LIPSTICK', { npcId: id, itemId: item(s, 'peach-lips…
+     67|   expect(buildNpcSheetView(npc(s), week)).toMatchObject({ lipstick: 'P…
+     68|   expect(npcBodyMapView(s, id)!.regions.find(r => r.id === 'mouth')).t…
+       |                                                                      ^
+     69|   expect(npcBodyMapView(s, otherId)!.regions.find(r => r.id === 'mouth…
+     70|   s = ok(s, 'END_WEEK', { expectedWeek: week }).next;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 5 passed (7)
+   Start at  16:54:26
+   Duration  1.51s (transform 1.00s, setup 0ms, import 1.27s, tests 49ms, environment 0ms)
+
+JSON report written to <delivery>/delta-red-unit-results.json
+
+{"exit":1,"utc":"2026-12-26T09:54:27.758Z"}

@@ -1,0 +1,15 @@
+{
+  "head": "0aea9f33b0e94e94b9c94d6941f2967ff2090192",
+  "initialJsFile": "assets/index-ShgguTuT.js",
+  "sceneOpeningInInitial": false,
+  "sceneStyleInSeparateChunk": true,
+  "lordListCodeInInitial": false,
+  "loaders": [
+    "export const LordPrints = lazyPanel('LordPrints', () => import('./LordPrints.svelte'));",
+    "export const SceneCard = lazyPanel('SceneCard', () => import('./SceneCard.svelte'));"
+  ],
+  "visibilityGate": [
+    "  {#if visible && npc && session.player.scene?.npcId === npc.character.id}<LazyPanel panel={SceneCard} {session} oncommand={interact} focusOnOpen={sceneFocus} onfocused={() => { sceneFocus = false; }} />{/if}",
+    "  {#if visible && !npc && (areas[selectedCharacterId] ?? 'description') === 'description'}<LazyPanel panel={LordPrints} {session} oncommand={interact} />{/if}"
+  ]
+}

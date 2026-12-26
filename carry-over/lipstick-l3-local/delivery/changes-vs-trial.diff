@@ -1,0 +1,240 @@
+diff --git a/packages/core/src/lipstick/__tests__/catalog.test.ts b/packages/core/src/lipstick/__tests__/catalog.test.ts
+index a204788d..aea6582d 100644
+--- a/packages/core/src/lipstick/__tests__/catalog.test.ts
++++ b/packages/core/src/lipstick/__tests__/catalog.test.ts
+@@ -20,7 +20,7 @@ it('L1.1 sells six recipe-free consumables in a separate list at the approved pr
+   }
+   expect(colour('rose-perfume')).toBeNull(); expect(colour('toString')).toBeNull();
+ });
+-it('L1.1 keeps all approved TRIAL numbers in data and the scene switch off', () => {
++it('L1.1 keeps all approved TRIAL numbers in data and the scene switch on', () => {
+   expect(feature(core, 'NPC_LIPSTICK')).toStrictEqual({ marker: 'TRIAL',
+     colours: { lychee: { closeness: 1, live: 1 }, cherry: { dateConsent: 5, harassmentPercent: 5 },
+       strawberry: { affection: 1, weeks: 2 }, peach: { stress: -2, printWeeks: 2 },
+@@ -28,7 +28,7 @@ it('L1.1 keeps all approved TRIAL numbers in data and the scene switch off', ()
+     weeks: 4, printWeeks: 1, printsMax: 6,
+     regions: { date: ['cheek', 'hand', 'neck'], intimacy: ['neck', 'chest', 'belly'] },
+     tsundere: { percent: 15, consent: -5, resentment: 2, attraction: 1, affection: 1 },
+-    scene: { enabled: false, cooldownWeeks: 4, doorPercent: 50, awayPercent: { curious: 10, willing: 20, corrupted: 35 },
++    scene: { enabled: true, cooldownWeeks: 4, doorPercent: 50, awayPercent: { curious: 10, willing: 20, corrupted: 35 },
+       kissingPercent: 70, awayLive: 3, silentLive: 2, excuseTrust: -3,
+       truth: { base: 30, trustDivisor: 2, cap: 90, smeared: 10, forgotten: 20 },
+       smeared: { atMind0: 75, atMind100: 15 }, forgottenPercent: 25 } });
+diff --git a/packages/simulation/src/__tests__/lipstick-scene-block.test.ts b/packages/simulation/src/__tests__/lipstick-scene-block.test.ts
+index 82baa6af..6052d237 100644
+--- a/packages/simulation/src/__tests__/lipstick-scene-block.test.ts
++++ b/packages/simulation/src/__tests__/lipstick-scene-block.test.ts
+@@ -1,4 +1,4 @@
+-import { expect, it } from 'vitest';
++import { expect, it, vi } from 'vitest';
+ import * as core from '@haven/core';
+ import { call, denied, fixture, item, npc, ok, type S } from './lipstick-fixture.js';
+ 
+@@ -27,7 +27,19 @@ it('L2.3 ANSWER_NOTICE and REPLACE cannot remove or alter her while the scene is
+   npc(s).postTileId = 'field-1'; denied(s, 'REPLACE', { tileId: 'field-1', typeId: 'ranch' }, 'SCENE_OPEN');
+   expect(ok(s, 'NPC_ACTION', { npcId: npc(s, 1).character.id, action: 'talk' }).next.player.scene).toStrictEqual(s.player.scene);
+ });
+-it('L2.3 shipped switch stays false and no new scene opens', () => {
+-  expect(core.NPC_LIPSTICK.scene.enabled).toBe(false); const s = fixture(); npc(s).ntr.lanes[0].live = 100; npc(s).ntr.doorstep = { week: s.city.world.week - 1, laneId: 'strangers', colour: 'cherry' };
+-  expect(ok(s, 'NPC_ACTION', { npcId: npc(s).character.id, action: 'talk' }).next.player.scene).toBeNull();
++it('L2.3 shipped switch is on and explicitly switching it off prevents new scenes', async () => {
++  expect(core.NPC_LIPSTICK.scene.enabled).toBe(true);
++  vi.resetModules();
++  vi.doMock('../../../core/src/data/npc-lipstick.json', async importOriginal => {
++    const actual = await importOriginal<{ default: typeof core.NPC_LIPSTICK }>();
++    return { default: { ...actual.default, scene: { ...actual.default.scene, enabled: false } } };
++  });
++  try {
++    const off = await import('@haven/core'), { executeCharacterLifeCommand } = await import('../character-life-command.js');
++    expect(off.NPC_LIPSTICK.scene.enabled).toBe(false);
++    const s = fixture(); npc(s).ntr.lanes[0].live = 100; npc(s).ntr.doorstep = { week: s.city.world.week - 1, laneId: 'strangers', colour: 'cherry' };
++    const result = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, npcId: npc(s).character.id, action: 'talk' });
++    expect(result.success).toBe(true); if (!result.success) throw Error(result.error.message);
++    expect(result.next.player.scene).toBeNull();
++  } finally { vi.doUnmock('../../../core/src/data/npc-lipstick.json'); vi.resetModules(); }
+ });
+diff --git a/packages/ui/src/CharacterLifeShell.svelte b/packages/ui/src/CharacterLifeShell.svelte
+index febe802c..07476fff 100644
+--- a/packages/ui/src/CharacterLifeShell.svelte
++++ b/packages/ui/src/CharacterLifeShell.svelte
+@@ -75,6 +75,9 @@
+   }
+   $: settlement = state.world.settlements[state.world.activeSettlementId!];
+   $: locked = state.phase === 'report';
++  $: sceneNpc = storageSession.npcs.find(npc => npc.character.id === storageSession.player.scene?.npcId);
++  $: sceneReminder = !locked && storageSession.player.scene?.answer === null && sceneNpc
++    ? `A scene with ${sceneNpc.character.name} is unanswered. End Week counts as saying nothing.` : '';
+   $: robbery = storageSession.player.purse.robbery;
+   $: mansion = mansionPlanningEffects(storageSession);
+   $: endWeekReason = state.society?.pendingCard ? 'Answer the crisis first.' : robbery ? 'Answer the robbery first.' : '';
+@@ -121,7 +124,8 @@
+       <span class="balance-gold">Gold {formatMilli(settlement.inventory.gold)}</span>
+       <span class="balance-money" data-testid="purse-money">Money {formatMilli(storageSession.player.purse.moneyMilli)}</span>
+     </div>
+-    <button class="ledger-wax" data-testid="life-end-week" disabled={!!endWeekReason} aria-disabled={locked || !!endWeekReason} onmousedown={event => { if (locked) event.preventDefault(); }} onclick={event => { endWeekClickTime = event.timeStamp; onendweek(event.currentTarget); }}>{endWeekReason || (locked ? 'Report open — Plan next week in Report' : 'End Week')}</button>
++    <button class="ledger-wax" data-testid="life-end-week" aria-describedby={sceneReminder ? 'life-scene-reminder' : undefined} disabled={!!endWeekReason} aria-disabled={locked || !!endWeekReason} onmousedown={event => { if (locked) event.preventDefault(); }} onclick={event => { endWeekClickTime = event.timeStamp; onendweek(event.currentTarget); }}>{endWeekReason || (locked ? 'Report open — Plan next week in Report' : 'End Week')}</button>
++    {#if sceneReminder}<p id="life-scene-reminder">{sceneReminder}</p>{/if}
+     {#if unapplied.length}
+       <p>Unapplied changes ({unapplied.length})</p>
+       {#each unapplied as entry (entry.id)}<button onclick={entry.onopen}>{entry.label}</button>{/each}
+diff --git a/packages/ui/src/LordPrints.svelte b/packages/ui/src/LordPrints.svelte
+index 0b93a396..90d07233 100644
+--- a/packages/ui/src/LordPrints.svelte
++++ b/packages/ui/src/LordPrints.svelte
+@@ -10,7 +10,7 @@
+ </script>
+ <section aria-label="On you now">
+   <h4 tabindex="-1" bind:this={heading}>On you now</h4>
+-  <ul>{#each session.player.prints as print, index (index)}<li>{print.region[0].toUpperCase() + print.region.slice(1)}: {print.name}'s {print.colour} print · Through week {print.untilWeek}</li>{/each}</ul>
++  {#if session.player.prints.length}<ul>{#each session.player.prints as print, index (index)}<li>{print.region[0].toUpperCase() + print.region.slice(1)}: {print.name}'s {print.colour} print · Through week {print.untilWeek}</li>{/each}</ul>{/if}
+   <button type="button" aria-disabled={!!reason} aria-describedby={reason ? id : undefined} onclick={bathe}>Bath (1 action point)</button>
+   {#if reason}<p {id}>{reason}</p>{/if}
+ </section>
+diff --git a/packages/ui/src/__tests__/lipstick-view.test.ts b/packages/ui/src/__tests__/lipstick-view.test.ts
+index 8c8df1f2..01caed81 100644
+--- a/packages/ui/src/__tests__/lipstick-view.test.ts
++++ b/packages/ui/src/__tests__/lipstick-view.test.ts
+@@ -1,6 +1,7 @@
+ import { expect, it } from 'vitest';
+ import * as core from '@haven/core';
+ import { applyLipstickAvailability } from '../../../simulation/src/npc-lipstick-command.js';
++import { fixture, item, npc, ok } from '../../../simulation/src/__tests__/lipstick-fixture.js';
+ import { populate, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
+ import { itemError, npcItemLine } from '../items-view.js';
+ import { giveChoices, drugGoods } from '../npc-gift-view.js';
+@@ -17,7 +18,7 @@ it('L3_01 the six colours show their exact bonus, cost and duration', () => {
+     'Closeness +1 a week · Planned event Live +1, at most once a week · 4 weeks',
+     'Date consent +5 · Harassment chance +5 points · 4 weeks',
+     'Talk and Gift affection +1 · 2 weeks', 'Stress −2 a week · Prints last 2 weeks · 4 weeks',
+-    'Lust +1 a week · Light NPC Stress +2 a week · 4 weeks',
++    'Lust +1 a week · Stress +2 a week while her Mind is below 40 · 4 weeks',
+     'Obedience +1 a week · Talk and Date affection −1, never below 0 · 4 weeks',
+   ]);
+ });
+@@ -53,3 +54,19 @@ it('L3_05 the body map gives every print its stored name and colour and names th
+ });
+ 
+ it('L3_12 item controls preserve the exact shared scene refusal text', () => { expect(itemError(core.SCENE_OPEN.code)).toBe(core.SCENE_OPEN.message); });
++
++it('L3_13 an answered scene keeps its smear colour after new lipstick, only for her and only this week', () => {
++  let s = fixture(2); const id = npc(s).character.id, otherId = npc(s, 1).character.id, week = s.city.world.week;
++  npc(s).ntr.lanes[0].live = 30; npc(s).ntr.lastSceneWeek = week;
++  npc(s).condition.lipstick = { colour: 'cherry', untilWeek: week + 3 }; npc(s).condition.smearWeek = week;
++  npc(s, 1).condition.lipstick = { colour: 'grape', untilWeek: week + 3 }; npc(s, 1).condition.smearWeek = week;
++  // Door scenes retain the previous encounter week while the smear belongs to this open week.
++  s.player.scene = { npcId: id, kind: 'door', laneId: 'strangers', week: week - 1, mood: 'middle', colour: 'cherry', lips: 'smeared', act: null, answer: null, view: null };
++  s = ok(s, 'ANSWER_SCENE', { answer: 'silent' }).next;
++  s = ok(s, 'APPLY_LIPSTICK', { npcId: id, itemId: item(s, 'peach-lipstick') }).next;
++  expect(buildNpcSheetView(npc(s), week)).toMatchObject({ lipstick: 'Peach lipstick · 4 weeks left' });
++  expect(npcBodyMapView(s, id)!.regions.find(r => r.id === 'mouth')).toMatchObject({ smear: 'Smeared cherry lipstick' });
++  expect(npcBodyMapView(s, otherId)!.regions.find(r => r.id === 'mouth')).toMatchObject({ smear: 'Smeared grape lipstick' });
++  s = ok(s, 'END_WEEK', { expectedWeek: week }).next;
++  expect(npcBodyMapView(s, id)!.regions.find(r => r.id === 'mouth')).toMatchObject({ smear: null });
++});
+diff --git a/packages/ui/src/__tests__/npc-gift-view.test.ts b/packages/ui/src/__tests__/npc-gift-view.test.ts
+index d7b1a3fc..592e0cbe 100644
+--- a/packages/ui/src/__tests__/npc-gift-view.test.ts
++++ b/packages/ui/src/__tests__/npc-gift-view.test.ts
+@@ -60,7 +60,7 @@ it('C4_V10 a shop shows its goods and the Drug Store also its shelf', () => {
+   const { goods, shelf } = drugGoods(s, 'slum-1'); expect(goods.map(row => row.defId)).toEqual(core.NPC_CONDITION.drugStore.always); expect(goods.every(row => row.reason === null && row.type === 'BUY_DRUG')).toBe(true);
+   expect(shelf!.map(({ type, fields, reason }) => ({ type, fields, reason }))).toEqual([{ type: 'BUY_SHELF', fields: { tileId: 'slum-1', offerIndex: 0 }, reason: null }, { type: 'BUY_SHELF', fields: { tileId: 'slum-1', offerIndex: 1 }, reason: 'Not enough Money.' }]);
+   s.city.tiles.find(t => t.id === 'slum-1')!.building!.typeId = 'hospital'; const hospital = drugGoods(s, 'slum-1'); expect(hospital.goods.map(row => row.defId)).toEqual(core.NPC_CONDITION.drugStore.hospital); expect(hospital.shelf).toBeNull();
+-  expect(drugGoods(s, 'farm-1')).toEqual({ goods: [], shelf: null });
++  expect(drugGoods(s, 'farm-1')).toEqual({ goods: [], lipsticks: [], shelf: null });
+ });
+ it('C4_V11 "No condom" is the first choice and gifts stand in two groups', () => {
+   const s = game('condom', 'magic-condom', 'condom', 'rose-quartz'), { items } = s.city.society!, [c1, magic, , quartz] = items.consumables;
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index 435808e5..cff12705 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -103,7 +103,7 @@ export function npcItemLine(defId: string): string | null {
+       cherry: `Date consent +${rules.cherry.dateConsent} · Harassment chance +${rules.cherry.harassmentPercent} points`,
+       strawberry: `Talk and Gift affection +${rules.strawberry.affection}`,
+       peach: `Stress −${Math.abs(rules.peach.stress)} a week · Prints last ${rules.peach.printWeeks} weeks`,
+-      grape: `Lust +${rules.grape.lust} a week · Light NPC Stress +${rules.grape.lightStress} a week`,
++      grape: `Lust +${rules.grape.lust} a week · Stress +${rules.grape.lightStress} a week while her Mind is below ${NPC_BONDS.arcs.road.lightMax}`,
+       blackberry: `Obedience +${rules.blackberry.obedience} a week · Talk and Date affection −${Math.abs(rules.blackberry.affection)}, never below 0`,
+     };
+     return lines[colour] + ` · ${duration} weeks`;
+diff --git a/packages/ui/src/npc-body-map-view.ts b/packages/ui/src/npc-body-map-view.ts
+index a154bdd0..357a7382 100644
+--- a/packages/ui/src/npc-body-map-view.ts
++++ b/packages/ui/src/npc-body-map-view.ts
+@@ -24,6 +24,8 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
+   const { condition } = npc, outfit = npcOutfit(session, npc), scent = npcScent(npc, outfit.style === 'lewd'), { warning, levels, map } = NPC_TEXTS;
+   const texts = new Map(describeSections(session, npc, profile).map(section => [section.id, section.text]));
+   const { perfume } = condition, gear = wornGear(session, npc), { longWeek, wearCap } = NPC_CONDITION.gear;
++  const scene = session.player.scene;
++  const smearColour = scene?.npcId === npcId && scene.lips === 'smeared' ? scene.colour : condition.lipstick?.colour;
+   const longWear = (id: BodyRegion): string | null => {
+     const piece = gear.find(row => WORN_AT[row.slot] === id && row.intimate.type !== 'underwear'), count = piece ? gearWeeks(npc, piece.slot, piece.item.id) : 0;
+     const part = Object.hasOwn(condition.parts, id) ? condition.parts[id as SexPart] : null;
+@@ -42,7 +44,7 @@ export function npcBodyMapView(session: CharacterLifeSessionState, npcId: string
+         worn: gear.filter(row => WORN_AT[row.slot] === id).map(row => ITEM_CATALOG[row.item.defId].name).join(' and ') || null, gearWarning: longWear(id),
+         marks: condition.marks.filter(mark => mark.region === id).map(mark => `${title(mark.kind)}, through week ${mark.untilWeek}`),
+         prints: condition.prints.filter(print => print.region === id && print.untilWeek >= session.city.world.week).map(print => `${print.name}'s ${print.colour} print, through week ${print.untilWeek}`),
+-        smear: id === 'mouth' && condition.smearWeek === session.city.world.week && condition.lipstick ? 'Smeared ' + condition.lipstick.colour + ' lipstick' : null,
++        smear: id === 'mouth' && condition.smearWeek === session.city.world.week && smearColour ? 'Smeared ' + smearColour + ' lipstick' : null,
+         text: texts.get(id)!,
+       };
+     }),
+diff --git a/tests/e2e/lipstick.spec.ts b/tests/e2e/lipstick.spec.ts
+index 18587108..4067823b 100644
+--- a/tests/e2e/lipstick.spec.ts
++++ b/tests/e2e/lipstick.spec.ts
+@@ -33,6 +33,7 @@ for (const width of [1280, 375]) test.describe('Lipstick at ' + width + 'px', ()
+     const lord = page.getByRole('region', { name: 'On you now', exact: true }); await expect(lord).toContainText("Neck: Mira's cherry print");
+     if (width === 1280) await lord.screenshot({ path: info.outputPath('lord-1280.png') });
+     await keyActivate(page, lord.getByRole('button', { name: 'Bath (1 action point)', exact: true }));
++    await expect(lord.getByRole('list')).toHaveCount(0);
+     await expect(lord).not.toContainText("Mira's cherry print"); await expect(lord).toContainText('There are no lip prints to wash off.');
+     await go(page, 'city'); await page.getByRole('button', { name: 'Select slum-1', exact: true }).click();
+     const shop = page.getByRole('region', { name: 'Lipsticks', exact: true }); await expect(shop.getByRole('listitem')).toHaveCount(6);
+@@ -128,3 +129,46 @@ test('L3_E06 moving her home preserves the scene refusal and the checkpoint', as
+   await expect(page.locator('#trial-management-error')).toBeVisible();
+   expect(await exportLife(page)).toStrictEqual(s);
+ });
++
++for (const width of [1280, 375]) test.describe('Approved L3 decisions at ' + width + 'px', () => {
++  test.use({ viewport: { width, height: 900 } });
++  test('L3_E07 the unanswered reminder describes End Week on every page and survives reload', async ({ page }, info) => {
++    const s = await openNtr(page, sceneFixture()), n = s.npcs[0];
++    const line = 'A scene with ' + n.character.name + ' is unanswered. End Week counts as saying nothing.';
++    const reminder = page.getByText(line, { exact: true }), end = page.getByTestId('life-end-week');
++    await expect(reminder).toBeVisible(); await expect(end).toHaveAccessibleDescription(line);
++    await expect(end).toHaveAttribute('aria-disabled', 'false'); await expect(end).toBeEnabled();
++    await expect(end.locator('..')).toContainText(line);
++    await end.locator('..').screenshot({ path: info.outputPath('end-week-reminder-' + width + '.png') });
++    await selectPerson(page, s.player.character.id); await selectArea(page, 'Description');
++    await expect(reminder).toBeVisible(); await expect(end).toHaveAccessibleDescription(line);
++    await go(page, 'session'); await page.getByRole('button', { name: 'Save locally', exact: true }).click();
++    await expect(page.getByRole('status').filter({ hasText: 'Saved in this browser.' })).toBeVisible();
++    await page.reload(); await page.getByRole('button', { name: 'Continue', exact: true }).click();
++    await expect(reminder).toBeVisible(); await expect(end).toHaveAccessibleDescription(line);
++    await selectPerson(page, n.character.id); await selectArea(page, 'Description');
++    await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
++    await expect(reminder).toHaveCount(0); await expect(end).not.toHaveAttribute('aria-describedby');
++    await openNtr(page, sceneFixture()); await end.click();
++    await expect(page.locator('[data-life-view="reports"]')).toBeVisible(); await expect(reminder).toHaveCount(0);
++    await openNtr(page, fixture()); await expect(reminder).toHaveCount(0); await expect(end).not.toHaveAttribute('aria-describedby');
++    expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(width);
++  });
++  test('L3_E08 a cherry scene smear survives Peach until End Week', async ({ page }) => {
++    const initial = sceneFixture(); initial.player.scene!.lips = 'smeared';
++    const s = await openNtr(page, ntrCodec(initial)), n = s.npcs[0];
++    await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
++    await openBody(page);
++    const gift = page.getByRole('region', { name: 'Potions and books for ' + n.character.name, exact: true });
++    await gift.getByRole('button', { name: 'Apply Peach Lipstick', exact: true }).click();
++    await expect(page.getByTestId('npc-sheet')).toContainText('Peach lipstick · 4 weeks left');
++    await openBody(page); await bodyDot(page, 'Mouth').click();
++    await expect(bodyCard(page, 'Mouth')).toContainText('Smeared cherry lipstick');
++    await expect(bodyCard(page, 'Mouth')).not.toContainText('Smeared peach lipstick');
++    await page.getByTestId('life-end-week').click();
++    await page.getByRole('button', { name: 'Plan next week', exact: true }).click();
++    await selectPerson(page, n.character.id); await selectArea(page, 'Description');
++    await openBody(page); await bodyDot(page, 'Mouth').click();
++    await expect(bodyCard(page, 'Mouth')).not.toContainText('Smeared');
++  });
++});

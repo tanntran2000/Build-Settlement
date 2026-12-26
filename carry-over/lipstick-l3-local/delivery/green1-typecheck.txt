@@ -1,0 +1,35 @@
+{"utc":"2026-12-26T09:54:49.927Z","head":"ca3966cc021b74bbb013559afe8d16cea5c298c1","tree":"bfbc502131933c5db958a828ab68d656e8e7c5f5","indexTree":"7263018653ba7391804247226daf0edd575f27e5","worktreeStatus":"M  packages/ui/src/CharacterLifeCharacters.svelte\nM  packages/ui/src/DrugStorePanel.svelte\nA  packages/ui/src/LordPrints.svelte\nM  packages/ui/src/NpcBodyMap.svelte\nM  packages/ui/src/NpcGiftPanel.svelte\nM  packages/ui/src/NpcSheet.svelte\nM  packages/ui/src/TileManagement.svelte\nM  packages/ui/src/items-view.ts\nM  packages/ui/src/lazy-panel.ts\nM  packages/ui/src/npc-body-map-view.ts\nM  packages/ui/src/npc-descriptions.json\nM  packages/ui/src/npc-gift-view.ts\nM  packages/ui/src/npc-sheet-view.ts","command":["npm","run","typecheck"]}
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: <worktree>\packages\ui
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+{"exit":0,"utc":"2026-12-26T09:55:10.987Z"}
