@@ -58,7 +58,7 @@
  {#if state.tiles.find(t=>t.id===selectedId)?.building?.typeId==='smithy'}<LazyPanel panel={WorkshopPanel} {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />{/if}
  {#if source}
   {#key `${selectedId}:${uiEpoch}`}
-   <LazyPanel panel={AcquisitionPanel} {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
+   <LazyPanel panel={AcquisitionPanel} {session} {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
   {/key}
  {/if}
  <PotionPanel {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />

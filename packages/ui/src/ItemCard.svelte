@@ -7,6 +7,7 @@
   // What the piece does to the NPC on this page.
   export let effect:string|null=null;
   export let locked=false;
+  export let equipReasonId:string|undefined=undefined;
   export let onequip:(()=>void)|undefined=undefined;
   export let ondestroy:(()=>void)|undefined=undefined;
   export let onclaim:(()=>void)|undefined=undefined;
@@ -31,7 +32,7 @@
   {#if preview.length}<p>Before → After</p><dl>{#each preview as row}<div><dt>{itemTitle(row.skill)}</dt><dd>{row.before} → {row.after}</dd></div>{/each}</dl>{/if}
   {#if priceMilli!==undefined}<p>{formatMilli(priceMilli)} Money</p>{/if}
   <div class="actions">
-    {#if onequip}<button disabled={locked} onclick={onequip}>Equip</button>{/if}
+    {#if onequip}<button disabled={locked||!!equipReasonId} aria-describedby={equipReasonId} onclick={onequip}>Equip</button>{/if}
     {#if onclaim}<button disabled={locked} onclick={onclaim}>Claim</button>{/if}
     {#if onbuy}<button disabled={locked} aria-disabled={buyReasonId?true:undefined} aria-describedby={buyReasonId}
       onclick={() => { if (!buyReasonId) onbuy?.(); }}>Buy</button>{/if}

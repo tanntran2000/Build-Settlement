@@ -1,6 +1,6 @@
 <script lang="ts">
  import { tick } from 'svelte';
- import { ITEM_CATALOG, ITEM_TRIAL, NPC_ONLY_SLOTS, type CharacterLifeSessionState, type ItemDefinition, type ItemInstance, type Slot } from '@haven/core';
+ import { ITEM_CATALOG, ITEM_TRIAL, NPC_ONLY_SLOTS, SCENE_OPEN, sceneOpen, type CharacterLifeSessionState, type ItemDefinition, type ItemInstance, type Slot } from '@haven/core';
  import { executeCharacterLifeCommand } from '@haven/simulation';
  import ItemCard from './ItemCard.svelte';
  import { allGearLine, basicSet, equipmentSlots, characterTotals, gearLine, itemPreview, matchesItem, materialRows, itemTitle, itemError } from './items-view.js';
@@ -16,6 +16,8 @@
  $: totals=characterTotals(session,characterId);
  $: worn=items.equipped[characterId]??{};
  $: basics=basicSet(session,characterId);
+ $: sceneReason=!locked&&sceneOpen(session,characterId)?session.player.actions.pending?.npcId===characterId?itemError('REFUSAL_OPEN'):SCENE_OPEN.message:'';
+ $: sceneReasonId='equipment-scene-reason-'+characterId;
  $: slots=equipmentSlots(kind);
  $: combined=allGearLine(session,characterId);
  // An intimate piece changes no skill, so its card shows the weekly effect in place of the skill list.
@@ -62,20 +64,22 @@
    </div>{/if}
   </div>
   <section aria-label="Effective skills" class="totals"><h5>Effective skills</h5>{#each totals.skills as row}<p>{row.skill} {row.value} ({row.bonus>=0?'+':''}{row.bonus})</p>{/each}{#if totals.regen!==null}<p>Regen +{totals.regen}/week</p>{/if}
-   {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{@const effect=gearLine(session,characterId,item,false)}{#if effect}<p>{effect}</p>{/if}{/each}
+   {#each Object.entries(worn) as [wornSlot,item]}<button disabled={locked||!!sceneReason} aria-describedby={sceneReason?sceneReasonId:undefined} onclick={()=>run('UNEQUIP_ITEM',{characterId,slot:wornSlot})}>Unequip {itemTitle(wornSlot)} · {ITEM_CATALOG[item.defId].name}</button>{@const effect=gearLine(session,characterId,item,false)}{#if effect}<p>{effect}</p>{/if}{/each}
    {#if combined}<p>{combined}</p>{/if}
   </section>
  </div>
  {#if basics}<section aria-label="Basic set"><h5>Basic set</h5><p>{basics.line}</p>{#if basics.week}<p>{basics.week}</p>{/if}<p>Rags, bra and panties are her own. They take no inventory space.</p>
-  <div class="switches">{#each basics.pieces as row}<button disabled={locked} onclick={()=>run('SET_BASIC',{npcId:characterId,piece:row.piece,on:!row.on})}>{row.on?'Take off':'Put on'} {row.piece}</button>{/each}</div>
+  <div class="switches">{#each basics.pieces as row}<button disabled={locked||!!sceneReason} aria-describedby={sceneReason?sceneReasonId:undefined} onclick={()=>run('SET_BASIC',{npcId:characterId,piece:row.piece,on:!row.on})}>{row.on?'Take off':'Put on'} {row.piece}</button>{/each}</div>
  </section>{/if}
+ <div class="equipment-items">
+ {#if sceneReason}<p id={sceneReasonId}>{sceneReason}</p>{/if}
  <div class="switches" role="group" aria-label="Item sections">{#each ['Inventory','Materials','Temporary storage'] as name}<button aria-pressed={view===name} onclick={()=>view=name}>{name}</button>{/each}</div>
  {#if view==='Inventory'}
   <h5>Inventory {items.inventory.length} / {ITEM_TRIAL.inventoryCap}</h5>
   <div class="switches" role="group" aria-label="Inventory filters">{#each ['All','Player','NPC','This slot','Equipment','Accessory','Outfit'] as name}<button aria-pressed={filter===name} onclick={()=>filter=name}>{name}</button>{/each}</div>
   <div class="cards">{#each items.inventory.filter(i=>matchesItem(ITEM_CATALOG[i.defId],filter,slot)) as item (item.id)}
    {@const d=ITEM_CATALOG[item.defId]}
-   <ItemCard definition={d} {locked} preview={skills(d)} effect={gearLine(session,characterId,item)} onequip={d.kind===kind?()=>run('EQUIP_ITEM',{characterId,itemId:item.id}):undefined} ondestroy={()=>{void confirm(item,{currentTarget:document.activeElement} as unknown as MouseEvent);}} />
+   <ItemCard definition={d} {locked} equipReasonId={sceneReason?sceneReasonId:undefined} preview={skills(d)} effect={gearLine(session,characterId,item)} onequip={d.kind===kind?()=>run('EQUIP_ITEM',{characterId,itemId:item.id}):undefined} ondestroy={()=>{void confirm(item,{currentTarget:document.activeElement} as unknown as MouseEvent);}} />
   {:else}<p>No items match this view.</p>{/each}</div>
  {:else if view==='Materials'}
   <h5>Materials</h5><table><caption>Material stacks</caption><thead><tr><th scope="col">Material</th><th scope="col">Rarity</th><th scope="col">Count</th></tr></thead><tbody>{#each materialRows(items) as row}<tr><th scope="row">{row.name}</th><td>{row.rarity}</td><td>{row.count}</td></tr>{/each}</tbody></table>
@@ -84,6 +88,7 @@
   <h5>Temporary storage {items.storage.length} / {ITEM_TRIAL.storageCap}</h5><p>Claim items before they expire. Space is shared by all characters.</p>
   <div class="cards">{#each items.storage as entry (entry.item.id)}<div><p>Expires after week {entry.expiresWeek}</p><ItemCard definition={ITEM_CATALOG[entry.item.defId]} {locked} effect={gearLine(session,characterId,entry.item)} onclaim={()=>run('CLAIM_STORED_ITEM',{itemId:entry.item.id})} /></div>{:else}<p>Temporary storage is empty.</p>{/each}</div>
  {/if}
+ </div>
  <dialog bind:this={dialog} aria-labelledby="destroy-item-heading" oncancel={()=>destroyTarget=null} onclose={restoreFocus}><h4 id="destroy-item-heading">Destroy item?</h4><p>{destroyTarget?ITEM_CATALOG[destroyTarget.defId].name:''} will be lost permanently.</p><button onclick={close}>Cancel</button><button disabled={locked} onclick={()=>{if(destroyTarget)focusInventoryOnClose=run('DESTROY_ITEM',{itemId:destroyTarget.id});close();}}>Destroy</button></dialog>
 </section>
 <style>

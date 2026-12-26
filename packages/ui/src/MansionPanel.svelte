@@ -1,7 +1,7 @@
 <script lang="ts">
   import { tick } from 'svelte';
   import { MANSION_CATALOG, furnitureSlotsUsed, isSkillKey, trainingYard, type CharacterLifeSessionState, type MansionRoomTypeId, type PlayerCharacter, type SkillKey, type TileTrialState, type WorldNpc } from '@haven/core';
-  import { mansionRoomChoices, mansionTrainingView, mansionView } from './mansion-view.js';
+  import { mansionRoomChoices, mansionSceneReason, mansionTrainingView, mansionView } from './mansion-view.js';
   import FurnishPanel from './FurnishPanel.svelte';
 
   export let session: CharacterLifeSessionState | undefined = undefined;
@@ -20,7 +20,7 @@
 
   $: model = mansionView(city, npcs, session);
   $: build = model.builds.find(option => option.id === buildType)!;
-  $: training = mansionTrainingView(city, npcs, player, locked);
+  $: training = mansionTrainingView(city, npcs, player, locked, session);
   $: yard = trainingYard(city);
 
   async function moveNpc(npcId: string, roomId: string) {
@@ -79,10 +79,10 @@
           {#each room.residents as resident (resident.character.id)}
             {@const name = resident.character.name}
             {@const id = resident.character.id}
-            {@const options = mansionRoomChoices(city, npcs, resident).filter(choice => !choice.reason && choice.id !== room.id)}
+            {@const options = mansionRoomChoices(city, npcs, resident, session).filter(choice => !choice.reason && choice.id !== room.id)}
             {@const choice = assignments[id] ?? ''}
-            {@const reason = locked ? 'Plan next week to move residents.' : !options.length ? 'No other eligible room has a free bed.'
-              : options.some(option => option.id === choice) ? '' : 'Choose a destination room.'}
+            {@const reason = mansionSceneReason(session, resident) || (locked ? 'Plan next week to move residents.' : !options.length ? 'No other eligible room has a free bed.'
+              : options.some(option => option.id === choice) ? '' : 'Choose a destination room.')}
             <li>
               <strong>{name}</strong>
               <label for={'mansion-room-for-' + id}>Move to room for {name}</label>
@@ -118,7 +118,7 @@
               <strong>{trainee.name}</strong>
               <p>{trainee.tenure}</p>
               <label for={'training-' + trainee.id}>Training skill for {trainee.name}</label>
-              <select id={'training-' + trainee.id} value={chosen ?? ''} disabled={locked}
+              <select id={'training-' + trainee.id} value={chosen ?? ''} disabled={locked || !!(trainee.npc && mansionSceneReason(session, trainee.npc))}
                 aria-describedby={option.reason ? 'training-reason-' + trainee.id : undefined}
                 onchange={event => { const value = event.currentTarget.value; skills = { ...skills, [trainee.id]: isSkillKey(value) ? value : null }; }}>
                 {#each trainee.options as choice}<option value={choice.skill ?? ''} disabled={!!choice.reason}>{choice.name}{choice.reason ? ' · ' + choice.reason : ''}</option>{/each}

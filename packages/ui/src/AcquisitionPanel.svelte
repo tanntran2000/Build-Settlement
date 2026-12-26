@@ -1,9 +1,10 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import { AUCTION_TRIAL, type AcquisitionSource, type TileTrialState, type WorldNpc } from '@haven/core';
+  import { AUCTION_TRIAL, type CharacterLifeSessionState, type AcquisitionSource, type TileTrialState, type WorldNpc } from '@haven/core';
   import { ACQUISITION_MESSAGES, isAcquisitionCommand } from '@haven/simulation';
   import { acquisitionView, departureReason, goldLabel, recruitReason, saleGold, sourceLabel, type cardFor } from './acquisition-view.js';
 
+  export let session: CharacterLifeSessionState | undefined = undefined;
   export let state: TileTrialState;
   export let npcs: readonly WorldNpc[];
   export let source: AcquisitionSource;
@@ -88,7 +89,7 @@
         <h5>Sell an NPC</h5>
         <ul>
           {#each npcs as npc (npc.character.id)}
-            {@const reason = departureReason(state, npc, locked, true)}
+            {@const reason = departureReason(state, npc, locked, true, session)}
             <li><span>{npc.character.name}{npc.household.status === 'slave' ? ` · ${saleGold(npc)}` : ''}</span>
               <button type="button" data-acquisition-action="SELL_NPC" aria-label={`Sell ${npc.character.name}`} aria-disabled={!!reason}
                 aria-describedby={reason ? `acq-sell-${npc.character.id}-reason` : undefined}

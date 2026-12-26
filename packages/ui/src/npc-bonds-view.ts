@@ -1,5 +1,5 @@
 import {
-  arcStageName, arcTemplate, bondBand, canSpendMoney, nextGate, NPC_BONDS, NPC_HOBBIES, P7B_TRIAL,
+  arcStageName, arcTemplate, bondBand, canSpendMoney, nextGate, NPC_BONDS, NPC_HOBBIES, P7B_TRIAL, SCENE_OPEN, sceneOpen,
   type CharacterLifeSessionState, type SecretAnswer, type WorldNpc,
 } from '@haven/core';
 import { formatMilli } from './milli-format.js';
@@ -36,7 +36,8 @@ function secretView(session: CharacterLifeSessionState, npc: WorldNpc): NpcSecre
   const text = NPC_BONDS.secrets.reveal[secret.id];
   if (secret.answer !== null) return { text, answered: 'Secret: ' + secret.id + ' — you ' + verbs[secret.answer] + '.', choices: [] };
   const blocked = session.city.phase !== 'planning' ? 'Read the report, then choose Plan next week.'
-    : session.player.actions.pending?.npcId === npc.character.id ? 'Answer the pending refusal first.' : null;
+    : session.player.actions.pending?.npcId === npc.character.id ? 'Answer the pending refusal first.'
+    : sceneOpen(session, npc.character.id) ? SCENE_OPEN.message : null;
   const choices = (['accept', 'punish', 'use'] as const).map(answer => {
     const effects = NPC_BONDS.secrets.answers[secret.id][answer];
     const cost = -(effects.wages ?? 0) * P7B_TRIAL.wageMilli[0];

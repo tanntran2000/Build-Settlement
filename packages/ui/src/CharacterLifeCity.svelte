@@ -2,7 +2,7 @@
   import LazyPanel from './LazyPanel.svelte';
   import { AcquisitionPanel, MansionPanel } from './lazy-panel.js';
   import { tick } from 'svelte';
-  import { applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
+  import { SCENE_OPEN, sceneOpen, applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
   import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
   import OutsideCity from './OutsideCity.svelte';
   import CouncilPanel from './CouncilPanel.svelte';
@@ -62,6 +62,7 @@
   $: if (!options.some(o=>o.typeId===typeId&&o.available)) typeId=options.find(o=>o.available)?.typeId??'';
   $: chosen = TRIAL_BUILDINGS[typeId];
   $: locked = state.phase === 'report';
+  $: replaceReason = !locked && selected.building && npcs.some(npc => npc.postTileId === selectedId && sceneOpen(session, npc.character.id)) ? SCENE_OPEN.message : '';
   $: slots = managerSlotTileIds(state);
   $: outsideSummary = summarizeOutside(outside, 'player');
 
@@ -124,8 +125,9 @@
                   {@const id = resident.character.id}
                   {@const destination = moveDrafts[id] ?? ''}
                   {@const roomId = roomDrafts[id] ?? ''}
-                  {@const rooms = destination === MANSION_TILE_ID ? mansionRoomChoices(state, npcs, resident).filter(option => !option.reason) : []}
+                  {@const rooms = destination === MANSION_TILE_ID ? mansionRoomChoices(state, npcs, resident, session).filter(option => !option.reason) : []}
                   {@const reason = locked ? 'Plan next week to move residents.'
+                    : sceneOpen(session, id) ? SCENE_OPEN.message
                     : !hasDestination ? 'No other home has a free bed.'
                     : !destination ? 'Choose a destination home.'
                     : !destinations.some(option => option.id === destination && option.free) ? 'That home has no free bed.'
@@ -213,8 +215,9 @@
         {#each options as option}<option value={option.typeId} disabled={!option.available}>{option.label}</option>{/each}
       </select>
       {#if chosen}<p>Requires {chosen.terrain.join(' or ')} terrain. Cost: {units(chosen.cost.gold)} Gold, {units(chosen.cost.wood)} Wood, {units(chosen.cost.iron)} Iron. Upkeep: {units(applyDifficulty(chosen.upkeepMilli, upkeepBps))} Gold/week at level 1.</p>{/if}
-      <button disabled={locked || !chosen || !options.some(o=>o.typeId===typeId&&o.available)} aria-describedby={managementError?.action === 'BUILD' || managementError?.action === 'REPLACE' ? 'trial-management-error' : undefined}
+      <button disabled={locked || !!replaceReason || !chosen || !options.some(o=>o.typeId===typeId&&o.available)} aria-describedby={replaceReason ? 'trial-replace-scene-reason' : managementError?.action === 'BUILD' || managementError?.action === 'REPLACE' ? 'trial-management-error' : undefined}
         onclick={() => oncommand(selected.building ? 'REPLACE' : 'BUILD', { tileId: selectedId, typeId })}>{selected.building ? 'Replace' : 'Build'}</button>
+      {#if replaceReason}<p id="trial-replace-scene-reason">{replaceReason}</p>{/if}
       {/if}
       {#if managementError?.action === 'BUILD' || managementError?.action === 'REPLACE'}<p id="trial-management-error" role="alert" use:revealManagementError={managementError}>{managementError.message}</p>{/if}
     </section>

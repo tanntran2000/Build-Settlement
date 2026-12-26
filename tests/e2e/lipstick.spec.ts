@@ -181,6 +181,7 @@ for (const width of [1280, 375]) test.describe('Approved L3 decisions at ' + wid
 
 function controlFixture() {
   const s = sceneFixture(), n = s.npcs[0], items = s.city.society!.items;
+  n.character.name = core.acquisitionNpc(s.city.world.worldMetadata.worldSeed, n.household.boughtWeek, n.household.source, 0, 0).npc.character.name;
   n.ntr.lanes.find(row => row.id === 'r1')!.live = 100;
   n.secret = { id: 'spy', sinceWeek: s.city.world.week - 1, revealed: true, answer: null };
   items.inventory = ['lace-bra', 'common-ring'].map(defId => ({ id: items.nextItemId++, defId }));
@@ -199,7 +200,7 @@ for (const width of [1280, 375]) for (const input of ['keyboard', 'touch'] as co
   test.use({ viewport: { width, height: 900 }, hasTouch: true });
   for (const kind of ['relationship', 'release', 'equipment', 'secret'] as const) test('L3_F01 ' + kind + ' is blocked before press and works after Silent', async ({ page }, info) => {
     const s = await openNtr(page, controlFixture()), n = s.npcs[0], touch = input === 'touch';
-    const activate = async (target: Locator) => { if (touch) await target.tap(); else await keyActivate(page, target); };
+    const activate = async (target: Locator, blocked = false) => { if (touch) await target.tap({ force: blocked }); else await keyActivate(page, target); };
     const profile = page.getByRole('tablist', { name: n.character.name + ' profile', exact: true });
     const area = (name: string, index: number) => deviceTab(page, profile, name, index, touch);
     const checkpoint = async () => {
@@ -211,7 +212,7 @@ for (const width of [1280, 375]) for (const input of ['keyboard', 'touch'] as co
     let target: Locator;
     if (kind === 'relationship') {
       await deviceTab(page, page.getByRole('tablist', { name: 'NPC sheet', exact: true }), 'Relationship', 3, touch);
-      target = page.getByRole('region', { name: 'Relationship for Rhea', exact: true }).getByRole('button', { name: 'Let her go', exact: true });
+      target = page.getByRole('region', { name: 'Relationship for ' + n.character.name, exact: true }).getByRole('button', { name: 'Let her go', exact: true });
     } else if (kind === 'release') {
       await area('Work', 2); target = page.locator('[data-acquisition-action="RELEASE_NPC"]');
       await expect(page.getByRole('button', { name: 'Assign', exact: true })).toBeDisabled();
@@ -224,12 +225,12 @@ for (const width of [1280, 375]) for (const input of ['keyboard', 'touch'] as co
       await expect(panel.getByRole('article', { name: 'Lace Bra', exact: true }).getByRole('button', { name: 'Destroy', exact: true })).toBeEnabled();
       await activate(panel.getByRole('button', { name: 'Temporary storage', exact: true })); await expect(panel.getByRole('button', { name: 'Claim', exact: true })).toBeEnabled();
       await activate(panel.getByRole('button', { name: 'Inventory', exact: true }));
-    } else target = page.getByRole('region', { name: 'Secret for Rhea', exact: true }).getByRole('button', { name: 'Accept', exact: true });
+    } else target = page.getByRole('region', { name: 'Secret for ' + n.character.name, exact: true }).getByRole('button', { name: 'Accept', exact: true });
     await expect(target).toHaveAccessibleDescription(core.SCENE_OPEN.message);
     expect(await target.isDisabled() || await target.getAttribute('aria-disabled') === 'true').toBe(true);
-    if (!await target.isDisabled()) await activate(target);
+    if (await target.getAttribute('disabled') === null) await activate(target, true);
     await expect(page.getByRole('dialog', { name: 'Let her go?', exact: true })).toHaveCount(0);
-    if (input === 'keyboard' && kind === 'relationship') await page.getByRole('region', { name: 'Relationship for Rhea', exact: true }).screenshot({ path: info.outputPath('blocked-relationship-' + width + '.png') });
+    if (input === 'keyboard' && kind === 'relationship') await page.getByRole('region', { name: 'Relationship for ' + n.character.name, exact: true }).screenshot({ path: info.outputPath('blocked-relationship-' + width + '.png') });
     if (input === 'keyboard' && kind === 'equipment') await page.getByRole('region', { name: 'Equipment', exact: true }).locator('.equipment-items').screenshot({ path: info.outputPath('blocked-equipment-' + width + '.png') });
     expect(await checkpoint()).toStrictEqual(s);
     await activate(page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }));
@@ -248,31 +249,31 @@ for (const width of [1280, 375]) for (const input of ['keyboard', 'touch'] as co
 for (const width of [1280, 375]) test.describe('TASK-58 other controls at ' + width + 'px', () => {
   test.use({ viewport: { width, height: 900 }, hasTouch: true });
   test('L3_F02 Unassign and her building Replace say why; other building controls stay usable', async ({ page }) => {
-    const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'field-1';
+    const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'plain-1'; initial.city.tiles.find(row => row.id === 'plain-1')!.building = { typeId: 'processor', level: 1, workers: 0, enabled: true };
     const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');
     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();
     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);
-    await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
+    await go(page, 'city'); await page.getByRole('button', { name: 'Select plain-1', exact: true }).click();
     const replace = page.getByRole('button', { name: 'Replace', exact: true });
     await expect(replace).toBeDisabled(); await expect(replace).toHaveAccessibleDescription(core.SCENE_OPEN.message);
-    await expect(page.getByRole('button', { name: 'Upgrade', exact: true })).toBeEnabled();
+    await expect(page.getByRole('button', { name: 'Assign workers', exact: true })).toBeEnabled();
     await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeEnabled();
     expect(await exportLife(page)).toStrictEqual(s);
     await selectPerson(page, n.character.id); await selectArea(page, 'Description');
     await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
-    await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
-    await page.getByLabel('Building type', { exact: true }).selectOption('ranch');
+    await go(page, 'city'); await page.getByRole('button', { name: 'Select plain-1', exact: true }).click();
+    await page.getByLabel('Building type', { exact: true }).selectOption('workshop');
     await expect(replace).toBeEnabled(); await expect(replace).not.toHaveAccessibleDescription(core.SCENE_OPEN.message); await replace.click();
-    expect((await exportLife(page)).city.tiles.find(row => row.id === 'field-1')!.building!.typeId).toBe('ranch');
+    expect((await exportLife(page)).city.tiles.find(row => row.id === 'plain-1')!.building!.typeId).toBe('workshop');
   });
   test('L3_F03 renew, release, accept and decline notices unblock immediately after Silent', async ({ page }) => {
     for (const [notice, choices] of [['renewal', ['renew', 'release']], ['lifelong', ['accept', 'decline']]] as const) for (const choice of choices) {
       const initial = controlFixture(), n = initial.npcs[0]; n.household.notice = notice;
       const s = await openNtr(page, ntrCodec(initial));
-      const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });
+      const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for ' + n.character.name, exact: true });
       const button = group.locator('[data-notice-choice="' + choice + '"]');
       await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message);
-      if (width === 375) await button.tap(); else await keyActivate(page, button);
+      if (width === 375) await button.tap({ force: true }); else await keyActivate(page, button);
       expect(await exportLife(page)).toStrictEqual(s); await selectPerson(page, n.character.id); await selectArea(page, 'Description');
       await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
       await expect(button).toHaveAttribute('aria-disabled', 'false'); await expect(button).not.toHaveAccessibleDescription(core.SCENE_OPEN.message);

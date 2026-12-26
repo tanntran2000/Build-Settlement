@@ -1,5 +1,5 @@
 import {
-  actionPointsLeft, arcStageName, isPublic, npcLevel, ntrTier, NPC_NTR, TRIAL_BUILDINGS,
+  actionPointsLeft, arcStageName, isPublic, npcLevel, ntrTier, NPC_NTR, SCENE_OPEN, sceneOpen, TRIAL_BUILDINGS,
   type CharacterLifeSessionState, type LaneId, type SexPart, type TileTrialReport, type WorldNpc,
 } from '@haven/core';
 
@@ -30,13 +30,14 @@ export function npcNtrView(session: CharacterLifeSessionState, npcId: string, co
   if (!npc) return null;
   const ntr = npc.ntr;
   const phaseReason = session.city.phase !== 'planning' ? 'Read the report, then choose Plan next week.' : null;
-  const baseReason = phaseReason ?? (ntr.letGo ? 'She is no longer your partner.' : null);
+  const sceneReason = sceneOpen(session, npcId) ? SCENE_OPEN.message : null;
+  const baseReason = phaseReason ?? sceneReason ?? (ntr.letGo ? 'She is no longer your partner.' : null);
   const boundaryReason = baseReason ?? (session.player.actions.pending || npc.household.notice !== null ? pendingReason : null);
   const choiceReason = baseReason ?? (session.player.actions.pending ? 'Answer the pending refusal first.'
     : !ntr.planned || ntr.planned.week !== session.player.actions.week ? 'There is no warned event.'
     : ntr.choice !== null ? 'This event already has a choice.'
     : actionPointsLeft(session) === 0 ? 'No action points remain this week.' : null);
-  const letGoReason = phaseReason ?? (ntr.letGo ? 'She has already been let go.'
+  const letGoReason = phaseReason ?? sceneReason ?? (ntr.letGo ? 'She has already been let go.'
     : session.player.actions.pending?.npcId === npcId ? pendingReason
     : npcLevel(ntr).tier !== 'corrupted' ? 'Let her go is available only at Corrupted.' : null);
   const lanes = ntr.lanes.filter(lane => ntr.discovered.includes(lane.id))
