@@ -1,18 +1,20 @@
 <script lang="ts">
   import type { CharacterLifeSessionState, Skill, WorldNpc } from '@haven/core';
   import { tick } from 'svelte';
+  import { buildNpcSheetView } from './npc-sheet-view.js';
   import { giveChoices, giveReason, type GiveChoice } from './npc-gift-view.js';
 
   let { npc, session, oncommand }: {
     npc: WorldNpc; session: CharacterLifeSessionState; oncommand: (type: string, fields?: Record<string, unknown>) => boolean;
   } = $props();
   const id = $props.id();
+  const currentLipstick = $derived(buildNpcSheetView(npc, session.city.world.week).lipstick);
   const choices = $derived(giveChoices(session, npc.character.id));
   let skill: Skill | '' = $state('');
   let heading: HTMLElement | undefined = $state();
   const reasonOf = (choice: GiveChoice) => giveReason(choice, skill);
   async function give(choice: GiveChoice) {
-    if (reasonOf(choice) || !oncommand('GIVE_ITEM', { itemId: choice.itemId, npcId: npc.character.id, ...(choice.skills.length ? { skill } : {}) })) return;
+    if (reasonOf(choice) || !oncommand(choice.type, { itemId: choice.itemId, npcId: npc.character.id, ...(choice.skills.length ? { skill } : {}) })) return;
     // The button disappears with the last item of its kind.
     await tick(); heading?.focus();
   }
@@ -20,6 +22,7 @@
 
 <section aria-label={'Potions and books for ' + npc.character.name}>
   <h4 tabindex="-1" bind:this={heading}>Potions and books</h4>
+  {#if currentLipstick}<p>{currentLipstick}</p>{/if}
   {#each choices as choice (choice.defId)}
     {@const reason = reasonOf(choice)}
     <div class="choice">
@@ -32,7 +35,7 @@
         </select>
       {/if}
       <button type="button" aria-disabled={!!reason} aria-describedby={`${id}-${choice.defId}-line${reason ? ` ${id}-${choice.defId}` : ''}`}
-        onclick={() => give(choice)}>Give {choice.name}</button>
+        onclick={() => give(choice)}>{choice.type === 'APPLY_LIPSTICK' ? 'Apply' : 'Give'} {choice.name}</button>
       {#if reason}<p id={`${id}-${choice.defId}`}>{reason}</p>{/if}
     </div>
   {:else}<p>You have no potions or books. A Drug Store sells them.</p>{/each}

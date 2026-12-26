@@ -88,6 +88,8 @@
           {#if card.warning}<p class="warning">{card.warning}</p>{/if}
           {#if card.gearWarning}<p class="warning">{card.gearWarning}</p>{/if}
           <p>{card.text}</p>
+          {#if card.smear}<p>{card.smear}</p>{/if}
+          {#if card.prints.length}<ul aria-label="Lip prints">{#each card.prints as print, index (index)}<li>{print}</li>{/each}</ul>{/if}
           {#if card.marks.length}<ul aria-label="Marks">{#each card.marks as mark, index (index)}<li>{mark}</li>{/each}</ul>{/if}
           {#if !pinned}<p>Select the mark to keep this card open.</p>{/if}
           {@render actions(care, () => cardElement)}

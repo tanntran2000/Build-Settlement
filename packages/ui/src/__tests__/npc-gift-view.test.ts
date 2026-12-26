@@ -60,7 +60,7 @@ it('C4_V10 a shop shows its goods and the Drug Store also its shelf', () => {
   const { goods, shelf } = drugGoods(s, 'slum-1'); expect(goods.map(row => row.defId)).toEqual(core.NPC_CONDITION.drugStore.always); expect(goods.every(row => row.reason === null && row.type === 'BUY_DRUG')).toBe(true);
   expect(shelf!.map(({ type, fields, reason }) => ({ type, fields, reason }))).toEqual([{ type: 'BUY_SHELF', fields: { tileId: 'slum-1', offerIndex: 0 }, reason: null }, { type: 'BUY_SHELF', fields: { tileId: 'slum-1', offerIndex: 1 }, reason: 'Not enough Money.' }]);
   s.city.tiles.find(t => t.id === 'slum-1')!.building!.typeId = 'hospital'; const hospital = drugGoods(s, 'slum-1'); expect(hospital.goods.map(row => row.defId)).toEqual(core.NPC_CONDITION.drugStore.hospital); expect(hospital.shelf).toBeNull();
-  expect(drugGoods(s, 'farm-1')).toEqual({ goods: [], shelf: null });
+  expect(drugGoods(s, 'farm-1')).toEqual({ goods: [], lipsticks: [], shelf: null });
 });
 it('C4_V11 "No condom" is the first choice and gifts stand in two groups', () => {
   const s = game('condom', 'magic-condom', 'condom', 'rose-quartz'), { items } = s.city.society!, [c1, magic, , quartz] = items.consumables;

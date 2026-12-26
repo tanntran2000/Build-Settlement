@@ -1,13 +1,15 @@
 import {
-  isCondom, ITEM_CATALOG, NPC_CONDITION, REQUIRED_SKILLS, type CharacterLifeSessionState, type ItemInstance, type Skill,
+  isCondom, lipstickColour, ITEM_CATALOG, NPC_CONDITION, REQUIRED_SKILLS, type CharacterLifeSessionState, type ItemInstance, type Skill,
 } from '@haven/core';
 import { giftAvailability } from '@haven/simulation';
+import { applyLipstickAvailability } from '../../simulation/src/npc-lipstick-command.js';
+import { formatMilli } from './milli-format.js';
 import { itemTitle, npcItemLine } from './items-view.js';
 
 const consumables = (session: CharacterLifeSessionState) => session.city.society!.items.consumables;
 const groups = (items: readonly ItemInstance[]) => [...new Set(items.map(item => item.defId))].map(defId => items.filter(item => item.defId === defId));
 
-export interface GiveChoice { defId: string; name: string; count: number; itemId: number; line: string; reason: string | null; skills: { id: Skill; label: string; reason: string | null }[] }
+export interface GiveChoice { type: 'GIVE_ITEM' | 'APPLY_LIPSTICK'; defId: string; name: string; count: number; itemId: number; line: string; reason: string | null; skills: { id: Skill; label: string; reason: string | null }[] }
 // A skill prompt must not hide a refusal that applies to every skill.
 export function giveReason(choice: GiveChoice, skill: Skill | ''): string | null {
   if (!choice.skills.length) return choice.reason;
@@ -18,11 +20,12 @@ export function giveReason(choice: GiveChoice, skill: Skill | ''): string | null
 }
 // Every potion and book in the inventory. The game itself answers whether this NPC takes it now.
 export function giveChoices(session: CharacterLifeSessionState, npcId: string): GiveChoice[] {
-  const given = consumables(session).filter(({ defId }) => Object.hasOwn(NPC_CONDITION.potions, defId) || defId !== 'lightStress' && Object.hasOwn(NPC_CONDITION.books, defId));
+  const given = consumables(session).filter(({ defId }) => lipstickColour(defId) !== null || Object.hasOwn(NPC_CONDITION.potions, defId) || defId !== 'lightStress' && Object.hasOwn(NPC_CONDITION.books, defId));
   return groups(given).map(([{ id: itemId, defId }, ...more]) => {
-    const ask = (fields: { skill?: Skill } = {}) => giftAvailability(session, { type: 'GIVE_ITEM', expectedRevision: session.city.revision, itemId, npcId, ...fields })?.message ?? null;
+    const type = lipstickColour(defId) ? 'APPLY_LIPSTICK' : 'GIVE_ITEM';
+    const ask = (fields: { skill?: Skill } = {}) => (type === 'APPLY_LIPSTICK' ? applyLipstickAvailability : giftAvailability)(session, { type, expectedRevision: session.city.revision, itemId, npcId, ...fields })?.message ?? null;
     const skills = defId === 'magic-book' ? REQUIRED_SKILLS.map(id => ({ id, label: itemTitle(id), reason: ask({ skill: id }) })) : [];
-    return { defId, name: ITEM_CATALOG[defId].name, count: more.length + 1, itemId, line: npcItemLine(defId)!, reason: skills.length ? null : ask(), skills };
+    return { type, defId, name: ITEM_CATALOG[defId].name, count: more.length + 1, itemId, line: npcItemLine(defId)! + (type === 'APPLY_LIPSTICK' ? ' · ' + formatMilli(ITEM_CATALOG[defId].basePriceMilli) + ' Money' : ''), reason: skills.length ? null : ask(), skills };
   });
 }
 
@@ -39,7 +42,7 @@ export function drugShelfRows(session: CharacterLifeSessionState, tileId: string
   return { worldSeed, week, tileId, rows: offers.map((offer, index) => ({ ...offer, key: `shelf-${index}`, sold: false })) };
 }
 // The fixed goods of a Drug Store or a Hospital, and the weekly shelf of a Drug Store.
-export function drugGoods(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null): { goods: ShopGood[]; shelf: ShopGood[] | null } {
+export function drugGoods(session: CharacterLifeSessionState, tileId: string, previous: DrugShelfRows | null = null): { goods: ShopGood[]; lipsticks: ShopGood[]; shelf: ShopGood[] | null } {
   const typeId = session.city.tiles.find(tile => tile.id === tileId)?.building?.typeId, { always, hospital } = NPC_CONDITION.drugStore;
   const good = (type: ShopGood['type'], defId: string, priceMilli: number, fields: Record<string, unknown>, key: string): ShopGood => ({
     key, defId, priceMilli, line: npcItemLine(defId), type, fields,
@@ -48,6 +51,7 @@ export function drugGoods(session: CharacterLifeSessionState, tileId: string, pr
   let offerIndex = 0;
   return {
     goods: (typeId === 'drug-store' ? always : typeId === 'hospital' ? hospital : []).map(defId => good('BUY_DRUG', defId, ITEM_CATALOG[defId].basePriceMilli, { tileId, defId }, defId)),
+    lipsticks: typeId === 'drug-store' ? NPC_CONDITION.drugStore.lipsticks.map(defId => good('BUY_DRUG', defId, ITEM_CATALOG[defId].basePriceMilli, { tileId, defId }, defId)) : [],
     shelf: typeId === 'drug-store' ? drugShelfRows(session, tileId, previous).rows.map(row => {
       const projected = good('BUY_SHELF', row.defId, row.priceMilli, { tileId, offerIndex: row.sold ? -1 : offerIndex++ }, row.key);
       return row.sold ? { ...projected, reason: 'Sold' } : projected;

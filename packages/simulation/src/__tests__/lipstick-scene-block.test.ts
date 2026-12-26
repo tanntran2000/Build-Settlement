@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import * as core from '@haven/core';
 import { call, denied, fixture, item, npc, ok, type S } from './lipstick-fixture.js';
 
@@ -27,7 +27,19 @@ it('L2.3 ANSWER_NOTICE and REPLACE cannot remove or alter her while the scene is
   npc(s).postTileId = 'field-1'; denied(s, 'REPLACE', { tileId: 'field-1', typeId: 'ranch' }, 'SCENE_OPEN');
   expect(ok(s, 'NPC_ACTION', { npcId: npc(s, 1).character.id, action: 'talk' }).next.player.scene).toStrictEqual(s.player.scene);
 });
-it('L2.3 shipped switch stays false and no new scene opens', () => {
-  expect(core.NPC_LIPSTICK.scene.enabled).toBe(false); const s = fixture(); npc(s).ntr.lanes[0].live = 100; npc(s).ntr.doorstep = { week: s.city.world.week - 1, laneId: 'strangers', colour: 'cherry' };
-  expect(ok(s, 'NPC_ACTION', { npcId: npc(s).character.id, action: 'talk' }).next.player.scene).toBeNull();
+it('L2.3 shipped switch is on and explicitly switching it off prevents new scenes', async () => {
+  expect(core.NPC_LIPSTICK.scene.enabled).toBe(true);
+  vi.resetModules();
+  vi.doMock('../../../core/src/data/npc-lipstick.json', async importOriginal => {
+    const actual = await importOriginal<{ default: typeof core.NPC_LIPSTICK }>();
+    return { default: { ...actual.default, scene: { ...actual.default.scene, enabled: false } } };
+  });
+  try {
+    const off = await import('@haven/core'), { executeCharacterLifeCommand } = await import('../character-life-command.js');
+    expect(off.NPC_LIPSTICK.scene.enabled).toBe(false);
+    const s = fixture(); npc(s).ntr.lanes[0].live = 100; npc(s).ntr.doorstep = { week: s.city.world.week - 1, laneId: 'strangers', colour: 'cherry' };
+    const result = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, npcId: npc(s).character.id, action: 'talk' });
+    expect(result.success).toBe(true); if (!result.success) throw Error(result.error.message);
+    expect(result.next.player.scene).toBeNull();
+  } finally { vi.doUnmock('../../../core/src/data/npc-lipstick.json'); vi.resetModules(); }
 });

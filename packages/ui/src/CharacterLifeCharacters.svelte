@@ -1,6 +1,6 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { EquipmentView, RolePicker } from './lazy-panel.js';
+  import { EquipmentView, RolePicker, LordPrints, SceneCard } from './lazy-panel.js';
   import HouseholdNotice from './HouseholdNotice.svelte';
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
@@ -14,6 +14,7 @@
   export let session: CharacterLifeSessionState;
   export let ntrContext: NtrUiContext = null;
   export let locked: boolean;
+  export let visible = true;
   export let onapply: (next: CharacterLifeSessionState) => void;
   export let onpostdrafts: (entries: PostDraftEntry[]) => void;
   let requestedCharacterId = PLAYER_CHARACTER_ID;
@@ -67,11 +68,15 @@
     return null;
   }
 
+  let sceneFocus = false;
   let interactionError: { npcId: string; message: string } | null = null;
   function interact(type: string, fields: Record<string, unknown> = {}): boolean {
     const result = executeCharacterLifeCommand(session, { type, expectedRevision: session.city.revision, ...fields });
     interactionError = result.success ? null : { npcId: selectedCharacterId, message: result.error.message };
-    if (result.success) onapply(result.next);
+    if (result.success) {
+      if (session.player.scene === null && result.next.player.scene?.answer === null) sceneFocus = true;
+      onapply(result.next);
+    }
     return result.success;
   }
   function answer(npcId: string, choice: string, part?: SexPart, condom?: number): boolean {
@@ -131,6 +136,8 @@
     <button disabled={selectedIndex === roster.length - 1} onclick={() => { requestedCharacterId = roster[selectedIndex + 1].id; }}>Next</button>
   </header>
   {#if interactionError?.npcId === selectedCharacterId}<p role="alert">{interactionError.message}</p>{/if}
+  {#if visible && npc && session.player.scene?.npcId === npc.character.id}<LazyPanel panel={SceneCard} {session} oncommand={interact} focusOnOpen={sceneFocus} onfocused={() => { sceneFocus = false; }} />{/if}
+  {#if visible && !npc && (areas[selectedCharacterId] ?? 'description') === 'description'}<LazyPanel panel={LordPrints} {session} oncommand={interact} />{/if}
   {#key selectedCharacterId}
     <CharacterProfile {session} {ntrContext} oncommand={interact} {view} {npc} traitIds={npc?.traits ?? []} relationship={npc?.character.relationshipToPlayer ?? null}
       area={areas[selectedCharacterId] ?? 'description'} onarea={area => { areas[selectedCharacterId] = area; }}>
