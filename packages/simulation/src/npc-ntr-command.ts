@@ -1,6 +1,7 @@
 import {
   actionPointsLeft, hasWeeklyKeys, isLiveCharacterLifeSessionState, npcLevel, NPC_NTR,
   type CharacterLifeSessionState, type LaneId, type NtrEventKind,
+  SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { trialSafe } from './tile-trial-week.js';
@@ -24,6 +25,7 @@ export function executeNtrCommand(state: CharacterLifeSessionState, raw: Record<
   const index = state.npcs.findIndex(npc => npc.character.id === raw.npcId);
   if (index < 0) return fail('UNKNOWN_NPC', 'Select a known NPC.');
   const source = state.npcs[index], ntr = source.ntr;
+  if (sceneOpen(state, source.character.id)) return { success: false, error: SCENE_OPEN };
   if (type === 'NTR_LET_GO') {
     if (ntr.letGo) return fail('ALREADY_LET_GO', 'She has already been let go.');
     if (state.player.actions.pending?.npcId === raw.npcId) return pending();

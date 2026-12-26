@@ -2,12 +2,13 @@ import {
   actionPointsLeft, actionRoll, addBody, addRecent, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
   interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, underwear,
   type CharacterLifeSessionState, type InteractionAction, type ItemInstance, type SexPart, type WorldNpc,
-  leavePrint, NPC_LIPSTICK, tsundereNotice, wornLipstick,
+  SCENE_OPEN, leavePrint, NPC_LIPSTICK, tsundereNotice, wornLipstick, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { markForcedAction } from './npc-body-week.js';
 import { addPartLoad } from './npc-ntr-week.js';
 import { trialSafe } from './tile-trial-week.js';
+import { maybeAwayScene, maybeDoorScene } from './npc-lipstick-command.js';
 
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
 export type InteractionUnavailable = { code: string; message: string };
@@ -76,6 +77,7 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
   action: 'date' | 'intimacy', part: SexPart | null, seq: number, forced = false, venue: 'tavern' | 'brothel' = 'tavern', condomId?: number): void {
   const rules = NPC_INTERACTION, { week } = session.player.actions, relationship = npc.character.relationshipToPlayer;
   const notice = forced ? null : tsundereNotice(session, npc);
+  const before = { tier: npcLevel(npc.ntr).tier, affection: relationship.affection };
   const outfit = npcOutfit(session, npc);
   if (action === 'date') {
     const date = rules.actions.date;
@@ -130,6 +132,7 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
     session.player.prints = leavePrint(session.player.prints, { from: npc.character.id, name: npc.character.name, colour,
       region: regions[Math.floor(draw * regions.length)], untilWeek: trialSafe(week + (colour === 'peach' ? NPC_LIPSTICK.colours.peach.printWeeks : NPC_LIPSTICK.printWeeks) - 1) });
   }
+  if (action === 'date' && !forced) maybeAwayScene(session, npc, seq, before);
 }
 
 // Imported pending targets can be absent, locked or carry an irrelevant part.
@@ -171,6 +174,7 @@ export function npcActionAvailability(state: CharacterLifeSessionState, npcId: u
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
   if (index < 0) return unavailable('UNKNOWN_NPC', 'Select a known NPC.');
   const source = state.npcs[index];
+  if (sceneOpen(state, source.character.id)) return SCENE_OPEN;
   if ((action === 'date' || action === 'intimacy') && source.ntr.letGo)
     return unavailable('LET_GO', 'She is no longer your partner.');
   if ((action === 'date' || action === 'intimacy') && source.interaction.consentLocked)
@@ -304,6 +308,7 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
       npc.interaction.lastActionWeek[completed] = week;
       history(npc, completed, week);
       next.player.actions.entries.push({ seq, action: completed, npcId: npc.character.id, outcome: 'done' });
+      if (action === 'talk' || action === 'gift' || action === 'orderRest') maybeDoorScene(next, npc, seq);
     }
     if (npc.interaction.noticed === null) noticePrint(next, npc, notice);
     next.city.revision = trialSafe(next.city.revision + 1);

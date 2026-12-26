@@ -1,6 +1,7 @@
 import {
   addRecent, addSexExp, canForce, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isWearable, ITEM_CATALOG, ITEM_TRIAL, NPC_BONDS, NPC_CONDITION,
   type CharacterLifeSessionState, type ItemsState, type PotionKind, type Skills, type WorldNpc,
+  SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { countable, openShops, plainFields } from './npc-care-command.js';
@@ -37,6 +38,7 @@ function giveRefusal(state: CharacterLifeSessionState, raw: Record<string, unkno
   const { week } = state.city.world, { condition, character } = state.npcs.find(row => row.character.id === raw.npcId) ?? {};
   if (!condition || !character) return refuse('UNKNOWN_NPC', 'Select a known NPC.');
   if (state.player.actions.pending?.npcId === raw.npcId) return refuse('REFUSAL_OPEN', 'Answer the pending refusal first.');
+  if (sceneOpen(state, character.id)) return SCENE_OPEN;
   const defId = state.city.society!.items.consumables.find(item => item.id === raw.itemId)?.defId;
   const potion = own(POTIONS, defId) ? POTIONS[defId] : null, book = own(NPC_CONDITION.books, defId);
   if (!potion && !book) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');

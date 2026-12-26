@@ -2,6 +2,7 @@ import {
   canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isItemsState, isOpenItemSlot, isWearable,
   ITEM_CATALOG, ITEM_TRIAL, CRAFT_TRIAL, RECIPES, buildingWorkerCap, trialBuilding, OUTSIDE_TRIAL,
   type CharacterLifeSessionState, type ItemInstance, type Slot,
+  SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 
@@ -28,6 +29,7 @@ export function executeItemCommand(session:CharacterLifeSessionState,raw:unknown
   if(!hasWeeklyKeys(raw,['type','expectedRevision',...fields[type],...optionalItem]))return fail('FORBIDDEN');
   if((type==='EQUIP_ITEM'||type==='UNEQUIP_ITEM')&&session.player.actions.pending&&session.player.actions.pending.npcId===raw.characterId&&session.npcs.some(npc=>npc.character.id===raw.characterId))
     return fail('REFUSAL_OPEN','Answer the pending refusal first.');
+  if ((type === 'EQUIP_ITEM' || type === 'UNEQUIP_ITEM') && typeof raw.characterId === 'string' && sceneOpen(session, raw.characterId)) return { success: false, error: SCENE_OPEN };
   const next=structuredClone(session),s=next.city.society!.items;
   next.npcs = next.npcs.map(npc => structuredClone(npc));
   const purse=next.player.purse;

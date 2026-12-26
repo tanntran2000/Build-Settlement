@@ -167,19 +167,26 @@ function reportEvent(session: Session, npc: WorldNpc, event: NtrPlanned, laneId:
     row('excuse', fill(NPC_NTR.text.excuse[Math.floor(draw * NPC_NTR.text.excuse.length)], false));
   }
   if (caught) row('caught', fill(NPC_NTR.text.caught, identified));
+  if (!discovered && event.kind === 'encounter' && !approved && !ntr.letGo)
+    ntr.doorstep = { week: event.week, laneId, colour: wornLipstick(session, npc, event.week) };
   if (!discovered || approved || ntr.letGo) return;
   if (identified && !ntr.discovered.includes(laneId)) ntr.discovered = [...ntr.discovered, laneId];
-  if (ntr.confrontations.some(card => card.week === event.week)) return;
+  if (ntr.confrontations.some(card => card.week === event.week && !card.id.startsWith('scene-'))) return;
   const used = new Set(ntr.confrontations.map(card => card.id));
   let id = 'ntr-' + event.week;
   for (let n = 2; used.has(id); n++) id = 'ntr-' + event.week + '-' + n;
-  const cards = [...ntr.confrontations, { id, laneId, kind: event.kind, week: event.week }];
+  openConfrontation(npc, laneId, event.kind, event.week, id);
+  row('confrontation', fill(NPC_NTR.text.confrontation, identified));
+}
+export function openConfrontation(npc: WorldNpc, laneId: LaneId, kind: NtrPlanned['kind'], week: number, id: string): void {
+  const ntr = npc.ntr;
+  if (ntr.confrontations.some(card => card.id === id)) return;
+  const cards = [...ntr.confrontations, { id, laneId, kind, week }];
   if (cards.length > NPC_NTR.confrontationsMax) {
     const oldest = cards.reduce((index, card, i) => card.week < cards[index].week ? i : index, 0);
     cards.splice(oldest, 1);
   }
   ntr.confrontations = cards;
-  row('confrontation', fill(NPC_NTR.text.confrontation, identified));
 }
 function tierBehaviour(npc: WorldNpc): void {
   const tier = npcLevel(npc.ntr).tier;
@@ -205,6 +212,7 @@ export function runNtrStep(session: Session, input: { week: number; seed: number
   const loyal = new Set(ordered.filter(npc => npc.character.relationshipToPlayer.affection > NPC_CONDITION.horny.loyalAbove).map(npc => npc.character.id));
   for (const npc of ordered) {
     const ntr = npc.ntr, eligible = onRoute(session, npc);
+    ntr.doorstep = null;
     let eventLane: LaneId | undefined;
     if (!eligible || ntr.planned !== null && !isNtrEventPart(ntr.planned.kind, ntr.planned.part)) { ntr.planned = null; ntr.choice = null; }
     else if (ntr.planned?.week === eventWeek) {

@@ -3,6 +3,7 @@ import {
   isSkillKey, trainingRefusal, TRAINING_REFUSALS, furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, FURNITURE_REFUSALS,
   MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_TILE_ID, SUITE_MOVE_REFUSAL,
   type CharacterLifeSessionState, type NpcWorldSessionState, type RoomLevel, type WorldNpc,
+  SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { trialSafe } from './tile-trial-week.js';
@@ -48,6 +49,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
       const npc = npcId === 'player' ? null : next.npcs.find(row => row.character.id === npcId);
       if (npc === undefined) return fail('UNKNOWN_NPC', 'Select a known NPC.');
       if (npc && next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+      if (npc && sceneOpen(next, npc.character.id)) return { success: false, error: SCENE_OPEN };
       const joining = npc === null && skill !== null && next.player.needs.trainingSkill === null;
       if (joining && next.player.actions.pending) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
       if (joining && actionPointsLeft(next) === 0) return fail('NO_ACTION_POINTS', 'No action points remain this week.');
@@ -84,6 +86,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
       const npc = next.npcs.find(row => row.character.id === npcId);
       if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
       if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+      if (sceneOpen(next, npc.character.id)) return { success: false, error: SCENE_OPEN };
       const refusal = mansionRoleRefusal(city, next.npcs, npc, role);
       if (refusal) return fail(refusal === 'CONCUBINE_SOURCE' ? 'INVALID_COMMAND' : refusal, MANSION_ROLE_REFUSALS[refusal]);
       const pendingNpc = next.npcs.find(row => row.character.id === next.player.actions.pending?.npcId);
@@ -102,6 +105,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
       if (typeof raw.roomId !== 'string' || typeof raw.npcId !== 'string') return fail('INVALID_COMMAND', 'Select an NPC and Mansion room.');
       if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
       if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+      if (sceneOpen(next, npc.character.id)) return { success: false, error: SCENE_OPEN };
       if (npc.household.home !== MANSION_TILE_ID) return fail('NOT_A_HOME', 'Choose a Mansion resident.');
       const failure = moveNpcToMansionRoom(next, npc, raw.roomId);
       if (failure) return { success: false, error: failure };
