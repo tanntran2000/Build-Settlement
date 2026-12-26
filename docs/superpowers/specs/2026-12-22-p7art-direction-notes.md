@@ -34,6 +34,22 @@ Reference pictures from the web are never used in the game or put into this repo
 
 Open, for the owner: whether the skin and hair colours look right, and whether the pictures may be public in this repository.
 
+## Frame for the pictures (2026-12-26)
+
+**Decided by the owner (Tân, verbatim):** "Một dáng đứng". The question was: one standing pose for every NPC, or all six poses. So every NPC uses one standing pose (P00 of the form). The other five poses are kept for special pictures, such as a wedding.
+
+**Measured** on 8,000 generated guild NPCs (`main` `f017c90a`): a third each has a slim, medium and full body (two builds of the catalog in each group). The form that exists, with a medium bust and hips and a long braid, matches 0.8 % exactly; the medium body with any bust and hips is 32.9 %. The game has no wedding outfit, so the finished outfit has no NPC to stand on yet.
+
+**Proposed by Claude, shown to the owner, not yet approved as a spec:**
+
+- Layers from back to front: back hair, body, face, outfit, front hair, marks (lip prints, bruises). The game colours skin and hair.
+- The body has two halves that meet at the waist: the upper half by build and bust, the lower half by build and hips. That is 9 + 9 pieces instead of 27 bodies; outfits follow the same cut.
+- Seven hair shapes: cropped, short, shoulder-length, long loose, tied back, braid, bun. Curly and coily hair come later.
+- About eight outfits: casual, the five work styles, noble, lewd. Plain, Fine and Masterwork differ in the colour of the trim only.
+- A close-up is a cut from the full figure, so the two cannot disagree. A part without a fitting picture keeps the empty frame.
+- Order: (1) medium body with every bust and hip size, seven hair shapes, the casual outfit, about 19 pieces; (2) slim and full bodies; (3) the other outfits. About 170 pieces in all.
+- The finished red outfit waits for marriage.
+
 ## Proposal
 
 - **One source.** The full figure and every close-up read the same look record of the NPC. No picture stores its own colour.
