@@ -32,11 +32,13 @@ Reference pictures from the web are never used in the game or put into this repo
 - Sheer cloth needs its own mask, so that the skin under it can change.
 - The body frame of the game is 240 px wide and the form is 256 px, so the frame has to grow a little.
 
-Open, for the owner: whether the skin and hair colours look right, and whether the pictures may be public in this repository.
+Open, for the owner: whether the skin and hair colours look right.
 
 ## Frame for the pictures (2026-12-26)
 
 **Decided by the owner (Tân, verbatim):** "Một dáng đứng". The question was: one standing pose for every NPC, or all six poses. So every NPC uses one standing pose (P00 of the form). The other five poses are kept for special pictures, such as a wedding.
+
+**Decided by the owner (Tân, verbatim):** "Giữ ảnh riêng". The question was: keep the character pictures private on the owner's computer, or public in this repository. So the pictures never enter this repository, its mailbox or its evidence. The game loads them from a local folder that git ignores, and shows the empty frame when a picture is missing. Tests use small made-up shapes, never the real pictures. The owner keeps a backup, for example in a private repository.
 
 **Measured** on 8,000 generated guild NPCs (`main` `f017c90a`): a third each has a slim, medium and full body (two builds of the catalog in each group). The form that exists, with a medium bust and hips and a long braid, matches 0.8 % exactly; the medium body with any bust and hips is 32.9 %. The game has no wedding outfit, so the finished outfit has no NPC to stand on yet.
 
