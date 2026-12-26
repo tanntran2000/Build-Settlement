@@ -12,6 +12,18 @@ This means:
 2. When a part's condition changes, its shape changes correctly too, not only its colour.
 3. Pictures come from prepared base forms that are recoloured per NPC, not one drawing per NPC.
 
+## Owner direction (Tân, 2026-12-26, verbatim)
+
+"tôi muốn sau này tạo art theo loại pixel như vậy và lấy nó làm art chính. Sẽ có cập nhật và chỉnh sửa để art đẹp thêm / Tôi nhờ chatGPT và bạn làm điều phối để vẽ trên asptite"
+
+This means:
+
+1. The pixel art of the owner's own character library, kept outside this repository, is the main art style of the game. It will be improved over time.
+2. ChatGPT (Codex) draws in Aseprite. Claude coordinates: what is needed, sizes, layers, palettes, names and checks. The limits at the end of this page stay.
+3. The first approved form is one adult woman at 256×384 in six poses, with separate layers for skin, hair, face, outline, underwear and boots. One outfit is finished for all six poses; the owner confirmed that its design is his own ("O01 là của tôi").
+
+Reference pictures from the web are never used in the game or put into this repository. When and in which order the drawing starts is still open.
+
 ## Proposal
 
 - **One source.** The full figure and every close-up read the same look record of the NPC. No picture stores its own colour.
