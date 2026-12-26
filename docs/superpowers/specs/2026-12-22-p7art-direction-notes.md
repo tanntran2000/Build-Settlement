@@ -20,9 +20,19 @@ This means:
 
 1. The pixel art of the owner's own character library, kept outside this repository, is the main art style of the game. It will be improved over time.
 2. ChatGPT (Codex) draws in Aseprite. Claude coordinates: what is needed, sizes, layers, palettes, names and checks. The limits at the end of this page stay.
-3. The first approved form is one adult woman at 256×384 in six poses, with separate layers for skin, hair, face, outline, underwear and boots. One outfit is finished for all six poses; the owner confirmed that its design is his own ("O01 là của tôi").
+3. The first approved form is one adult woman at 256×384 in six poses, with separate layers for skin, hair, face, outline, underwear and boots. One outfit is finished for all six poses; the owner confirmed that the design is their own ("O01 là của tôi").
 
-Reference pictures from the web are never used in the game or put into this repository. When and in which order the drawing starts is still open.
+Reference pictures from the web are never used in the game or put into this repository.
+
+**Order (2026-12-26, verbatim):** "Cho art chạy song song, lên khung art ngay đi", then, about the finished outfit, "đã có vẽ sẵn rồi mà?" and "Dùng ảnh có sẵn trước". So the art work runs beside the rules work, and the pictures that exist are tried first, before anything new is drawn.
+
+**First trial (2026-12-26).** A local page on the owner's PC recolours the existing outfit in all six poses with the 7 skin tones and 8 hair colours of the catalog. It works without new drawing. What it taught, for the order of the next pictures:
+
+- The finished pictures are flattened, and skin, hair and cloth share some colours, so a few pixels of a braid stay brown on white or grey hair. New work needs separate layers for skin, hair, line and cloth, and no colour used in two of them.
+- Sheer cloth needs its own mask, so that the skin under it can change.
+- The body frame of the game is 240 px wide and the form is 256 px, so the frame has to grow a little.
+
+Open, for the owner: whether the skin and hair colours look right, and whether the pictures may be public in this repository.
 
 ## Proposal
 
