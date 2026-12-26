@@ -2326,3 +2326,28 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Disclosed.** The Builder (T3) wrote all code and tests. The missing upper week limit that TASK-54 found had been seen in Claude's Step 0 audit and let pass; it was fixed before the merge. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **PR #164** (End Week speed) was closed without a merge on 2026-12-25 by the owner's decision, verbatim: "Đóng PR 164". The outcome is in `docs/superpowers/plans/2026-12-25-end-week-speed.md` on `docs/p7-npc-design`.
 - **Next.** Lipstick L2 (rules). Its Step 0 runs in the Builder thread "Lipstick L2".
+
+---
+
+## Lipstick L2 rules: colours, prints, Tsundere, the bath, clue scenes — PR #166 G6 (2026-12-26 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `f017c90`.
+
+- **What changed.** Plan Tasks L2.1 to L2.4 of `docs/superpowers/plans/2026-12-25-lipstick.md`. Lipstick can be put on an NPC and gives the bonus and cost of its colour, kisses leave prints on her, on the men she meets and on the Lord, a Tsundere reacts to them, the Lord can take a bath, and clue scenes can open and be answered. Rules only: clue scenes stay switched off (`scene.enabled: false`) and nothing is shown until L3.
+- **Merge.** PR #166 (`feat/lipstick-rules`) merged under G5 at 2026-12-26T07:12:59Z (GitHub account `tanntran2000`; the owner chose "Để dot merge"), as a merge commit.
+  - Merge commit: `f017c90aca4c2feecb12281ba915e36e31eb9482`, with parents `7348716` and `bfaeeb0`.
+  - Accepted head: `bfaeeb0358a9911fb5a748533f72b24ea6144e18`.
+- **Trees.** The merge tree `dcb70ba5747ff58b506ff67d57416a405cb0e496` is identical to the accepted head tree `dcb70ba5747ff58b506ff67d57416a405cb0e496`.
+- **Main CI.** Quality Gate run [51913933649](https://github.com/tanntran2000/Build-Settlement/actions/runs/51913933649) (push, at the merge SHA). SUCCESS:
+  - unit: 6,155 tests;
+  - smoke: 668 passed (20.2 min);
+  - the dependency audit reported 0 vulnerabilities.
+- **Pre-merge.**
+  - Tester (cloud) at `bfaeeb03`: gates 1–7 exit 0, unit 6,155; full `CI=1` smoke 668/668, no retry (7.3 min, Chromium override, 3 workers); guard bot with scenes on, 500 seeds × 2 difficulties × 104 weeks, 0 violations; 1,477 weeks of lipstick play, 0 violations; 45 games equal to `main`; 72 archived saves of v14 to v21 load; first download 238,603 B gzip.
+  - Builder (TUF): gates 7/7, unit 6,155; End Week with 100 NPCs 31.2 ms, `main` 31.8 (limit 50 ms on TUF).
+  - PR CI: run 51907363546 success (unit 6,155, smoke 668); claude-review success.
+  - Review: Codex Cloud, thread `6b2f5677-b0ec-83ee-b087-2bc28982d12d`. TASK-56 **FAIL** (one P2, one P3, both fixed), TASK-57 **PASS** at the final head (reports `0d39172b`, `f353f44b`).
+- **Evidence.** [`docs/verification/lipstick-l2-pr166/`](https://github.com/tanntran2000/Build-Settlement/tree/80d98123372a61c7e79e172c8f6e5d55530a93ca/docs/verification/lipstick-l2-pr166) on `docs/p7-npc-design` (`80d9812`).
+- **Owner instructions** (verbatim): "Duyệt spec son môi v0.2", "Duyệt kế hoạch son môi", "Duyệt file và test L2", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** The Builder (T3) wrote all code and tests. Claude's Step 0 audit missed the order of two limits that TASK-56 found (Lychee at full closeness). The Builder's first full unit run failed on the time limit of one new test, which was shortened; its checks stayed. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** Lipstick L3 (screens). Its Step 0 runs in the Builder thread "Lipstick L3". By the owner's decision of 2026-12-26 ("Cho art chạy song song, lên khung art ngay đi") the art work runs beside it.
