@@ -1,4 +1,6 @@
-import { clearNtrPlanOutsideRoute, createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport } from '@haven/core';
+import { clearNtrPlanOutsideRoute, createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport,
+  LIPSTICK_TEXT,
+} from '@haven/core';
 import { recordNpcLifeEvent } from './npc-life-week.js';
 import { acceptPendingRefusal } from './npc-interaction-command.js';
 import { trialSafe } from './tile-trial-week.js';
@@ -24,7 +26,7 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
       attention.set(npcId, (attention.get(npcId) ?? 0) + 1);
   }
   for (const { npcId, action, outcome } of session.player.actions.entries) {
-    if (npcId !== null && action !== 'training' && action !== 'ntrChoose') actions.push({ npcId, action, outcome });
+    if (npcId !== null && action !== 'training' && action !== 'ntrChoose' && action !== 'bathe' && action !== 'sceneFollow') actions.push({ npcId, action, outcome });
   }
   if (darkTier > 0) for (const npc of ordered) {
     if (npc.household.status === 'slave') npc.household.obedience = Math.min(100, Math.max(0,
@@ -87,6 +89,12 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   const tally: NtrWeekTally = { cityGain: 0, harassed: new Map(), encounters: new Set() };
   const ntrLines = runNtrStep(session, input, tally);
   const body = runBodyStep(session, { ...input, attended: new Set(attention.keys()) }, tally);
+  for (const npc of ordered) {
+    const notice = npc.interaction.noticed;
+    if (notice) body.push({ npcId: npc.character.id, line: 'tsundere', text: LIPSTICK_TEXT[notice].replaceAll('{name}', npc.character.name) });
+    npc.interaction.noticed = null;
+  }
+  session.player.prints = session.player.prints.filter(row => row.untilWeek >= input.week);
   // Recovery in the body step can close her route again. A cancelled event must not leave its warning behind.
   const cancelled = new Set<string>();
   for (const npc of ordered) if (npc.ntr.planned) {

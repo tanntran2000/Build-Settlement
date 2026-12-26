@@ -1,4 +1,6 @@
-import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, npcCityPostActive, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport } from '@haven/core';
+import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, npcCityPostActive, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
+  SCENE_OPEN, sceneOpen,
+} from '@haven/core';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
 import { executeWorldNpcCommand } from './world-npc.js';
 import { executeMansionCommand, MANSION_COMMAND_TYPES, type MansionCommandType } from './mansion-command.js';
@@ -18,9 +20,10 @@ import { executeGiftCommand, GIFT_COMMAND_TYPES, type GiftCommandType } from './
 import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc-ntr-command.js';
 import { runInteractionWeek } from './npc-interaction-week.js';
 import { dropNpcBonds } from './npc-bonds-week.js';
+import { closeOpenScene, executeLipstickCommand, LIPSTICK_COMMAND_TYPES, type LipstickCommandType } from './npc-lipstick-command.js';
 
 export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
-  | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+  | LipstickCommandType | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
 export type CharacterLifeCommandResult =
   | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
@@ -36,6 +39,10 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
   if (!raw || typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
   if (type === 'ENACT_LAW' && Object.hasOwn(raw, 'lobby')) raw.lobby = plainFields(raw.lobby);
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+  if (LIPSTICK_COMMAND_TYPES.includes(type as LipstickCommandType)) {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executeLipstickCommand(session, raw);
+  }
   if (type === 'ANSWER_SECRET' || type === 'SET_BASIC') {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return type === 'SET_BASIC' ? setBasic(session, raw) : answerSecret(session, raw);
@@ -82,6 +89,14 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
   if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
 
   if (type === 'ANSWER_NOTICE') return answerNotice(session, raw);
+  if (session.city.phase === 'planning' && raw.expectedRevision === session.city.revision) {
+    const postFields = type === 'ASSIGN_NPC' ? ['npcId', 'tileId'] : type === 'UNASSIGN_NPC' ? ['npcId']
+      : type === 'MOVE_NPC_HOME' ? ['npcId', 'homeTileId', ...(raw.homeTileId === 'estate-1' ? ['roomId'] : [])] : null;
+    if (postFields && hasWeeklyKeys(raw, ['type', 'expectedRevision', ...postFields]) && typeof raw.npcId === 'string' && sceneOpen(session, raw.npcId))
+      return { success: false, error: SCENE_OPEN };
+    if (type === 'REPLACE' && hasWeeklyKeys(raw, ['type', 'expectedRevision', 'tileId', 'typeId']) &&
+        session.npcs.some(npc => sceneOpen(session, npc.character.id) && npc.postTileId !== null && npc.postTileId === raw.tileId)) return { success: false, error: SCENE_OPEN };
+  }
   if (type === 'REPLACE' && session.player.actions.pending &&
       hasWeeklyKeys(raw, ['type', 'expectedRevision', 'tileId', 'typeId']) && raw.expectedRevision === session.city.revision && session.city.phase === 'planning' &&
       session.npcs.some(npc => npc.character.id === session.player.actions.pending!.npcId && npc.postTileId !== null && npc.postTileId === raw.tileId))
@@ -91,9 +106,11 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
   }
 
   try {
+    const closedScene = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
+      ? closeOpenScene(session) : { session, lines: [] };
     const wages = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
-      ? payNpcWages(settleLove(session)) : undefined;
-    const opening = wages?.session ?? session;
+      ? payNpcWages(settleLove(closedScene.session)) : undefined;
+    const opening = wages?.session ?? closedScene.session;
     const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs, bonds: opening.bonds };
     const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
     const mansion: MansionWeekCharge | undefined = terms
@@ -115,7 +132,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
     if (!result.success) return result;
 
     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
-      player: structuredClone(session.player), profiles: structuredClone(session.profiles) };
+      player: structuredClone(opening.player), profiles: structuredClone(session.profiles) };
     const posts = new Map(session.npcs.map(npc => [npc.character.id, npc.postTileId]));
     for (const npc of next.npcs) {
       const previous = posts.get(npc.character.id);
@@ -170,6 +187,12 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
         report = Object.freeze({ ...report, npcLife: Object.freeze(npcLife) });
       }
       if (interactionWeek.report) report = Object.freeze({ ...report, interactions: interactionWeek.report });
+      if (closedScene.lines.length) {
+        const body = [...closedScene.lines, ...(report.interactions?.body ?? [])];
+        for (const row of body) Object.freeze(row);
+        Object.freeze(body);
+        report = Object.freeze({ ...report, interactions: Object.freeze({ ...(report.interactions ?? { actions: [], requests: [], expired: [] }), body }) });
+      }
       const market = acquisitionWeekReport(worldSeed, session.city.society!.acquisition, report.week);
       const { left, notices } = householdWeek.report;
       const { wagesPaidMilli, unpaid } = wages!.report;

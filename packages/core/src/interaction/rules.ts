@@ -9,6 +9,8 @@ import { underwear } from '../condition/gear.js';
 import { npcScent } from '../condition/rules.js';
 import { lordTraitTier } from '../bonds/rules.js';
 import { NPC_INTERACTION } from './catalog.js';
+import { tsundereNotice, wornLipstick } from '../lipstick/rules.js';
+import { NPC_LIPSTICK } from '../lipstick/catalog.js';
 import { NPC_NTR } from '../ntr/catalog.js';
 import { npcLevel, onRoute } from '../ntr/rules.js';
 import type { NpcInteraction, PlayerActionLog } from './types.js';
@@ -86,6 +88,8 @@ export function consentChance(session: CharacterLifeSessionState, npc: WorldNpc,
     ['Love Potion', npc.condition.doses.love === session.city.world.week ? NPC_CONDITION.potions['love-potion'].consent : 0],
     ['scent', scent], ['outfit', lewd && action === 'intimacy' ? NPC_CONDITION.lewd.consent : 0],
     ['underwear', action === 'intimacy' ? NPC_CONDITION.gear.underwearConsent * underwear(session, npc).pieces : 0],
+    ['Cherry lipstick', action === 'date' && wornLipstick(session, npc) === 'cherry' ? NPC_LIPSTICK.colours.cherry.dateConsent : 0],
+    ["another woman's print", tsundereNotice(session, npc) === 'scolded' ? NPC_LIPSTICK.tsundere.consent : 0],
   ], rules.consent.clamp);
 }
 

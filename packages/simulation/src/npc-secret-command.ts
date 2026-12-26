@@ -1,6 +1,7 @@
 import {
   canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, NPC_BONDS, P7B_TRIAL,
   type CharacterLifeSessionState, type SecretAnswer,
+  SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { trialSafe } from './tile-trial-week.js';
@@ -20,6 +21,7 @@ export function answerSecret(state: CharacterLifeSessionState, raw: unknown): Ch
     const index = state.npcs.findIndex(npc => npc.character.id === npcId);
     if (index < 0) return fail('UNKNOWN_NPC', 'Select a known NPC.');
     if (state.player.actions.pending?.npcId === npcId) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+    if (sceneOpen(state, npcId)) return { success: false, error: SCENE_OPEN };
     const secret = state.npcs[index].secret;
     if (!secret || !secret.revealed) return fail('NO_SECRET', 'This NPC has no revealed secret.');
     if (secret.answer !== null) return fail('ALREADY_ANSWERED', 'This secret has already been answered.');

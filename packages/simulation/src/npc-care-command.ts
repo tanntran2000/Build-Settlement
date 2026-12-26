@@ -1,6 +1,7 @@
 import {
   buildingWorkerCap, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, ITEM_CATALOG, ITEM_TRIAL, NPC_CONDITION, OUTSIDE_TRIAL,
   treatPart, trialBuilding, type CharacterLifeSessionState, type NpcCondition, type PartCondition, type SexPart,
+  SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { trialSafe } from './tile-trial-week.js';
@@ -91,6 +92,7 @@ export function careAvailability(state: CharacterLifeSessionState, type: CareCom
     const npc = state.npcs.find(row => row.character.id === raw.npcId);
     if (!npc) return refuse('UNKNOWN_NPC', 'Select a known NPC.');
     if (state.player.actions.pending?.npcId === raw.npcId) return refuse('REFUSAL_OPEN', 'Answer the pending refusal first.');
+    if (sceneOpen(state, npc.character.id)) return SCENE_OPEN;
     return (type === 'SURGERY' ? surgeryRefusal(state, raw, npc.condition) : applyRefusal(state, raw, npc.condition)) ?? countable(state.city.revision + 1);
   } catch { return FAILED; }
 }

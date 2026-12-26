@@ -82,3 +82,4 @@ export * from './condition/gear.js';
 export { validateNpcCondition } from './data/validate.js';
 export * from './condition/invariants.js';
 export * from './condition/rules.js';
+export * from './lipstick/rules.js';

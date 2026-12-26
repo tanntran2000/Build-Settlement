@@ -1,6 +1,7 @@
 import {
   addRecent, addSexExp, canForce, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, isWearable, ITEM_CATALOG, ITEM_TRIAL, NPC_BONDS, NPC_CONDITION,
   type CharacterLifeSessionState, type ItemsState, type PotionKind, type Skills, type WorldNpc,
+  SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { countable, openShops, plainFields } from './npc-care-command.js';
@@ -22,10 +23,10 @@ function hasRoom(items: ItemsState, defId: string): boolean {
     : category === 'consumable' ? items.consumables.length < ITEM_TRIAL.consumableCap : items.inventory.length < ITEM_TRIAL.inventoryCap;
 }
 function buyRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>): Refusal | null {
-  const { items, stocksMilli: { herbs } } = state.city.society!, { always, hospital } = NPC_CONDITION.drugStore;
+  const { items, stocksMilli: { herbs } } = state.city.society!, { always, hospital, lipsticks } = NPC_CONDITION.drugStore;
   const shop = openShops(state).find(row => row.id === raw.tileId && herbs >= row.herbsMilli && (raw.type === 'BUY_DRUG' || row.typeId === 'drug-store'));
   const offer = raw.type === 'BUY_SHELF' ? Number.isSafeInteger(raw.offerIndex) ? items.drugShelf[raw.offerIndex as number] : undefined
-    : always.includes(raw.defId as string) ? { defId: raw.defId as string, priceMilli: ITEM_CATALOG[raw.defId as string].basePriceMilli } : undefined;
+    : [...always, ...lipsticks].includes(raw.defId as string) ? { defId: raw.defId as string, priceMilli: ITEM_CATALOG[raw.defId as string].basePriceMilli } : undefined;
   if (!offer) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');
   if (!shop) return refuse('NO_SHOP', 'This shop is not operating.');
   if (shop.typeId === 'hospital' && !hospital.includes(offer.defId)) return refuse('ITEM_UNKNOWN', 'The Hospital does not sell this.');
@@ -37,6 +38,7 @@ function giveRefusal(state: CharacterLifeSessionState, raw: Record<string, unkno
   const { week } = state.city.world, { condition, character } = state.npcs.find(row => row.character.id === raw.npcId) ?? {};
   if (!condition || !character) return refuse('UNKNOWN_NPC', 'Select a known NPC.');
   if (state.player.actions.pending?.npcId === raw.npcId) return refuse('REFUSAL_OPEN', 'Answer the pending refusal first.');
+  if (sceneOpen(state, character.id)) return SCENE_OPEN;
   const defId = state.city.society!.items.consumables.find(item => item.id === raw.itemId)?.defId;
   const potion = own(POTIONS, defId) ? POTIONS[defId] : null, book = own(NPC_CONDITION.books, defId);
   if (!potion && !book) return refuse('ITEM_UNKNOWN', 'This item is no longer available.');

@@ -1,4 +1,6 @@
 import { NPC_CONDITION } from './catalog.js';
+import { wornLipstick } from '../lipstick/rules.js';
+import { NPC_LIPSTICK } from '../lipstick/catalog.js';
 import { NPC_BONDS } from '../bonds/catalog.js';
 import type { CharacterLifeSessionState } from '../character/types.js';
 import type { NpcBody } from '../ntr/types.js';
@@ -64,10 +66,11 @@ export function treatPart(part: PartCondition, amount: number, clearsPermanent: 
 export function addMark(condition: NpcCondition, mark: NpcMark): void {
   condition.marks = [...condition.marks, mark].slice(-NPC_CONDITION.marks.max);
 }
-export function harassmentPercent(session: CharacterLifeSessionState, npc: WorldNpc): number {
+export function harassmentPercent(session: CharacterLifeSessionState, npc: WorldNpc, week = session.city.world.week): number {
   const rules = NPC_CONDITION.harassment, outfit = npcOutfit(session, npc);
   const scent = npcScent(npc, outfit.style === 'lewd') === 'alluring' ? NPC_CONDITION.scent.alluring.harassmentPercent : 0;
-  return Math.min(rules.capPercent, rules.basePercent + outfit.exposure * rules.perExposure + scent + session.city.society!.corruption / rules.corruptionDivisor);
+  return Math.min(rules.capPercent, rules.basePercent + outfit.exposure * rules.perExposure + scent + session.city.society!.corruption / rules.corruptionDivisor +
+    (wornLipstick(session, npc, week) === 'cherry' ? NPC_LIPSTICK.colours.cherry.harassmentPercent : 0));
 }
 export const isCondom = (defId: string): boolean => defId === 'condom' || Object.hasOwn(NPC_CONDITION.condoms, defId);
 export function hornyBand(npc: WorldNpc): 'loyal' | 'asks' | 'drifts' | null {

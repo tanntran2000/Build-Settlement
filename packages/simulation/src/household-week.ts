@@ -1,6 +1,7 @@
 import {
   actionPointsLeft, clearNtrPlanOutsideRoute, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isGagged, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
   type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
+  SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { ACQUISITION_MESSAGES, executeAcquisitionCommand } from './npc-acquisition.js';
@@ -120,6 +121,7 @@ export function requestAnswerAvailability(session: CharacterLifeSessionState, np
   if (!notice) return unavailable('NOTICE_MISSING', 'That NPC has no pending notice.');
   if (session.player.actions.pending && (session.player.actions.pending.npcId === npcId || (notice === 'request' && choice === 'accept')))
     return unavailable('REFUSAL_OPEN', 'Answer the pending refusal first.');
+  if (sceneOpen(session, npcId)) return SCENE_OPEN;
   if (notice !== 'request') return null;
     if (choice !== 'accept' && choice !== 'decline') return unavailable('WRONG_NOTICE', 'Choose Accept or Decline for this request.');
     if (choice === 'accept') {

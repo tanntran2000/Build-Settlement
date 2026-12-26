@@ -1,6 +1,7 @@
 import {
   buildingWorkerCap, hornyBand, intentScores, NPC_BONDS, NPC_INTERACTION, npcLifeRandom,
   type CharacterLifeSessionState, type InteractionReport, type NpcBond, type NpcWorldSessionState, type WorldNpc,
+  leavePrint, NPC_CONDITION, NPC_LIPSTICK, wornLipstick,
 } from '@haven/core';
 
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
@@ -96,10 +97,14 @@ export function runBondStep(session: CharacterLifeSessionState, input: { week: n
     added.set(a, (added.get(a) ?? 0) + 1); added.set(b, (added.get(b) ?? 0) + 1);
   }
   for (const bond of session.bonds) {
-    if (!before.has(pairKey(bond.a, bond.b))) continue; // First meetings do not drift again this week.
     const a = npcs.get(bond.a)!, b = npcs.get(bond.b)!;
+    const lychee = [a, b].some(npc => wornLipstick(session, npc, input.week - 1) === 'lychee') ? NPC_LIPSTICK.colours.lychee.closeness : 0;
+    if (!before.has(pairKey(bond.a, bond.b))) {
+      if (lychee) bond.closeness = clamp(bond.closeness + lychee);
+      continue; // First meetings do not drift again this week.
+    }
     const shared = a.life.hobbies.some(hobby => b.life.hobbies.includes(hobby));
-    bond.closeness = clamp(bond.closeness + (met(a, b, input.week) ? rules.met + (shared ? rules.sharedHobby : 0) : rules.notMet));
+    bond.closeness = clamp(bond.closeness + lychee + (met(a, b, input.week) ? rules.met + (shared ? rules.sharedHobby : 0) : rules.notMet));
     const jealous = [a, b].every(npc => !npc.ntr.letGo && npc.character.emotions.jealousy >= rules.rivalJealousy.jealousyMin &&
       npc.character.relationshipToPlayer.affection >= rules.rivalJealousy.affectionMin);
     const gap = Math.abs(minds.get(bond.a)! - minds.get(bond.b)!) >= rules.rivalMind.gap;
@@ -128,6 +133,16 @@ export function runBondStep(session: CharacterLifeSessionState, input: { week: n
     else if (old?.lovers && !bond.lovers) add('loversEnded');
   }
   session.bonds = session.bonds.filter(bond => bond.closeness !== 0 || bond.rivalry !== 0);
+  for (const bond of canonical) if (bond.lovers) {
+    const a = npcs.get(bond.a)!, b = npcs.get(bond.b)!;
+    for (const [from, to] of [[a, b], [b, a]]) {
+      const colour = wornLipstick(session, from, input.week - 1);
+      if (colour === null) continue;
+      const regions = NPC_CONDITION.marks.regions, draw = npcLifeRandom(input.seed, `print-npc:${input.week - 1}:${from.character.id}:${to.character.id}`)();
+      to.condition.prints = leavePrint(to.condition.prints, { from: from.character.id, name: from.character.name, colour,
+        region: regions[Math.floor(draw * regions.length)], untilWeek: input.week + (colour === 'peach' ? NPC_LIPSTICK.colours.peach.printWeeks : NPC_LIPSTICK.printWeeks) - 1 });
+    }
+  }
   const pull = new Map<string, number>();
   for (const bond of session.bonds) {
     if (bond.closeness < rules.mindPull.closenessMin) continue;

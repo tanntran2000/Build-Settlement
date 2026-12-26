@@ -4,6 +4,7 @@ import {
   isLiveCharacterLifeSessionState, lordTraitTier, marketNpcName, NPC_BONDS, npcSellMilli, npcValueMilli, P7B_TRIAL, playerRaise, returnEquippedToStorage,
   type AcquisitionSource, type AcquisitionState, type AuctionLot, type CharacterLifeSessionState, type HouseholdReport,
   type TileTrialState, type WorldNpc,
+  SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { auctionRound, closeAuctionLot } from './npc-auction.js';
@@ -129,6 +130,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
       const npc = next.npcs[index];
       if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
       if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+      if (sceneOpen(next, npc.character.id)) return { success: false, error: SCENE_OPEN };
       if (type === 'SELL_NPC') {
         if (!acquisitionEnabled(city, 'slave-market')) return refusal('NO_BUILDING');
         if (npc.household.status !== 'slave') return refusal('NOT_A_SLAVE');
@@ -153,6 +155,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
         if (!offer) return refusal('OFFER_GONE');
         const generated = acquisitionNpc(seed, week, source, offer.slot, offer.nameSalt);
         if (next.player.actions.pending?.npcId === generated.npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+        if (sceneOpen(next, generated.npc.character.id)) return { success: false, error: SCENE_OPEN };
         const price = npcValueMilli(generated.npc, source, false);
         const admission = recruitCheck(next, raw.homeTileId, price);
         if ('error' in admission) return refusal(admission.error);
@@ -177,6 +180,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
           if (round.leader === 'player') {
             const generated = acquisitionNpc(seed, week, source, 'lot', lot.nameSalt);
             if (next.player.actions.pending?.npcId === generated.npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+            if (sceneOpen(next, generated.npc.character.id)) return { success: false, error: SCENE_OPEN };
             gold.gold -= round.playerBidMilli;
             admit(next, generated, raw.homeTileId, admission.roomId);
             lot.status = 'won';

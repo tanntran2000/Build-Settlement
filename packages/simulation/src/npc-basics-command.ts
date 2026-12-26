@@ -1,5 +1,6 @@
 import {
   BASIC_PIECES, hasWeeklyKeys, isLiveCharacterLifeSessionState, type BasicPiece, type CharacterLifeSessionState,
+  SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { trialSafe } from './tile-trial-week.js';
@@ -19,6 +20,7 @@ export function setBasic(state: CharacterLifeSessionState, raw: unknown): Charac
     const index = state.npcs.findIndex(npc => npc.character.id === npcId);
     if (index < 0) return fail('UNKNOWN_NPC', 'Select a known NPC.');
     if (state.player.actions.pending?.npcId === npcId) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+    if (sceneOpen(state, npcId)) return { success: false, error: SCENE_OPEN };
     if (state.npcs[index].condition.basics[piece as BasicPiece] === on) return fail('NO_CHANGE', on ? 'She already wears it.' : 'She already goes without it.');
 
     const next = structuredClone(state);

@@ -1,6 +1,7 @@
 import {
   addBody, addRecent, chooseNtrRegular, isNtrEventPart, isPublic, NPC_CONDITION, NPC_NTR, npcLevel, npcLifeRandom, ntrPostAbsent, ntrVenues, onRoute, P7A_TRIAL, planNtrEvent, TRIAL_BUILDINGS,
   type CharacterLifeSessionState, type InteractionReport, type LaneId, type NtrPlanned, type NtrTier, type NtrVenue, type SexPart, type WorldNpc,
+  NPC_LIPSTICK, wornLipstick,
 } from '@haven/core';
 import { trialSafe } from './tile-trial-week.js';
 
@@ -106,7 +107,7 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
   const how = approved ? 'shared' : 'cheating';
   if (event.kind === 'harassment') {
     const rules = NPC_NTR.outcomes.harassment;
-    gain(meter, rules.live + (neglected(npc) ? rules.neglectLive : 0));
+    gain(meter, rules.live + (neglected(npc) ? rules.neglectLive : 0) + (wornLipstick(session, npc, event.week) === 'lychee' ? NPC_LIPSTICK.colours.lychee.live : 0));
     if (tier === 'pure') npc.life.stress = clamp(npc.life.stress + rules.pureStress);
     npc.life.arousal = clamp(npc.life.arousal + rules.arousal);
     addBody(npc.body, event.part, NPC_NTR.body.harassmentParts[event.part], laneId, how);
@@ -115,6 +116,7 @@ function outcome(session: Session, npc: WorldNpc, event: NtrPlanned, seed: numbe
     const draw = npcLifeRandom(seed, `ntr-extra:${event.week}:${npc.character.id}`), xp = draw(), extraDraw = draw();
     const extra = NPC_NTR.body.extras[event.part];
     encounter(session, npc, event.part, laneId, meter, how, xp, extra !== undefined && extraDraw < extra[1] / 100, tally);
+    if (wornLipstick(session, npc, event.week) === 'lychee') meter.live = clamp(meter.live + NPC_LIPSTICK.colours.lychee.live);
     tally.encounters.add(npc.character.id);
   }
   return { laneId, approved };
@@ -165,19 +167,26 @@ function reportEvent(session: Session, npc: WorldNpc, event: NtrPlanned, laneId:
     row('excuse', fill(NPC_NTR.text.excuse[Math.floor(draw * NPC_NTR.text.excuse.length)], false));
   }
   if (caught) row('caught', fill(NPC_NTR.text.caught, identified));
+  if (!discovered && event.kind === 'encounter' && !approved && !ntr.letGo)
+    ntr.doorstep = { week: event.week, laneId, colour: wornLipstick(session, npc, event.week) };
   if (!discovered || approved || ntr.letGo) return;
   if (identified && !ntr.discovered.includes(laneId)) ntr.discovered = [...ntr.discovered, laneId];
-  if (ntr.confrontations.some(card => card.week === event.week)) return;
+  if (ntr.confrontations.some(card => card.week === event.week && !card.id.startsWith('scene-'))) return;
   const used = new Set(ntr.confrontations.map(card => card.id));
   let id = 'ntr-' + event.week;
   for (let n = 2; used.has(id); n++) id = 'ntr-' + event.week + '-' + n;
-  const cards = [...ntr.confrontations, { id, laneId, kind: event.kind, week: event.week }];
+  openConfrontation(npc, laneId, event.kind, event.week, id);
+  row('confrontation', fill(NPC_NTR.text.confrontation, identified));
+}
+export function openConfrontation(npc: WorldNpc, laneId: LaneId, kind: NtrPlanned['kind'], week: number, id: string): void {
+  const ntr = npc.ntr;
+  if (ntr.confrontations.some(card => card.id === id)) return;
+  const cards = [...ntr.confrontations, { id, laneId, kind, week }];
   if (cards.length > NPC_NTR.confrontationsMax) {
     const oldest = cards.reduce((index, card, i) => card.week < cards[index].week ? i : index, 0);
     cards.splice(oldest, 1);
   }
   ntr.confrontations = cards;
-  row('confrontation', fill(NPC_NTR.text.confrontation, identified));
 }
 function tierBehaviour(npc: WorldNpc): void {
   const tier = npcLevel(npc.ntr).tier;
@@ -203,6 +212,7 @@ export function runNtrStep(session: Session, input: { week: number; seed: number
   const loyal = new Set(ordered.filter(npc => npc.character.relationshipToPlayer.affection > NPC_CONDITION.horny.loyalAbove).map(npc => npc.character.id));
   for (const npc of ordered) {
     const ntr = npc.ntr, eligible = onRoute(session, npc);
+    ntr.doorstep = null;
     let eventLane: LaneId | undefined;
     if (!eligible || ntr.planned !== null && !isNtrEventPart(ntr.planned.kind, ntr.planned.part)) { ntr.planned = null; ntr.choice = null; }
     else if (ntr.planned?.week === eventWeek) {
