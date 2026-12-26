@@ -2300,3 +2300,29 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Duyệt thêm 1 file", "Duyệt thêm 4 file", "Duyệt sửa 9 file test", "Duyệt sửa 6 lỗi C4", "Duyệt sửa lượt 2 C4" (under AGENTS §4), "Duyệt sửa test C4_E17", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
 - **Disclosed.** Claude drafted the product code and tests of parts 1 and 2, and the Builder reviewed and changed them; the Builder wrote the three fixes. Codex Cloud was the independent check. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** A small PR that makes End Week faster (plan `docs/superpowers/plans/2026-12-25-end-week-speed.md` on `docs/p7-npc-design`, waiting for the owner), then the lipstick package.
+
+---
+
+## Lipstick L1 items, state, the Tsundere trait, ruleset 21 — PR #165 G6 (2026-12-26 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `7348716`.
+
+- **What changed.** Plan Tasks L1.1 and L1.2 of `docs/superpowers/plans/2026-12-25-lipstick.md`. Six lipsticks in the data, the new state for lipstick, prints and clue scenes, the Tsundere trait, and saves of ruleset `tile-society-21` with an upgrade from 20. Nothing can be bought, used or seen yet: the rules are L2 and the screens L3.
+- **Merge.** PR #165 (`feat/lipstick-state`) merged under G5 at 2026-12-26T00:46:38Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `7348716313c78b38fae2b462c83c3c0544944c2e`, with parents `49a2940` and `225725f`.
+  - Accepted head: `225725f566c70895d34c0b9946b9d6f06d609c2c`.
+- **Trees.** The merge tree `cb5e16ff1369cd556a11811a68cb3cf8c4dbe954` is identical to the accepted head tree `cb5e16ff1369cd556a11811a68cb3cf8c4dbe954`.
+- **Main CI.** Quality Gate run [51872956482](https://github.com/tanntran2000/Build-Settlement/actions/runs/51872956482) (push, at the merge SHA). SUCCESS:
+  - unit: 6,024 tests;
+  - smoke: 668 passed (27.7 min).
+- **Pre-merge.**
+  - Tester (cloud) at `225725f5`: gates 1–7 exit 0, unit 6,024; full `CI=1` smoke 668/668, no retry (9.1 min, Chromium override, 3 workers); first download 234,879 B gzip; End Week with 100 NPCs not slower than `main`; 42 games equal to `main`; 63 archived saves of v14 to v20 load.
+  - Builder (TUF): gates 7/7 at `225725f5`, unit 6,024.
+  - PR CI: run 51802451720 success (unit 6,024, smoke 668); claude-review success.
+  - The 500-seed guard bot was not run: no rule uses the new state yet. It belongs to L2.
+  - Review: Codex Cloud, thread `6b2e7ec9-697c-83ee-b2b4-52ebf2c69082`. TASK-54 **FAIL** (one P2, three P3, all fixed), TASK-55 **PASS** at the final head (reports `4e3eab05`, `f45c08e8`).
+- **Evidence.** [`docs/verification/lipstick-l1-pr165/`](https://github.com/tanntran2000/Build-Settlement/tree/3bb30296b5322bc9fd923f0717c8ee7bb7c7ebd6/docs/verification/lipstick-l1-pr165) on `docs/p7-npc-design` (`3bb3029`).
+- **Owner instructions** (verbatim): "Duyệt spec son môi v0.2", "Duyệt kế hoạch son môi", "Duyệt file và test L1"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** The Builder (T3) wrote all code and tests. The missing upper week limit that TASK-54 found had been seen in Claude's Step 0 audit and let pass; it was fixed before the merge. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **PR #164** (End Week speed) was closed without a merge on 2026-12-25 by the owner's decision, verbatim: "Đóng PR 164". The outcome is in `docs/superpowers/plans/2026-12-25-end-week-speed.md` on `docs/p7-npc-design`.
+- **Next.** Lipstick L2 (rules). Its Step 0 runs in the Builder thread "Lipstick L2".
