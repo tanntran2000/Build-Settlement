@@ -1,0 +1,10 @@
+import {readdirSync,readFileSync,statSync} from 'node:fs';const [S,W]=process.argv.slice(2),A=await import(S+'/main.mjs'),B=await import(S+'/head.mjs');
+const root=W+'/packages/persistence/src/__tests__/fixtures/',rows={};
+for(const d of readdirSync(root).filter(x=>/^society-v\d+$/.test(x)))for(const f of readdirSync(root+d).filter(x=>x.endsWith('.json'))){const t=readFileSync(root+d+'/'+f,'utf8');if(!t.includes('character-life-session'))continue;const a=A.deserializeCharacterLifeSave(t),b=B.deserializeCharacterLifeSave(t);const r=rows[d]??={files:0,bothLoad:0,bothRefuse:0,sameOld:0,mismatch:[]};r.files++;
+ if(a.success&&b.success){r.bothLoad++;if(JSON.stringify(A.strip(a.state))===JSON.stringify(B.strip(b.state)))r.sameOld++;else r.mismatch.push(f)}else if(!a.success&&!b.success){r.bothRefuse++;if(a.error.code!==b.error.code)r.mismatch.push(f+' '+a.error.code+'/'+b.error.code)}else r.mismatch.push(f+' '+a.success+'/'+b.success)}
+console.log(JSON.stringify(rows,null,0).replaceAll('},','},\n'));
+// damaged v20 saves must be refused
+const save=A.play(3,20).saves.at(-1);const base=JSON.parse(save);const cases={bathe:x=>x.state.player.actions.entries.push({seq:x.state.player.actions.entries.length,action:'bathe',npcId:null,outcome:'done'}),prints:x=>{x.state.player.prints=[]},item:x=>{x.state.city.society.items.consumables['lychee-lipstick']=1},label21:x=>{x.cityRulesetId='tile-society-21'},nested21:x=>{x.state.city.society.rulesetId='tile-society-21'}};
+if(base.state.npcs.length)cases.npcField=x=>{x.state.npcs[0].condition.prints=[]};
+for(const [k,f] of Object.entries(cases)){const x=structuredClone(base);try{f(x)}catch(e){console.log(k,'setup',e.message);continue}const r=B.deserializeCharacterLifeSave(JSON.stringify(x));console.log(k,r.success?'ACCEPTED':r.error.code)}
+const l=B.deserializeCharacterLifeSave(save),t2=B.serializeCharacterLifeSave(l.state);const again=B.deserializeCharacterLifeSave(t2.text);console.log('v20->21->21 equal',again.success&&JSON.stringify(again.state)===JSON.stringify(l.state),'twice equal',JSON.stringify(B.deserializeCharacterLifeSave(save).state)===JSON.stringify(l.state));

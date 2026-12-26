@@ -1,0 +1,23 @@
+Quality Gate CI, run 51907363546, head bfaeeb0358a9911fb5a748533f72b24ea6144e18
+status completed conclusion success event pull_request attempt 1 2026-12-26T06:10:20Z -> 2026-12-26T06:38:12Z
+Set up job: success 2026-12-26T06:10:43Z -> 2026-12-26T06:10:44Z
+Checkout repository: success 2026-12-26T06:10:44Z -> 2026-12-26T06:10:47Z
+Setup Node.js 24: success 2026-12-26T06:10:47Z -> 2026-12-26T06:10:49Z
+Save Git evidence manifest: success 2026-12-26T06:10:49Z -> 2026-12-26T06:10:49Z
+Install dependencies from lockfile: success 2026-12-26T06:10:49Z -> 2026-12-26T06:10:51Z
+Verify dependencies (npm audit): success 2026-12-26T06:10:51Z -> 2026-12-26T06:10:51Z
+Run ESLint gate: success 2026-12-26T06:10:51Z -> 2026-12-26T06:10:59Z
+Strict workspace typecheck (Core, Simulation, Persistence, Content, UI): success 2026-12-26T06:10:59Z -> 2026-12-26T06:11:17Z
+Run automated unit & architecture tests (Vitest): success 2026-12-26T06:11:17Z -> 2026-12-26T06:13:02Z
+Build all packages (Core, Simulation, UI): success 2026-12-26T06:13:02Z -> 2026-12-26T06:13:15Z
+Install Playwright Chromium: success 2026-12-26T06:13:15Z -> 2026-12-26T06:13:36Z
+Run browser smoke tests (Playwright): success 2026-12-26T06:13:36Z -> 2026-12-26T06:38:08Z
+Upload Git evidence manifest (3 days): success 2026-12-26T06:38:08Z -> 2026-12-26T06:38:09Z
+Upload Playwright failure evidence (3 days): skipped 2026-12-26T06:38:09Z -> 2026-12-26T06:38:09Z
+Post Setup Node.js 24: success 2026-12-26T06:38:09Z -> 2026-12-26T06:38:09Z
+Post Checkout repository: success 2026-12-26T06:38:09Z -> 2026-12-26T06:38:09Z
+Complete job: success 2026-12-26T06:38:09Z -> 2026-12-26T06:38:09Z
+
+2026-12-26T06:13:02.5634620Z  Test Files  249 passed (249)
+2026-12-26T06:13:02.5649383Z       Tests  6155 passed (6155)
+2026-12-26T06:38:08.0834472Z   668 passed (24.5m)
