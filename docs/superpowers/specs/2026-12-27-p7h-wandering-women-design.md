@@ -1,6 +1,6 @@
-# P7-H: wandering women and netori (design spec v0.1)
+# P7-H: wandering women and netori (design spec v0.1, approved)
 
-**Status:** v0.1, waiting for the owner (G1). The frame is approved, 2026-12-27, verbatim: "Duyệt khung P7-H". A plan follows after approval; this spec authorises no code. Every number is TRIAL, lives in data and can change without a code change.
+**Status:** v0.1, **G1 approved** by the owner on 2026-12-27, verbatim: "Duyệt spec P7-H". The frame is approved, 2026-12-27, verbatim: "Duyệt khung P7-H". A plan follows; this spec authorises no code. Every number is TRIAL, lives in data and can change without a code change.
 
 All women here are adults of 30 to 49 years, and so is everyone they meet. Text is evocative, short and never graphic. No picture is drawn here; frames stay empty.
 
