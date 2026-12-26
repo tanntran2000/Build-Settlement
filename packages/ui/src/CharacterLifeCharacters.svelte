@@ -1,6 +1,6 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { EquipmentView, RolePicker } from './lazy-panel.js';
+  import { EquipmentView, RolePicker, LordPrints } from './lazy-panel.js';
   import HouseholdNotice from './HouseholdNotice.svelte';
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
@@ -14,6 +14,7 @@
   export let session: CharacterLifeSessionState;
   export let ntrContext: NtrUiContext = null;
   export let locked: boolean;
+  export let visible = true;
   export let onapply: (next: CharacterLifeSessionState) => void;
   export let onpostdrafts: (entries: PostDraftEntry[]) => void;
   let requestedCharacterId = PLAYER_CHARACTER_ID;
@@ -131,6 +132,7 @@
     <button disabled={selectedIndex === roster.length - 1} onclick={() => { requestedCharacterId = roster[selectedIndex + 1].id; }}>Next</button>
   </header>
   {#if interactionError?.npcId === selectedCharacterId}<p role="alert">{interactionError.message}</p>{/if}
+  {#if visible && !npc && (areas[selectedCharacterId] ?? 'description') === 'description'}<LazyPanel panel={LordPrints} {session} oncommand={interact} />{/if}
   {#key selectedCharacterId}
     <CharacterProfile {session} {ntrContext} oncommand={interact} {view} {npc} traitIds={npc?.traits ?? []} relationship={npc?.character.relationshipToPlayer ?? null}
       area={areas[selectedCharacterId] ?? 'description'} onarea={area => { areas[selectedCharacterId] = area; }}>

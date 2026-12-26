@@ -29,7 +29,7 @@
   const tabs = ['Profile', 'Skills', '18+', 'Relationship', 'Body', 'History'] as const;
   const buttons: HTMLButtonElement[] = [];
   let selected = $state(0);
-  const sheet = $derived(buildNpcSheetView(npc));
+  const sheet = $derived(buildNpcSheetView(npc, session?.city.world.week));
   const profile = $derived(session?.profiles.find(row => row.id === npc.character.id));
   // The five sections about her as a whole; the body map shows the others.
   const looks = $derived(session && profile ? describeSections(session, npc, profile).slice(0, 5) : []);
@@ -80,6 +80,8 @@
     >
       {#if selected === index}
         {#if name === 'Profile'}
+          {#if sheet.lipstick}<p>{sheet.lipstick}</p>{/if}
+          {#if sheet.tsundere}<p>{sheet.tsundere}</p>{/if}
           <dl class="rows">
             <div><dt>Life origin</dt><dd>{sheet.origin}</dd></div>
             <div><dt>Hobbies</dt><dd>{sheet.hobbies.join(' · ')}</dd></div>

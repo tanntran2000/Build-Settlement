@@ -43,6 +43,7 @@
 {/snippet}
 
 <section aria-label="Goods for NPCs"><h4 tabindex="-1" bind:this={headings.goods}>Goods for NPCs</h4>{@render rows(shop.goods, 'goods')}</section>
+{#if shop.lipsticks.length}<section aria-label="Lipsticks"><h4>Lipsticks</h4>{@render rows(shop.lipsticks, 'lipsticks')}</section>{/if}
 {#if shop.shelf}
   <section aria-label="Weekly shelf"><h4 tabindex="-1" bind:this={headings.shelf}>Weekly shelf · {unsold} remaining</h4>
     {#if shop.shelf.length}{@render rows(shop.shelf, 'shelf')}{:else}<p>The shelf is empty. Return after End Week.</p>{/if}
