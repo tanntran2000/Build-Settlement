@@ -1,0 +1,18 @@
+Base 3dd4d932be587a9350dd87376faae9441db5a6b4
+Head 522da51df6def2042e86cfcc77a1994439b922b1
+Tree 95d9a2a3856bd8a6e1a9aee50a099aa5fc2082c9
+Core diff:
+Simulation product diff:
+diff --git a/packages/simulation/src/npc-lipstick-command.ts b/packages/simulation/src/npc-lipstick-command.ts
+index 54309358..e9cd155a 100644
+--- a/packages/simulation/src/npc-lipstick-command.ts
++++ b/packages/simulation/src/npc-lipstick-command.ts
+@@ -53,7 +53,7 @@ export function maybeAwayScene(session: CharacterLifeSessionState, npc: WorldNpc
+   meter.live = clamp(meter.live + rules.awayLive);
+   addBody(npc.body, 'mouth', act, laneId, allowed ? 'shared' : 'cheating');
+   if (allowed) {
+-    addRecent(npc.life, week, LIPSTICK_TEXT.allowed.replaceAll('{man}', npc.ntr.regulars.find(man => man.id === laneId)?.name ?? 'a stranger'));
++    addRecent(npc.life, week, LIPSTICK_TEXT.allowed.replaceAll('{man}', npc.ntr.discovered.includes(laneId) ? npc.ntr.regulars.find(man => man.id === laneId)?.name ?? 'a stranger' : 'a stranger'));
+     return;
+   }
+   openScene(session, npc, { npcId: npc.character.id, kind: 'away', laneId, week, mood: mood(npc), colour, lips, act, answer: null, view: null });

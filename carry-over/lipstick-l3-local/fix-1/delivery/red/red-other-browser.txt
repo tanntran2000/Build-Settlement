@@ -1,0 +1,137 @@
+{"utc":"2026-12-26T11:14:30.636Z","head":"3dd4d932be587a9350dd87376faae9441db5a6b4","tree":"f5fb882b69828bd344b8e498b2a40ee58e5c624a","indexTree":"f5fb882b69828bd344b8e498b2a40ee58e5c624a","worktreeStatus":"M packages/simulation/src/__tests__/lipstick-scenes.test.ts\n M packages/ui/src/__tests__/lipstick-view.test.ts\n M packages/ui/src/__tests__/scene-view.test.ts\n M tests/e2e/lipstick.spec.ts","command":["npm","exec","--","playwright","test","tests/e2e/lipstick.spec.ts","--grep","L3_F02|L3_F03","--trace","off","--output","@OUT@/red-other-browser","--reporter=list,json"]}
+[WebServer] (node:17216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28740) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+
+Running 4 tests using 1 worker
+
+(node:8864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  1 [chromium] › tests\e2e\lipstick.spec.ts:250:3 › TASK-58 other controls at 1280px › L3_F02 Unassign and her building Replace say why; other building controls stay usable (6.0s)
+(node:23360) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  2 [chromium] › tests\e2e\lipstick.spec.ts:268:3 › TASK-58 other controls at 1280px › L3_F03 renew, release, accept and decline notices unblock immediately after Silent (6.0s)
+(node:3492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  3 [chromium] › tests\e2e\lipstick.spec.ts:250:3 › TASK-58 other controls at 375px › L3_F02 Unassign and her building Replace say why; other building controls stay usable (6.0s)
+(node:24512) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  x  4 [chromium] › tests\e2e\lipstick.spec.ts:268:3 › TASK-58 other controls at 375px › L3_F03 renew, release, accept and decline notices unblock immediately after Silent (6.0s)
+
+
+  1) [chromium] › tests\e2e\lipstick.spec.ts:250:3 › TASK-58 other controls at 1280px › L3_F02 Unassign and her building Replace say why; other building controls stay usable 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('button', { name: 'Unassign', exact: true })
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Unassign', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Unassign', exact: true })
+        14 × locator resolved to <button class="svelte-1s9p84">Unassign</button>
+           - unexpected value "enabled"
+
+
+      251 |     const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'field-1';
+      252 |     const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');
+    > 253 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();
+          |                                                                               ^
+      254 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+      255 |     await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
+      256 |     const replace = page.getByRole('button', { name: 'Replace', exact: true });
+        at <worktree>\tests\e2e\lipstick.spec.ts:253:79
+
+    Error Context: <packet>\red-other-browser\lipstick-TASK-58-other-con-345e8-ilding-controls-stay-usable-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\lipstick.spec.ts:268:3 › TASK-58 other controls at 1280px › L3_F03 renew, release, accept and decline notices unblock immediately after Silent 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice="renew"]')
+    Expected: "true"
+    Received: "false"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice="renew"]') with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice="renew"]')
+        14 × locator resolved to <button type="button" class="svelte-4fb0ho" aria-disabled="false" data-notice-choice="renew">Renew contract</button>
+           - unexpected value "false"
+
+
+      272 |       const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });
+      273 |       const button = group.locator('[data-notice-choice="' + choice + '"]');
+    > 274 |       await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+          |                            ^
+      275 |       if (width === 375) await button.tap(); else await keyActivate(page, button);
+      276 |       expect(await exportLife(page)).toStrictEqual(s); await selectPerson(page, n.character.id); await selectArea(page, 'Description');
+      277 |       await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
+        at <worktree>\tests\e2e\lipstick.spec.ts:274:28
+
+    Error Context: <packet>\red-other-browser\lipstick-TASK-58-other-con-fdbba-ck-immediately-after-Silent-chromium\error-context.md
+
+  3) [chromium] › tests\e2e\lipstick.spec.ts:250:3 › TASK-58 other controls at 375px › L3_F02 Unassign and her building Replace say why; other building controls stay usable 
+
+    Error: expect(locator).toBeDisabled() failed
+
+    Locator:  getByRole('button', { name: 'Unassign', exact: true })
+    Expected: disabled
+    Received: enabled
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeDisabled" getByRole('button', { name: 'Unassign', exact: true }) with timeout 5000ms
+      - waiting for getByRole('button', { name: 'Unassign', exact: true })
+        14 × locator resolved to <button class="svelte-1s9p84">Unassign</button>
+           - unexpected value "enabled"
+
+
+      251 |     const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'field-1';
+      252 |     const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');
+    > 253 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();
+          |                                                                               ^
+      254 |     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+      255 |     await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
+      256 |     const replace = page.getByRole('button', { name: 'Replace', exact: true });
+        at <worktree>\tests\e2e\lipstick.spec.ts:253:79
+
+    Error Context: <packet>\red-other-browser\lipstick-TASK-58-other-con-50063-ilding-controls-stay-usable-chromium\error-context.md
+
+  4) [chromium] › tests\e2e\lipstick.spec.ts:268:3 › TASK-58 other controls at 375px › L3_F03 renew, release, accept and decline notices unblock immediately after Silent 
+
+    Error: expect(locator).toHaveAttribute(expected) failed
+
+    Locator:  getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice="renew"]')
+    Expected: "true"
+    Received: "false"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveAttribute" getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice="renew"]') with timeout 5000ms
+      - waiting for getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true }).locator('[data-notice-choice="renew"]')
+        14 × locator resolved to <button type="button" class="svelte-4fb0ho" aria-disabled="false" data-notice-choice="renew">Renew contract</button>
+           - unexpected value "false"
+
+
+      272 |       const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });
+      273 |       const button = group.locator('[data-notice-choice="' + choice + '"]');
+    > 274 |       await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+          |                            ^
+      275 |       if (width === 375) await button.tap(); else await keyActivate(page, button);
+      276 |       expect(await exportLife(page)).toStrictEqual(s); await selectPerson(page, n.character.id); await selectArea(page, 'Description');
+      277 |       await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
+        at <worktree>\tests\e2e\lipstick.spec.ts:274:28
+
+    Error Context: <packet>\red-other-browser\lipstick-TASK-58-other-con-79044-ck-immediately-after-Silent-chromium\error-context.md
+
+  4 failed
+    [chromium] › tests\e2e\lipstick.spec.ts:250:3 › TASK-58 other controls at 1280px › L3_F02 Unassign and her building Replace say why; other building controls stay usable 
+    [chromium] › tests\e2e\lipstick.spec.ts:268:3 › TASK-58 other controls at 1280px › L3_F03 renew, release, accept and decline notices unblock immediately after Silent 
+    [chromium] › tests\e2e\lipstick.spec.ts:250:3 › TASK-58 other controls at 375px › L3_F02 Unassign and her building Replace say why; other building controls stay usable 
+    [chromium] › tests\e2e\lipstick.spec.ts:268:3 › TASK-58 other controls at 375px › L3_F03 renew, release, accept and decline notices unblock immediately after Silent 
+
+{"exit":1,"utc":"2026-12-26T11:15:06.016Z"}

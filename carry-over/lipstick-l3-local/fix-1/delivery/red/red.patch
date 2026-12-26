@@ -1,0 +1,293 @@
+diff --git a/packages/simulation/src/__tests__/lipstick-scenes.test.ts b/packages/simulation/src/__tests__/lipstick-scenes.test.ts
+index cc65798f..b6dde28e 100644
+--- a/packages/simulation/src/__tests__/lipstick-scenes.test.ts
++++ b/packages/simulation/src/__tests__/lipstick-scenes.test.ts
+@@ -164,3 +164,21 @@ it.each(['ask', 'silent', 'follow'] as const)('L2 decision 3c: %s while another
+     expect(JSON.stringify(s)).toBe(bytes);
+   }
+ });
++
++it.each([false, true])('L3_FIX1 History names an allowed regular only after discovery (%s), including reload', known => {
++  let s = route(); const n = npc(s);
++  n.ntr.regulars.push({ id: 'r1', name: 'Aldric', socialClass: 'makers' }); n.ntr.lanes.push({ id: 'r1', live: 100, core: 0 });
++  if (known) n.ntr.discovered.push('r1');
++  s = ok(s, 'NTR_BOUNDARY', { npcId: n.character.id, laneId: 'r1', kind: 'encounter', allowed: true }).next;
++  s.city.world.worldMetadata.worldSeed = 9;
++  const next = ok(s, 'NPC_ACTION', { npcId: n.character.id, action: 'date', venue: 'tavern' }).next;
++  const text = known ? 'With Aldric while you were away, as you allowed.' : 'With a stranger while you were away, as you allowed.';
++  expect(next.player.actions.entries.at(-1)?.outcome).toBe('done');
++  expect(npc(next).life.history.recent).toContainEqual({ week: s.city.world.week, kind: text });
++  expect(npc(reload(next)).life.history.recent).toStrictEqual(npc(next).life.history.recent);
++  expect(npc(next).ntr.discovered.includes('r1')).toBe(known);
++});
++it('L3_FIX1 a saved History line is preserved without rewriting', () => {
++  const s = route(); npc(s).life.history.recent.push({ week: s.city.world.week, kind: 'With Aldric while you were away, as you allowed.' });
++  expect(npc(reload(s)).life.history.recent).toStrictEqual(npc(s).life.history.recent);
++});
+diff --git a/packages/ui/src/__tests__/lipstick-view.test.ts b/packages/ui/src/__tests__/lipstick-view.test.ts
+index 01caed81..f901708c 100644
+--- a/packages/ui/src/__tests__/lipstick-view.test.ts
++++ b/packages/ui/src/__tests__/lipstick-view.test.ts
+@@ -1,7 +1,7 @@
+ import { expect, it } from 'vitest';
+ import * as core from '@haven/core';
+ import { applyLipstickAvailability } from '../../../simulation/src/npc-lipstick-command.js';
+-import { fixture, item, npc, ok } from '../../../simulation/src/__tests__/lipstick-fixture.js';
++import { call, fixture, item, npc, ok } from '../../../simulation/src/__tests__/lipstick-fixture.js';
+ import { populate, town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
+ import { itemError, npcItemLine } from '../items-view.js';
+ import { giveChoices, drugGoods } from '../npc-gift-view.js';
+@@ -70,3 +70,51 @@ it('L3_13 an answered scene keeps its smear colour after new lipstick, only for
+   s = ok(s, 'END_WEEK', { expectedWeek: week }).next;
+   expect(npcBodyMapView(s, id)!.regions.find(r => r.id === 'mouth')).toMatchObject({ smear: null });
+ });
++
++import { departureReason } from '../acquisition-view.js';
++import { mansionRoleOptions, mansionRoomChoices, mansionTrainingView } from '../mansion-view.js';
++function guardedItems(mode: 'open' | 'answered' | 'other', mansion = false) {
++  let s = fixture(2);
++  if (mansion) {
++    for (const n of s.npcs) Object.assign(n.household, { home: 'estate-1', room: 'room-3' });
++    s = ok(s, 'BUILD_ROOM', { typeId: 'training-yard' }).next;
++  } else {
++    s.city.tiles.find(t => t.id === 'slum-1')!.building = { typeId: 'slave-market', level: 1, workers: 0, enabled: true };
++  }
++  npc(s).ntr.lanes[0].live = 30; npc(s).ntr.lastSceneWeek = s.city.world.week;
++  s.player.scene = { npcId: npc(s).character.id, kind: 'away', laneId: 'strangers', week: s.city.world.week, mood: 'middle', colour: null, lips: null, act: 'kissing', answer: null, view: null };
++  if (mode === 'answered') s = ok(s, 'ANSWER_SCENE', { answer: 'silent' }).next;
++  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
++  return { s, n: npc(s, mode === 'other' ? 1 : 0) };
++}
++const commandReason = (s: core.CharacterLifeSessionState, type: string, fields: Record<string, unknown>) => { const r = call(s, type, fields); return r.success ? '' : r.error.message; };
++for (const mode of ['open', 'answered', 'other'] as const) {
++  it('L3_FIX1 departure reasons match Release and Sell for ' + mode, () => {
++    const { s, n } = guardedItems(mode);
++    for (const selling of [false, true]) expect(departureReason(s.city, n, false, selling, s)).toBe(commandReason(s, selling ? 'SELL_NPC' : 'RELEASE_NPC', { npcId: n.character.id }));
++  });
++  it('L3_FIX1 Mansion role reasons match the real command for ' + mode, () => {
++    const { s, n } = guardedItems(mode, true), row = mansionRoleOptions(s.city, s.npcs, n, s).find(row => row.role === null)!;
++    expect(row.reason).toBe(commandReason(s, 'SET_ROLE', { npcId: n.character.id, role: null }));
++  });
++  it('L3_FIX1 Mansion room reasons match the real command for ' + mode, () => {
++    const { s, n } = guardedItems(mode, true), row = mansionRoomChoices(s.city, s.npcs, n, s).find(row => row.id === 'room-3')!;
++    expect(row.reason).toBe(commandReason(s, 'MOVE_TO_ROOM', { npcId: n.character.id, roomId: row.id }));
++  });
++  it('L3_FIX1 training reasons match the real command for ' + mode, () => {
++    const { s, n } = guardedItems(mode, true), row = mansionTrainingView(s.city, s.npcs, s.player, false, s).candidates.find(row => row.id === n.character.id)!.options.find(row => row.skill === 'combat')!;
++    expect(row.reason).toBe(commandReason(s, 'SET_TRAINING', { npcId: n.character.id, skill: row.skill }));
++  });
++}
++it('L3_FIX1 departure and Mansion reasons retain refusal precedence with an open scene', () => {
++  for (const mansion of [false, true]) {
++    const { s, n } = guardedItems('open', mansion), npcId = n.character.id;
++    s.player.actions.entries = [{ seq: 0, action: 'date', npcId, outcome: 'refused' }]; s.player.actions.pending = { seq: 0, action: 'date', npcId, part: null };
++    if (!mansion) expect(departureReason(s.city, n, false, false, s)).toBe(commandReason(s, 'RELEASE_NPC', { npcId }));
++    else {
++      expect(mansionRoleOptions(s.city, s.npcs, n, s).find(row => row.role === null)!.reason).toBe(commandReason(s, 'SET_ROLE', { npcId, role: null }));
++      expect(mansionRoomChoices(s.city, s.npcs, n, s).find(row => row.id === 'room-3')!.reason).toBe(commandReason(s, 'MOVE_TO_ROOM', { npcId, roomId: 'room-3' }));
++      expect(mansionTrainingView(s.city, s.npcs, s.player, false, s).candidates.find(row => row.id === npcId)!.options[0].reason).toBe(commandReason(s, 'SET_TRAINING', { npcId, skill: null }));
++    }
++  }
++});
+diff --git a/packages/ui/src/__tests__/scene-view.test.ts b/packages/ui/src/__tests__/scene-view.test.ts
+index 9d0dbbf4..117352bc 100644
+--- a/packages/ui/src/__tests__/scene-view.test.ts
++++ b/packages/ui/src/__tests__/scene-view.test.ts
+@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
+ import * as core from '@haven/core';
+ import { answerSceneAvailability } from '../../../simulation/src/npc-lipstick-command.js';
+ import { interactionReportGroups } from '../report-letters.js';
+-import { fixture, npc, ok, reload } from '../../../simulation/src/__tests__/lipstick-fixture.js';
++import { call, fixture, npc, ok, reload } from '../../../simulation/src/__tests__/lipstick-fixture.js';
+ const modules = import.meta.glob<Record<string, unknown>>('../scene-view.ts', { eager: true });
+ const api = Object.values(modules)[0] ?? {};
+ function view(s: core.CharacterLifeSessionState): any {
+@@ -43,3 +43,45 @@ it('L3_11 Letters keep Tsundere and unanswered-scene lines under her name', () =
+   const s = open(), rows = [{ npcId: npc(s).character.id, line: 'tsundere' as const, text: core.LIPSTICK_TEXT.scolded.replaceAll('{name}', npc(s).character.name) }, { npcId: npc(s).character.id, line: 'scene' as const, text: core.LIPSTICK_TEXT.unanswered.replaceAll('{name}', npc(s).character.name) }];
+   expect(interactionReportGroups({ week: s.city.world.week, interactions: { body: rows } } as never, s.npcs)[0].lines).toEqual(rows.map(r => r.text));
+ });
++
++import { npcNtrView } from '../npc-ntr-view.js';
++import { npcBondsView } from '../npc-bonds-view.js';
++function guarded(mode: 'open' | 'answered' | 'other') {
++  let s = fixture(2);
++  for (const n of s.npcs) {
++    n.ntr.lanes[0].live = 100; n.secret = { id: 'spy', sinceWeek: s.city.world.week - 1, revealed: true, answer: null };
++    n.ntr.planned = { week: s.city.world.week, kind: 'encounter', laneId: 'strangers', venue: 'slum', part: 'mouth', absent: true };
++    n.ntr.confrontations = [{ id: 'prior', week: s.city.world.week, laneId: 'strangers', kind: 'encounter' }];
++  }
++  npc(s).ntr.lastSceneWeek = s.city.world.week;
++  s.player.scene = { npcId: npc(s).character.id, kind: 'away', laneId: 'strangers', week: s.city.world.week, mood: 'middle', colour: null, lips: null, act: 'kissing', answer: null, view: null };
++  if (mode === 'answered') s = ok(s, 'ANSWER_SCENE', { answer: 'silent' }).next;
++  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
++  return { s, id: npc(s, mode === 'other' ? 1 : 0).character.id };
++}
++const dispatchReason = (s: core.CharacterLifeSessionState, type: string, fields: Record<string, unknown>) => { const r = call(s, type, fields); return r.success ? null : r.error.message; };
++for (const mode of ['open', 'answered', 'other'] as const) {
++  it('L3_FIX1 NTR choices match the real command for ' + mode, () => {
++    const { s, id } = guarded(mode), v = npcNtrView(s, id)!;
++    for (const row of v.choices) expect(row.reason).toBe(dispatchReason(s, 'NTR_CHOOSE', { npcId: id, choice: row.choice }));
++  });
++  it('L3_FIX1 confrontations match the real command for ' + mode, () => {
++    const { s, id } = guarded(mode), v = npcNtrView(s, id)!;
++    for (const card of v.confrontations) for (const row of card.choices) expect(row.reason).toBe(dispatchReason(s, 'NTR_CONFRONT', { npcId: id, confrontationId: card.id, answer: row.answer }));
++  });
++  it('L3_FIX1 boundaries and let go match the real command for ' + mode, () => {
++    const { s, id } = guarded(mode), v = npcNtrView(s, id)!;
++    for (const row of v.boundaries) for (const kind of ['harassment', 'encounter'] as const) expect(row[kind].reason).toBe(dispatchReason(s, 'NTR_BOUNDARY', { npcId: id, laneId: row.laneId, kind, allowed: true }));
++    expect(v.controls.letGo.reason).toBe(dispatchReason(s, 'NTR_LET_GO', { npcId: id }));
++  });
++  it('L3_FIX1 secret choices match the real command for ' + mode, () => {
++    const { s, id } = guarded(mode);
++    for (const row of npcBondsView(s, id)!.secret!.choices) expect(row.reason).toBe(dispatchReason(s, 'ANSWER_SECRET', { npcId: id, answer: row.answer }));
++  });
++}
++it('L3_FIX1 scene precedes NTR pending checks while Secret keeps its earlier refusal', () => {
++  const { s, id } = guarded('open'); s.player.actions.entries = [{ seq: 0, action: 'date', npcId: id, outcome: 'refused' }];
++  s.player.actions.pending = { seq: 0, action: 'date', npcId: id, part: null };
++  expect(npcNtrView(s, id)!.controls.letGo.reason).toBe(dispatchReason(s, 'NTR_LET_GO', { npcId: id }));
++  for (const row of npcBondsView(s, id)!.secret!.choices) expect(row.reason).toBe(dispatchReason(s, 'ANSWER_SECRET', { npcId: id, answer: row.answer }));
++});
+diff --git a/tests/e2e/lipstick.spec.ts b/tests/e2e/lipstick.spec.ts
+index 4067823b..ca1b497d 100644
+--- a/tests/e2e/lipstick.spec.ts
++++ b/tests/e2e/lipstick.spec.ts
+@@ -1,8 +1,9 @@
+-import { expect, test } from '@playwright/test';
++import { readFile } from 'node:fs/promises';
++import { expect, test, type Locator, type Page } from '@playwright/test';
+ import * as core from '@haven/core';
+ import { executeCharacterLifeCommand } from '@haven/simulation';
+ import { ntrFixture, ntrDateFixture, ntrCodec, openNtr, openBody, bodyDot, bodyCard } from './npc-ntr.helpers.js';
+-import { go, selectPerson, selectArea, keyActivate, exportLife } from './character-life-navigation.helpers.js';
++import { go, selectPerson, selectArea, keyActivate, exportLife, tabTo } from './character-life-navigation.helpers.js';
+ const fixture = () => {
+   const s = ntrFixture(), n = s.npcs[0], items = s.city.society!.items;
+   n.condition = core.freshCondition(); n.condition.lipstick = { colour: 'cherry', untilWeek: s.city.world.week + 3 }; n.interaction.tsundere = true;
+@@ -124,10 +125,15 @@ test('L3_E06 moving her home preserves the scene refusal and the checkpoint', as
+   const s = await openNtr(page, sceneFixture()), n = s.npcs[0]; await go(page, 'city');
+   await page.getByRole('button', { name: 'Select estate-2', exact: true }).click();
+   await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');
+-  await page.getByRole('button', { name: 'Move', exact: true }).click();
+-  await expect(page.locator('#trial-management-error')).toHaveText(core.SCENE_OPEN.message);
+-  await expect(page.locator('#trial-management-error')).toBeVisible();
++  const move = page.getByRole('button', { name: 'Move', exact: true });
++  await expect(move).toBeDisabled(); await expect(move).toHaveAccessibleDescription(core.SCENE_OPEN.message);
+   expect(await exportLife(page)).toStrictEqual(s);
++  await selectPerson(page, n.character.id); await selectArea(page, 'Description');
++  await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
++  await go(page, 'city'); await page.getByRole('button', { name: 'Select estate-2', exact: true }).click();
++  await page.getByLabel('Destination for ' + n.character.name, { exact: true }).selectOption('house-5');
++  await expect(move).toBeEnabled(); await expect(move).not.toHaveAccessibleDescription(core.SCENE_OPEN.message); await move.click();
++  expect((await exportLife(page)).npcs.find(row => row.character.id === n.character.id)!.household.home).toBe('house-5');
+ });
+ 
+ for (const width of [1280, 375]) test.describe('Approved L3 decisions at ' + width + 'px', () => {
+@@ -172,3 +178,107 @@ for (const width of [1280, 375]) test.describe('Approved L3 decisions at ' + wid
+     await expect(bodyCard(page, 'Mouth')).not.toContainText('Smeared');
+   });
+ });
++
++function controlFixture() {
++  const s = sceneFixture(), n = s.npcs[0], items = s.city.society!.items;
++  n.ntr.lanes.find(row => row.id === 'r1')!.live = 100;
++  n.secret = { id: 'spy', sinceWeek: s.city.world.week - 1, revealed: true, answer: null };
++  items.inventory = ['lace-bra', 'common-ring'].map(defId => ({ id: items.nextItemId++, defId }));
++  items.equipped[n.character.id] = { panties: { id: items.nextItemId++, defId: 'lace-panties' } };
++  items.storage = [{ item: { id: items.nextItemId++, defId: 'common-ring' }, expiresWeek: s.city.world.week + 2 }];
++  s.city.tiles.find(row => row.id === 'field-1')!.building = { typeId: 'farm', level: 1, workers: 0, enabled: true };
++  return ntrCodec(s);
++}
++async function deviceTab(page: Page, list: Locator, name: string, index: number, touch: boolean) {
++  const target = list.getByRole('tab', { name, exact: true });
++  if (touch) await target.tap();
++  else { await tabTo(page, list.getByRole('tab', { selected: true })); await page.keyboard.press('Home'); for (let i = 0; i < index; i++) await page.keyboard.press('ArrowRight'); await expect(target).toBeFocused(); }
++  await expect(target).toHaveAttribute('aria-selected', 'true');
++}
++for (const width of [1280, 375]) for (const input of ['keyboard', 'touch'] as const) test.describe('TASK-58 at ' + width + 'px with ' + input, () => {
++  test.use({ viewport: { width, height: 900 }, hasTouch: true });
++  for (const kind of ['relationship', 'release', 'equipment', 'secret'] as const) test('L3_F01 ' + kind + ' is blocked before press and works after Silent', async ({ page }, info) => {
++    const s = await openNtr(page, controlFixture()), n = s.npcs[0], touch = input === 'touch';
++    const activate = async (target: Locator) => { if (touch) await target.tap(); else await keyActivate(page, target); };
++    const profile = page.getByRole('tablist', { name: n.character.name + ' profile', exact: true });
++    const area = (name: string, index: number) => deviceTab(page, profile, name, index, touch);
++    const checkpoint = async () => {
++      await activate(page.locator('#life-nav-session')); const pending = page.waitForEvent('download');
++      await activate(page.getByRole('button', { name: 'Export checkpoint', exact: true }));
++      const download = await pending, result = JSON.parse(await readFile((await download.path())!, 'utf8')).state as core.CharacterLifeSessionState;
++      expect(core.isLiveCharacterLifeSessionState(result)).toBe(true); await activate(page.locator('#life-nav-characters')); return result;
++    };
++    let target: Locator;
++    if (kind === 'relationship') {
++      await deviceTab(page, page.getByRole('tablist', { name: 'NPC sheet', exact: true }), 'Relationship', 3, touch);
++      target = page.getByRole('region', { name: 'Relationship for Rhea', exact: true }).getByRole('button', { name: 'Let her go', exact: true });
++    } else if (kind === 'release') {
++      await area('Work', 2); target = page.locator('[data-acquisition-action="RELEASE_NPC"]');
++      await expect(page.getByRole('button', { name: 'Assign', exact: true })).toBeDisabled();
++      await expect(page.getByRole('button', { name: 'Assign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);
++    } else if (kind === 'equipment') {
++      await area('Inventory', 1); const panel = page.getByRole('region', { name: 'Equipment', exact: true });
++      target = panel.getByRole('article', { name: 'Lace Bra', exact: true }).getByRole('button', { name: 'Equip', exact: true });
++      for (const button of await panel.getByRole('region', { name: 'Basic set', exact: true }).getByRole('button').all()) { await expect(button).toBeDisabled(); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message); }
++      await expect(panel.getByRole('button', { name: /^Unequip/ })).toBeDisabled();
++      await expect(panel.getByRole('article', { name: 'Lace Bra', exact: true }).getByRole('button', { name: 'Destroy', exact: true })).toBeEnabled();
++      await activate(panel.getByRole('button', { name: 'Temporary storage', exact: true })); await expect(panel.getByRole('button', { name: 'Claim', exact: true })).toBeEnabled();
++      await activate(panel.getByRole('button', { name: 'Inventory', exact: true }));
++    } else target = page.getByRole('region', { name: 'Secret for Rhea', exact: true }).getByRole('button', { name: 'Accept', exact: true });
++    await expect(target).toHaveAccessibleDescription(core.SCENE_OPEN.message);
++    expect(await target.isDisabled() || await target.getAttribute('aria-disabled') === 'true').toBe(true);
++    if (!await target.isDisabled()) await activate(target);
++    await expect(page.getByRole('dialog', { name: 'Let her go?', exact: true })).toHaveCount(0);
++    if (input === 'keyboard' && kind === 'relationship') await page.getByRole('region', { name: 'Relationship for Rhea', exact: true }).screenshot({ path: info.outputPath('blocked-relationship-' + width + '.png') });
++    if (input === 'keyboard' && kind === 'equipment') await page.getByRole('region', { name: 'Equipment', exact: true }).locator('.equipment-items').screenshot({ path: info.outputPath('blocked-equipment-' + width + '.png') });
++    expect(await checkpoint()).toStrictEqual(s);
++    await activate(page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }));
++    await expect(target).not.toHaveAccessibleDescription(core.SCENE_OPEN.message);
++    await expect(target).toBeEnabled(); await expect(target).not.toHaveAttribute('aria-disabled', 'true');
++    await activate(target);
++    if (kind === 'relationship') { await expect(page.getByRole('dialog', { name: 'Let her go?', exact: true })).toBeVisible(); await activate(page.getByRole('button', { name: 'Confirm let go', exact: true })); }
++    const after = await checkpoint(), next = after.npcs.find(row => row.character.id === n.character.id);
++    if (kind === 'release') expect(next).toBeUndefined();
++    if (kind === 'relationship') expect(next!.ntr.letGo).toBe(true);
++    if (kind === 'secret') expect(next!.secret!.answer).toBe('accept');
++    if (kind === 'equipment') expect(after.city.society!.items.equipped[n.character.id].bra?.defId).toBe('lace-bra');
++  });
++});
++
++for (const width of [1280, 375]) test.describe('TASK-58 other controls at ' + width + 'px', () => {
++  test.use({ viewport: { width, height: 900 }, hasTouch: true });
++  test('L3_F02 Unassign and her building Replace say why; other building controls stay usable', async ({ page }) => {
++    const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'field-1';
++    const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');
++    await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();
++    await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);
++    await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
++    const replace = page.getByRole('button', { name: 'Replace', exact: true });
++    await expect(replace).toBeDisabled(); await expect(replace).toHaveAccessibleDescription(core.SCENE_OPEN.message);
++    await expect(page.getByRole('button', { name: 'Upgrade', exact: true })).toBeEnabled();
++    await expect(page.getByRole('button', { name: 'Pause', exact: true })).toBeEnabled();
++    expect(await exportLife(page)).toStrictEqual(s);
++    await selectPerson(page, n.character.id); await selectArea(page, 'Description');
++    await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
++    await go(page, 'city'); await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
++    await page.getByLabel('Building type', { exact: true }).selectOption('ranch');
++    await expect(replace).toBeEnabled(); await expect(replace).not.toHaveAccessibleDescription(core.SCENE_OPEN.message); await replace.click();
++    expect((await exportLife(page)).city.tiles.find(row => row.id === 'field-1')!.building!.typeId).toBe('ranch');
++  });
++  test('L3_F03 renew, release, accept and decline notices unblock immediately after Silent', async ({ page }) => {
++    for (const [notice, choices] of [['renewal', ['renew', 'release']], ['lifelong', ['accept', 'decline']]] as const) for (const choice of choices) {
++      const initial = controlFixture(), n = initial.npcs[0]; n.household.notice = notice;
++      const s = await openNtr(page, ntrCodec(initial));
++      const group = page.getByRole('navigation', { name: 'Character roster', exact: true }).getByRole('group', { name: 'Notice for Rhea', exact: true });
++      const button = group.locator('[data-notice-choice="' + choice + '"]');
++      await expect(button).toHaveAttribute('aria-disabled', 'true'); await expect(button).toHaveAccessibleDescription(core.SCENE_OPEN.message);
++      if (width === 375) await button.tap(); else await keyActivate(page, button);
++      expect(await exportLife(page)).toStrictEqual(s); await selectPerson(page, n.character.id); await selectArea(page, 'Description');
++      await page.getByRole('region', { name: 'Clue scene', exact: true }).getByRole('button', { name: /^Say nothing/ }).click();
++      await expect(button).toHaveAttribute('aria-disabled', 'false'); await expect(button).not.toHaveAccessibleDescription(core.SCENE_OPEN.message);
++      if (width === 375) await button.tap(); else await keyActivate(page, button);
++      const next = (await exportLife(page)).npcs.find(row => row.character.id === n.character.id);
++      if (choice === 'release') expect(next).toBeUndefined(); else { expect(next!.household.notice).toBeNull(); if (choice === 'accept') expect(next!.household.status).toBe('lifelong'); }
++    }
++  });
++});

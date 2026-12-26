@@ -1,0 +1,14 @@
+const fs=require('node:fs'),cp=require('node:child_process'),path=require('node:path');
+const root=process.cwd(),out=__dirname,npm=path.join(path.dirname(process.execPath),'node_modules/npm/bin/npm-cli.js');
+const [name,kind,...rest]=process.argv.slice(2); if(!/^[a-z0-9-]+$/.test(name))throw Error('Invalid log name');
+const meta=a=>cp.spawnSync('git',a,{cwd:root,shell:false,encoding:'utf8'}).stdout.trim();
+const logfile=path.join(out,name+'.txt'),fd=fs.openSync(logfile,'w');
+fs.writeSync(fd,JSON.stringify({utc:new Date().toISOString(),head:meta(['rev-parse','HEAD']),tree:meta(['rev-parse','HEAD^{tree}']),indexTree:meta(['write-tree']),worktreeStatus:meta(['status','--porcelain']),command:[kind,...rest]})+'\n');
+let exe=kind==='npm'?process.execPath:kind,args=kind==='npm'?[npm,...rest]:rest;
+args=args.map(a=>a.replaceAll('@OUT@',out));
+const r=cp.spawnSync(exe,args,{cwd:root,shell:false,stdio:['ignore',fd,fd],env:{...process.env,PLAYWRIGHT_JSON_OUTPUT_FILE:path.join(out,name+'-results.json')},maxBuffer:16*1024*1024});
+fs.writeSync(fd,'\n'+JSON.stringify({exit:r.status,error:r.error?.message,utc:new Date().toISOString()})+'\n');fs.closeSync(fd);
+const sanitize=s=>s.replaceAll(root,'<worktree>').replaceAll(root.replaceAll('\\','/'),'<worktree>').replaceAll(out,'<delivery>').replaceAll(out.replaceAll('\\','/'),'<delivery>').replace(/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi,'<email>');
+fs.writeFileSync(logfile,sanitize(fs.readFileSync(logfile,'utf8')));
+const summary={name,exit:r.status,head:meta(['rev-parse','HEAD']),tree:meta(['rev-parse','HEAD^{tree}'])};fs.writeFileSync(path.join(out,name+'-exit.json'),JSON.stringify(summary,null,2));
+console.log(JSON.stringify(summary));process.exitCode=r.status===null?1:r.status;

@@ -1,0 +1,95 @@
+in the right regions; a refused or forced one leaves none; the seventh print drops the oldest.
+  - Lovers: the wearer prints on the other; both wear, both print; nobody wears, nothing. Bruises keep their own list and cap.
+  - Fading: gone at the End Week of its week, Peach one week later.
+  - Tsundere with another woman's print on him: consent −5 in the shown chance and in the roll, resentment +2, attraction +1, once a week, for Talk, Date and Intimacy; not for Gift. Only her own print: affection +1, once a week. Any other NPC: nothing changes at all.
+  - `BATHE`: costs 1 point, removes every print, is refused without prints.
+- [ ] **GREEN**, then commit `feat(simulation): lip prints, Tsundere and the bath`.
+
+### Task L2.3: Clue scenes
+**Files:** `npc-lipstick-command.ts` (`ANSWER_SCENE`), `npc-interaction-command.ts`, `npc-interaction-week.ts`, `npc-ntr-week.ts`, the `SCENE_OPEN` files. Tests `simulation/src/__tests__/{lipstick-scenes,lipstick-scene-block}.test.ts`.
+**Produces:** `maybeDoorScene(session, npc, seq)`, `maybeAwayScene(session, npc, seq, before)`, `closeOpenScene(session)`; `before` holds her tier and affection before the Date.
+- [ ] **RED** (the tests switch `scene.enabled` on; one test shows that nothing at all happens while it is off):
+  - Never a scene for: Pure, in the Mansion, off the route, let go, a second NPC in the same week, the same NPC within 4 weeks, loyal without permission, a gag on a Date.
+  - Door: only after an Encounter that the Player did not discover, only on the first Talk, Gift or Order rest with her that week.
+  - Away: body history +1 Kissing or Oral as cheating, lane +3 Live, the Date keeps its result. Allowed man: no scene, history as shared, sharing +3, one History line.
+  - `lipsState`: at Mind 0 75 / 25 / 0 %, at Mind 100 15 / 25 / 60 %.
+  - Ask: 30 + trust / 2, +10 smeared, +20 forgotten, at most 90, always when untouched. Truth opens the card `scene-<week>` and makes the man known; an excuse costs 3 trust.
+  - Say nothing: +2 Live on that lane only. Follow: 1 point, card, man known, one view with its Arousal, noticed in 15 % and then `caught` +1, at most 3.
+  - Smear: `smearWeek` is set for the open week and gone at End Week.
+  - `closeOpenScene` runs first in End Week, equals "say nothing", and gives one Letters line.
+  - Review Focus 1 to 4, one test each. `SCENE_OPEN` for every command of Decision 6, and none of them blocked for another NPC.
+- [ ] **GREEN**, then commit `feat(simulation): clue scenes`.
+
+### Task L2.4: Guard bot, sameness and speed
+- [ ] The bot plays the three commands. Properties: the Lord and every NPC have at most 6 prints, none expired; at most one scene, never for a Pure or Mansion NPC when it opens; no refusal changes the state.
+- [ ] For 40 seeds × 30 weeks without lipstick and without the route, the state digest equals `main`, new fields removed.
+- [ ] 500 seeds × 104 weeks at the exact final head, 0 violations. Both with `scene.enabled` on. End Week measured by the owner's rule. Commit `test(simulation): guard bot plays lipstick`.
+
+---
+
+## PR L3: screens
+
+### Decision on the L3 Step 0 packet (2026-12-26)
+
+The packet is `carry-over/lipstick-l3-local/step-0/` on `docs/codex-handoff` at `85e3f135` (trial `d8b3c69a`, tree `a7cf6e7a`, 457 changed lines). The Orchestrator asked the owner (Tân) one question with four points: files and tests, the missing texts, a reminder for an open scene, and the colour of a smear. The answer, verbatim: **"Duyệt cả 4 điểm L3"**.
+
+**Audit (Claude, cloud).** The product patch and the new tests were read in full, the six pictures looked at. On the trial tree: lint, type check, architecture check and tests, build pass; the full browser suite 685 of 685; unit 6,166 pass and 3 fail, exactly the three existing tests named below. First download 239,131 B in the cloud. A first browser run is void, because the Tester had not rebuilt the production build before it.
+
+**Approved:**
+
+1. **Files outside the list:** `packages/ui/src/scene-text.json` (new, deferred with the card), `packages/ui/src/CharacterLifeShell.svelte` (only for point 3), and the new tests `packages/ui/src/__tests__/lipstick-view.test.ts` and `scene-view.test.ts`.
+   **Existing tests,** every other assertion unchanged:
+   - `core/src/lipstick/__tests__/catalog.test.ts`, L1.1: `scene.enabled` false becomes true; the title follows. All other numbers stay.
+   - `simulation/src/__tests__/lipstick-scene-block.test.ts`, L2.3 "shipped switch": the shipped switch is true; the check that no scene opens while the switch is off stays, with the switch set to off in the test.
+   - `ui/src/__tests__/npc-gift-view.test.ts`, C4_V10: a shop that is not a Drug Store also returns `lipsticks: []`.
+2. **Texts:** the candidate copy of the packet's table "Text missing from the plan", numbers from the data, with one change. Grape says "Lust +{lust} a week · Stress +{lightStress} a week while her Mind is below {lightMax} · {weeks} weeks", with `lightMax` from `NPC_BONDS.arcs.road` (40), because the rule uses 40 while her sheet calls Mind "Light" only up to 33.
+3. **Reminder:** while a scene is unanswered in the planning phase, one line stands beside the End Week button: "A scene with {name} is unanswered. End Week counts as saying nothing." The button stays usable, and the rule stays as it is.
+4. **Smear:** the smear on the body map keeps the colour of the scene until End Week, also when another lipstick is applied in the same week.
+
+### Decision on the TASK-58 findings (2026-12-26)
+
+Codex Cloud reviewed PR #167 at `3dd4d932`: FAIL, three P2, all confirmed (`reviews/TASK-58.md` on `docs/codex-handoff`). The Orchestrator asked the owner (Tân) one question: fix all three, with the 12 files below and the change of L3_E06. The answer, verbatim: **"Duyệt sửa 3 lỗi L3"**.
+
+1. **Name in History.** The line "With {man} while you were away, as you allowed." names the man only when `ntr.discovered` holds his lane, else "a stranger".
+2. **Let her go and the other relationship controls** (choices of a warned event, confrontations, Boundaries, Let her go) show "Answer the scene with her first." and stay blocked while her scene is unanswered. The dialog does not open.
+3. **Every other control about her** that the scene blocks says so before the press: secret answers, Release, Sell, Assign, Unassign, Equip, Unequip, the basic set, Move, Move to room, Mansion training and role, the renewal and lifelong notices, and Replace of the building where she works. Other NPCs are not affected.
+
+**Files outside the list, approved:** simulation `npc-lipstick-command.ts` (point 1 only); ui `npc-ntr-view.ts`, `npc-bonds-view.ts`, `acquisition-view.ts`, `mansion-view.ts`, `EquipmentView.svelte`, `ItemCard.svelte`, `CharacterLifeCity.svelte`, `InsideCity.svelte`, `AcquisitionPanel.svelte`, `MansionPanel.svelte`, `RolePicker.svelte`.
+
+**Tests:** L3_E06 (new in this PR) changes from "press Move, then read the refusal" to "Move is blocked and says why; the save is unchanged". New cases for the three points may join the existing lipstick and scene test files. Every other existing assertion stays. That a pending refusal is named only after the press on some of these controls is also so on `main` and stays out of scope.
+
+**HOLD on the new test L3_F02 (AGENTS §4), resolved.** The Builder stopped after two tries, because the test set up a replacement that cannot exist: `field-1` is fertile ground, and only a Farm fits there. The owner was asked to allow a third try on `plain-1` (Food Processor replaced by Goods Workshop), with the same assertions. The answer, verbatim: **"Ok làm đi"**. A trial of the Builder's patch with this change (tree `95d9a2a3`, cloud): lint, type check, architecture and build pass, unit 6,199 of 6,199, browser 709 of 709.
+
+### Task L3.1: Lips and prints
+**Files:** `LordPrints.svelte`, `NpcBodyMap`, `NpcSheet`, `NpcGiftPanel`, `DrugStorePanel`, their view files, `describe.ts`.
+- [ ] **RED (unit and e2e, 1280 and 375 px):** the gift panel gives a lipstick with its bonus, its cost and weeks left in numbers; the shop shows six with prices; her sheet shows the colour and weeks; the body map lists prints as "Mira's cherry print" and the smear; the Tsundere trait is shown with one line of explanation; the Lord's page lists "On you now" by region with name and colour, and the Bath button says "Bath (1 action point)" or why it cannot be used.
+- [ ] **GREEN**, then commit `feat(ui): lipstick and prints`.
+
+### Task L3.2: Scene card and Letters
+**Files:** `npc-lipstick.json` (`scene.enabled` true), `SceneCard.svelte`, `scene-view.ts`, `CharacterLifeCharacters`, `report-letters.ts`, `npc-descriptions.json`.
+- [ ] **RED (unit and e2e, 1280 and 375 px):** the card opens on her page at once, above the tabs, focus moves to its heading; text, an empty frame, three buttons with their numbers ("Ask her: 55 % that she tells the truth"); keyboard only and touch only both work; after an answer it shows the result until End Week, also after a reload; the other actions with her say "Answer the scene with her first."; Letters show the Tsundere line and the scene that was left open.
+- [ ] **GREEN**, then commit `feat(ui): clue scenes`.
+
+### Text (exact copy, in data; `{man}` is his name or "a stranger")
+
+| Scene | Light | Middle | Dark |
+|---|---|---|---|
+| Door | "She opens too late, one hand at her collar. Steps hurry away down the hall." | "A man leaves her room as you come up the stairs. She smooths her sleeve and smiles a little too fast." | "A man leaves her room and does not hurry. She leans in the doorway, quite calm, and looks at you." |
+| Away | "You come back with two warm pies. She stands too straight, and a man by the wall studies his boots." | "You come back with two warm pies. A man by the wall wipes his mouth, and she laughs before you speak." | "You come back with two warm pies. A man steps back from her, slowly. She takes her pie and holds your eyes." |
+| Smeared | "Her {colour} lipstick runs past her lips. She has wiped it in haste." | "Her {colour} lipstick is smudged at one corner." | "Her {colour} lipstick is smeared, and she does not seem to mind." |
+| Forgotten | "Her lips are perfect. She has not seen the {colour} print on his collar." | "Her lips are perfect. So is the {colour} print on his collar." | "Her lips are perfect. She sees you find the {colour} print on his collar, and raises an eyebrow." |
+| Untouched | "Her {colour} lipstick is untouched, and the same colour is on his cheek. She blushes, but she does not hide it." | "Her {colour} lipstick is untouched, and the same colour is on his cheek. She sees you look." | "Her {colour} lipstick is untouched, and the same colour is on his cheek. She hides nothing." |
+| No lipstick | "Her breath is short, and her eyes avoid yours." | "Her breath is a little short." | "Her breath is slow, and her eyes are bright." |
+| Truth | "She looks down and tells you. It was {man}." | "She tells you the truth. It was {man}." | "\"{man},\" she says, as if you had asked about the weather." |
+| No truth | "\"He only asked the way,\" she says, far too quickly." | "\"An old friend,\" she says. You are not sure." | "She smiles and lets you wonder." |
+
+- Say nothing: "You say nothing. She waits a moment, then takes your arm."
+- Follow: "You follow him in secret. It was {man}." plus the Peek text of that view; when noticed also "She saw you follow him."
+- Allowed man, in her History: "With {man} while you were away, as you allowed."
+- Tsundere, scolds: "{name} saw another woman's lips on you. \"Go and wash,\" she said, and looked at you a little too long."
+- Tsundere, own print: "{name} saw her own print on you. \"That is not mine,\" she said, and blushed."
+- Letters, scene left open: "You never asked {name} about the man. She noticed."
+
+## Not in this plan
+
+The older jealousy rule (affection 60 or more, other NPCs get more attention) stays as it is. Whether the harem idea should change it is a separate question for the owner.
