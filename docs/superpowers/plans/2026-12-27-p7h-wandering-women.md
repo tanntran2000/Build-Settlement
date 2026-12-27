@@ -171,6 +171,7 @@ The review of PR #168 at `6db86a58` found edited saves that pass the validator a
 21. **`bonusCap`: 60** stands in `npc-wander.json`, validated, and both places read it. A test pins the approved numbers of the file one by one.
 22. **Upgrade from v21:** a city key in any `id`, `npcId` or `from` of the old save is refused.
 23. **A log of another week than the city** (corrected after TASK-61; Tân, 2026-12-27, verbatim: "Ok làm đi"). `main` accepts such an edited save and many older tests start that way, so it still loads while nobody is known, no meeting is open and the log has no `goOut`, `visit` or `persuade`. With any of these it is refused: no save before version 22 can carry them. In a save that loads, the commands of this plan answer `STALE_COMMAND`, "The plan changed. Refresh the action before retrying.", before any roll or cost; End Week makes the log right again.
+24. **Deadlines at the end of the number range** (after TASK-62; Tân, 2026-12-27, verbatim: "Duyệt sửa H1 lượt 3"). Every week this plan's rules write ahead (`awayUntil`, `askFrom`, `untilWeek` of her lipstick and of a print) is at most `Number.MAX_SAFE_INTEGER`. No duration changes in play.
 
 ## File allowlist
 
