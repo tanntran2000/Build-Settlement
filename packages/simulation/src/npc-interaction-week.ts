@@ -26,7 +26,7 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
       attention.set(npcId, (attention.get(npcId) ?? 0) + 1);
   }
   for (const { npcId, action, outcome } of session.player.actions.entries) {
-    if (npcId !== null && action !== 'training' && action !== 'ntrChoose' && action !== 'bathe' && action !== 'sceneFollow') actions.push({ npcId, action, outcome });
+    if (npcId !== null && !['training', 'ntrChoose', 'bathe', 'sceneFollow', 'goOut', 'visit', 'persuade'].includes(action)) actions.push({ npcId, action, outcome });
   }
   if (darkTier > 0) for (const npc of ordered) {
     if (npc.household.status === 'slave') npc.household.obedience = Math.min(100, Math.max(0,

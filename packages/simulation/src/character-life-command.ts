@@ -22,8 +22,10 @@ import { runInteractionWeek } from './npc-interaction-week.js';
 import { dropNpcBonds } from './npc-bonds-week.js';
 import { closeOpenScene, executeLipstickCommand, LIPSTICK_COMMAND_TYPES, type LipstickCommandType } from './npc-lipstick-command.js';
 
+import { executeWanderCommand, WANDER_COMMAND_TYPES, type WanderCommandType } from './npc-wander-command.js';
+
 export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
-  | LipstickCommandType | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+  | WanderCommandType | LipstickCommandType | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
 export type CharacterLifeCommandResult =
   | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
@@ -39,6 +41,10 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
   if (!raw || typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
   if (type === 'ENACT_LAW' && Object.hasOwn(raw, 'lobby')) raw.lobby = plainFields(raw.lobby);
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+  if (WANDER_COMMAND_TYPES.includes(type as WanderCommandType)) {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executeWanderCommand(session, raw);
+  }
   if (LIPSTICK_COMMAND_TYPES.includes(type as LipstickCommandType)) {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executeLipstickCommand(session, raw);
