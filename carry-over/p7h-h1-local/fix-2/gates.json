@@ -1,0 +1,50 @@
+{
+  "head": "73982a60892eda286e60483e9c0fd25d1ce3b97e",
+  "tree": "23e6a1f28282d691c0b1e08c12449aa8de81b343",
+  "results": [
+    {
+      "gate": 1,
+      "command": "git diff --check origin/main...HEAD",
+      "utc": "2026-12-27T06:27:58.484Z",
+      "exit": 0
+    },
+    {
+      "gate": 2,
+      "command": "npm run lint",
+      "utc": "2026-12-27T06:27:58.748Z",
+      "exit": 0
+    },
+    {
+      "gate": 3,
+      "command": "npm run typecheck",
+      "utc": "2026-12-27T06:28:08.414Z",
+      "exit": 0
+    },
+    {
+      "gate": 4,
+      "command": "npm run check:architecture",
+      "utc": "2026-12-27T06:28:31.072Z",
+      "exit": 0
+    },
+    {
+      "gate": 5,
+      "command": "npm run test:architecture",
+      "utc": "2026-12-27T06:28:35.637Z",
+      "exit": 0
+    },
+    {
+      "gate": 6,
+      "command": "npm test -- --reporter=default --reporter=json --outputFile=<packet>/unit.raw.json",
+      "utc": "2026-12-27T06:28:53.173Z",
+      "exit": 0
+    },
+    {
+      "gate": 7,
+      "command": "npm run build",
+      "utc": "2026-12-27T06:31:20.997Z",
+      "exit": 0
+    }
+  ],
+  "complete": true,
+  "localSmoke": "Not run, as explicitly instructed"
+}
