@@ -24,6 +24,7 @@ const error = (code: keyof typeof WANDER_TEXT.errors, week?: number): Refusal =>
 
 function planning(state: State, point = true): Refusal | null {
   if (state.city.phase !== 'planning') return { code: 'FORBIDDEN', message: 'Read the report, then choose Plan next week.' };
+  if (state.player.actions.week !== state.city.world.week) return { code: 'STALE_COMMAND', message: ACQUISITION_MESSAGES.STALE_COMMAND };
   if (point && state.player.actions.pending) return error('REFUSAL_OPEN');
   return point && actionPointsLeft(state) <= 0 ? error('NO_ACTION_POINTS') : null;
 }

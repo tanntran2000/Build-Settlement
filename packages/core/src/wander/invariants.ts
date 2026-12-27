@@ -23,8 +23,10 @@ export function isWanderRecord(raw: unknown, week: number): raw is WanderState {
 export function hasWanderLogProof(wander: WanderState, { city, npcs, actions }: {
   city: TileTrialState; npcs: readonly WorldNpc[]; actions: PlayerActionLog;
 }): boolean {
-  const week = city.world.week, visits = new Map<string, number>();
-  const current = actions.week === week ? actions.entries : [];
+  const week = city.world.week;
+  if (actions.week !== week) return wander.known.length === 0 && wander.meeting === null &&
+    !actions.entries.some(entry => entry.action === 'goOut' || entry.action === 'visit' || entry.action === 'persuade');
+  const visits = new Map<string, number>();
   for (const entry of actions.entries) {
     if (entry.action !== 'visit' && entry.action !== 'persuade') continue;
     const key = entry.npcId && cityKey(entry.npcId);
@@ -38,14 +40,14 @@ export function hasWanderLogProof(wander: WanderState, { city, npcs, actions }: 
     ...(city.society?.acquisition.departures.map(row => row.id) ?? [])];
   for (const id of ids) {
     const key = cityKey(id);
-    if (key?.week === week && current[key.slot]?.action !== 'goOut') return false;
+    if (key?.week === week && actions.entries[key.slot]?.action !== 'goOut') return false;
   }
   const husbands = new Set<string>();
   for (const row of rows) {
     if (husbands.has(row.husband.name)) return false;
     husbands.add(row.husband.name);
     const key = cityKey(row.id)!;
-    const used = actions.week === week ? visits.get(row.id) ?? 0 : 0;
+    const used = visits.get(row.id) ?? 0;
     if (used && (row.card || row.awayUntil !== null)) return false;
     if (row.card && row.payments >= week - key.week) return false;
     const intimacy = Object.values(row.intimacy).reduce((sum, value) => sum + value, 0);
