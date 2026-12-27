@@ -156,6 +156,22 @@ The trial is complete: packet `carry-over/p7h-h1-local/step-0-r2/` at `e70785be`
 
 **Files outside the first list.** Product: `trial/acquisition.ts` (point 7), `ui/src/acquisition-view.ts` (point 10), `simulation/src/index.ts` (one export line). Existing tests: 55 files, 47 of the packet's `existing-changes.md`, four more with the six open expectations (`npc-bonds-state`, `npc-interaction-data`, `guard-bot-self`, `guard-bot`), and four browser files that the packet missed (`mansion-rooms`, `society`, `tile-save`, `world-session`). Kinds of change: ruleset 21 to 22, an empty `wander` in made-up players or its removal where an older save is built, catalog hashes, the Player key list, 62 to 67 command types, and the bot's new commands. No other assertion changes. Ten new `society-v22` fixtures; the old ones stay as they are.
 
+## Clarifications after TASK-60 (2026-12-27)
+
+The review of PR #168 at `6db86a58` found edited saves that pass the validator and then break a command. No way there from normal play is known: 166 courting games in the cloud and 500 bot games on TUF had no violation. Fix-1 adds these limits; no rule, number or text of the game changes.
+
+19. **The log and the women agree,** in the session guard, Import and the detached rows, W being the open week:
+    - an id `npc_w<W>_city_<slot>` (known, meeting, resident or departed) needs the entry `goOut` at `seq` = slot in this week's log;
+    - a `visit` or `persuade` entry names a city key of week W or earlier, at most twice for one woman;
+    - no such entry in this week for a woman whose card is open or who is off limits (`awayUntil` not null);
+    - an open card needs `payments` below W − week met;
+    - her intimate acts are at most 2 × (W − week met) plus her visits in this week's log;
+    - the husband in a meeting has another first name than the husbands of the known women.
+20. **Cards are counted for each woman,** as in clarification 6: two husbands may come in the same week, each with his own card. A test pins it.
+21. **`bonusCap`: 60** stands in `npc-wander.json`, validated, and both places read it. A test pins the approved numbers of the file one by one.
+22. **Upgrade from v21:** a city key in any `id`, `npcId` or `from` of the old save is refused.
+23. **Left as on `main`:** a save whose log carries another week than the city. `main` accepts it, many older tests start that way, and an outing there is refused without a change to the state.
+
 ## File allowlist
 
 ```
