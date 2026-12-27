@@ -1,6 +1,7 @@
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
-const weekRules = await import('../' + 'npc-wander-week.js').catch(() => ({runWanderWeek() { throw Error('runWanderWeek is absent on main'); }}));
+const weekRules: { runWanderWeek: (state: core.CharacterLifeSessionState, input: { week: number }) => NonNullable<core.InteractionReport['wander']> } =
+  await import('../' + 'npc-wander-week.js').catch(() => ({runWanderWeek() { throw Error('runWanderWeek is absent on main'); }}));
 import { command, succeeded } from './acquisition-fixture.js';
 import { wandering } from './wander-fixture.js';
 

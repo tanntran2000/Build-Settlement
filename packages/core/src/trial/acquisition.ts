@@ -6,6 +6,7 @@ import { generateNpc, marketNpcName, P7B_TRIAL, type AcquisitionSource } from '.
 import { npcLifeRandom } from '../world/npc-life.js';
 import { npcValueMilli } from '../world/npc-price.js';
 import type { HouseholdReport, TileTrialState } from './types.js';
+import { NPC_WANDER } from '../wander/catalog.js';
 
 export const ACQUISITION_SOURCES = ['guild', 'auction-house', 'slave-market'] as const;
 export type AuctionSource = Exclude<AcquisitionSource, 'guild'>;
@@ -13,8 +14,8 @@ const catalog = deepFreeze(validateNpcAcquisition(data));
 export const { AUCTION_TRIAL, CARD_TRIAL } = catalog;
 const BPS = 10_000;
 const possibleRecruits = ACQUISITION_SOURCES.length * P7B_TRIAL.stockSize + ACQUISITION_SOURCES.filter(isAuctionSource).length;
-const departureCap = P7B_TRIAL.npcCap + possibleRecruits;
-export const ACQUISITION_NAME_SALT_MAX = departureCap + P7B_TRIAL.npcCap + possibleRecruits;
+const departureCap = P7B_TRIAL.npcCap + possibleRecruits + NPC_WANDER.knownMax;
+export const ACQUISITION_NAME_SALT_MAX = 2 * (P7B_TRIAL.npcCap + possibleRecruits);
 
 export interface StockOffer {
   source: AcquisitionSource;

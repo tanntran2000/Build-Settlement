@@ -142,7 +142,7 @@ it('D207 reaches every catalog skin hair and build while keeping the default out
 });
 it('D208 requires condition and strayed through complete sessions and record rebuilds', () => {
   const state = structuredClone(snapshot.occupiedV18.owned) as core.CharacterLifeSessionState;
-  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-21');
+  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-22');
   for (const npc of state.npcs) Object.assign(npc, { ntr: { ...npc.ntr, strayed: false }, condition: fresh() });
   Object.assign(state.city.society!.items, { drugShelf: core.drawDrugShelf(state.city.world.worldMetadata.worldSeed, state.city.world.week) });
   withV21(state); expect(core.isCharacterLifeSessionState(state)).toBe(true);

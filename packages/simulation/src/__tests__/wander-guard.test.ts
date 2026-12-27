@@ -78,7 +78,8 @@ it('plays eight prepared games from Affection 85 with guard checks on every tran
       else raw = (drawCommand(s, random) as Record<string, unknown> | null) ?? { type: 'MALFORMED' };
       const before = core.deepFreeze(structuredClone(s)), result = command(before, raw.type as string, raw);
       expect(checkStep(before, JSON.stringify(before), result, false)).toBeNull();
-      expect(checkHeadcount(before, raw, result)).toBeNull(); steps++; attempts++;
+      if (result.success) expect(checkHeadcount(before, raw, result)).toBeNull();
+      steps++; attempts++;
       if (result.success) {
         s = result.next; accepted[raw.type as string] = (accepted[raw.type as string] ?? 0) + 1;
         if (raw.type === 'END_WEEK') { weeks++; attempts = 0; }

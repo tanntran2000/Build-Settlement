@@ -2,7 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as persistence from '../index.js';
 import * as core from '@haven/core';
-import { limitCases, limitSession } from '../../../core/src/wander/__tests__/limits.js';
+import { limitCases, limitSession } from '@haven/core/testing/npcs';
 
 const fixtures = new URL('./fixtures/society-v21/', import.meta.url);
 it('upgrades ten v21 saves without changing anything but ruleset and empty wander', () => {
@@ -43,14 +43,14 @@ it.each(limitCases)('checks %s in the core guard, Import and detached rows witho
 it('refuses a v21 city departure without rewriting the old save', () => {
   const old = JSON.parse(readFileSync(new URL('life-new-game.json', fixtures), 'utf8'));
   old.state.city.society.acquisition = { ...core.emptyAcquisition(), week: 1,
-    departures: [{ kind: 'released', id: 'npc_w1_city_0', name: 'Aldric' }] };
+    departures: [{ kind: 'released', id: 'npc_w1_city_0', name: core.cityNpcName(old.state.outside.seed, 1, 0, 0) }] };
   const before = JSON.stringify(old);
   expect(Reflect.get(persistence, 'upgradeV21Session')(old.state, 1)).toBeNull();
   expect(persistence.deserializeCharacterLifeSave(before).success).toBe(false);
   expect(JSON.stringify(old)).toBe(before);
 });
 it('refuses an old recoverable wrong part together with a second damaged plan field', () => {
-  const old = JSON.parse(readFileSync(new URL('../../../core/src/lipstick/__tests__/fixtures/occupied-v20.json', import.meta.url), 'utf8')).state;
+  const old = JSON.parse(readFileSync(new URL('../../../core/src/lipstick/__tests__/fixtures/occupied-v20.json', import.meta.url), 'utf8'));
   const npc = old.npcs[0];
   npc.ntr.planned = { week: 7, kind: 'harassment', laneId: 'strangers', venue: 'hall', part: 'vagina', absent: 'wrong' };
   const before = JSON.stringify(old);

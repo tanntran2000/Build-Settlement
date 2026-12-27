@@ -3,7 +3,7 @@ import { isMansionRole, isSkillKey } from '../mansion/catalog.js';
 import type { MansionRole, SkillKey } from '../mansion/types.js';
 import { npcBeds } from '../trial/catalog.js';
 import type { TileTrialState } from '../trial/types.js';
-import { NPC_GENERATOR_CATALOG, P7B_TRIAL, type AcquisitionSource } from './npc-generator.js';
+import { NPC_GENERATOR_CATALOG, P7B_TRIAL, type NpcSource } from './npc-generator.js';
 import type { WorldNpc } from './npc.js';
 
 export type NpcStatus = 'slave' | 'servant' | 'lifelong';
@@ -15,7 +15,7 @@ export interface NpcHousehold {
   will: { preference: { id: string; strength: number }; flaw: { id: string; strength: number } };
   notice: 'renewal' | 'lifelong' | 'request' | null;
   lifelongAskWeek: number | null;
-  source: AcquisitionSource;
+  source: NpcSource;
   boughtWeek: number;
   room: string | null;
   role: MansionRole | null;
@@ -48,9 +48,9 @@ function validHousehold(raw: unknown, historical: boolean): boolean {
     if (typeof raw.home !== 'string' || !raw.home || raw.home !== raw.home.trim() ||
         !stat(raw.obedience) || !positive(raw.boughtWeek) || !hasWeeklyKeys(raw.will, ['preference', 'flaw']) ||
         !axis(raw.will.preference, NPC_GENERATOR_CATALOG.preferences) || !axis(raw.will.flaw, NPC_GENERATOR_CATALOG.flaws)) return false;
-    if (raw.source !== 'guild' && raw.source !== 'auction-house' && raw.source !== 'slave-market') return false;
+    if (raw.source !== 'guild' && raw.source !== 'auction-house' && raw.source !== 'slave-market' && (historical || raw.source !== 'city')) return false;
     const noContractNotice = raw.notice === null || !historical && raw.notice === 'request';
-    if (raw.source !== 'guild') return raw.status === 'slave' && raw.contract === null && noContractNotice && raw.lifelongAskWeek === null;
+    if (raw.source !== 'guild' && raw.source !== 'city') return raw.status === 'slave' && raw.contract === null && noContractNotice && raw.lifelongAskWeek === null;
     if (raw.lifelongAskWeek !== null && !positive(raw.lifelongAskWeek)) return false;
     if (raw.status === 'lifelong') return raw.contract === null && noContractNotice;
     if (raw.status !== 'servant' || (raw.notice !== null && raw.notice !== 'renewal' && raw.notice !== 'lifelong' &&

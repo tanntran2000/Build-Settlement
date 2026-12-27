@@ -1,4 +1,5 @@
 import type { LordRoad } from '../bonds/types.js';
+import type { WanderState } from '../wander/types.js';
 import type { ClueScene, LipPrint, LordRegion } from '../lipstick/types.js';
 import type { PlayerNeeds } from '../mansion/types.js';
 import type { PlayerActionLog } from '../interaction/types.js';
@@ -33,5 +34,5 @@ export interface PlayerPurse {
   robbery: HomeRobberyCard | null;
 }
 export interface PlayerCharacter { character: NamedCharacter; profile: CharacterProfile; purse: PlayerPurse; needs: PlayerNeeds; actions: PlayerActionLog; road: LordRoad;
-  prints: LipPrint<LordRegion>[]; scene: ClueScene | null }
+  prints: LipPrint<LordRegion>[]; scene: ClueScene | null; wander: WanderState }
 export interface CharacterLifeSessionState extends NpcWorldSessionState { player: PlayerCharacter; profiles: CharacterProfile[] }

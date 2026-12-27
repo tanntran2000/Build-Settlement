@@ -249,8 +249,8 @@ describe('NPC generator catalog', () => {
       face: { ...data.appearance.face, shape: ['oval', 'heart_shaped', 'round'], features: [['freckles'], ['glasses'], ['high_cheekbones']] }, build: ['slim', 'average'],
       heightCm: [168, 174, 162], weightKg: [58, 70, 55], measurements: [null, { chestCm: 88, waistCm: 67, hipsCm: 96, disclosure: 'unknown' },
         { chestCm: 92, waistCm: 72, hipsCm: 99, disclosure: 'unknown' }], outfit } };
-    expect(sha(before)).toBe('ad57befafbe267dd2d858310d530ac670c5eef8c4d90432be2f750803b37ca14');
-    expect(sha(data)).toBe('3af3c659608cd51b0d2881fdc6a352aaf98dbfe2a57c98c98ec03e1645bc1616');
+    expect(sha(before)).toBe('24a9b1ed5f3ba1a6748880c36131af2f894b329f365b16eafaf1f7c50e727d71');
+    expect(sha(data)).toBe('8965b09d664996864e0e0435248fcb2b24d711259a2dcbd6348769e6ac2c5a86');
     expect(Object.isFrozen(data.cultures.saltmere.given)).toBe(true);
     const cultures = Object.values(data.cultures);
     expect(cultures.map(c => [c.given.length, c.epithets.length])).toStrictEqual(Array.from({ length: 5 }, () => [16, 8]));

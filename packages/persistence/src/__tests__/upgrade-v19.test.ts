@@ -30,15 +30,15 @@ function source(): Old {
   state.city.society.items.inventory = [{ id: 1, defId: 'common-top' }];
   return withoutV21(state);
 }
-const expected = (old: Old) => { const next = structuredClone(old); next.city.society.rulesetId = 'tile-society-21'; return withV21(withV20(next)) as unknown as Session; };
+const expected = (old: Old) => { const next = structuredClone(old); next.city.society.rulesetId = 'tile-society-22'; return withV21(withV20(next)) as unknown as Session; };
 const rowsOf = (state: Old) => persistence.sessionToRecords('c1', state as unknown as Session);
 it('C1_P01 upgrades all ten frozen v19 saves to the frozen v20 saves, adding only the shelf', () => {
   const root = new URL('./fixtures/', import.meta.url), names = readdirSync(new URL('society-v19/', root)).sort();
-  expect(Reflect.get(persistence, 'V19_RULESET')).toBe('tile-society-19'); expect(names).toHaveLength(10); expect(readdirSync(new URL('society-v21/', root)).sort()).toStrictEqual(names);
+  expect(Reflect.get(persistence, 'V19_RULESET')).toBe('tile-society-19'); expect(names).toHaveLength(10); expect(readdirSync(new URL('society-v22/', root)).sort()).toStrictEqual(names);
   for (const name of names) {
-    const before = readFileSync(new URL('society-v19/' + name, root), 'utf8'), after = readFileSync(new URL('society-v21/' + name, root), 'utf8');
+    const before = readFileSync(new URL('society-v19/' + name, root), 'utf8'), after = readFileSync(new URL('society-v22/' + name, root), 'utf8');
     const old = JSON.parse(before), next = JSON.parse(after), life = name !== 'new-game.json', city = life ? next.state.city : next.state, { items } = city.society;
-    if (life) { const loaded = persistence.deserializeCharacterLifeSave(before); if (!loaded.success) throw Error(name + loaded.error.message); expect(encode(loaded.state, 21)).toBe(after); }
+    if (life) { const loaded = persistence.deserializeCharacterLifeSave(before); if (!loaded.success) throw Error(name + loaded.error.message); expect(encode(loaded.state, 22)).toBe(after); }
     else expect(JSON.stringify(required<(raw: unknown) => unknown>('upgradeV19City')(old.state))).toBe(JSON.stringify(next.state));
     expect(items.drugShelf).toStrictEqual(core.drawDrugShelf(city.world.worldMetadata.worldSeed, city.world.week));
     if (life) withoutV21(next.state); delete items.drugShelf; city.society.rulesetId = next[life ? 'cityRulesetId' : 'rulesetId'] = 'tile-society-19';
@@ -117,7 +117,7 @@ it('C1_P08 still upgrades a v19 save with a full storage of ten', () => {
 });
 it('C1_P09 refuses a current save whose gear record names an item that was never issued', () => {
   const next = upgradeSession(source())!, { nextItemId } = next.city.society!.items, load = (itemId: number) => {
-    const state = structuredClone(next); state.npcs[0].condition.gear.mouth = { itemId, weeks: 9 }; return persistence.deserializeCharacterLifeSave(encode(state, 21)).success; };
+    const state = structuredClone(next); state.npcs[0].condition.gear.mouth = { itemId, weeks: 9 }; return persistence.deserializeCharacterLifeSave(encode(state, 22)).success; };
   expect([load(nextItemId - 1), load(nextItemId), load(nextItemId + 5)]).toStrictEqual([true, false, false]);
 });
 it('C1_P10 ends the week for a loaded save whose potion effects run out', () => {
@@ -126,7 +126,7 @@ it('C1_P10 ends the week for a loaded save whose potion effects run out', () => 
   const [first, second] = start.npcs; expect(second).toBeDefined();
   Object.assign(first.condition, { pheromoneUntil: 7, berserkUntil: 8, loveGain: 10 }); first.condition.doses.love = 7;
   Object.assign(second.condition, { pheromoneUntil: 8, berserkUntil: 7 });
-  const loaded = persistence.deserializeCharacterLifeSave(encode(start, 21)); if (!loaded.success) throw Error(loaded.error.message);
+  const loaded = persistence.deserializeCharacterLifeSave(encode(start, 22)); if (!loaded.success) throw Error(loaded.error.message);
   const ended = executeCharacterLifeCommand(loaded.state, { type: 'END_WEEK', expectedWeek: 7, expectedRevision: start.city.revision }); if (!ended.success) throw Error(ended.error.message);
   const [one, two] = ended.next.npcs.map(npc => npc.condition);
   expect([one.pheromoneUntil, one.berserkUntil, one.loveGain, one.doses.love]).toStrictEqual([null, 8, 0, 7]); expect([two.pheromoneUntil, two.berserkUntil]).toStrictEqual([8, null]);

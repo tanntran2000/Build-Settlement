@@ -2,7 +2,7 @@ import {
   ACQUISITION_NAME_SALT_MAX, auctionOpeningMilli, auctionRivals, auctionRound, bestRival, isAcquisitionSource, isAuctionSource, playerRaise,
   type AcquisitionState, type AuctionLot,
 } from './acquisition.js';
-import { generateNpc, marketNpcName, P7B_TRIAL, type AcquisitionSource } from '../world/npc-generator.js';
+import { cityKey, cityNpcName, generateNpc, marketNpcName, P7B_TRIAL, type AcquisitionSource } from '../world/npc-generator.js';
 import { npcValueMilli } from '../world/npc-price.js';
 import type { WorldNpc } from '../world/npc.js';
 import type { TileTrialState } from './types.js';
@@ -109,10 +109,23 @@ export function hasAcquisitionRosterProof(city: TileTrialState, npcs: readonly W
   const reserved = new Set<string>();
   const occupiedIds = new Set<string>();
   const taken = new Set<string>();
+  let cityJoined = 0, cityDeparted = 0;
+  const cityName = (id: string, name: string): boolean => {
+    const key = cityKey(id);
+    if (!key || key.week > week) return false;
+    for (let salt = 0; salt <= ACQUISITION_NAME_SALT_MAX; salt++) if (cityNpcName(seed, key.week, key.slot, salt) === name) return true;
+    return false;
+  };
   for (const npc of npcs) {
     const { id, name } = npc.character;
     occupiedIds.add(id);
     const offer = byId.get(id);
+    if (npc.household.source === 'city') {
+      const key = cityKey(id);
+      if (!key || key.week > npc.household.boughtWeek || !cityName(id, name)) return false;
+      if (npc.household.boughtWeek === week) cityJoined++;
+      reserved.add(name); continue;
+    }
     if (id.startsWith('npc_w')) {
       const key = acquisitionKey(id);
       if (!key || npc.household.source !== key.source || npc.household.boughtWeek !== key.boughtWeek ||
@@ -133,6 +146,10 @@ export function hasAcquisitionRosterProof(city: TileTrialState, npcs: readonly W
     }
     if (occupiedIds.has(id) || reserved.has(name) || (kind === 'sold' && !hasSlaveMarket)) return false;
     occupiedIds.add(id);
+    if (cityKey(id)) {
+      if (kind === 'sold' || !cityName(id, name)) return false;
+      reserved.add(name); cityDeparted++; continue;
+    }
     const offer = byId.get(id);
     if (offer) {
       if (!offer.taken || offer.name !== name || (kind === 'sold' && offer.source === 'guild')) return false;
@@ -152,6 +169,6 @@ export function hasAcquisitionRosterProof(city: TileTrialState, npcs: readonly W
     if (reserved.has(offer.name)) return false;
     reserved.add(offer.name);
   }
-  const openingCount = npcs.length + state.departures.length - taken.size;
+  const openingCount = npcs.length + state.departures.length - taken.size - cityJoined - cityDeparted;
   return openingCount >= 0 && openingCount <= P7B_TRIAL.npcCap;
 }

@@ -15,7 +15,7 @@ it.each(readdirSync(v14).filter(name => name.startsWith('life-')))('loads %s as 
   const loaded = persistence.deserializeCharacterLifeSave(text);
   expect(loaded.success).toBe(true);
   if (!loaded.success) throw Error(loaded.error.message);
-  expect(loaded.state.city.society?.rulesetId).toBe('tile-society-21');
+  expect(loaded.state.city.society?.rulesetId).toBe('tile-society-22');
   expect(loaded.state.player.needs.graceEndsWeek).toBe(old.state.city.world.week + 8);
   expect(isCharacterLifeSessionState(loaded.state)).toBe(true);
   expect(fixture(name)).toBe(text);
@@ -26,7 +26,7 @@ it('converts the city-only fixture through its city reader', () => {
   const old = JSON.parse(fixture('new-game.json')).state;
   const before = JSON.stringify(old);
   const city = persistence.upgradeV14City(old);
-  expect(city?.society?.rulesetId).toBe('tile-society-21');
+  expect(city?.society?.rulesetId).toBe('tile-society-22');
   expect(isTileTrialPlanningState(city)).toBe(true);
   expect(JSON.stringify(old)).toBe(before);
 });
@@ -105,7 +105,7 @@ it('keeps older and failed v14 files incompatible and categorizes damage in curr
     return result.success ? null : result.error.code;
   };
   for (const text of [v13, encode(badOld)]) expect(failureCode(text)).toBe('INCOMPATIBLE_SAVE');
-  const current = JSON.parse(readFileSync(new URL('./fixtures/society-v21/life-new-game.json', import.meta.url), 'utf8'));
+  const current = JSON.parse(readFileSync(new URL('./fixtures/society-v22/life-new-game.json', import.meta.url), 'utf8'));
   current.state.city.society.rulesetId = 'tile-society-14';
   expect(failureCode(JSON.stringify(current))).toBe('INVALID_SAVE_STATE');
   delete current.state;

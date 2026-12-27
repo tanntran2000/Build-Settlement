@@ -10,7 +10,7 @@ const upgrade = (raw: unknown, week = 7) => feature<(raw: unknown, week: number)
 const encode = (state: unknown, version = 20) => JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-' + version, state });
 function removeNew(state: core.CharacterLifeSessionState) {
   const copy = structuredClone(state); Reflect.set(copy.city.society!, 'rulesetId', 'tile-society-20');
-  for (const key of ['prints', 'scene']) Reflect.deleteProperty(copy.player, key);
+  for (const key of ['prints', 'scene', 'wander']) Reflect.deleteProperty(copy.player, key);
   for (const npc of copy.npcs) {
     for (const key of ['lipstick', 'prints', 'smearWeek']) Reflect.deleteProperty(npc.condition, key);
     for (const key of ['tsundere', 'noticed']) Reflect.deleteProperty(npc.interaction, key);
@@ -44,12 +44,12 @@ it('L1.2 supplies the city, world and NPC-world upgrade siblings and world reade
 it('L1.2 upgrades ten frozen v20 saves and the chain from v14 without rewriting fixtures', () => {
   for (const name of readdirSync(new URL('./fixtures/society-v20/', import.meta.url))) {
     const text = readFileSync(new URL('./fixtures/society-v20/' + name, import.meta.url), 'utf8'), old = JSON.parse(text);
-    if (name === 'new-game.json') expect(feature<(raw: unknown) => core.TileTrialState>('upgradeV20City')(old.state).society!.rulesetId).toBe('tile-society-21');
+    if (name === 'new-game.json') expect(feature<(raw: unknown) => core.TileTrialState>('upgradeV20City')(old.state).society!.rulesetId).toBe('tile-society-22');
     else { const loaded = persistence.deserializeCharacterLifeSave(text); expect(loaded.success, name).toBe(true); if (loaded.success) expect(removeNew(loaded.state)).toStrictEqual(old.state); }
   }
   const v14 = readFileSync(new URL('./fixtures/society-v14/life-new-game.json', import.meta.url), 'utf8');
   const loaded = persistence.deserializeCharacterLifeSave(v14); expect(loaded.success).toBe(true);
-  if (loaded.success) expect(loaded.state).toMatchObject({ city: { society: { rulesetId: 'tile-society-21' } }, player: { prints: [], scene: null } });
+  if (loaded.success) expect(loaded.state).toMatchObject({ city: { society: { rulesetId: 'tile-society-22' } }, player: { prints: [], scene: null } });
 });
 it.each<[string, (state: core.CharacterLifeSessionState) => void]>([
   ['lipstick in consumables', s => { s.city.society!.items.consumables = [{ id: 1, defId: 'cherry-lipstick' }]; s.city.society!.items.nextItemId = 2; }],
@@ -144,7 +144,7 @@ it('L1.2 builds the four crime fixtures through production commands and preserve
     expect(name === 'wound' ? event?.outcome === 'wounded' : name === 'death' ? event?.outcome === 'killed' : event?.kind === name).toBe(true);
     expect(removeNew(state)).toStrictEqual(old.state);
     const saved = persistence.serializeCharacterLifeSave(state); if (!saved.success) throw Error(saved.error.message);
-    const file = new URL('society-v21/life-crime-' + name + '.json', folder);
+    const file = new URL('society-v22/life-crime-' + name + '.json', folder);
     if (process.env.GENERATE_LIPSTICK_FIXTURES === '1') writeFileSync(file, saved.text);
     expect(saved.text).toBe(readFileSync(file, 'utf8'));
   }
@@ -155,10 +155,10 @@ it('L1.2 builds the four crime fixtures through production commands and preserve
 it('L1.2 preserves the exact v20 bytes of all ten new v21 fixtures after removing only L1 fields and ruleset', () => {
   const folder = new URL('./fixtures/', import.meta.url);
   const names = readdirSync(new URL('society-v20/', folder)).sort();
-  expect(readdirSync(new URL('society-v21/', folder)).sort()).toStrictEqual(names);
+  expect(readdirSync(new URL('society-v22/', folder)).sort()).toStrictEqual(names);
   for (const name of names) {
     const old = readFileSync(new URL('society-v20/' + name, folder), 'utf8');
-    const next = JSON.parse(readFileSync(new URL('society-v21/' + name, folder), 'utf8'));
+    const next = JSON.parse(readFileSync(new URL('society-v22/' + name, folder), 'utf8'));
     if (name === 'new-game.json') { next.rulesetId = next.state.society.rulesetId = 'tile-society-20'; }
     else { next.cityRulesetId = 'tile-society-20'; next.state = removeNew(next.state); }
     expect(JSON.stringify(next), name).toBe(old);
@@ -186,10 +186,10 @@ it.each(expiryEdges.flatMap(row => ['Import', 'detached rows'].map(route => ({ .
     }
     const before = JSON.stringify(s);
     if (route === 'Import') {
-      const text = encode(s, 21), loaded = persistence.deserializeCharacterLifeSave(text);
+      const text = encode(s, 22), loaded = persistence.deserializeCharacterLifeSave(text);
       if (accepted) expect(loaded).toStrictEqual({ success: true, state: s });
       else expect(loaded.success).toBe(false);
-      expect(encode(s, 21)).toBe(text);
+      expect(encode(s, 22)).toBe(text);
     } else {
       const rows = persistence.sessionToRecords('task-54', s), copy = structuredClone(rows);
       if (accepted) expect(persistence.recordsToSession(rows)).toStrictEqual(s);
@@ -205,7 +205,7 @@ it('TASK-54 refuses an expired Lord print by city week when the action clock is 
   s.player.prints = [{ from: 'departed', name: 'Mira', colour: 'cherry', region: 'hand', untilWeek: week - 1 }];
   expect(core.isPlayerCharacter(s.player)).toBe(true);
   expect(core.isCharacterLifeSessionState(s)).toBe(false);
-  expect(persistence.deserializeCharacterLifeSave(encode(s, 21)).success).toBe(false);
+  expect(persistence.deserializeCharacterLifeSave(encode(s, 22)).success).toBe(false);
   const rows = persistence.sessionToRecords('task-54-clock', s), copy = structuredClone(rows);
   expect(() => persistence.recordsToSession(rows)).toThrowError('Invalid store record: characters:player');
   expect(rows).toStrictEqual(copy);

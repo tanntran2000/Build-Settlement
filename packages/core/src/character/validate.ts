@@ -1,4 +1,5 @@
 import { isLordRoad, isNpcBondList } from '../bonds/invariants.js';
+import { isWanderRecord, isWanderState } from '../wander/invariants.js';
 import { NPC_LIPSTICK } from '../lipstick/catalog.js';
 import { isClueScene, isClueSceneRecord, isLipPrints } from '../lipstick/invariants.js';
 import { PURSE_TRIAL } from './purse.js';
@@ -93,8 +94,9 @@ export function isHistoricalPlayerCharacter(raw: unknown, withPurse = false): bo
 
 export function isPlayerCharacter(raw: unknown): raw is PlayerCharacter {
   try {
-    return keysOf(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene']) && hasPlayerIdentity(raw) &&
+    return keysOf(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene', 'wander']) && hasPlayerIdentity(raw) &&
       isPlayerNeeds(raw.needs) && hasValidPurse(raw.purse) && isPlayerActionLog(raw.actions) && isLordRoad(raw.road) &&
+      isWanderRecord(raw.wander, raw.actions.week) &&
       isLipPrints(raw.prints, raw.actions.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])]) &&
       isClueSceneRecord(raw.scene, raw.actions.week);
   } catch { return false; }
@@ -141,6 +143,7 @@ export function isLiveCharacterLifeSessionState(raw: unknown): raw is CharacterL
 function hasCharacterLifeProfiles(raw: Record<string, unknown>, npcs: WorldNpc[]): boolean {
   if (!isPlayerCharacter(raw.player) || !validTrainingCount(raw.city as CharacterLifeSessionState['city'], npcs, raw.player.needs.trainingSkill)) return false;
   const city = raw.city as CharacterLifeSessionState['city'];
+  if (!isWanderState(raw.player.wander, { city, npcs })) return false;
   if (!isClueScene(raw.player.scene, { city, npcs }) ||
       !isLipPrints(raw.player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])])) return false;
   // The condom of an open refusal may be gone by now, but it cannot be an item that does not exist yet.

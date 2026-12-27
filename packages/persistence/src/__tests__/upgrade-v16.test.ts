@@ -70,7 +70,7 @@ const envelope = (state: core.CharacterLifeSessionState, version: number) => JSO
 });
 function expected(old: core.CharacterLifeSessionState) {
   const next = structuredClone(old), week = next.city.world.week;
-  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-21');
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-22');
   Reflect.set(next.player, 'road', structuredClone(ZERO_ROAD));
   for (const npc of next.npcs) {
     const id = secret(next.city.world.worldMetadata.worldSeed, npc.character.id);
@@ -112,7 +112,7 @@ it('carries v14 and v15 owned NPCs through the complete v17 chain', () => { // U
   for (const version of [14, 15]) {
     const old = source(version), before = JSON.stringify(old);
     const next = (version === 14 ? persistence.upgradeV14Session : persistence.upgradeV15Session)(old, 6);
-    expect(next?.city.society!.rulesetId).toBe('tile-society-21');
+    expect(next?.city.society!.rulesetId).toBe('tile-society-22');
     expect(next).not.toBeNull(); if (!next) throw Error('Supported occupied source must upgrade');
     const intermediate = structuredClone(old);
     if (version === 14) {
@@ -131,7 +131,7 @@ it('carries v14 and v15 owned NPCs through the complete v17 chain', () => { // U
 it('accepts supported portable v16 and keeps v13 refused', () => { // U004
   const old = source(), before = envelope(old, 16), decoded = persistence.deserializeCharacterLifeSave(before);
   expect(decoded.success).toBe(true); if (!decoded.success) throw Error(decoded.error.message);
-  expect(decoded.state.city.society!.rulesetId).toBe('tile-society-21');
+  expect(decoded.state.city.society!.rulesetId).toBe('tile-society-22');
   expect(decoded).toStrictEqual({ success: true, state: expected(old) });
   const world = persistence.deserializeWorldSessionSave(JSON.stringify({ format: 'haven.world-session.save', schemaVersion: 1,
     cityRulesetId: 'tile-society-16', state: { city: old.city, outside: old.outside } }));

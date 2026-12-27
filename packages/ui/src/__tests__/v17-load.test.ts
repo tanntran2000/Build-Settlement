@@ -26,7 +26,7 @@ function source() {
   return withoutV21(state);
 }
 function expected(old: core.CharacterLifeSessionState) {
-  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-21');
+  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-22');
   Object.assign(next.npcs[0], { ntr: structuredClone(ZERO), body: { hand: {
     acts: { earlier: { player: 3 } }, how: { together: 3, cheating: 0, shared: 0 },
   } } });
@@ -39,7 +39,7 @@ it('L001 prepares a v17 life load with complete values and exact ordered bytes',
   want.city.revision = Math.max(current.city.revision, old.city.revision) + 1;
   const result = prepareCharacterLifeLoad(current, old, current.city.revision);
   expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
-  expect(result.next.city.society!.rulesetId).toBe('tile-society-21');
+  expect(result.next.city.society!.rulesetId).toBe('tile-society-22');
   expect(result).toEqual({ success: true, next: want });
   expect(JSON.stringify(result)).toBe(JSON.stringify({ success: true, next: want }));
   expect(JSON.stringify([current, old])).toBe(before);
@@ -49,7 +49,7 @@ it('L002 prepares a v17 NPC World load while preserving bonds and body counts', 
   const input = { city: old.city, outside: old.outside, npcs: old.npcs, bonds: old.bonds }, before = JSON.stringify(input);
   const result = prepareNpcWorldSessionLoad(current, input, current.city.revision);
   expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
-  expect(result.next.city.society!.rulesetId).toBe('tile-society-21');
+  expect(result.next.city.society!.rulesetId).toBe('tile-society-22');
   want.city.revision = 1;
   const full = { success: true, next: { city: want.city, outside: want.outside, npcs: want.npcs, bonds: want.bonds } };
   expect(result).toEqual(full); expect(JSON.stringify(result)).toBe(JSON.stringify(full));
@@ -59,7 +59,7 @@ it('L003 prepares v17 plain World without adding NPC or Player keys', () => {
   const current = live(), old = source(), input = { city: old.city, outside: old.outside }, before = JSON.stringify(input);
   const result = prepareWorldSessionLoad(current, input, current.city.revision);
   expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
-  expect(result.next.city.society!.rulesetId).toBe('tile-society-21');
+  expect(result.next.city.society!.rulesetId).toBe('tile-society-22');
   const want = expected(old); want.city.revision = 1;
   expect(result).toEqual({ success: true, next: { city: want.city, outside: want.outside } });
   expect(Object.keys(result.next)).toStrictEqual(['city', 'outside']); expect(JSON.stringify(input)).toBe(before);
@@ -71,7 +71,7 @@ it.each(['rows', 'legacy'] as const)('L004 upgrades v17 %s without rewriting eit
   const before = JSON.stringify(await store.read('main')); let removals = 0;
   const result = await readLocalCharacterLife({ store, legacy: { getItem: () => medium === 'legacy' ? text : null, removeItem: () => { removals++; } } });
   expect(result.success).toBe(true); if (!result.success) throw Error(result.message);
-  expect(result.state.city.society!.rulesetId).toBe('tile-society-21');
+  expect(result.state.city.society!.rulesetId).toBe('tile-society-22');
   expect(result).toStrictEqual({ success: true, state: want });
   expect(JSON.stringify(await store.read('main'))).toBe(before);
   expect(await store.getSystem('migration:legacy-local-checkpoint')).toBeNull();
