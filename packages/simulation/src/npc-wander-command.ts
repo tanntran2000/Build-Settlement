@@ -143,7 +143,7 @@ function executeGoOut(state: State, raw: Raw): Outcome {
   wander.meeting = meeting(state, raw.place as WanderPlace, state.player.actions.entries.length);
   if (wander.meeting) wander.bonus = 0;
   else {
-    if (wander.known.length < NPC_WANDER.knownMax) wander.bonus = Math.min(60, wander.bonus + NPC_WANDER.emptyBonus);
+    if (wander.known.length < NPC_WANDER.knownMax) wander.bonus = Math.min(NPC_WANDER.bonusCap, wander.bonus + NPC_WANDER.emptyBonus);
     state.player.character.emotions.stress = clamp(state.player.character.emotions.stress + NPC_WANDER.emptyStress);
   }
   return 'done';

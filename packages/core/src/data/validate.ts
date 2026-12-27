@@ -489,7 +489,7 @@ export function validateNpcWander(raw: unknown): NpcWanderCatalog {
     const place = (building: string | null) => ({ building: literal(building), percent, giftsPercent: percent, classWeights: weights });
     const schema: Schema = {
         places: { market: place('town-market'), tavern: place('tavern'), streets: place(null) },
-        emptyBonus: positive, meetCap: percent, emptyStress: loss, knownMax: positive, actionsPerWeek: positive,
+        emptyBonus: positive, bonusCap: percent, meetCap: percent, emptyStress: loss, knownMax: positive, actionsPerWeek: positive,
         start: { affection: (value, path) => {
             const list = readDenseArray(value);
             if (!list || list.length !== 2) bad(path, 'expected two integer bounds');

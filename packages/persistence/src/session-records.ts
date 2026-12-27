@@ -13,7 +13,7 @@ import { isV20PlayerCharacter, upgradeV20City, upgradeV20NpcWorldSession, upgrad
 import { isV21PlayerCharacter, upgradeV21City, upgradeV21NpcWorldSession, upgradeV21Session, V21_RULESET } from './upgrade-v21.js';
 import { hasAcquisitionRosterProof, isAcquisitionReplay } from '@haven/core';
 import { ITEM_CATALOG, RECIPES, isItemsState, isOpenItemSlot, isWearable, type ItemsState, type ItemInstance } from '@haven/core';
-import { isClueScene, isLipPrints, isWanderState, NPC_LIPSTICK } from '@haven/core';
+import { hasWanderLogProof, isClueScene, isLipPrints, isWanderState, NPC_LIPSTICK } from '@haven/core';
 export class StoreRecordError extends Error {
   constructor(public readonly ref: string) { super(`Invalid store record: ${ref}`); this.name = 'StoreRecordError'; }
 }
@@ -266,7 +266,8 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
     if (!upgraded) throw new StoreRecordError('city:city');
     return upgraded;
   }
-  if (current && (!isWanderState(player.wander, {city, npcs: roster}) || !isClueScene(player.scene, { city, npcs: roster }) ||
+  if (current && (!isWanderState(player.wander, {city, npcs: roster}) ||
+      !hasWanderLogProof(player.wander, { city, npcs: roster, actions: player.actions }) || !isClueScene(player.scene, { city, npcs: roster }) ||
       !isLipPrints(player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])]))) throw new StoreRecordError('characters:player');
   return structuredClone(state) as CharacterLifeSessionState;
 }

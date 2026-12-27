@@ -6,6 +6,7 @@ import { cityKey, cityNpcName } from '../world/npc-generator.js';
 import { ACQUISITION_NAME_SALT_MAX } from '../trial/acquisition.js';
 import type { WorldNpc } from '../world/npc.js';
 import type { TileTrialState } from '../trial/types.js';
+import type { PlayerActionLog } from '../interaction/types.js';
 import { NPC_WANDER } from './catalog.js';
 import type { WanderState } from './types.js';
 
@@ -18,9 +19,43 @@ export function isWanderState(raw: unknown, { city, npcs }: { city: TileTrialSta
 export function isWanderRecord(raw: unknown, week: number): raw is WanderState {
   return validWander(raw, week);
 }
+// Structural guards run first. Current-week identities and counters must also have log evidence.
+export function hasWanderLogProof(wander: WanderState, { city, npcs, actions }: {
+  city: TileTrialState; npcs: readonly WorldNpc[]; actions: PlayerActionLog;
+}): boolean {
+  const week = city.world.week, visits = new Map<string, number>();
+  const current = actions.week === week ? actions.entries : [];
+  for (const entry of actions.entries) {
+    if (entry.action !== 'visit' && entry.action !== 'persuade') continue;
+    const key = entry.npcId && cityKey(entry.npcId);
+    if (!key || key.week > week) return false;
+    const used = (visits.get(entry.npcId!) ?? 0) + 1;
+    if (used > NPC_WANDER.actionsPerWeek) return false;
+    visits.set(entry.npcId!, used);
+  }
+  const rows = [...wander.known, ...(wander.meeting ? [wander.meeting] : [])];
+  const ids = [...rows.map(row => row.id), ...npcs.map(npc => npc.character.id),
+    ...(city.society?.acquisition.departures.map(row => row.id) ?? [])];
+  for (const id of ids) {
+    const key = cityKey(id);
+    if (key?.week === week && current[key.slot]?.action !== 'goOut') return false;
+  }
+  const husbands = new Set<string>();
+  for (const row of rows) {
+    if (husbands.has(row.husband.name)) return false;
+    husbands.add(row.husband.name);
+    const key = cityKey(row.id)!;
+    const used = actions.week === week ? visits.get(row.id) ?? 0 : 0;
+    if (used && (row.card || row.awayUntil !== null)) return false;
+    if (row.card && row.payments >= week - key.week) return false;
+    const intimacy = Object.values(row.intimacy).reduce((sum, value) => sum + value, 0);
+    if (intimacy > NPC_WANDER.actionsPerWeek * (week - key.week) + used) return false;
+  }
+  return true;
+}
 function validWander(raw: unknown, week: number, context?: { city: TileTrialState; npcs: readonly WorldNpc[] }): raw is WanderState {
   try {
-    if (!hasWeeklyKeys(raw, ['bonus', 'meeting', 'known']) || !count(raw.bonus) || raw.bonus > 60 || raw.bonus % NPC_WANDER.emptyBonus) return false;
+    if (!hasWeeklyKeys(raw, ['bonus', 'meeting', 'known']) || !count(raw.bonus) || raw.bonus > NPC_WANDER.bonusCap || raw.bonus % NPC_WANDER.emptyBonus) return false;
     const known = readDenseArray(raw.known);
     if (!known || known.length > NPC_WANDER.knownMax) return false;
     const rows = [...known, ...(raw.meeting === null ? [] : [raw.meeting])];

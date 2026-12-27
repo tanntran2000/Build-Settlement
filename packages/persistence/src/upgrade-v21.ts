@@ -1,5 +1,5 @@
 import {
-  emptyWander, hasWeeklyKeys, isCharacterLifeSessionState, isNpcWorldSessionState, isPlayerCharacter, isTileTrialState, isWorldSessionState, SOCIETY_RULESET,
+  cityKey, emptyWander, hasWeeklyKeys, isCharacterLifeSessionState, isNpcWorldSessionState, isPlayerCharacter, isTileTrialState, isWorldSessionState, SOCIETY_RULESET,
   type CharacterLifeSessionState, type NpcWorldSessionState, type PlayerCharacter, type TileTrialState, type WorldSessionState,
 } from '@haven/core';
 import { captureSaveData } from './world-session-save.js';
@@ -23,10 +23,16 @@ function cityToV22(raw: unknown): boolean {
 function oldNpcs(raw: unknown): boolean {
   return Array.isArray(raw) && raw.every(npc => record(npc) && record(npc.household) && npc.household.source !== 'city');
 }
+function hasCityReference(raw: unknown): boolean {
+  if (!raw || typeof raw !== 'object') return false;
+  return Object.entries(raw).some(([field, value]) =>
+    ((field === 'id' || field === 'npcId' || field === 'from') && typeof value === 'string' && !!cityKey(value)) ||
+    hasCityReference(value));
+}
 function convert<T>(raw: unknown, change: (snapshot: Data) => boolean, valid: (raw: unknown) => raw is T): T | null {
   try {
     const copy: unknown = structuredClone(captureSaveData(raw));
-    return record(copy) && change(copy) && valid(copy) ? copy : null;
+    return record(copy) && !hasCityReference(copy) && change(copy) && valid(copy) ? copy : null;
   } catch { return null; }
 }
 export function upgradeV21City(raw: unknown): TileTrialState | null { return convert(raw, cityToV22, isTileTrialState); }
