@@ -253,6 +253,20 @@ H2  ui: OutingPanel.svelte, AcquaintanceCard.svelte, outing-view.ts, outing-text
 
 ## PR H2: screens
 
+### Task H2.0: Check the shipped data at build and in tests, not in the game
+Tân, 2026-12-27, verbatim: "Duyệt gộp vào H2". The game's own JSON tables do not change after the build, yet every start downloads and runs their validators. H1 left 1,499 B of the 250,000 B on TUF.
+
+**Files.** New: `core/src/data/freeze.ts` (`deepFreeze`, `CatalogError`, and `shipped<T>(json: unknown): T`, a cast), `core/src/data/check.ts` (`checkShippedData()` runs every `validate*` of `data/validate.ts` on its own JSON). Changed: `core/src/data/validate.ts` (re-exports the first two, so its importers stay valid), `ui/vite.config.ts` (a plugin whose `buildStart` calls `checkShippedData()`), and the import and call lines of the catalogs in `core/src`: `bonds/catalog.ts`, `character/purse.ts`, `character/session.ts`, `condition/catalog.ts`, `interaction/catalog.ts`, `lipstick/catalog.ts`, `mansion/catalog.ts`, `ntr/catalog.ts`, `trial/{acquisition,catalog,crime,crisis,difficulty,goods-stock,items,law,order,outside,recipes,society-map,society}.ts`, `wander/catalog.ts`, `world/{npc-generator,npc-life}.ts`. New test `core/src/__tests__/shipped-data.test.ts`.
+- [ ] **RED:** `checkShippedData()` accepts the shipped tables; the list of validators it runs equals the `validate*` exports of `data/validate.ts`, so a new table cannot be forgotten; a wrong number in one table makes it throw `CatalogError` with the table and the path; importing a catalog runs no validator.
+- [ ] **GREEN:** each catalog reads `deepFreeze(shipped<…>(json))`. `validateResearch` also reshapes its table (rows to ids): `trial/outside.ts` does that itself. `mansion/catalog.ts` keeps its own validator at start, because its tests read it there; only its import of `deepFreeze` moves.
+- [ ] Every catalog value equals the one before, in order and frozen. Validators of saves and commands stay as they are. No existing test changes.
+- [ ] A build with a wrong number stops with the table and the path (show it once in the report, then restore).
+- [ ] First download, measured before and after: at least 13,000 B smaller. Commit `refactor(core): check the shipped data at build`.
+
+Trial by the Tester on H1's head (`c6873f5f`, cloud): 248,228 B → 233,906 B; unit 6,493 / 6,493, smoke 709 / 709 and typecheck without a change to a test; `meetCap` 900 stopped the build with `npc-wander.json#meetCap: expected integer in [0, 100]`. An earlier idea, loading four more screens on demand, was dropped: three of them load at the start of the game anyway, and `first-download.spec.ts` keeps CharacterCreation in the first download.
+
+The limit in Task H2.2 (at most 1,500 B more) counts from the commit of Task H2.0, not from `main`.
+
 ### Task H2.1: Go out and meet
 **Files:** `OutingPanel.svelte`, `outing-view.ts`, `outing-text.json`, `lazy-panel.ts`, `CharacterLifeCity.svelte`. Tests `ui/src/__tests__/outing-view.test.ts`, `tests/e2e/outing.spec.ts`.
 - [ ] **RED:** the panel "Go out" stands at the top of the City page and loads when opened. Three places with chance, cost and reason when blocked; the last empty outing says so. The meeting card: name, age, one line of looks (`describeShort`), her husband's first name and class, what she likes, an empty picture frame, two buttons. Focus moves to the card when it opens and back to the place button when it closes.
