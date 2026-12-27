@@ -122,7 +122,7 @@ it('adds no light-road welcome bonus and plans no rival event in the Mansion', (
   expect(s.npcs[0].character.relationshipToPlayer).toMatchObject({ affection: 85, trust: 71 });
   expect(succeeded(s, 'END_WEEK', { expectedWeek: 1 }).next.npcs[0].ntr.planned).toBeNull();
 });
-it('joins as the hundredth NPC, releases in the same week and round-trips both rosters', () => {
+it.each([false, true])('round-trips the hundredth recruit, same-week release=%s', release => {
   let s = wandering();
   while (core.npcLifeRandom(s.outside.seed, 'persuade:1:0')() >= 0.3) s = wandering(s.outside.seed + 1);
   s.city.society!.wallRing = 3;
@@ -138,7 +138,10 @@ it('joins as the hundredth NPC, releases in the same week and round-trips both r
   s.player.wander.known[0].affection = 85;
   const id = s.player.wander.known[0].id;
   s = succeeded(s, 'PERSUADE', { id, homeTileId: 'house-5' }).next;
-  expect(s.npcs).toHaveLength(100); roundTrip(s);
-  s = succeeded(s, 'RELEASE_NPC', { npcId: id }).next;
-  expect(s.npcs).toHaveLength(99); roundTrip(s);
+  expect(s.npcs).toHaveLength(100);
+  if (release) {
+    s = succeeded(s, 'RELEASE_NPC', { npcId: id }).next;
+    expect(s.npcs).toHaveLength(99);
+  }
+  roundTrip(s);
 });
