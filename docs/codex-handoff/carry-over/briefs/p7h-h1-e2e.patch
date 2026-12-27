@@ -1,0 +1,104 @@
+diff --git a/tests/e2e/mansion-rooms.spec.ts b/tests/e2e/mansion-rooms.spec.ts
+index 14b1e1b5..3c42de29 100644
+--- a/tests/e2e/mansion-rooms.spec.ts
++++ b/tests/e2e/mansion-rooms.spec.ts
+@@ -72,13 +72,13 @@ test('imports a real v14 file at the title and opens the existing Report from th
+   await keyActivate(page, rooms.getByRole('button', { name: 'Open Report' }));
+   await expect(page.locator('#life-nav-report')).toHaveAttribute('aria-current', 'page');
+   await expect(page.locator('#life-reports-heading')).toBeFocused();
+-  expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-21');
++  expect((await exportLife(page)).city.society?.rulesetId).toBe('tile-society-22');
+ });
+ 
+ test('keeps both checkpoint copies when a v14 upgrade fails or a v16 file is damaged', async ({ page }) => {
+   const earlier = JSON.parse((await file('society-v14/life-new-game.json')).toString('utf8'));
+   earlier.state.player.purse.moneyMilli = -1;
+-  const current = JSON.parse((await file('society-v21/life-new-game.json')).toString('utf8'));
++  const current = JSON.parse((await file('society-v22/life-new-game.json')).toString('utf8'));
+   current.state.player.needs.lust = 101;
+   const invalid = [[earlier, oldMessage], [current, damagedMessage]] as const;
+   await page.goto('/');
+@@ -146,7 +146,7 @@ test('continues a v14 IndexedDB slot with NPCs, workshop rows and an existing mi
+     }
+     if (row.table === 'characters') {
+       const value = row.value as { kind: 'player'; player: Record<string, unknown> } | { kind: 'npc'; npc: { household: Record<string, unknown>; interaction?: unknown } };
+-      if (value.kind === 'player') { delete value.player.needs; delete value.player.actions; delete value.player.road; delete value.player.prints; delete value.player.scene; }
++      if (value.kind === 'player') { delete value.player.needs; delete value.player.actions; delete value.player.road; delete value.player.wander; delete value.player.prints; delete value.player.scene; }
+       else {
+         delete value.npc.interaction; for (const key of ['intent', 'arc', 'secret', 'ntr', 'body', 'condition']) Reflect.deleteProperty(value.npc, key);
+         const { household } = value.npc;
+@@ -169,7 +169,7 @@ test('continues a v14 IndexedDB slot with NPCs, workshop rows and an existing mi
+   await page.getByRole('button', { name: 'Continue', exact: true }).click();
+   expect(await readStoredRecords(page)).toEqual(before);
+   const loaded = await exportLife(page);
+-  expect(loaded.city.society?.rulesetId).toBe('tile-society-21');
++  expect(loaded.city.society?.rulesetId).toBe('tile-society-22');
+   expect(loaded.player.needs.graceEndsWeek).toBe(state.city.world.week + 8);
+   // An owned NPC starts fresh after the upgrade; only a new acquisition takes wear from her past.
+   expect(state.npcs.some(npc => Object.values(npc.condition.parts).some(part => part.wear > 0))).toBe(true);
+@@ -195,7 +195,7 @@ test('successfully imports a v14 checkpoint in game without writing the local sl
+   const loaded = await exportLife(page);
+   expect(loaded.outside.seed).toBe(saved.outside.seed);
+   expect(loaded.city.world.week).toBe(saved.city.world.week);
+-  expect(loaded.city.society?.rulesetId).toBe('tile-society-21');
++  expect(loaded.city.society?.rulesetId).toBe('tile-society-22');
+   expect(loaded.player.needs.graceEndsWeek).toBe(saved.city.world.week + 8);
+   expect(await activity()).toEqual({ readwrite: 0, writes: [] });
+   expect(await readStoredRecords(page)).toEqual(before);
+@@ -314,7 +314,7 @@ for (const incoming of ['intact v14', 'v14 missing city', 'v15 missing city', 'v
+   test(`R3-01 preserves ${incoming} inserted between IndexedDB reads`, async ({ page }) => {
+     const version = incoming === 'v15 missing city' ? 'v15' : incoming === 'v16 missing city' ? 'v16' : 'v14';
+     const envelope = JSON.parse((await file(`society-${version}/life-new-game.json`)).toString('utf8'));
+-    const backup = (await file('society-v21/life-new-game.json')).toString('utf8');
++    const backup = (await file('society-v22/life-new-game.json')).toString('utf8');
+     const rows = sessionToRecords('main', envelope.state).filter(row => incoming === 'intact v14' || row.table !== 'city');
+ 
+     await page.route('**/checkpoint-adapter-probe', route => route.fulfill({
+@@ -351,7 +351,7 @@ for (const incoming of ['intact v14', 'v14 missing city', 'v15 missing city', 'v
+     });
+ 
+     if (incoming === 'intact v14') {
+-      expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-21');
++      expect(result.success ? result.state.city.society?.rulesetId : null).toBe('tile-society-22');
+     } else {
+       expect(result).toEqual({
+         success: false,
+diff --git a/tests/e2e/society.spec.ts b/tests/e2e/society.spec.ts
+index 427e6947..53db4282 100644
+--- a/tests/e2e/society.spec.ts
++++ b/tests/e2e/society.spec.ts
+@@ -14,7 +14,7 @@ function rich(){const s=makeLife(20261028);Object.assign(s.city.world.settlement
+ for(const url of ['/','/?mode=weekly','/?mode=tiles','/?mode=population','/?mode=world','/?mode=world-npc','/?mode=world-life']){
+  test(`one society New Game at ${url}`,async({page})=>{
+   await page.goto(url);await expect(button(page,'New Game')).toBeVisible();await button(page,'New Game').click();await page.getByLabel('Name',{exact:true}).fill('Synthetic Keeper');await page.getByRole('tab',{name:'Review',exact:true}).click();await button(page,'Create character').click();
+-  const saved=await exportLife(page);expect(saved.city.society!.rulesetId).toBe('tile-society-21');
++  const saved=await exportLife(page);expect(saved.city.society!.rulesetId).toBe('tile-society-22');
+   const dialog=await population(page);
+   for(const [id,count,limit] of [['free',55,70],['makers',20,25],['luminaries',12,18],['merchants',13,15],['bound',0,0]] as const){const row=dialog.getByTestId(`society-class-${id}`);await expect(row).toContainText(`Count: ${count}`);await expect(row).toContainText('Satisfaction: 80 / 100');await expect(row).toContainText(`Housing (planned): ${count} / ${limit}`);}
+  });
+diff --git a/tests/e2e/tile-save.spec.ts b/tests/e2e/tile-save.spec.ts
+index 290f1db2..fd4f3487 100644
+--- a/tests/e2e/tile-save.spec.ts
++++ b/tests/e2e/tile-save.spec.ts
+@@ -9,7 +9,7 @@ test('exports a real file, restores a multiweek plan and resumes the same econom
+  let s=await boot(page,fundedLife());
+  for(const [tileId,typeId,workers] of [['forest-1','logging',2],['ore-1','mine',1],['plain-2','workshop',1],['spec-2','town-market',0]] as const){s=await act(page,s,'BUILD',{tileId,typeId});if(workers)s=await act(page,s,'SET_WORKERS',{tileId,workers});}
+  s=await week(page,s);s=await act(page,s,'UPGRADE',{tileId:'spec-2'});s=await week(page,s);s=await act(page,s,'REPLACE',{tileId:'spec-2',typeId:'counting-house'});s=await act(page,s,'SET_ENABLED',{tileId:'forest-1',enabled:false});
+- const text=await encoded(page),saved=JSON.parse(text);expect({format:saved.format,schemaVersion:saved.schemaVersion,cityRulesetId:saved.cityRulesetId,phase:saved.state.city.phase,week:saved.state.city.world.week}).toEqual({format:'haven.character-life-session.save',schemaVersion:1,cityRulesetId:'tile-society-21',phase:'planning',week:3});
++ const text=await encoded(page),saved=JSON.parse(text);expect({format:saved.format,schemaVersion:saved.schemaVersion,cityRulesetId:saved.cityRulesetId,phase:saved.state.city.phase,week:saved.state.city.world.week}).toEqual({format:'haven.character-life-session.save',schemaVersion:1,cityRulesetId:'tile-society-22',phase:'planning',week:3});
+  const resolved=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:3});if(!resolved.success||!resolved.report)throw Error();await page.getByTestId('life-end-week').click();await expectReport(page,resolved.report);await go(page,'session');await expect(page.getByRole('button',{name:'Export checkpoint',exact:true})).toBeDisabled();await expect(page.getByLabel('Import checkpoint',{exact:true})).toBeDisabled();await go(page,'reports');await page.getByRole('button',{name:'Plan next week',exact:true}).click();await put(page,text);await expect(notice(page)).toContainText('Checkpoint imported');await expect(page.getByTestId('trial-tile-forest-1')).toContainText('Paused');await expect(page.getByTestId('trial-tile-spec-2')).toContainText('Counting House');
+  await page.getByTestId('life-end-week').click();await expectReport(page,resolved.report);await page.reload();await expect(page.getByRole('button',{name:'New Game',exact:true})).toBeVisible();await put(page,text);const restored=await exportLife(page);expect({...restored,city:{...restored.city,revision:s.city.revision}}).toEqual(s);
+ });
+diff --git a/tests/e2e/world-session.spec.ts b/tests/e2e/world-session.spec.ts
+index 6c3debb4..c646625e 100644
+--- a/tests/e2e/world-session.spec.ts
++++ b/tests/e2e/world-session.spec.ts
+@@ -20,7 +20,7 @@ const settle=(page:Page)=>page.evaluate(()=>new Promise(resolve=>setTimeout(reso
+ async function observed(page:Page){return {phase:await page.locator('aside').evaluate(el=>{const copy=el.cloneNode(true) as Element;copy.querySelectorAll('[data-life-error]').forEach(n=>n.remove());return copy.textContent;}),stocks:await page.getByTestId('trial-stocks').textContent(),outside:await page.locator('[aria-label="Outside world"]').textContent(),revision:await page.getByTestId('life-shell').getAttribute('data-revision'),report:await reportRegion(page).textContent()};}
+ async function fresh(page:Page){await page.goto('/?mode=world');await page.getByRole('button',{name:'New Game',exact:true}).click();await page.getByLabel('Name',{exact:true}).fill('Synthetic Keeper');await page.getByRole('tab',{name:'Review',exact:true}).click();await page.getByRole('button',{name:'Create character',exact:true}).click();}
+ test('U7: fresh seeds differ but summary and rendered metadata reveal no hidden world data',async({page})=>{
+- await page.addInitScript(()=>{Object.defineProperty(crypto,'getRandomValues',{value:(array:Uint32Array)=>{const draw=Number(sessionStorage.getItem('test-world-seed-draw')??'0');sessionStorage.setItem('test-world-seed-draw',String(draw+1));array[0]=draw===0?0:4294967295;return array;}});});await fresh(page);const region=page.getByRole('region',{name:'Outside world',exact:true});const disclosure=region.locator('summary');await disclosure.click();const summary=await region.innerText(),a=await exportLife(page);expect(summary).toContain('90');expect(summary).toContain('80');expect(summary).toContain('Exploration is not available yet.');expect(a.city.society!.rulesetId).toBe('tile-society-21');expect(a.city.goodsStock!.amountMilli).toBe(30000);expect(a.outside.tiles.filter(t=>t.owner!==null)).toHaveLength(10);await go(page,'city');const metadata=await region.evaluate(root=>[root,...root.querySelectorAll('*')].flatMap(el=>[...el.attributes].filter(a=>a.name.startsWith('data-')||a.name.startsWith('aria-')||a.name==='title').map(a=>a.value)));expect(metadata.join(' ')).not.toMatch(/o\d{2}|seed|loot|deposit|wheat|wood|iron/i);expect(metadata).not.toContain(String(a.outside.seed));expect(summary).not.toMatch(/o\d{2}|seed|loot|deposit|wheat|wood|iron/i);await page.reload();await fresh(page);await page.getByRole('region',{name:'Outside world',exact:true}).locator('summary').click();expect(await region.innerText()).toBe(summary);const b=await exportLife(page);expect(b.outside.seed).not.toBe(a.outside.seed);
++ await page.addInitScript(()=>{Object.defineProperty(crypto,'getRandomValues',{value:(array:Uint32Array)=>{const draw=Number(sessionStorage.getItem('test-world-seed-draw')??'0');sessionStorage.setItem('test-world-seed-draw',String(draw+1));array[0]=draw===0?0:4294967295;return array;}});});await fresh(page);const region=page.getByRole('region',{name:'Outside world',exact:true});const disclosure=region.locator('summary');await disclosure.click();const summary=await region.innerText(),a=await exportLife(page);expect(summary).toContain('90');expect(summary).toContain('80');expect(summary).toContain('Exploration is not available yet.');expect(a.city.society!.rulesetId).toBe('tile-society-22');expect(a.city.goodsStock!.amountMilli).toBe(30000);expect(a.outside.tiles.filter(t=>t.owner!==null)).toHaveLength(10);await go(page,'city');const metadata=await region.evaluate(root=>[root,...root.querySelectorAll('*')].flatMap(el=>[...el.attributes].filter(a=>a.name.startsWith('data-')||a.name.startsWith('aria-')||a.name==='title').map(a=>a.value)));expect(metadata.join(' ')).not.toMatch(/o\d{2}|seed|loot|deposit|wheat|wood|iron/i);expect(metadata).not.toContain(String(a.outside.seed));expect(summary).not.toMatch(/o\d{2}|seed|loot|deposit|wheat|wood|iron/i);await page.reload();await fresh(page);await page.getByRole('region',{name:'Outside world',exact:true}).locator('summary').click();expect(await region.innerText()).toBe(summary);const b=await exportLife(page);expect(b.outside.seed).not.toBe(a.outside.seed);
+ });
+ test('U2: End Week while import is pending rejects both halves and preserves all three slots',async({page})=>{
+  const s=await boot(page);await seedOld(page);await save(page);const data=JSON.parse(await encoded(page));data.state.outside.tiles[10].owner='player';data.state.outside.tiles[10].knownBy=['player'];await delayReads(page);await put(page,JSON.stringify(data));await pending(page,1);await page.getByTestId('life-end-week').click();const before=await observed(page),bytes=await slots(page);await release(page,0);await expect(page.getByRole('alert')).toBeVisible();expect(await observed(page)).toEqual(before);expect(await slots(page)).toEqual(bytes);await go(page,'reports');await page.getByRole('button',{name:'Plan next week',exact:true}).click();const resolved=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:1});if(!resolved.success)throw Error();const next=executeCharacterLifeCommand(resolved.next,{type:'NEXT_WEEK',expectedRevision:resolved.next.city.revision});if(!next.success)throw Error();expect(await exportLife(page)).toEqual(next.next);
