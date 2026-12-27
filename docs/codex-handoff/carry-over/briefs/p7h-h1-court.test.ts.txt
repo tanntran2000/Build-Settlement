@@ -1,0 +1,79 @@
+import { writeFileSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import * as core from '@haven/core';
+import { deserializeCharacterLifeSave, serializeCharacterLifeSave, recordsToSession, sessionToRecords } from '@haven/persistence';
+import { command, town, stock } from './acquisition-fixture.js';
+import { checkHeadcount, checkStep } from './guard-bot/properties.js';
+import { drawCommand } from './guard-bot/commands.js';
+import { goOutAvailability, visitAvailability, persuadeAvailability } from '../npc-wander-command.js';
+const first = Number(process.env.C_FIRST), n = Number(process.env.C_N), weeks = Number(process.env.C_WEEKS), mode = process.env.C_MODE!, chaos = Number(process.env.C_CHAOS ?? 0);
+it('courts', () => {
+  const count: Record<string, [number, number]> = {}, errors: Record<string, number> = {}, bad: unknown[] = [], pace: unknown[] = [], lines: Record<string, number> = {}; let maxKnown = 0;
+  for (let seed = first; seed < first + n; seed++) {
+    let s = town(seed); const random = core.createSeededRandom(seed * 7 + 1);
+    for (const [id, typeId] of [['service-1', 'tavern'], ['spec-1', 'town-market']] as const)
+      s.city.tiles.find(t => t.id === id)!.building = { typeId, level: 1, workers: core.buildingWorkerCap(typeId, 1), enabled: true };
+    const met: Record<string, { w: number; ap: number; pays: number }> = {};
+    let ends = 0, tries = 0, steps = 0;
+    const run = (raw: Record<string, unknown>) => {
+      const type = raw.type as string, before = core.deepFreeze(structuredClone(s)), result = command(before, type, raw);
+      const f = checkStep(before, JSON.stringify(before), result, false) ?? (result.success ? checkHeadcount(before, raw, result) : null);
+      if (f) { bad.push({ seed, week: s.city.world.week, raw, f }); return false; }
+      const c = count[type] ??= [0, 0]; c[0]++; steps++;
+      if (!result.success) { const k = type + ':' + result.error.code; errors[k] = (errors[k] ?? 0) + 1; return false; }
+      c[1]++;
+      if (type === 'END_WEEK') for (const l of (result as any).report?.interactions?.wander ?? []) lines[l.line] = (lines[l.line] ?? 0) + 1;
+      s = result.next; return true;
+    };
+    while (ends < weeks && steps < weeks * 60 && !bad.length) {
+      const base = { expectedRevision: s.city.revision }, soc = s.city.society!, W = s.city.world.week, w = s.player.wander;
+      maxKnown = Math.max(maxKnown, w.known.length);
+      if (s.city.phase === 'report') {
+        if (!run({ ...base, type: 'NEXT_WEEK' })) break;
+        const inv = stock(s) as unknown as Record<string, number>; for (const k of Object.keys(inv)) inv[k] = Math.max(inv[k], 100000);
+        inv.gold = 1_000_000; s.player.purse.moneyMilli = 1_000_000;
+        const saved = serializeCharacterLifeSave(s);
+        if (!saved.success) { bad.push({ seed, W, save: saved.error }); break; }
+        expect(deserializeCharacterLifeSave(saved.text)).toStrictEqual({ success: true, state: s });
+        expect(recordsToSession(sessionToRecords('c', s))).toStrictEqual(s);
+        tries = 0; continue;
+      }
+      if (soc.pendingCard) { const o = core.crisisOptions(soc.pendingCard.kind, { population: core.societyPopulation(soc), goldMilli: stock(s).gold, security: soc.order.security, promisePending: soc.crisis.promise !== null }).find(r => r.available)!;
+        if (!run({ ...base, type: 'CHOOSE_CARD_OPTION', cardId: soc.pendingCard.id, option: o.option })) break; continue; }
+      if (s.player.purse.robbery) { if (!run({ ...base, type: 'ANSWER_ROBBERY', option: 'let-go' })) break; continue; }
+      if (s.player.actions.pending) { if (!run({ ...base, type: 'ANSWER_REFUSAL', choice: 'accept' })) break; continue; }
+      const card = w.known.find(r => r.card);
+      if (card && !(chaos && random() < 0.3 && tries++ < 20)) { const choice = mode === 'pace' || mode === 'careful' ? 'pay' : ['pay', 'threaten', 'backOff'][Math.floor(random() * 3)];
+        if (choice === 'pay' && met[card.id]) met[card.id].pays++;
+        if (!run({ ...base, type: 'ANSWER_HUSBAND', id: card.id, choice })) { if (choice === 'pay') run({ ...base, type: 'ANSWER_HUSBAND', id: card.id, choice: 'backOff' }); } continue; }
+      if (w.meeting) { const id = w.meeting.id; if (!run({ ...base, type: 'ANSWER_MEETING', choice: 'introduce' })) break; met[id] = { w: W, ap: 0, pays: 0 }; continue; }
+      if (chaos && tries < 14 && random() < chaos) { tries++; const raw = drawCommand(s, random) as Record<string, unknown> | null; if (raw && raw.type !== 'END_WEEK') { run(raw); continue; } }
+      const target = mode === 'pace' || mode === 'careful' ? 1 : 3;
+      if (w.known.length < target && !goOutAvailability(s, 'market') && tries < 30) { tries++; run({ ...base, type: 'GO_OUT', place: ['market', 'tavern', 'streets'][Math.floor(random() * 3)] === 'market' ? 'market' : 'tavern' }); if (w.known.length === 0) continue; else continue; }
+      let acted = false;
+      for (const r of w.known) {
+        const home = ['estate-2', 'estate-1'].find(h => !persuadeAvailability(s, r.id, h));
+        if (home && r.suspicion <= 60) { if (met[r.id]) met[r.id].ap++; const m = met[r.id];
+          acted = run({ ...base, type: 'PERSUADE', id: r.id, homeTileId: home });
+          if (acted && s.npcs.some(x => x.character.id === r.id)) { if (m) pace.push({ seed, weeks: W - m.w + 1, ap: m.ap, pays: m.pays }); }
+          break; }
+        if (r.affection > 80 && r.askFrom !== null && r.askFrom > W && mode !== 'chaos') continue;
+        if (mode === 'careful' && r.suspicion >= 70) continue;
+        const acts = r.affection > 50 && mode === 'chaos' ? ['intimacy', 'date', 'gift', 'talk'] : ['date', 'talk'];
+        let a = mode === 'chaos' ? acts[Math.floor(random() * acts.length)] : (s.player.actions.entries.some(e => e.npcId === r.id) ? 'talk' : 'date');
+        const items = [...soc.items.inventory, ...soc.items.consumables]; let itemId: unknown = items[0]?.id;
+        if (a === 'gift' && !items.length) a = 'talk';
+        const extra = a === 'gift' ? { itemId } : a === 'intimacy' ? { part: ['hand', 'mouth', 'breast'][Math.floor(random() * 3)] } : {};
+        if (visitAvailability(s, r.id, a, itemId, (extra as any).part)) continue;
+        if (met[r.id]) met[r.id].ap++;
+        acted = run({ ...base, type: 'VISIT', id: r.id, action: a, ...extra }); break;
+      }
+      if (acted) continue;
+      if (mode === 'chaos' && s.npcs.length > 8) { if (run({ ...base, type: 'RELEASE_NPC', npcId: s.npcs[Math.floor(random() * s.npcs.length)].character.id })) continue; }
+      if (!run({ ...base, type: 'END_WEEK', expectedWeek: W })) { bad.push({ seed, W, stuck: Object.keys(errors) }); break; }
+      ends++;
+      if (mode !== 'chaos' && pace.length && (pace.at(-1) as any).seed === seed) break;
+    }
+  }
+  writeFileSync(process.env.C_OUT!, JSON.stringify({ first, n, weeks, mode, chaos, count, errors, bad, lines, maxKnown, pace }));
+}, 600000);
