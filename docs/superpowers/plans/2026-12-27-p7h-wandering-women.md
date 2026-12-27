@@ -140,6 +140,22 @@ The Builder stopped its trial with open questions (packet `carry-over/p7h-h1-loc
 
 `REFUSAL_OPEN`, `NO_ACTION_POINTS`, `NO_ITEM`, `NO_TAVERN`, `BAD_PART`, `NO_BED`, `NPC_CAP` and `STALE_COMMAND` use the messages of today.
 
+## Clarifications after Step 0, part 2 (2026-12-27)
+
+**Owner approval of parts 1 and 2, the files and the tests:** waiting.
+
+The trial is complete: packet `carry-over/p7h-h1-local/step-0-r2/` at `e70785be`, trial tree `5281a6d1c5d6c0bea6f09f1c161178b4e0e63e19`. Claude read the whole product diff and ran it in the cloud: unit 6,254 of 6,260 with the same six open expectations, typecheck, architecture and build exit 0. The choices in `choices.md` are accepted. The real code changes these points:
+
+12. **Upper limits of the state,** as after TASK-54, W being the open week: `awayUntil` null or W to W + 3; `askFrom` null or at most W + 2; `payments` at most W − week met; W − `lastMetWeek` at most 6; an open card only with Suspicion 100 and `awayUntil` null; husbands' names unique among the known women. A meeting only in Planning, with fewer than three known, met in the open week, Affection 10 to 25, Trust 10, every other field at its start value.
+13. **Upgrade of v20 and older:** `recoverV18NtrPlans` gets the real check again, not one that always says yes. A damaged plan that `main` refuses stays refused.
+14. **A v21 save with a `city` id among the departures** is refused, like one with a `city` NPC.
+15. **Text of `STAY_AWAY`:** "You gave your word to stay away through week {week}."
+16. **Shape of the code:** `executeWanderCommand` is split into one small function for each command; no unused parameter; the formatting of the files beside it.
+17. **More tests:** Introduce and Walk on; bonus back to 0 after a meeting, 0 % with three known; a Date with and without the shared hobby; the refusal of Persuade with its numbers and the wait of two weeks; no welcome bonus from the light Lord trait; nothing planned in the Mansion; four weeks off limits do not count toward the six; attention, jealousy and neglect of the household equal a week without visits; roster of 99, she joins and is released in the same week, save and load; each limit of point 12, last valid and first invalid. The bot also plays 8 games from a prepared start with a woman at Affection 85, as in L2.
+18. **First download:** H1 brings it to about 248,400 B on TUF, 1,600 B below the limit. H1 adds no byte that only H2 needs: texts used by screens alone move into the lazy part. Before H2 the Orchestrator brings a measured proposal to win room.
+
+**Files outside the first list.** Product: `trial/acquisition.ts` (point 7), `ui/src/acquisition-view.ts` (point 10), `simulation/src/index.ts` (one export line). Existing tests: 55 files, 47 of the packet's `existing-changes.md`, four more with the six open expectations (`npc-bonds-state`, `npc-interaction-data`, `guard-bot-self`, `guard-bot`), and four browser files that the packet missed (`mansion-rooms`, `society`, `tile-save`, `world-session`). Kinds of change: ruleset 21 to 22, an empty `wander` in made-up players or its removal where an older save is built, catalog hashes, the Player key list, 62 to 67 command types, and the bot's new commands. No other assertion changes. Ten new `society-v22` fixtures; the old ones stay as they are.
+
 ## File allowlist
 
 ```
