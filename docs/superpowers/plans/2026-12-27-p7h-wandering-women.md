@@ -142,7 +142,7 @@ The Builder stopped its trial with open questions (packet `carry-over/p7h-h1-loc
 
 ## Clarifications after Step 0, part 2 (2026-12-27)
 
-**Owner approval of parts 1 and 2, the files and the tests:** waiting.
+**Owner approval of parts 1 and 2, the files and the tests** (Tân, 2026-12-27, verbatim): "Duyệt file và test H1".
 
 The trial is complete: packet `carry-over/p7h-h1-local/step-0-r2/` at `e70785be`, trial tree `5281a6d1c5d6c0bea6f09f1c161178b4e0e63e19`. Claude read the whole product diff and ran it in the cloud: unit 6,254 of 6,260 with the same six open expectations, typecheck, architecture and build exit 0. The choices in `choices.md` are accepted. The real code changes these points:
 
