@@ -1,0 +1,352 @@
+diff --git a/packages/core/src/wander/__tests__/catalog.test.ts b/packages/core/src/wander/__tests__/catalog.test.ts
+index 6ba1ff92..d38fa6ab 100644
+--- a/packages/core/src/wander/__tests__/catalog.test.ts
++++ b/packages/core/src/wander/__tests__/catalog.test.ts
+@@ -29,3 +29,30 @@ it('keeps 40 unique family words out of every other name catalog', () => {
+     ...acquisition.rivalNames.flatMap(name => name.split(' ')), ...ntr.regulars.names];
+   expect(json.families.filter(name => words.includes(name))).toStrictEqual([]);
+ });
++
++const approved = {
++  places: {
++    market: { percent: 50, giftsPercent: 80, classWeights: { merchants: 3, makers: 3, free: 1, luminaries: 0, bound: 0 } },
++    tavern: { percent: 45, giftsPercent: 20, classWeights: { merchants: 1, makers: 3, free: 3, luminaries: 0, bound: 0 } },
++    streets: { percent: 30, giftsPercent: 50, classWeights: { merchants: 1, makers: 1, free: 1, luminaries: 1, bound: 1 } },
++  },
++  emptyBonus: 15, bonusCap: 60, meetCap: 90, emptyStress: -5, knownMax: 3, actionsPerWeek: 2,
++  start: { affection: [10, 25], trust: 10 }, consentBase: 10, likeBonus: 2, talk: { affection: 3, trust: 2 }, intimacyAbove: 50,
++  suspicion: { talk: 2, gift: 5, date: 8, intimacy: 10, print: 10, quietWeek: -15, warnAt: 60, cardAt: 100 }, leaveAfterWeeks: 6,
++  husband: {
++    pay: { goldByClass: { free: 15, bound: 15, makers: 20, merchants: 40, luminaries: 40 }, stepPercent: 50, suspicion: 50 },
++    threaten: { standing: -3, trust: -10, affection: -5, suspicion: 20 }, backOff: { affection: -10, weeks: 4 },
++  },
++  persuade: { above: 80, percent: 30, affection: -10, suspicion: 20, waitWeeks: 2 }, rival: { live: 20, core: 15 },
++};
++function numericLeaves(raw: unknown, path = ''): [string, number][] {
++  if (typeof raw === 'number') return [[path, raw]];
++  if (!raw || typeof raw !== 'object') return [];
++  return Object.entries(raw).flatMap(([key, value]) => numericLeaves(value, path ? path + '.' + key : key));
++}
++it.each(numericLeaves(approved))('pins approved npc-wander.json number %s = %s', (path, value) => {
++  expect(Object.fromEntries(numericLeaves(json))[path]).toBe(value);
++});
++it('pins every numeric leaf without omissions', () => {
++  expect(numericLeaves(json).map(([path]) => path).sort()).toStrictEqual(numericLeaves(approved).map(([path]) => path).sort());
++});
+diff --git a/packages/core/src/wander/__tests__/invariants.test.ts b/packages/core/src/wander/__tests__/invariants.test.ts
+index ed227ec5..90bfeef6 100644
+--- a/packages/core/src/wander/__tests__/invariants.test.ts
++++ b/packages/core/src/wander/__tests__/invariants.test.ts
+@@ -42,7 +42,11 @@ it('does not let a known woman reuse a departed identity or name in the same wee
+ });
+ it.each(limitCases)('enforces the last valid and first invalid %s', (_name, valid, invalid) => {
+   const state = limitSession(); valid(state);
+-  expect(core.isWanderState(state.player.wander, state)).toBe(true);
++  expect(core.isCharacterLifeSessionState(state)).toBe(true);
+   invalid(state);
+-  expect(core.isWanderState(state.player.wander, state)).toBe(false);
++  expect(core.isCharacterLifeSessionState(state)).toBe(false);
++});
++it('preserves legacy acceptance of a log week different from the city week', () => {
++  const state = limitSession(); state.player.wander = core.emptyWander(); state.player.actions.week = 2;
++  expect(core.isCharacterLifeSessionState(state)).toBe(true);
+ });
+diff --git a/packages/core/src/wander/__tests__/limits.ts b/packages/core/src/wander/__tests__/limits.ts
+index f223d92b..658dfadc 100644
+--- a/packages/core/src/wander/__tests__/limits.ts
++++ b/packages/core/src/wander/__tests__/limits.ts
+@@ -17,6 +17,11 @@ const row = (s: State) => s.player.wander.known[0];
+ const meeting = (s: State) => {
+   const woman = row(s); woman.id = 'npc_w10_city_0';
+   s.player.wander = { bonus: 0, meeting: woman, known: [] };
++  outing(s);
++};
++const outing = (s: State) => { s.player.actions.entries = [{ seq: 0, action: 'goOut', npcId: null, outcome: 'done' }]; };
++const visit = (s: State, action: 'visit' | 'persuade' = 'visit') => {
++  s.player.actions.entries.push({ seq: s.player.actions.entries.length, action, npcId: row(s).id, outcome: 'done' });
+ };
+ export const limitCases: [string, Change, Change][] = [
+   ['away lower bound', s => { row(s).awayUntil = 10; }, s => { row(s).awayUntil = 9; }],
+@@ -40,4 +45,38 @@ export const limitCases: [string, Change, Change][] = [
+   ['meeting with three known', s => { meeting(s); s.player.wander.known = [0, 1].map(slot => ({ ...structuredClone(limitSession().player.wander.known[0]),
+     id: `npc_w1_city_${slot}`, husband: { name: ['Bram', 'Caldor'][slot], socialClass: 'free' } })); },
+     s => { s.player.wander.known.push({ ...structuredClone(row(s)), id: 'npc_w1_city_2', husband: { name: 'Darian', socialClass: 'free' } }); }],
++  ['current known outing proof', s => { row(s).id = 'npc_w10_city_0'; outing(s); }, s => { s.player.actions.entries = []; }],
++  ['current meeting outing proof', meeting, s => { s.player.actions.entries = []; }],
++  ['current resident outing proof', s => {
++    row(s).id = 'npc_w10_city_0'; outing(s);
++    const joined = core.joinNpc(s, row(s), 'estate-2', null);
++    s.npcs.push(joined.npc); s.profiles.push(joined.profile); s.player.wander.known = [];
++  }, s => { s.player.actions.entries = []; }],
++  ['current departed outing proof', s => {
++    row(s).id = 'npc_w10_city_0'; outing(s);
++    const name = core.cityNpcName(s.outside.seed, 10, 0, 0);
++    s.city.society!.acquisition = { ...core.emptyAcquisition(), week: 10, departures: [{ kind: 'released', id: row(s).id, name }] };
++    s.player.wander.known = [];
++  }, s => { s.player.actions.entries = []; }],
++  ['outing proof exact slot', s => {
++    row(s).id = 'npc_w10_city_1'; outing(s);
++    s.player.actions.entries.push({ seq: 1, action: 'goOut', npcId: null, outcome: 'done' });
++  }, s => { s.player.actions.entries.pop(); }],
++  ...(['visit', 'persuade'] as const).flatMap(action => [
++    [action + ' city key', (s: State) => visit(s, action), (s: State) => { s.player.actions.entries[0].npcId = 'departed-person'; }],
++    [action + ' key week', (s: State) => visit(s, action), (s: State) => { s.player.actions.entries[0].npcId = 'npc_w11_city_0'; }],
++    [action + ' per-woman weekly bound', (s: State) => { visit(s, action); visit(s, action); }, (s: State) => visit(s, action)],
++    [action + ' while away', (s: State) => { row(s).awayUntil = 13; row(s).suspicion = 100; }, (s: State) => visit(s, action)],
++    [action + ' with open card', (s: State) => { row(s).card = true; row(s).suspicion = 100; }, (s: State) => visit(s, action)],
++  ] as [string, Change, Change][]),
++  ['mixed visits weekly bound', s => { visit(s); visit(s, 'persuade'); }, s => visit(s)],
++  ['open card payment capacity', s => { Object.assign(row(s), { card: true, suspicion: 100, payments: 8 }); }, s => { row(s).payments = 9; }],
++  ['meeting-week card capacity', s => { row(s).id = 'npc_w10_city_0'; outing(s); }, s => { row(s).card = true; row(s).suspicion = 100; }],
++  ['intimacy without current visits', s => { row(s).intimacy = { hand: 18 }; }, s => { row(s).intimacy.hand = 19; }],
++  ['intimacy with one current visit', s => { visit(s); row(s).intimacy = { hand: 19 }; }, s => { row(s).intimacy.hand = 20; }],
++  ['meeting-week intimacy capacity', s => { row(s).id = 'npc_w10_city_0'; outing(s); visit(s); row(s).intimacy = { hand: 1 }; },
++    s => { row(s).intimacy.hand = 2; }],
++  ['meeting husband distinct from known', s => {
++    const known = structuredClone(row(s)); meeting(s); s.player.wander.meeting!.husband.name = 'Bram'; s.player.wander.known = [known];
++  }, s => { s.player.wander.meeting!.husband.name = row(s).husband.name; }],
+ ];
+diff --git a/packages/persistence/src/__tests__/upgrade-v21.test.ts b/packages/persistence/src/__tests__/upgrade-v21.test.ts
+index aa0da2c9..77c9d75e 100644
+--- a/packages/persistence/src/__tests__/upgrade-v21.test.ts
++++ b/packages/persistence/src/__tests__/upgrade-v21.test.ts
+@@ -69,3 +69,28 @@ it.each(['wander', 'goOut', 'city'])('refuses v21 carrying %s and preserves its
+   expect(Reflect.get(persistence, 'upgradeV21Session')(old, old.city.world.week)).toBeNull();
+   expect(JSON.stringify(old)).toBe(before);
+ });
++it.each(['npcId', 'from', 'id'])('refuses a v21 city key in %s without changing the source', field => {
++  const old = JSON.parse(readFileSync(new URL('life-new-game.json', fixtures), 'utf8'));
++  const state = old.state, id = 'npc_w1_city_0';
++  if (field === 'npcId') state.player.actions.entries = [{ seq: 0, action: 'talk', npcId: id, outcome: 'done' }];
++  if (field === 'from') state.player.prints = [{ from: id, name: 'Alice', colour: 'peach', region: 'cheek', untilWeek: 1 }];
++  if (field === 'id') {
++    const settlement = state.city.world.settlements[state.city.world.activeSettlementId];
++    settlement.cohorts[0].id = id;
++  }
++  const before = JSON.stringify(old);
++  expect(persistence.upgradeV21Session(state, 1)).toBeNull();
++  expect(persistence.deserializeCharacterLifeSave(before).success).toBe(false);
++  expect(() => persistence.recordsToSession(persistence.sessionToRecords('old', state))).toThrow();
++  expect(JSON.stringify(old)).toBe(before);
++});
++it('keeps an opaque old departed reference in a v21 log and print', () => {
++  const old = JSON.parse(readFileSync(new URL('life-new-game.json', fixtures), 'utf8'));
++  old.state.player.actions.entries = [{ seq: 0, action: 'talk', npcId: 'departed-person', outcome: 'done' }];
++  old.state.player.prints = [{ from: 'departed-person', name: 'Alice', colour: 'peach', region: 'cheek', untilWeek: 1 }];
++  const before = JSON.stringify(old), next = persistence.upgradeV21Session(old.state, 1);
++  expect(next).not.toBeNull();
++  expect(persistence.deserializeCharacterLifeSave(before)).toStrictEqual({ success: true, state: next });
++  expect(persistence.recordsToSession(persistence.sessionToRecords('old', old.state))).toStrictEqual(next);
++  expect(JSON.stringify(old)).toBe(before);
++});
+diff --git a/packages/simulation/src/__tests__/wander-fixture.ts b/packages/simulation/src/__tests__/wander-fixture.ts
+index 42a60373..68097c66 100644
+--- a/packages/simulation/src/__tests__/wander-fixture.ts
++++ b/packages/simulation/src/__tests__/wander-fixture.ts
+@@ -8,6 +8,7 @@ export function wandering(firstSeed = 0) {
+   while (['tenderness', 'roleplay'].includes(generateNpc(seed, 1, 'city', 0).npc.household.will.preference.id) ||
+     generateNpc(seed, 1, 'city', 0).npc.household.will.flaw.id === 'greedy') seed++;
+   const s = town(seed);
++  s.player.actions.entries = [{ seq: 0, action: 'goOut', npcId: null, outcome: 'done' }];
+   s.player.wander.known = [woman()];
+   return s;
+ }
+diff --git a/packages/simulation/src/__tests__/wander-guard.test.ts b/packages/simulation/src/__tests__/wander-guard.test.ts
+index c13d802a..ba6e7823 100644
+--- a/packages/simulation/src/__tests__/wander-guard.test.ts
++++ b/packages/simulation/src/__tests__/wander-guard.test.ts
+@@ -37,9 +37,9 @@ it('10,000 real engine rolls match outing, displayed consent and fixed persuasio
+     for(let seed=0;seed<10000;seed++){
+       s.outside.seed=s.city.world.worldMetadata.worldSeed=seed;s.city.tiles.find(t=>t.id==='service-1').building={typeId:'tavern',level:1,enabled:true,workers:core.buildingWorkerCap('tavern',1)};
+       if(['market','tavern','streets'].includes(job)){const r=command(s,'GO_OUT',{place:job});assert(r.success);if(r.next.player.wander.meeting)count++;}
+-      else{s.player.wander.known=[woman()];s.player.wander.known[0].affection=81;const row=s.player.wander.known[0];
+-        if(job==='date'){const shown=core.visitChance(s,row,'date').percent,roll=core.npcLifeRandom(seed,'visit:1:0')()*100;
+-          const r=command(s,'VISIT',{id:row.id,action:'date'});assert(r.success);assert.equal(r.next.player.actions.entries[0].outcome==='done',roll<shown);count++;}
++      else{s.player.actions.entries=[{seq:0,action:'goOut',npcId:null,outcome:'done'}];s.player.wander.known=[woman()];s.player.wander.known[0].affection=81;const row=s.player.wander.known[0];
++        if(job==='date'){const shown=core.visitChance(s,row,'date').percent,roll=core.npcLifeRandom(seed,'visit:1:1')()*100;
++          const r=command(s,'VISIT',{id:row.id,action:'date'});assert(r.success);assert.equal(r.next.player.actions.entries[1].outcome==='done',roll<shown);count++;}
+         else{const r=command(s,'PERSUADE',{id:row.id,homeTileId:'estate-2'});assert(r.success);if(r.next.npcs.length===1)count++;}}
+     }
+     parentPort.postMessage({job,count});`,resolveDir:root,loader:'ts'},bundle:true,platform:'node',format:'cjs',write:false,
+diff --git a/packages/simulation/src/__tests__/wander-husband.test.ts b/packages/simulation/src/__tests__/wander-husband.test.ts
+index d79f8e47..82078b7d 100644
+--- a/packages/simulation/src/__tests__/wander-husband.test.ts
++++ b/packages/simulation/src/__tests__/wander-husband.test.ts
+@@ -5,6 +5,24 @@ const weekRules: { runWanderWeek: (state: core.CharacterLifeSessionState, input:
+ import { command, succeeded } from './acquisition-fixture.js';
+ import { wandering } from './wander-fixture.js';
+ 
++it('opens two per-woman cards after one Talk each at 98 and answers each independently', () => {
++  let s = wandering(); s.city.world.week = 2; s.player.actions = core.createPlayerActionLog(2);
++  const first = s.player.wander.known[0], second = structuredClone(first);
++  first.suspicion = second.suspicion = 98; second.id = 'npc_w1_city_1'; second.husband.name = 'Bram';
++  s.player.wander.known.push(second); s.player.purse.moneyMilli = 30000;
++  for (const id of [first.id, second.id]) s = succeeded(s, 'VISIT', { id, action: 'talk' }).next;
++  const ended = succeeded(s, 'END_WEEK', { expectedWeek: 2 });
++  expect(ended.report?.interactions?.wander?.filter(row => row.line === 'husband')).toHaveLength(2);
++  expect(ended.next.player.wander.known.map(row => row.card)).toStrictEqual([true, true]);
++  s = succeeded(ended.next, 'NEXT_WEEK').next;
++  s.player.purse.moneyMilli = 30000;
++  s = succeeded(s, 'ANSWER_HUSBAND', { id: first.id, choice: 'pay' }).next;
++  expect(s.player.wander.known.map(row => row.card)).toStrictEqual([false, true]);
++  s = succeeded(s, 'ANSWER_HUSBAND', { id: second.id, choice: 'pay' }).next;
++  expect(s.player.wander.known.map(row => row.card)).toStrictEqual([false, false]);
++  expect(s.player.purse.moneyMilli).toBe(0);
++});
++
+ it('uses the closed log week after the city has advanced, with one print charge per woman', () => {
+   const s = wandering(), row = s.player.wander.known[0];
+   row.suspicion = 50; s.city.world.week = 2;
+@@ -48,16 +66,17 @@ it.each([['free', 15000, 23000], ['makers', 20000, 30000], ['merchants', 40000,
+ });
+ it('Threaten clamps meters; clicked Back off covers the current week and three more', () => {
+   let s = wandering(); const row = s.player.wander.known[0]; row.card = true; row.suspicion = 100;
++  s.city.world.week = 2; s.player.actions = core.createPlayerActionLog(2);
+   const standing = s.city.society!.standing;
+   s = succeeded(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'threaten'}).next;
+   expect(s.city.society!.standing).toBe(Math.max(0, standing - 3));
+   expect(s.player.wander.known[0]).toMatchObject({affection: 50, trust: 0, suspicion: 20, card: false});
+   s.player.wander.known[0].card = true; s.player.wander.known[0].suspicion = 100;
+   s = succeeded(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'backOff'}).next;
+-  expect(s.player.wander.known[0]).toMatchObject({affection: 40, awayUntil: 4});
++  expect(s.player.wander.known[0]).toMatchObject({affection: 40, awayUntil: 5});
+ });
+ it('refuses an escalated price beyond the largest possible Purse without discounting it', () => {
+-  const s = wandering(), row = s.player.wander.known[0]; row.card = true; row.suspicion = 100; row.payments = 80; row.lastMetWeek = 81; s.city.world.week = 81; s.player.actions = core.createPlayerActionLog(81);
++  const s = wandering(), row = s.player.wander.known[0]; row.card = true; row.suspicion = 100; row.payments = 80; row.lastMetWeek = 82; s.city.world.week = 82; s.player.actions = core.createPlayerActionLog(82);
+   s.player.purse.moneyMilli = Number.MAX_SAFE_INTEGER;
+   expect(core.husbandPriceMilli(row)).toBeGreaterThan(Number.MAX_SAFE_INTEGER);
+   const before = JSON.stringify(s);
+diff --git a/packages/simulation/src/__tests__/wander-join.test.ts b/packages/simulation/src/__tests__/wander-join.test.ts
+index 73ce1d20..c85c3e91 100644
+--- a/packages/simulation/src/__tests__/wander-join.test.ts
++++ b/packages/simulation/src/__tests__/wander-join.test.ts
+@@ -8,6 +8,7 @@ import { runHouseholdWeek } from '../household-week.js';
+ function joined(later = false) {
+   const s = wandering(), row = s.player.wander.known[0]; row.affection = 90; row.trust = 71; row.intimacy = {hand: 2};
+   if (later) { s.city.world.week = 3; s.player.actions = core.createPlayerActionLog(3); }
++  else for (let seq = 1; seq <= 2; seq++) s.player.actions.entries.push({ seq, action: 'visit', npcId: row.id, outcome: 'done' });
+   const join = Reflect.get(core, 'joinNpc'); expect(join).toBeTypeOf('function');
+   const result = join(s, row, 'estate-2', null);
+   s.npcs.push(result.npc); s.profiles.push(result.profile); s.player.wander.known = [];
+@@ -64,7 +65,7 @@ it('checks strict affection, the bed and roster cap before charging a persuasion
+ it.each(['meeting', 'card', 'wait'])('round-trips an open %s without rolling again', kind => {
+   const s = wandering(), row = s.player.wander.known[0];
+   if (kind === 'meeting') {row.affection = 20; s.player.wander.meeting = row; s.player.wander.known = [];}
+-  if (kind === 'card') {row.card = true; row.suspicion = 100;}
++  if (kind === 'card') {row.card = true; row.suspicion = 100; s.city.world.week = 2; s.player.actions = core.createPlayerActionLog(2);}
+   if (kind === 'wait') row.askFrom = 3;
+   roundTrip(s);
+ });
+@@ -76,7 +77,7 @@ it('records returned in the real End Week report and persists the departed roste
+ });
+ it.each([1, 3])('proves a week-one city resident released or dead in week %s through saves and detached rows', week => {
+   for (const kind of ['released', 'died'] as const) {
+-    const s = joined(), n = s.npcs[0]; s.city.world.week = week; s.player.actions = core.createPlayerActionLog(week);
++    const s = joined(), n = s.npcs[0]; s.city.world.week = week; if (week !== 1) s.player.actions = core.createPlayerActionLog(week);
+     expect(n.household.boughtWeek).toBe(1); roundTrip(s);
+     if (kind === 'released') roundTrip(succeeded(s, 'RELEASE_NPC', {npcId: n.character.id}).next);
+     else {s.npcs = []; s.profiles = []; s.city.society!.acquisition = {...core.emptyAcquisition(), week,
+@@ -84,7 +85,7 @@ it.each([1, 3])('proves a week-one city resident released or dead in week %s thr
+   }
+ });
+ it.each([1, 3])('persists a week-one city resident returning at the End Week %s contract boundary', week => {
+-  const s = joined(), n = s.npcs[0]; s.city.world.week = week; s.player.actions = core.createPlayerActionLog(week);
++  const s = joined(), n = s.npcs[0]; s.city.world.week = week; if (week !== 1) s.player.actions = core.createPlayerActionLog(week);
+   n.household.contract!.weeksLeft = 1; n.ntr.lanes[1].live = 50; roundTrip(s);
+   const ended = succeeded(s, 'END_WEEK', {expectedWeek: week});
+   expect(ended.report?.interactions?.wander).toMatchObject([{line: 'returned'}]);
+@@ -100,14 +101,14 @@ it.each(['curious', 'another man', 'Mansion', 'lifelong'])('keeps normal renewal
+ });
+ it('failed Persuade charges its point and numbers, then waits the current and next week', () => {
+   let s = wandering();
+-  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:0')() < 0.3) s = wandering(s.outside.seed + 1);
++  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:1')() < 0.3) s = wandering(s.outside.seed + 1);
+   s.player.wander.known[0].affection = 90; const id = s.player.wander.known[0].id;
+   s = succeeded(s, 'PERSUADE', { id, homeTileId: 'estate-2' }).next;
+   expect(s.player.wander.known[0]).toMatchObject({ affection: 80, suspicion: 20, askFrom: 3 });
+-  expect(s.player.actions.entries).toStrictEqual([{ seq: 0, action: 'persuade', npcId: id, outcome: 'refused' }]);
++  expect(s.player.actions.entries).toStrictEqual([{ seq: 0, action: 'goOut', npcId: null, outcome: 'done' }, { seq: 1, action: 'persuade', npcId: id, outcome: 'refused' }]);
+   s.player.wander.known[0].affection = 81;
+   for (const week of [1, 2]) {
+-    s.city.world.week = week; s.player.actions = core.createPlayerActionLog(week);
++    s.city.world.week = week; if (week !== 1) s.player.actions = core.createPlayerActionLog(week);
+     expect(command(s, 'PERSUADE', { id, homeTileId: 'estate-2' })).toMatchObject({ success: false, error: { code: 'ASK_LATER' } });
+   }
+   s.city.world.week = 3; s.player.actions = core.createPlayerActionLog(3);
+@@ -115,7 +116,7 @@ it('failed Persuade charges its point and numbers, then waits the current and ne
+ });
+ it('adds no light-road welcome bonus and plans no rival event in the Mansion', () => {
+   let s = wandering();
+-  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:0')() >= 0.3) s = wandering(s.outside.seed + 1);
++  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:1')() >= 0.3) s = wandering(s.outside.seed + 1);
+   s.player.road = { light: 10, dark: 0, trait: { road: 'light', tier: 3 } };
+   Object.assign(s.player.wander.known[0], { affection: 85, trust: 71 });
+   s = succeeded(s, 'PERSUADE', { id: s.player.wander.known[0].id, homeTileId: 'estate-1' }).next;
+@@ -124,7 +125,7 @@ it('adds no light-road welcome bonus and plans no rival event in the Mansion', (
+ });
+ it.each([false, true])('round-trips the hundredth recruit, same-week release=%s', release => {
+   let s = wandering();
+-  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:0')() >= 0.3) s = wandering(s.outside.seed + 1);
++  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:1')() >= 0.3) s = wandering(s.outside.seed + 1);
+   s.city.society!.wallRing = 3;
+   for (const tileId of ['estate-2', 'house-5'])
+     s.city.tiles.find(tile => tile.id === tileId)!.building = { typeId: 'retainers-hall', level: 2, workers: 0, enabled: true };
+diff --git a/packages/simulation/src/__tests__/wander-visits.test.ts b/packages/simulation/src/__tests__/wander-visits.test.ts
+index 07261df7..672bcd7e 100644
+--- a/packages/simulation/src/__tests__/wander-visits.test.ts
++++ b/packages/simulation/src/__tests__/wander-visits.test.ts
+@@ -25,7 +25,7 @@ describe('wandering visits', () => {
+     const s = wandering(), row = s.player.wander.known[0], bytes = JSON.stringify(s);
+     const next = succeeded(s, 'VISIT', { id: row.id, action: 'talk' }).next;
+     expect(next.player.wander.known[0]).toMatchObject({ affection: 58, trust: 12, suspicion: 2 });
+-    expect(next.player.actions.entries).toStrictEqual([{ seq: 0, action: 'visit', npcId: row.id, outcome: 'done' }]);
++    expect(next.player.actions.entries).toStrictEqual([...s.player.actions.entries, { seq: 1, action: 'visit', npcId: row.id, outcome: 'done' }]);
+     expect(JSON.stringify(s)).toBe(bytes);
+   });
+   it('blocks her third visit without blocking a different woman', () => {
+@@ -38,8 +38,8 @@ describe('wandering visits', () => {
+   });
+   it.each(['GO_OUT', 'VISIT', 'PERSUADE'])('blocks %s while a household refusal must stay the last log entry', type => {
+     const s = wandering(), id = s.player.wander.known[0].id;
+-    s.player.actions.entries = [{ seq: 0, action: 'date', npcId: 'departed', outcome: 'refused' }];
+-    s.player.actions.pending = { seq: 0, action: 'date', npcId: 'departed', part: null };
++    s.player.actions.entries.push({ seq: 1, action: 'date', npcId: 'departed', outcome: 'refused' });
++    s.player.actions.pending = { seq: 1, action: 'date', npcId: 'departed', part: null };
+     const bytes = JSON.stringify(s), fields = type === 'GO_OUT' ? { place: 'streets' } : type === 'VISIT' ? { id, action: 'talk' } : { id, homeTileId: 'estate-1' };
+     expect(command(s, type, fields)).toMatchObject({ success: false, error: { code: 'REFUSAL_OPEN' } });
+     expect(JSON.stringify(s)).toBe(bytes); expect(core.isPlayerActionLog(s.player.actions)).toBe(true);
+@@ -62,6 +62,15 @@ it.each(['introduce', 'walk'])('answers a real meeting with %s and resets the ou
+   expect(next.player.actions).toStrictEqual(met.player.actions);
+   expect(next.player.wander.known).toStrictEqual(choice === 'introduce' ? [met.player.wander.meeting] : []);
+ });
++it('keeps an empty outing at the approved bonus cap of 60', () => {
++  let s = town();
++  while (core.npcLifeRandom(s.outside.seed, 'outing:1:0')() < 0.9) s = town(s.outside.seed + 1);
++  s.player.wander.bonus = 60; s.player.character.emotions.stress = 10;
++  const next = succeeded(s, 'GO_OUT', { place: 'streets' }).next;
++  expect(next.player.wander.meeting).toBeNull();
++  expect(next.player.wander.bonus).toBe(60);
++  expect(next.player.character.emotions.stress).toBe(5);
++});
+ it('shows zero meeting chance with three acquaintances', () => {
+   const s = town();
+   s.player.wander.known = [0, 1, 2].map(slot => ({ ...woman(), id: `npc_w1_city_${slot}`,
+@@ -74,7 +83,7 @@ it.each([false, true])('Date applies the shared music hobby multiplier: %s', mus
+     const row = s.player.wander.known[0]; row.likes = 'gifts';
+     const npc = core.wanderNpc(s.outside.seed, row).npc;
+     if (npc.life.hobbies.includes('music') === music &&
+-        core.npcLifeRandom(s.outside.seed, 'visit:1:0')() * 100 < core.visitChance(s, row, 'date').percent) break;
++        core.npcLifeRandom(s.outside.seed, 'visit:1:1')() * 100 < core.visitChance(s, row, 'date').percent) break;
+     s = wandering(s.outside.seed + 1);
+   }
+   s.city.tiles.find(t => t.id === 'service-1')!.building = { typeId: 'tavern', level: 1, enabled: true, workers: core.buildingWorkerCap('tavern', 1) };
+@@ -104,7 +113,7 @@ it('a refused date costs the point and Suspicion but opens no household refusal'
+   let s = wandering();
+   while (true) {
+     const row = s.player.wander.known[0]; row.affection = 1; row.lipstick = {colour: 'peach', untilWeek: 2};
+-    if (core.npcLifeRandom(s.outside.seed, 'visit:1:0')() * 100 >= core.visitChance(s, row, 'date').percent) break;
++    if (core.npcLifeRandom(s.outside.seed, 'visit:1:1')() * 100 >= core.visitChance(s, row, 'date').percent) break;
+     s = wandering(s.outside.seed + 1);
+   }
+   const row = s.player.wander.known[0];
