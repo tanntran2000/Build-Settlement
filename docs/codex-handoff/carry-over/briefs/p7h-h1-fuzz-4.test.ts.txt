@@ -1,0 +1,42 @@
+import { writeFileSync } from 'node:fs';
+import { it } from 'vitest';
+import * as core from '@haven/core';
+import { command, town, stock } from './acquisition-fixture.js';
+import { deserializeCharacterLifeSave, serializeCharacterLifeSave, recordsToSession, sessionToRecords } from '@haven/persistence';
+const first = Number(process.env.C_FIRST), ms = Number(process.env.C_MS);
+it('mut', () => {
+  const rnd = core.createSeededRandom(first), R = (n: number) => Math.floor(rnd() * n), pick = <T,>(a: readonly T[]) => a[R(a.length)];
+  const pool: any[] = []; let played = 0;
+  for (let g = 0; g < 4; g++) { let s = town(first + g); for (const [id, typeId] of [['service-1', 'tavern'], ['spec-1', 'town-market']] as const)
+      s.city.tiles.find(t => t.id === id)!.building = { typeId, level: 1, workers: core.buildingWorkerCap(typeId, 1), enabled: true };
+    const go = (type: string, f: any = {}) => { const r = command(s, type, f); if (r.success) { s = r.next; if (s.city.phase === 'planning') pool.push(s); played++; } return r.success; };
+    for (let w = 0; w < 25; w++) { for (let i = 0; i < 14; i++) { const k = s.player.wander, c = k.known.find(r => r.card); if (s.city.society!.pendingCard) break;
+        if (c && rnd() < .8) { go('ANSWER_HUSBAND', { id: c.id, choice: pick(['pay', 'threaten', 'backOff']) }); continue; } if (k.meeting) { go('ANSWER_MEETING', { choice: 'introduce' }); continue; }
+        if (s.player.actions.pending) { go('ANSWER_REFUSAL', { choice: 'accept' }); continue; } if (k.known.length < 3 && rnd() < .5) { go('GO_OUT', { place: pick(['market', 'tavern', 'streets']) }); continue; }
+        const r = pick(k.known); if (r) { if (!go('PERSUADE', { id: r.id, homeTileId: 'estate-2' })) go('VISIT', { id: r.id, action: pick(['talk', 'date', 'intimacy']), ...(0 ? {} : {}) }) || go('VISIT', { id: r.id, action: 'intimacy', part: pick(['hand', 'mouth']) }); }
+        if (s.npcs.length && rnd() < .15) go('RELEASE_NPC', { npcId: pick(s.npcs).character.id }); }
+      const soc = s.city.society!; if (soc.pendingCard) { const o = core.crisisOptions(soc.pendingCard.kind, { population: core.societyPopulation(soc), goldMilli: stock(s).gold, security: soc.order.security, promisePending: soc.crisis.promise !== null }).find(r => r.available)!; go('CHOOSE_CARD_OPTION', { cardId: soc.pendingCard.id, option: o.option }); }
+      if (s.player.purse.robbery) go('ANSWER_ROBBERY', { option: 'let-go' });
+      if (!go('END_WEEK', { expectedWeek: s.city.world.week })) break; if (!go('NEXT_WEEK')) break; const inv = stock(s) as any; for (const k of Object.keys(inv)) inv[k] = Math.max(inv[k], 1e5); inv.gold = 1e6; s.player.purse.moneyMilli = 1e6; } }
+  const found: Record<string, { n: number; ex: string }> = {}; const ok: Record<string, number> = {}; let tried = 0, valid = 0, cmds = 0; const t0 = Date.now();
+  const leaves = (o: any, out: [any, string][] = []): [any, string][] => { if (o && typeof o === 'object') for (const k of Object.keys(o)) { if (o[k] && typeof o[k] === 'object') leaves(o[k], out); else out.push([o, k]); } return out; };
+  while (Date.now() - t0 < ms) { tried++; const s = structuredClone(pick(pool)) as any, W0 = s.city.world.week, log: string[] = [];
+    if (!R(4) && s.player.wander.known.length) { const a = pick(pool).player.wander.known; if (a.length) { s.player.wander.known[R(s.player.wander.known.length)] = structuredClone(pick(a)); log.push('swap'); } }
+    if (!R(5)) { s.player.actions = structuredClone(pick(pool).player.actions); log.push('log'); } if (!R(6)) { s.player.wander = structuredClone(pick(pool).player.wander); log.push('wander'); }
+    const D = 1 + R(7), W = Number.MAX_SAFE_INTEGER - D, off = W - W0; const sh = (o: any): void => { if (!o || typeof o !== 'object') return; for (const k of Object.keys(o)) { if (o[k] && typeof o[k] === 'object') sh(o[k]); else if (['lastMetWeek', 'awayUntil', 'askFrom', 'untilWeek'].includes(k) && typeof o[k] === 'number') o[k] += off; } };
+    sh(s.player.wander); sh(s.player.prints); for (const n of s.npcs) { if (n.condition.lipstick) sh(n.condition.lipstick); if (n.condition.perfume) sh(n.condition.perfume); n.condition.marks = []; } s.city.world.week = W; s.player.actions.week = W;
+    if (!R(2)) { s.player.actions.entries = []; s.player.actions.pending = null; s.player.wander.meeting = null; }
+    for (const r of s.player.wander.known) { if (!R(3)) { r.awayUntil = null; r.card = true; r.suspicion = 100; } else if (!R(3)) { r.card = false; r.awayUntil = null; } if (!R(2)) r.affection = 90; if (!R(3)) r.askFrom = null; if (!R(3)) r.lipstick = { colour: pick(['peach', 'strawberry', 'cherry']), untilWeek: Number.MAX_SAFE_INTEGER - R(3) }; }
+    const I = s.city.society.items; for (const defId of ['peach-lipstick', 'strawberry-lipstick']) { I.consumables.push({ id: I.nextItemId++, defId }); }
+    log.push('D' + D);
+    if (!core.isCharacterLifeSessionState(s)) continue;
+    const z = serializeCharacterLifeSave(s); const note = (k: string, x: any = {}) => { const g = found[k] ??= { n: 0, ex: '' }; g.n++; const ex = JSON.stringify({ log, W, aw: s.player.actions.week, x, w: s.player.wander, e: s.player.actions.entries }); if (!g.ex || ex.length < g.ex.length) g.ex = ex; };
+    if (!z.success || !deserializeCharacterLifeSave(z.text).success) { note('LOAD'); continue; } try { recordsToSession(sessionToRecords('m', s)); } catch { note('ROWS'); continue; }
+    valid++; const bare = structuredClone(s); bare.player.wander = core.emptyWander(); bare.player.actions.entries = []; bare.player.actions.pending = null; const bareOk = core.isCharacterLifeSessionState(bare);
+    const all: [string, any][] = [['END_WEEK', { expectedWeek: W }], ['GO_OUT', { place: 'market' }], ['GO_OUT', { place: 'streets' }], ['ANSWER_MEETING', { choice: 'introduce' }], ['ANSWER_MEETING', { choice: 'walk' }]];
+    for (const r of s.player.wander.known) all.push(['VISIT', { id: r.id, action: 'talk' }], ...s.city.society.items.consumables.slice(-2).map((c: any) => ['VISIT', { id: r.id, action: 'gift', itemId: c.id }] as [string, any]), ['VISIT', { id: r.id, action: 'date' }], ['VISIT', { id: r.id, action: 'intimacy', part: 'hand' }], ['ANSWER_HUSBAND', { id: r.id, choice: 'pay' }], ['ANSWER_HUSBAND', { id: r.id, choice: 'threaten' }], ['ANSWER_HUSBAND', { id: r.id, choice: 'backOff' }], ['PERSUADE', { id: r.id, homeTileId: 'estate-2' }]);
+    for (const n of s.npcs) all.push(['RELEASE_NPC', { npcId: n.character.id }]);
+    for (const [type, f] of all) { cmds++; const r: any = command(s, type, f); if (!r.success && r.error.code === 'EXECUTION_ERROR') { let old = false; if (type === 'END_WEEK' && bareOk) { const q: any = command(bare, 'END_WEEK', { expectedWeek: W }); old = !q.success && q.error.code === 'EXECUTION_ERROR'; } note(type + ' ' + (f.choice ?? f.action ?? '') + (old ? ' ALSO WITHOUT WANDER' : ''), f); }
+      else if (r.success && type !== 'END_WEEK') { cmds++; ok[type + ' ' + (f.choice ?? f.action ?? '')] = (ok[type + ' ' + (f.choice ?? f.action ?? '')] ?? 0) + 1; const q: any = command(r.next, 'END_WEEK', { expectedWeek: W }); if (!q.success && q.error.code === 'EXECUTION_ERROR') { const b: any = command(s, 'END_WEEK', { expectedWeek: W }); if (b.success) note('THEN END_WEEK after ' + type + ' ' + (f.choice ?? f.action ?? ''), f); } } } }
+  writeFileSync(process.env.C_OUT!, JSON.stringify({ tried, valid, cmds, pool: pool.length, played, ok, found }, null, 1));
+}, 600000);
