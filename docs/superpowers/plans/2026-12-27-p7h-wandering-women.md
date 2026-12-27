@@ -99,6 +99,47 @@
 8. **Random.** `npcLifeRandom` salts: `outing:<week>:<seq>` (meeting, class, likes, husband's first name, start Affection); `<id>:family:<nameSalt>` (family name); `visit:<week>:<seq>` (consent); `print:<week>:<seq>` as today; `persuade:<week>:<seq>`; `join:<id>` (Sex-exp). Her generator stream is `<id>`, as for every NPC.
 9. **Report.** `InteractionReport` gains `wander?: { line: 'warned' | 'husband' | 'backedOff' | 'left' | 'returned'; text: string }[]`. `actions` skips `goOut`, `visit` and `persuade`. The household counts none of them: no attention, no jealousy, no neglect reset.
 
+## Clarifications after Step 0, part 1 (2026-12-27)
+
+The Builder stopped its trial with open questions (packet `carry-over/p7h-h1-local/step-0/` at `e53e8320` on `docs/codex-handoff`). These answers fill gaps; no approved rule or number changes. They guide the trial now, and the owner confirms them together with the files and tests of H1 before product code is written.
+
+1. **Names run out (STOP-001).** The same way out as the markets use today: salts 0 to 39 go through the 40 families without repeating, and from 40 on the family of `nameSalt % 40` gets the suffix `-` + `nameSalt.toString(36)`. A name is free when no NPC, known woman or departure of this week has it. `nameSalt` ≤ `ACQUISITION_NAME_SALT_MAX`.
+2. **Family names:** the 40 words of the trial are accepted. Husbands take their first name from `NPC_NTR.regulars.names`, not one that another known woman's husband has.
+3. **Value of a `city` NPC:** the Guild's base price. She can never be sold (`NOT_A_SLAVE`, as for every servant).
+4. **Outing bonus** stops at 60.
+5. **Observation:** `character-life-observation.ts` stays unchanged, as with lipstick.
+6. **Order in End Week,** for the closed week W (the week of the action log), each woman by id:
+   1. An open meeting ends.
+   2. An open card: Back off, `awayUntil` = W + 4, the card closes and cannot open again in this End Week.
+   3. A print of hers on the Lord with `untilWeek` ≥ W: +10, once for each woman however many prints there are. A Peach print still there a week later counts again.
+   4. No `visit` or `persuade` entry of hers in W, done or refused: −15.
+   5. Suspicion ≥ 100 opens the card; else ≥ 60 warns if she is not marked `warned`; below 60 clears the mark.
+   6. `lastMetWeek` becomes W with an entry in W; otherwise it moves up by one when W is a week off limits (`awayUntil` ≥ W, or the card stood open). With W − `lastMetWeek` ≥ 6 she leaves. `awayUntil` ≤ W becomes null.
+
+   Introduce sets `lastMetWeek` to the open week. Back off pressed in week N sets `awayUntil` = N + 3.
+7. **Departures.** `trial/acquisition.ts` joins the allowlist: `departureCap` grows by `knownMax`; `ACQUISITION_NAME_SALT_MAX` keeps its value. A departure with a `city` id is proven by a week met ≤ the open week, a valid slot, and a name from her key; it is never `sold`. It does not count toward the opening roster, because she may have joined in the same week. A present `city` NPC with `boughtWeek` = the open week counts as joined this week. The proof for the three markets stays as it is.
+8. **Sex-exp at joining:** one stream `join:<id>`; for each part in the order of `life.sexExp` and each remembered act one draw 5–10, added with `addSexExp`. The sum of `intimacy` is at most 2 × (open week − week met + 1).
+9. **Pending refusal:** every command here that spends a point checks it before anything is written, whoever the refusal belongs to.
+10. **UI reader:** `ui/src/acquisition-view.ts` joins the allowlist; `sourceLabel('city')` is "City", from data.
+11. **Text.** `npc-wander-text.json` also holds:
+
+| Key | Text |
+|---|---|
+| Source label | "City" |
+| Log labels | "Go out", "Visit", "Persuade" |
+| Talk / Gift | "{name} laughs at something you said, then looks around." / "{name} hides it in her sleeve before she thanks you." |
+| `NO_PLACE` | "That place is not open. The building must run with full staff." |
+| `MEETING_OPEN` / `NO_MEETING` | "Someone is waiting for your answer." / "Nobody is waiting for your answer." |
+| `UNKNOWN_WOMAN` | "You do not know her." |
+| `HUSBAND_CARD` / `NO_HUSBAND_CARD` | "Answer her husband first." / "Her husband is not at your gate." |
+| `STAY_AWAY` | "You gave your word to stay away until week {week}." |
+| `VISITS_USED` | "You have seen her twice this week." |
+| `TOO_EARLY` (Intimacy / Persuade) | "Her Affection must be above 50." / "Her Affection must be above 80." |
+| `ASK_LATER` | "She needs time. Ask again in week {week}." |
+| `NOT_ENOUGH_MONEY` | "There is not enough Money in your Purse." |
+
+`REFUSAL_OPEN`, `NO_ACTION_POINTS`, `NO_ITEM`, `NO_TAVERN`, `BAD_PART`, `NO_BED`, `NPC_CAP` and `STALE_COMMAND` use the messages of today.
+
 ## File allowlist
 
 ```
