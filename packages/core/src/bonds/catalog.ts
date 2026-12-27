@@ -1,4 +1,5 @@
 import json from '../data/npc-bonds.json' with { type: 'json' };
-import { deepFreeze, validateNpcBonds } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateNpcBonds } from '../data/validate.js';
 
-export const NPC_BONDS = deepFreeze(validateNpcBonds(json));
+export const NPC_BONDS = deepFreeze(shipped<ReturnType<typeof validateNpcBonds>>(json));

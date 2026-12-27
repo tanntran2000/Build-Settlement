@@ -2,7 +2,8 @@ import { secretFor } from '../bonds/secrets.js';
 import { emptyNtr, bodyFromCounters } from '../ntr/body.js';
 import { conditionFromBody } from '../condition/rules.js';
 import generatorJson from '../data/npc-generator.json' with { type: 'json' };
-import { deepFreeze, validateNpcGenerator } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateNpcGenerator } from '../data/validate.js';
 import { createNamedCharacter } from '../domain/character.js';
 import { createNpcInteraction } from '../interaction/rules.js';
 import { SOCIAL_RESOURCE_SCALE } from '../social/profile.js';
@@ -17,7 +18,7 @@ import { NPC_INTERACTION } from '../interaction/catalog.js';
 
 export type AcquisitionSource = 'guild' | 'auction-house' | 'slave-market';
 export type NpcSource = AcquisitionSource | 'city';
-export const NPC_GENERATOR_CATALOG = deepFreeze(validateNpcGenerator(generatorJson));
+export const NPC_GENERATOR_CATALOG = deepFreeze(shipped<ReturnType<typeof validateNpcGenerator>>(generatorJson));
 export const P7B_TRIAL = NPC_GENERATOR_CATALOG.P7B_TRIAL;
 
 export function cityKey(id: string): {week: number; slot: number} | undefined {

@@ -1,9 +1,10 @@
 import tuningJson from '../data/tuning.json' with { type: 'json' };
-import { deepFreeze, validateTuning } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateTuning } from '../data/validate.js';
 import type { TileTrialState } from './types.js';
 import { createSeededRandom } from '../world/random.js';
 
-export const CRIME_TRIAL = deepFreeze(validateTuning(tuningJson).CRIME_TRIAL);
+export const CRIME_TRIAL = deepFreeze(shipped<ReturnType<typeof validateTuning>>(tuningJson).CRIME_TRIAL);
 export function crimeChancePercent(crime: number, idleWatchHouse = false): number { return CRIME_TRIAL.baseChance + Math.trunc(crime / 2) + (idleWatchHouse ? CRIME_TRIAL.idleWatchHouse : 0); }
 export function crimeSeverity(crime: number): 'minor' | 'serious' | 'severe' {
  return crime <= CRIME_TRIAL.bands.minorMax ? 'minor' : crime <= CRIME_TRIAL.bands.seriousMax ? 'serious' : 'severe';

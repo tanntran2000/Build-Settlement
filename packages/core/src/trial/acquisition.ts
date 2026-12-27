@@ -1,5 +1,6 @@
 import data from '../data/npc-acquisition.json' with { type: 'json' };
-import { deepFreeze, validateNpcAcquisition } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateNpcAcquisition } from '../data/validate.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { readDenseArray } from '../world/arrays.js';
 import { generateNpc, marketNpcName, P7B_TRIAL, type AcquisitionSource } from '../world/npc-generator.js';
@@ -10,7 +11,7 @@ import { NPC_WANDER } from '../wander/catalog.js';
 
 export const ACQUISITION_SOURCES = ['guild', 'auction-house', 'slave-market'] as const;
 export type AuctionSource = Exclude<AcquisitionSource, 'guild'>;
-const catalog = deepFreeze(validateNpcAcquisition(data));
+const catalog = deepFreeze(shipped<ReturnType<typeof validateNpcAcquisition>>(data));
 export const { AUCTION_TRIAL, CARD_TRIAL } = catalog;
 const BPS = 10_000;
 const possibleRecruits = ACQUISITION_SOURCES.length * P7B_TRIAL.stockSize + ACQUISITION_SOURCES.filter(isAuctionSource).length;

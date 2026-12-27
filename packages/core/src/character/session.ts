@@ -11,7 +11,7 @@ EYE_COLORS,FACE_FEATURES,FACE_SHAPES,HAIR_COLORS,HAIR_LENGTHS,HAIR_STYLES,HAIR_T
 CHARACTER_LIMITS as L,
 OUTFITS,PLACES,PLAYER_CHARACTER_ID,PLAYER_PROFESSIONS,REGIONS,SKIN_TONES,UPBRINGINGS,
 } from './catalog.js';
-import { deepFreeze } from '../data/validate.js';
+import { deepFreeze } from '../data/freeze.js';
 import type { CharacterAppearance, CharacterLifeSessionState, PlayerCharacter, Pronouns } from './types.js';
 import { isCharacterLifeSessionState,isPlayerCharacter } from './validate.js';
 

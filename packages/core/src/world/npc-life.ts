@@ -1,10 +1,11 @@
 import npcLifeJson from '../data/npc-life.json' with { type: 'json' };
-import { deepFreeze, validateNpcLife } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateNpcLife } from '../data/validate.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { readDenseArray } from './arrays.js';
 import { createSeededRandom } from './random.js';
 
-const catalog = deepFreeze(validateNpcLife(npcLifeJson));
+const catalog = deepFreeze(shipped<ReturnType<typeof validateNpcLife>>(npcLifeJson));
 export const NPC_ORIGINS = catalog.origins;
 export const NPC_HOBBIES = catalog.hobbies;
 export const P7A_TRIAL = catalog.P7A_TRIAL;

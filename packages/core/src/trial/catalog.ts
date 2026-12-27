@@ -1,19 +1,20 @@
 import tuningJson from '../data/tuning.json' with { type: 'json' };
 import buildingsJson from '../data/buildings.json' with { type: 'json' };
-import { deepFreeze, validateTuning, validateBuildings } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateTuning, validateBuildings } from '../data/validate.js';
 import { SOCIETY_BUILDINGS } from './society-map.js';
 // Adjustable IMPLEMENTATION TRIAL values, not user-approved economic balance.
 export type TrialOperation = "farm" | "processor" | "logging" | "mine" | "goods" | "market" | "society" | "wool" | "herbs" | "stone" | "cloth";
 // Provisional adaptation, not validated balance or imported reference-game rates.
 export interface ImmigrationTrialConfig { foodSupportBps: number; catchupBps: number; weeklyCapBps: number }
-export const IMMIGRATION_TRIAL_DEFAULTS: Readonly<ImmigrationTrialConfig> = deepFreeze(validateTuning(tuningJson).IMMIGRATION_TRIAL_DEFAULTS);
+export const IMMIGRATION_TRIAL_DEFAULTS: Readonly<ImmigrationTrialConfig> = deepFreeze(shipped<ReturnType<typeof validateTuning>>(tuningJson).IMMIGRATION_TRIAL_DEFAULTS);
 export interface TrialBuildingDefinition {
   name: string; operation: TrialOperation; terrain: readonly string[]; maxLevel: number;
   maxWorkers: number; cost: { gold: number; wood: number; iron: number }; upkeepMilli: number;
 }
-export const TRIAL_BUILDINGS: Readonly<Record<string, TrialBuildingDefinition>> = deepFreeze(validateBuildings(buildingsJson).trial);
+export const TRIAL_BUILDINGS: Readonly<Record<string, TrialBuildingDefinition>> = deepFreeze(shipped<ReturnType<typeof validateBuildings>>(buildingsJson).trial);
 
-const tuning = validateTuning(tuningJson);
+const tuning = shipped<ReturnType<typeof validateTuning>>(tuningJson);
 export const TILE_TRIAL_BALANCE = deepFreeze(tuning.TILE_TRIAL_BALANCE);
 export const RING4_TRIAL = deepFreeze(tuning.RING4_TRIAL);
 export const RETAINERS_HALL_TRIAL = deepFreeze(tuning.RETAINERS_HALL_TRIAL);

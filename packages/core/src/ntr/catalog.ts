@@ -1,5 +1,6 @@
 import json from '../data/npc-ntr.json' with { type: 'json' };
-import { deepFreeze, validateNpcNtr } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateNpcNtr } from '../data/validate.js';
 
 export interface NpcNtrCatalog {
   marker: 'TRIAL'; gate: { bondMin: number };
@@ -38,4 +39,4 @@ export interface NpcNtrCatalog {
     spotCover: Record<'post' | 'tavern' | 'brothel' | 'slum', string> };
 }
 
-export const NPC_NTR = deepFreeze(validateNpcNtr(json));
+export const NPC_NTR = deepFreeze(shipped<ReturnType<typeof validateNpcNtr>>(json));
