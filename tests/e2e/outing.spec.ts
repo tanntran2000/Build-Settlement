@@ -98,6 +98,13 @@ test('a visit result and a husband answer keep focus inside their card', async (
   await expect(card.getByRole('progressbar')).toHaveCount(3);
 });
 
+test('a repeated husband answer keeps the shared refusal instead of an unknown failure', async ({ page }) => {
+  await page.goto('/'); await importLife(page, acquaintances(1)); await go(page, 'city');
+  const button = page.getByTestId('husband-card').getByRole('button', { name: /^Threaten him/ });
+  await button.evaluate(element => { (element as HTMLButtonElement).click(); (element as HTMLButtonElement).click(); });
+  await expect(page.getByTestId('life-shell').locator('[data-life-error][role="alert"]')).toHaveText('Her husband is not at your gate.');
+});
+
 test('Persuade names a free home and records its result once in the report', async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   await page.goto('/'); await importLife(page, acquaintances()); await go(page, 'city');
