@@ -202,3 +202,54 @@ it.each([-1, 1].flatMap(offset => [false, true].flatMap(talk => [false, true].ma
     expect(command(next, 'GO_OUT', { place: 'streets' }).success).toBe(true);
     expect(JSON.stringify(s)).toBe(before);
   });
+
+const M = Number.MAX_SAFE_INTEGER;
+function highVisit(seed = 0) {
+  const s = town(seed); s.city.world.week = M - 1; s.player.actions = core.createPlayerActionLog(M - 1);
+  s.player.wander.known = [woman(M - 1)];
+  expect(core.isCharacterLifeSessionState(s)).toBe(true);
+  return s;
+}
+function highVisitCheckpoint(s: core.CharacterLifeSessionState) {
+  expect(core.isCharacterLifeSessionState(s)).toBe(true);
+  const saved = persistence.serializeCharacterLifeSave(s); expect(saved.success).toBe(true);
+  if (!saved.success) throw Error(saved.error.message);
+  expect(persistence.deserializeCharacterLifeSave(saved.text)).toStrictEqual({ success: true, state: s });
+}
+it('pins catalog durations for the five high-week deadline expressions', () => {
+  expect({ backOff: core.NPC_WANDER.husband.backOff.weeks, retry: core.NPC_WANDER.persuade.waitWeeks,
+    lipstick: core.NPC_LIPSTICK.weeks, strawberry: core.NPC_LIPSTICK.colours.strawberry.weeks,
+    peachPrint: core.NPC_LIPSTICK.colours.peach.printWeeks }).toStrictEqual({ backOff: 4, retry: 2, lipstick: 4, strawberry: 2, peachPrint: 2 });
+});
+it('caps a refused Persuade retry at M from M minus one', () => {
+  const s = highVisit(), row = s.player.wander.known[0]; row.affection = 90;
+  expect(core.npcLifeRandom(s.outside.seed, `persuade:${M - 1}:0`)() * 100).toBeGreaterThanOrEqual(core.NPC_WANDER.persuade.percent);
+  highVisitCheckpoint(s); const before = JSON.stringify(s);
+  const next = succeeded(s, 'PERSUADE', { id: row.id, homeTileId: 'estate-2' }).next;
+  expect(next.player.wander.known[0]).toMatchObject({ askFrom: M, affection: 80, suspicion: 20 });
+  expect(next.player.actions.entries).toStrictEqual([{ seq: 0, action: 'persuade', npcId: row.id, outcome: 'refused' }]);
+  highVisitCheckpoint(next); expect(JSON.stringify(s)).toBe(before);
+});
+it.each(['peach', 'strawberry'] as const)('caps a gifted %s lipstick at M from M minus one', colour => {
+  const s = highVisit(), row = s.player.wander.known[0], items = s.city.society!.items;
+  const itemId = items.nextItemId++; items.consumables.push({ id: itemId, defId: `${colour}-lipstick` });
+  highVisitCheckpoint(s); const before = JSON.stringify(s);
+  const next = succeeded(s, 'VISIT', { id: row.id, action: 'gift', itemId }).next;
+  expect(next.player.wander.known[0].lipstick).toStrictEqual({ colour, untilWeek: M });
+  expect(next.city.society!.items.consumables.some(item => item.id === itemId)).toBe(false);
+  highVisitCheckpoint(next); expect(JSON.stringify(s)).toBe(before);
+});
+it('caps a Peach print from an agreed visit at M from M minus one', () => {
+  let s = highVisit();
+  while (true) {
+    const row = s.player.wander.known[0]; row.affection = 100; row.lipstick = { colour: 'peach', untilWeek: M };
+    if (core.npcLifeRandom(s.outside.seed, `visit:${M - 1}:0`)() * 100 < core.visitChance(s, row, 'intimacy').percent) break;
+    s = highVisit(s.outside.seed + 1);
+  }
+  highVisitCheckpoint(s); const before = JSON.stringify(s), id = s.player.wander.known[0].id;
+  const next = succeeded(s, 'VISIT', { id, action: 'intimacy', part: 'hand' }).next;
+  expect(next.player.wander.known[0].intimacy.hand).toBe(1);
+  expect(next.player.prints).toHaveLength(1);
+  expect(next.player.prints[0]).toMatchObject({ from: id, colour: 'peach', untilWeek: M });
+  highVisitCheckpoint(next); expect(JSON.stringify(s)).toBe(before);
+});

@@ -1,9 +1,10 @@
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
+import * as persistence from '@haven/persistence';
 const weekRules: { runWanderWeek: (state: core.CharacterLifeSessionState, input: { week: number }) => NonNullable<core.InteractionReport['wander']> } =
   await import('../' + 'npc-wander-week.js').catch(() => ({runWanderWeek() { throw Error('runWanderWeek is absent on main'); }}));
-import { command, succeeded } from './acquisition-fixture.js';
-import { wandering } from './wander-fixture.js';
+import { command, succeeded, town } from './acquisition-fixture.js';
+import { wandering, woman } from './wander-fixture.js';
 
 it('opens two per-woman cards after one Talk each at 98 and answers each independently', () => {
   let s = wandering(); s.city.world.week = 2; s.player.actions = core.createPlayerActionLog(2);
@@ -94,4 +95,42 @@ it('does not count four off-limit weeks toward the six quiet weeks', () => {
     weekRules.runWanderWeek(current, { week: closed + 1 });
     expect(current.player.wander.known).toHaveLength(closed < 11 ? 1 : 0);
   }
+});
+
+const M = Number.MAX_SAFE_INTEGER;
+function highHusband(week: number, card: boolean) {
+  const s = town(9); s.city.world.week = week; s.player.actions = core.createPlayerActionLog(week);
+  const row = woman(week); row.card = card; row.suspicion = card ? 100 : 0;
+  s.player.wander.known = [row]; s.player.purse.moneyMilli = 0;
+  expect(core.isCharacterLifeSessionState(s)).toBe(true);
+  return s;
+}
+function highHusbandCheckpoint(s: core.CharacterLifeSessionState) {
+  expect(core.isCharacterLifeSessionState(s)).toBe(true);
+  const saved = persistence.serializeCharacterLifeSave(s); expect(saved.success).toBe(true);
+  if (!saved.success) throw Error(saved.error.message);
+  expect(persistence.deserializeCharacterLifeSave(saved.text)).toStrictEqual({ success: true, state: s });
+}
+it.each([4, 3, 2, 1].flatMap(gap => [false, true].map(card => [gap, card] as const)))(
+  'caps the ignored card after End Week at M minus %s, card=%s', (gap, card) => {
+    expect(core.NPC_WANDER.husband.backOff.weeks).toBe(4);
+    const week = M - gap, s = highHusband(week, card), before = JSON.stringify(s);
+    highHusbandCheckpoint(s);
+    const ended = succeeded(s, 'END_WEEK', { expectedWeek: week });
+    expect(ended.next.city.world.week).toBe(week + 1);
+    expect(core.isLiveCharacterLifeSessionState(ended.next)).toBe(true);
+    expect(ended.next.player.wander.known[0]).toMatchObject({ card: false, awayUntil: card ? M : null });
+    expect(ended.report?.interactions?.wander?.filter(row => row.line === 'backedOff').length ?? 0).toBe(card ? 1 : 0);
+    const next = succeeded(ended.next, 'NEXT_WEEK').next;
+    expect(next.player.wander.known[0].awayUntil).toBe(card ? M : null);
+    highHusbandCheckpoint(next);
+    expect(JSON.stringify(s)).toBe(before);
+  });
+it.each([3, 2, 1])('caps clicked Back off at M minus %s', gap => {
+  const s = highHusband(M - gap, true), before = JSON.stringify(s);
+  highHusbandCheckpoint(s);
+  const next = succeeded(s, 'ANSWER_HUSBAND', { id: s.player.wander.known[0].id, choice: 'backOff' }).next;
+  expect(next.player.wander.known[0]).toMatchObject({ card: false, awayUntil: M });
+  highHusbandCheckpoint(next);
+  expect(JSON.stringify(s)).toBe(before);
 });
