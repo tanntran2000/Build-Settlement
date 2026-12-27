@@ -1,0 +1,59 @@
+UTC: 2026-12-27T00:05:32.302Z
+Base/HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+HEAD tree: 95d9a2a3856bd8a6e1a9aee50a099aa5fc2082c9
+Command: npm test -- packages/persistence/src/__tests__/upgrade-v21.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/persistence/src/__tests__/upgrade-v21.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/persistence/src/__tests__/upgrade-v21.test.ts (4 tests | 4 failed) 31ms
+   × upgrades ten v21 saves without changing anything but ruleset and empty wander 15ms
+   × refuses v21 carrying wander and preserves its source 3ms
+   × refuses v21 carrying goOut and preserves its source 4ms
+   × refuses v21 carrying city and preserves its source 6ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  07:05:33
+   Duration  2.44s (transform 1.52s, setup 0ms, import 1.98s, tests 31ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > upgrades ten v21 saves without changing anything but ruleset and empty wander
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/persistence/src/__tests__/upgrade-v21.test.ts:11:19
+      9|   expect(files).toHaveLength(10);
+     10|   const upgrade = Reflect.get(persistence, 'upgradeV21Session'), upgra…
+     11|   expect(upgrade).toBeTypeOf('function'); expect(upgradeCity).toBeType…
+       |                   ^
+     12|   for (const file of files) {
+     13|     const text = readFileSync(new URL(file, fixtures), 'utf8'), old = …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses v21 carrying wander and preserves its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses v21 carrying goOut and preserves its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses v21 carrying city and preserves its source
+TypeError: Reflect.get(...) is not a function
+ ❯ packages/persistence/src/__tests__/upgrade-v21.test.ts:39:54
+     37|   }
+     38|   const before = JSON.stringify(old);
+     39|   expect(Reflect.get(persistence, 'upgradeV21Session')(old, old.city.w…
+       |                                                      ^
+     40|   expect(JSON.stringify(old)).toBe(before);
+     41| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T00:05:36.322Z

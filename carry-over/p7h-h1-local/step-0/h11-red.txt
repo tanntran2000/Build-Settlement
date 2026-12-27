@@ -1,0 +1,71 @@
+UTC: 2026-12-27T00:00:24.461Z
+Base/HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+HEAD tree: 95d9a2a3856bd8a6e1a9aee50a099aa5fc2082c9
+Command: npm test -- packages/core/src/world/__tests__/npc-city-source.test.ts packages/core/src/wander/__tests__/invariants.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/world/__tests__/npc-city-source.test.ts packages/core/src/wander/__tests__/invariants.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/core/src/world/__tests__/npc-city-source.test.ts (2 tests | 2 failed) 6ms
+     × regenerates 1,000 adult servants over 50 seeds with valid profiles 4ms
+     × values a city servant finitely and refuses a sale 0ms
+ ❯ packages/core/src/wander/__tests__/invariants.test.ts (1 test | 1 failed) 7ms
+   × accepts empty wandering state and rejects extra fields 6ms
+
+ Test Files  2 failed (2)
+      Tests  3 failed (3)
+   Start at  07:00:25
+   Duration  1.05s (transform 1.22s, setup 0ms, import 1.65s, tests 13ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-city-source.test.ts > P7-H city generator > regenerates 1,000 adult servants over 50 seeds with valid profiles
+RangeError: Invalid NPC generator key.
+ ❯ generateNpc packages/core/src/world/npc-generator.ts:102:11
+    100|       (source !== 'guild' && source !== 'auction-house' && source !== …
+    101|       (slot === 'lot' ? source === 'guild' : !Number.isSafeInteger(slo…
+    102|     throw new RangeError('Invalid NPC generator key.');
+       |           ^
+    103|   const id = `npc_w${week}_${source}_${slot}`;
+    104|   const random = npcLifeRandom(seed, id);
+ ❯ packages/core/src/world/__tests__/npc-city-source.test.ts:7:33
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-city-source.test.ts > P7-H city generator > values a city servant finitely and refuses a sale
+RangeError: Invalid NPC generator key.
+ ❯ generateNpc packages/core/src/world/npc-generator.ts:102:11
+    100|       (source !== 'guild' && source !== 'auction-house' && source !== …
+    101|       (slot === 'lot' ? source === 'guild' : !Number.isSafeInteger(slo…
+    102|     throw new RangeError('Invalid NPC generator key.');
+       |           ^
+    103|   const id = `npc_w${week}_${source}_${slot}`;
+    104|   const random = npcLifeRandom(seed, id);
+ ❯ packages/core/src/world/__tests__/npc-city-source.test.ts:19:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  packages/core/src/wander/__tests__/invariants.test.ts > accepts empty wandering state and rejects extra fields
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/core/src/wander/__tests__/invariants.test.ts:7:17
+      5|   const empty = Reflect.get(core, 'emptyWander');
+      6|   const valid = Reflect.get(core, 'isWanderState');
+      7|   expect(empty).toBeTypeOf('function');
+       |                 ^
+      8|   expect(valid).toBeTypeOf('function');
+      9|   const city = core.createSocietyState();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T00:00:26.348Z

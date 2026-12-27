@@ -1,0 +1,381 @@
+Source proof from main base b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+No line below comes from the trial.
+
+packages/core/src/world/npc-generator.ts
+107:   const row = catalog.sources[sourceId];
+108:   const origin = drawOne(random, Object.keys(NPC_ORIGINS));
+109:   const culture = catalog.cultures[catalog.originCulture[origin]];
+110:   const given = drawOne(random, culture.given), first = drawOne(random, culture.epithets);
+111:   if (nameSalt >= culture.epithets.length) throw new RangeError('No more epithets are available for this NPC key.');
+112:   const name = given + ' ' + drawEpithet(seed, id, culture.epithets, first, nameSalt);
+113:   const age = drawRange(random, random() < P7B_TRIAL.ageWeightYoung ? P7B_TRIAL.youngAge : P7B_TRIAL.olderAge);
+114:   const skills = {
+115:     management: drawRange(random, row.skills), technical: drawRange(random, row.skills), medical: drawRange(random, row.skills),
+116:     combat: drawRange(random, row.skills), negotiation: drawRange(random, row.skills),
+117:   };
+118:   const traits = drawDistinct(random, WORLD_TRAITS.map(trait => trait.id), drawRange(random, P7B_TRIAL.traitCount));
+119:   const background = catalog.originProfile[origin];
+120:   const allowedClasses = row.socialClass.filter(id => source !== 'guild' || id === background.guildClass);
+121:   const socialClass = drawOne(random, allowedClasses);
+122:   const mind = drawRange(random, row.mind);
+123:   const lustBase = drawRange(random, P7A_TRIAL.lustBase);
+124:   const beauty = drawRange(random, row.beauty);
+125:   const [firstHobby, secondHobby] = drawDistinct(random, Object.keys(NPC_HOBBIES), 2);
+126:   const life = createNpcLifeFromDraws({ mind, lustBase, beauty, birthWeek: week - age * P7A_TRIAL.weeksPerYear,
+127:     origin, hobbies: [firstHobby, secondHobby] });
+128:   const obedience = drawRange(random, row.obedience);
+129:   const affection = drawRange(random, row.affection);
+130:   const preference = { id: drawOne(random, catalog.preferences), strength: drawRange(random, P7B_TRIAL.statRange) };
+131:   const flaw = { id: drawOne(random, catalog.flaws), strength: drawRange(random, P7B_TRIAL.statRange) };
+132:   const appearance = drawAppearance(random, seed, id);
+133:   rollPast(life, random, row.past);
+134:   const [minimumWage, maximumWage] = P7B_TRIAL.wageMilli;
+
+packages/core/src/world/npc.ts
+43: }
+44: 
+45: // Validates one untrusted character record; list rules (unique ids, traits, posts) stay with the caller.
+46: export function isNamedCharacterRecord(c: unknown): c is NamedCharacter {
+47:   try {
+48:     if (!hasWeeklyKeys(c, CHARACTER_KEYS) || !text(c.id) || !text(c.name) || !oneOf(c.gender, GENDERS) ||
+49:         !Number.isSafeInteger(c.age) || (c.age as number) < 0 || !oneOf(c.occupation, OCCUPATIONS) ||
+50:         !oneOf(c.socialClass, SOCIAL_CLASSES) || !oneOf(c.legalStatus, LEGAL_STATUSES) || !stat(c.health) ||
+51:         !stats(c.needs, REQUIRED_NEEDS) || !stats(c.emotions, REQUIRED_EMOTIONS) || !stats(c.skills, REQUIRED_SKILLS) ||
+52:         !stats(c.relationshipToPlayer, REQUIRED_RELATIONSHIP)) return false;
+53:     // shortcut: memories must be empty until a WP writes them; then validate Memory keys.
+85:       if (!validateHousehold(household)) return false;
+86:       const c = npc.character, traits = readDenseArray(npc.traits);
+87:       if (!isNamedCharacterRecord(c) || c.gender !== 'female' || c.age < CHARACTER_LIMITS.ageMin ||
+88:           npcAge(npc.life, city.world.week) < CHARACTER_LIMITS.ageMin || !Number.isInteger(c.relationshipToPlayer.affection) ||
+89:           ids.has(c.id) || names.has(c.name)) return false;
+90:       const ntr = npc.ntr as NpcNtr;
+91:       if (!historical && ntr.planned !== null && (household.home === 'estate-1' ||
+92:           !ntr.strayed && Math.floor((c.relationshipToPlayer.affection + c.relationshipToPlayer.attraction) / 2) < NPC_NTR.gate.bondMin)) return false;
+93:       if (c.legalStatus !== (household.status === 'slave' ? 'enslaved' : 'contract_bound') || household.boughtWeek > city.world.week) return false;
+94:       if (!traits || !traits.every(t => oneOf(t, traitIds)) || new Set(traits).size !== traits.length) return false;
+95:       const capacity = homeBeds(city, household.home);
+96:       const used = (residents.get(household.home) ?? 0) + 1;
+97:       if (used > capacity) return false;
+98:       residents.set(household.home, used);
+99:       const post = npc.postTileId;
+100:       if (post !== null && (household.home === 'estate-1' || typeof post !== 'string' || !slots.includes(post) || posts.has(post))) return false;
+
+packages/core/src/world/npc-household.ts
+45:     if (!hasWeeklyKeys(raw, historical ? keys : [...keys, 'room', 'role', 'training'])) return false;
+46:     if (!historical && (!(raw.room === null || typeof raw.room === 'string') || !(raw.role === null || isMansionRole(raw.role)) ||
+47:         !(raw.training === null || isSkillKey(raw.training)))) return false;
+48:     if (typeof raw.home !== 'string' || !raw.home || raw.home !== raw.home.trim() ||
+49:         !stat(raw.obedience) || !positive(raw.boughtWeek) || !hasWeeklyKeys(raw.will, ['preference', 'flaw']) ||
+50:         !axis(raw.will.preference, NPC_GENERATOR_CATALOG.preferences) || !axis(raw.will.flaw, NPC_GENERATOR_CATALOG.flaws)) return false;
+51:     if (raw.source !== 'guild' && raw.source !== 'auction-house' && raw.source !== 'slave-market') return false;
+52:     const noContractNotice = raw.notice === null || !historical && raw.notice === 'request';
+53:     if (raw.source !== 'guild') return raw.status === 'slave' && raw.contract === null && noContractNotice && raw.lifelongAskWeek === null;
+54:     if (raw.lifelongAskWeek !== null && !positive(raw.lifelongAskWeek)) return false;
+55:     if (raw.status === 'lifelong') return raw.contract === null && noContractNotice;
+56:     if (raw.status !== 'servant' || (raw.notice !== null && raw.notice !== 'renewal' && raw.notice !== 'lifelong' &&
+57:         (historical || raw.notice !== 'request'))) return false;
+58:     const contract = raw.contract;
+59:     return hasWeeklyKeys(contract, ['weeksLeft', 'wageMilli', 'unpaidWeeks', 'stressHits']) && count(contract.weeksLeft) &&
+60:       positive(contract.wageMilli) && count(contract.unpaidWeeks) && count(contract.stressHits);
+61:   } catch { return false; }
+62: }
+63: 
+
+packages/core/src/world/npc-price.ts
+1: import { NPC_CONDITION } from '../condition/catalog.js';
+2: import { meanWear, npcScent, wearLevel } from '../condition/rules.js';
+3: import { SOCIAL_RESOURCE_SCALE } from '../social/profile.js';
+4: import { NPC_GENERATOR_CATALOG, type AcquisitionSource } from './npc-generator.js';
+5: import type { WorldNpc } from './npc.js';
+6: 
+7: const { price } = NPC_GENERATOR_CATALOG;
+8: const BASIS_POINTS = 10_000;
+9: 
+10: export function npcValueMilli(npc: WorldNpc, source: AcquisitionSource, lot: boolean): number {
+11:   const baseMilli = price.baseMilli[lot ? 'lot' : source];
+12:   const skills = Object.values(npc.character.skills).reduce((total, value) => total + value, 0);
+13:   const levels = Object.values(npc.life.sexExp).reduce((total, value) => total + price.levelValue[value.level], 0);
+14:   const factorBps = BASIS_POINTS + skills * price.skillPointBps + npc.life.beauty * price.beautyPointBps + levels * price.sexExpLevelBps;
+15:   const valueMilli = baseMilli * factorBps * price.conditionFactor / BASIS_POINTS;
+16:   return Math.round(valueMilli / SOCIAL_RESOURCE_SCALE) * SOCIAL_RESOURCE_SCALE;
+17: }
+18: 
+19: // Her condition counts when she is sold, never when she is bought. The clothes stay with the Player, so they do not count.
+20: export function npcSellMilli(npc: WorldNpc): number {
+21:   const value = npcValueMilli(npc, npc.household.source, npc.character.id.endsWith('_lot'));
+22:   const { levelBps, pleasantBps, heavyBps } = NPC_CONDITION.sale, scent = npcScent(npc, false);
+23:   const level = levelBps[wearLevel(meanWear(npc.condition)) - 1];
+24:   const scentBps = scent === 'pleasant' ? pleasantBps : scent === 'heavy' ? heavyBps : BASIS_POINTS;
+25:   return Math.round(value * price.sellShare * level * scentBps / (BASIS_POINTS * BASIS_POINTS));
+26: }
+
+packages/core/src/trial/acquisition-replay.ts
+60: 
+61: function acquisitionKey(id: string): { boughtWeek: number; source: AcquisitionSource; slot: number | 'lot' } | undefined {
+62:   const match = /^npc_w([1-9][0-9]*)_([a-z-]+)_(lot|0|[1-9][0-9]*)$/.exec(id);
+63:   if (!match) return;
+64:   const [, weekText, source, slotText] = match;
+65:   const boughtWeek = Number(weekText);
+66:   const slot = slotText === 'lot' ? 'lot' : Number(slotText);
+67:   if (!Number.isSafeInteger(boughtWeek) || !isAcquisitionSource(source) ||
+68:       (slot === 'lot' ? !isAuctionSource(source) : slot >= P7B_TRIAL.stockSize)) return;
+69:   return { boughtWeek, source, slot };
+70: }
+71: 
+72: function matchesEarlierDeparture({ id, name, kind }: Departure, seed: number, week: number): boolean {
+73:   const key = acquisitionKey(id);
+74:   if (!key || key.boughtWeek >= week || (kind === 'sold' && key.source === 'guild')) return false;
+75:   const { boughtWeek, source, slot } = key;
+76:   for (let salt = 0; salt <= ACQUISITION_NAME_SALT_MAX; salt += 1) {
+77:     if (marketNpcName(seed, boughtWeek, source, slot, salt).name === name) return true;
+78:   }
+79:   return false;
+80: }
+81: 
+82: function isImportedDeath({ kind, id, name }: Departure, week: number): boolean {
+83:   if (kind !== 'died' || week <= 1 || id === 'player' || !id || id.length > 64 || id.trim() !== id || name.length > 64) return false;
+84:   // The portable reader also accepts custom identities and earlier acquisitions
+85:   // whose display names cannot be reproduced from the current offer seed.
+86:   if (!id.startsWith('npc_w')) return true;
+87:   const boughtWeek = acquisitionKey(id)?.boughtWeek;
+88:   return boughtWeek !== undefined && boughtWeek < week;
+89: }
+90: 
+91: export function hasAcquisitionRosterProof(city: TileTrialState, npcs: readonly WorldNpc[]): boolean {
+110:   const occupiedIds = new Set<string>();
+111:   const taken = new Set<string>();
+112:   for (const npc of npcs) {
+113:     const { id, name } = npc.character;
+114:     occupiedIds.add(id);
+115:     const offer = byId.get(id);
+116:     if (id.startsWith('npc_w')) {
+117:       const key = acquisitionKey(id);
+118:       if (!key || npc.household.source !== key.source || npc.household.boughtWeek !== key.boughtWeek ||
+119:           (key.boughtWeek === week && !offer)) return false;
+120:     }
+121:     if (offer) {
+122:       if (!offer.taken || offer.name !== name) return false;
+123:       taken.add(id);
+124:     } else reserved.add(name);
+125:   }
+126:   const hasSlaveMarket = state.stock.some(offer => offer.source === 'slave-market');
+127:   let wifeDeath = false;
+128:   for (const departure of state.departures) {
+129:     const { id, name, kind } = departure;
+130:     if (kind === 'died') {
+131:       if (wifeDeath) return false;
+132:       wifeDeath = true;
+133:     }
+134:     if (occupiedIds.has(id) || reserved.has(name) || (kind === 'sold' && !hasSlaveMarket)) return false;
+135:     occupiedIds.add(id);
+136:     const offer = byId.get(id);
+137:     if (offer) {
+138:       if (!offer.taken || offer.name !== name || (kind === 'sold' && offer.source === 'guild')) return false;
+139:       taken.add(id);
+140:     } else {
+141:       if (!matchesEarlierDeparture(departure, seed, state.week) && !isImportedDeath(departure, state.week)) return false;
+142:       reserved.add(name);
+143:     }
+144:   }
+145:   for (const offer of offers) {
+146:     if (offer.taken !== taken.has(offer.id)) return false;
+
+packages/core/src/interaction/invariants.ts
+29:     if (!entries || entries.length > NPC_INTERACTION.actionPointsPerWeek) return false;
+30:     for (const [index, entry] of entries.entries()) {
+31:       if (!hasWeeklyKeys(entry, ['seq', 'action', 'npcId', 'outcome']) || entry.seq !== index || !logAction(entry.action) ||
+32:           typeof entry.outcome !== 'string' || !outcomes.includes(entry.outcome) ||
+33:           (['ntrChoose', 'bathe', 'sceneFollow'].includes(entry.action as string) && entry.outcome !== 'done') ||
+34:           (entry.action === 'training' || entry.action === 'bathe' ? entry.npcId !== null : !id(entry.npcId))) return false;
+35:     }
+36:     const pending = raw.pending;
+37:     if (pending === null) return true;
+38:     const venueKeys = ['venue', 'condom'].filter(key => pending && typeof pending === 'object' && Object.hasOwn(pending, key));
+39:     if (!hasWeeklyKeys(pending, ['seq', 'npcId', 'action', 'part', ...venueKeys]) || !count(pending.seq) || !id(pending.npcId) ||
+40:         (pending.action !== 'date' && pending.action !== 'intimacy') ||
+41:         !(pending.part === null || typeof pending.part === 'string' && parts.includes(pending.part))) return false;
+42:     if (venueKeys.includes('condom') && (pending.action !== 'intimacy' || !count(pending.condom) || pending.condom < 1)) return false;
+43:     if (venueKeys.includes('venue') && (pending.action !== 'date' || (pending.venue !== 'tavern' && pending.venue !== 'brothel'))) return false;
+44:     const last = entries[entries.length - 1] as Record<string, unknown> | undefined;
+45:     return !!last && last.seq === pending.seq && last.npcId === pending.npcId && last.action === pending.action && last.outcome === 'refused';
+46:   } catch { return false; }
+47: }
+48: 
+
+packages/simulation/src/character-life-command.ts
+162:         next.city.society!.crisis.stage='fallen';next.city.society!.crisis.fallCause='wounds';next.city.society!.pendingCard=null;
+163:         report.items.regen=0;
+164:       }else{
+165:         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
+166:         next.player.character.health=Math.min(100,health+report.items.regen);
+167:       }
+168:       const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds });
+169:       next.npcs = lifeWeek.npcs;
+170:       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
+171:         Object.freeze(lifeWeek.report.exhausted); Object.freeze(lifeWeek.report.recovered); Object.freeze(lifeWeek.report.birthdays);
+172:         report = Object.freeze({ ...report, npcLife: Object.freeze(lifeWeek.report) });
+173:       }
+174:       const { week, worldMetadata: { worldSeed } } = next.city.world;
+175:       const householdWeek = runHouseholdWeek(next.npcs, { week, opening: householdOpening });
+176:       next.npcs = householdWeek.npcs;
+177:       if (householdWeek.leftIds.size) {
+178:         for (const id of householdWeek.leftIds) dropNpcBonds(next, id);
+179:         next.profiles = next.profiles.filter(profile => !householdWeek.leftIds.has(profile.id));
+180:         settleDepartingEquipment(next, householdWeek.leftIds);
+181:       }
+182:       const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed, worked });
+183:       if (interactionWeek.recovered.length) {
+184:         const npcLife = { ...(report.npcLife ?? { exhausted: [], recovered: [], birthdays: [] }),
+185:           recovered: [...new Set([...(report.npcLife?.recovered ?? []), ...interactionWeek.recovered])].sort() };
+186:         Object.freeze(npcLife.exhausted); Object.freeze(npcLife.recovered); Object.freeze(npcLife.birthdays);
+187:         report = Object.freeze({ ...report, npcLife: Object.freeze(npcLife) });
+188:       }
+189:       if (interactionWeek.report) report = Object.freeze({ ...report, interactions: interactionWeek.report });
+190:       if (closedScene.lines.length) {
+220:         const npcLife = { ...(report.npcLife ?? { exhausted: [], recovered: [], birthdays: [] }),
+221:           recovered: [...new Set([...(report.npcLife?.recovered ?? []), ...mansionRecovered.map(npc => npc.character.id)])].sort() };
+222:         Object.freeze(npcLife.exhausted); Object.freeze(npcLife.recovered); Object.freeze(npcLife.birthdays);
+223:         report = Object.freeze({ ...report, npcLife: Object.freeze(npcLife) });
+224:       }
+225:       const purse = runLevyWeek(next, report.taxMilli + report.goods.revenueMilli + (report.laws?.incomeMilli ?? 0));
+226:       const robbery = runHomeRobberyCheck(next, report.week, mansion?.paid ? closingTerms?.paid : closingTerms?.plain);
+
+packages/simulation/src/npc-interaction-week.ts
+12: // The dispatcher owns this detached closing session, just as runMansionWeek
+13: // owns its Player/NPC inputs. No extra full-session clone is needed here.
+14: export function runInteractionWeek(session: CharacterLifeSessionState, input: { week: number; seed: number; worked?: ReadonlySet<string> }): {
+15:   session: CharacterLifeSessionState; report: InteractionReport | undefined; recovered: string[];
+16: } {
+17:   const darkTier = lordTraitTier(session, 'dark'), lightTier = lordTraitTier(session, 'light');
+18:   acceptPendingRefusal(session);
+19:   const actions: InteractionReport['actions'] = [];
+20:   const recovered: string[] = [], expired: string[] = [];
+21:   const ordered = [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
+22:   const attention = new Map<string, number>();
+23:   const letGo = new Set(ordered.filter(npc => npc.ntr.letGo).map(npc => npc.character.id));
+24:   for (const { npcId, action, outcome } of session.player.actions.entries) {
+25:     if (npcId !== null && !letGo.has(npcId) && (outcome === 'done' || outcome === 'forced') && ['talk', 'gift', 'date', 'intimacy', 'praise', 'request'].includes(action))
+26:       attention.set(npcId, (attention.get(npcId) ?? 0) + 1);
+27:   }
+28:   for (const { npcId, action, outcome } of session.player.actions.entries) {
+29:     if (npcId !== null && action !== 'training' && action !== 'ntrChoose' && action !== 'bathe' && action !== 'sceneFollow') actions.push({ npcId, action, outcome });
+30:   }
+31:   if (darkTier > 0) for (const npc of ordered) {
+32:     if (npc.household.status === 'slave') npc.household.obedience = Math.min(100, Math.max(0,
+33:       Math.trunc(npc.household.obedience + NPC_BONDS.lordTraits.dark.slaveObedience * darkTier)));
+34:   }
+99:   const cancelled = new Set<string>();
+100:   for (const npc of ordered) if (npc.ntr.planned) {
+101:     clearNtrPlanOutsideRoute(session, npc);
+102:     if (!npc.ntr.planned) cancelled.add(npc.character.id);
+103:   }
+104:   const ntr = ntrLines?.filter(row => row.line !== 'warning' || !cancelled.has(row.npcId));
+105:   for (const npc of ordered) npc.interaction.consentLocked = false;
+106:   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
+107:   if (!actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length && !arcs.length && !trait && !secrets.length && !ntr?.length && !body.length) return { session, report: undefined, recovered };
+108:   const report: InteractionReport = { actions, requests, expired, ...(unasked.length ? { unasked } : {}), ...(bonds.length ? { bonds } : {}),
+109:     ...(arcs.length ? { arcs } : {}), ...(trait ? { trait } : {}), ...(secrets.length ? { secrets } : {}), ...(ntr?.length ? { ntr } : {}), ...(body.length ? { body } : {}) };
+110:   for (const row of actions) Object.freeze(row);
+111:   Object.freeze(actions); Object.freeze(report.requests); Object.freeze(report.expired);
+
+packages/simulation/src/character-life-observation.ts
+112:     week: city.world.week, phase: city.phase, revision: city.revision,
+113:     actionTypes: city.phase === 'report'
+114:       ? ['NEXT_WEEK', ...(crisis ? ['CHOOSE_CARD_OPTION'] as const : [])]
+115:       : ['BUILD', 'REPLACE', 'UPGRADE', 'SET_WORKERS', 'SET_ENABLED',
+116:         ...(crisis || robbery ? [] : ['END_WEEK'] as const), 'ASSIGN_NPC', 'UNASSIGN_NPC',
+117:         ...(city.society ? ['EXTEND_WALL', 'SET_TRAINING', ...PURSE_COMMAND_TYPES.filter(type =>
+118:           type !== 'ANSWER_ROBBERY' || (robbery && !crisis))] as const : []),
+119:         ...(crisis ? ['CHOOSE_CARD_OPTION'] as const : []),
+120:         ...(acquisitionEnabled(city, 'guild') || acquisitionEnabled(city, 'auction-house') || acquisitionEnabled(city, 'slave-market') ? ['BUY_NPC'] as const : []),
+121:         ...(acquisitionEnabled(city, 'auction-house') || acquisitionEnabled(city, 'slave-market') ? ['BID_NPC', 'WITHDRAW_BID'] as const : []),
+122:         ...(acquisitionEnabled(city, 'slave-market') && session.npcs.length ? ['SELL_NPC'] as const : []),
+123:         ...(session.npcs.length ? ['RELEASE_NPC'] as const : []), ...(session.npcs.length ? ['NPC_ACTION'] as const : []),
+124:         ...(session.player.actions.pending ? ['ANSWER_REFUSAL'] as const : []),
+125:         ...(session.npcs.some(npc => npc.household.notice !== null) ? ['ANSWER_NOTICE'] as const : []),
+126:         ...(session.npcs.some(npc => npc.secret?.revealed && npc.secret.answer === null) ? ['ANSWER_SECRET'] as const : [])],
+127:     disabledReasons,
+128:     settlement: { stocks: numbers(settlement.inventory, WEEKLY_RESOURCE_KEYS),
+129:       ...(city.goodsStock ? { goodsStock: { ...city.goodsStock } } : {}),
+130:       residents: settlement.cohorts.reduce((sum, c) => sum + c.count, 0), workforceMilli: weeklyWorkforceMilli(settlement.cohorts),
+131:       assignedWorkers: city.tiles.reduce((sum, t) => sum + (t.building?.workers ?? 0), 0), happiness: city.happiness },
+132:     tiles: city.tiles.map(t => ({ id: t.id, terrain: t.terrain, building: t.building ? {
+133:       typeId: t.building.typeId, level: t.building.level, workers: t.building.workers, enabled: t.building.enabled,
+134:     } : null })),
+135:     buildings: Object.entries(TRIAL_BUILDINGS).map(([typeId, d]) => ({ typeId, name: d.name,
+136:       cost: { gold: d.cost.gold, wood: d.cost.wood, iron: d.cost.iron }, terrain: [...d.terrain],
+137:       maxLevel: d.maxLevel, maxWorkers: d.maxWorkers, upkeepMilli: d.upkeepMilli })),
+138:     player: visibleCharacter({ character: session.player.character, profile: session.player.profile,
+139:       role: 'player', postBuildingName: null }, []),
+
+packages/ui/src/acquisition-view.ts
+10: export const CONDITION_LEVELS = ['Fresh', 'Normal', 'Faded', 'Worn'] as const;
+11: const titleCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+12: export const goldLabel = (amount: number) => `${formatMilli(amount)} Gold`;
+13: export const sourceLabel = (source: AcquisitionSource) => TRIAL_BUILDINGS[source].name;
+14: 
+15: export function cardFor(npc: WorldNpc, priceMilli: number) {
+16:   const { character, life, household } = npc;
+17:   return {
+18:     name: character.name, age: character.age, title: npcAgeTitle(character.age),
+19:     origin: NPC_ORIGINS[life.origin].name, source: sourceLabel(household.source),
+20:     status: household.status === 'slave' ? 'Slave' : household.status === 'servant' ? 'Servant' : 'Lifelong servant',
+21:     skills: REQUIRED_SKILLS.map(key => ({ label: titleCase(key), value: character.skills[key] }))
+22:       .sort((a, b) => b.value - a.value).slice(0, CARD_TRIAL.topSkillCount),
+23:     beauty: life.beauty, mind: life.mind, obedience: household.obedience, priceMilli,
+24:     wageMilli: household.contract?.wageMilli,
+85:   const count = Object.hasOwn(equipped, npc.character.id) ? Object.keys(equipped[npc.character.id]).length : 0;
+86:   return hasRoomFor(items, count) ? '' : ACQUISITION_MESSAGES.STORAGE_FULL;
+87: }
+88: export const saleGold = (npc: WorldNpc) => goldLabel(npcSellMilli(npc));
+89: 
+
+packages/core/src/trial/acquisition.ts
+10: export const ACQUISITION_SOURCES = ['guild', 'auction-house', 'slave-market'] as const;
+11: export type AuctionSource = Exclude<AcquisitionSource, 'guild'>;
+12: const catalog = deepFreeze(validateNpcAcquisition(data));
+13: export const { AUCTION_TRIAL, CARD_TRIAL } = catalog;
+14: const BPS = 10_000;
+15: const possibleRecruits = ACQUISITION_SOURCES.length * P7B_TRIAL.stockSize + ACQUISITION_SOURCES.filter(isAuctionSource).length;
+16: const departureCap = P7B_TRIAL.npcCap + possibleRecruits;
+17: export const ACQUISITION_NAME_SALT_MAX = departureCap + P7B_TRIAL.npcCap + possibleRecruits;
+18: 
+19: export interface StockOffer {
+20:   source: AcquisitionSource;
+21:   slot: number;
+22:   nameSalt: number;
+23:   status: 'open' | 'bought';
+24: }
+25: export interface AuctionLot {
+26:   source: AuctionSource;
+27:   nameSalt: number;
+28:   priceMilli: number;
+29:   leader: 'player' | number | null;
+30:   out: boolean[];
+31:   status: 'open' | 'won' | 'lost' | 'sold';
+32:   raises: (number | 'withdraw')[];
+33: }
+34: export interface AcquisitionState {
+35:   week: number;
+36:   stock: StockOffer[];
+37:   lots: AuctionLot[];
+38:   departures: { kind: 'sold' | 'released' | 'died'; name: string; id: string }[];
+39: }
+40: 
+41: export const emptyAcquisition = (): AcquisitionState => ({ week: 0, stock: [], lots: [], departures: [] });
+42: export const emptyHouseholdReport = (): HouseholdReport => ({
+43:   bought: [], sold: [], released: [], left: [], lotsToRivals: [], wagesPaidMilli: 0, unpaid: [], notices: [],
+95:   return raw.status === 'open' && (raises.length ? rivalLeads : raw.leader === null && out.every(flag => !flag));
+96: }
+97: export function isAcquisitionState(raw: unknown): raw is AcquisitionState {
+98:   try {
+99:     if (!hasWeeklyKeys(raw, ['week', 'stock', 'lots', 'departures']) || !count(raw.week)) return false;
+100:     const stock = readDenseArray(raw.stock), lots = readDenseArray(raw.lots), departures = readDenseArray(raw.departures);
+101:     if (!stock || !lots || !departures || stock.length + lots.length > possibleRecruits || departures.length > departureCap ||
+102:         !stock.every(isStockOffer) || !lots.every(isAuctionLot) || !departures.every(entry =>
+103:           hasWeeklyKeys(entry, ['kind', 'name', 'id']) && typeof entry.id === 'string' && (entry.kind === 'sold' || entry.kind === 'released' || entry.kind === 'died') &&
+104:           typeof entry.name === 'string' && !!entry.name && entry.name.trim() === entry.name)) return false;
+105:     if (raw.week === 0) return !stock.length && !lots.length && !departures.length;
+106:     return new Set(stock.map(offer => `${offer.source}:${offer.slot}`)).size === stock.length &&
+107:       new Set(lots.map(lot => lot.source)).size === lots.length;
+108:   } catch { return false; }

@@ -1,0 +1,1053 @@
+diff --git a/packages/core/src/character/session.ts b/packages/core/src/character/session.ts
+index 29dac9f98aa93a70b1cfa96a5ea3e566124e47ea..c69d3b7df4a03699967799a77178d0feb581c715 100644
+--- a/packages/core/src/character/session.ts
++++ b/packages/core/src/character/session.ts
+@@ -1,4 +1,5 @@
+ import type { DifficultyId } from '../trial/difficulty.js';
++import { emptyWander } from '../wander/catalog.js';
+ import { createNamedCharacter,type Occupation } from '../domain/character.js';
+ import { readDenseArray } from '../world/arrays.js';
+ import { createNpcWorldSession } from '../world/npc.js';
+@@ -122,7 +123,7 @@ export function createPlayerCharacter(draft: PlayerDraft, startWeek = 1): { succ
+       ...(m && { measurements: { chestCm: Number(m.chestCm), waistCm: Number(m.waistCm), hipsCm: Number(m.hipsCm), disclosure: 'known' as const } }),
+       outfit: a.outfit },
+     ...(draft.intimateHistory && { private: { intimateHistory: { value: draft.intimateHistory, disclosure: 'known' as const } } }),
+-  }, purse: { moneyMilli: 0, levyPercent: 0, donatedThisWeekMilli: 0, robbery: null }, needs: createPlayerNeeds(startWeek), actions: createPlayerActionLog(startWeek), road: { light: 0, dark: 0, trait: null }, prints: [], scene: null };
++  }, purse: { moneyMilli: 0, levyPercent: 0, donatedThisWeekMilli: 0, robbery: null }, needs: createPlayerNeeds(startWeek), actions: createPlayerActionLog(startWeek), road: { light: 0, dark: 0, trait: null }, prints: [], scene: null, wander: emptyWander() };
+   return isPlayerCharacter(value) ? { success: true, value } : invalid('The player character could not be created.');
+ }
+ 
+diff --git a/packages/core/src/character/types.ts b/packages/core/src/character/types.ts
+index cede55d2991f597c7f53d88c9b96010f5f97edce..6686803921101cf16659b3fa2ae35d4c94d72600 100644
+--- a/packages/core/src/character/types.ts
++++ b/packages/core/src/character/types.ts
+@@ -1,4 +1,5 @@
+ import type { LordRoad } from '../bonds/types.js';
++import type { WanderState } from '../wander/types.js';
+ import type { ClueScene, LipPrint, LordRegion } from '../lipstick/types.js';
+ import type { PlayerNeeds } from '../mansion/types.js';
+ import type { PlayerActionLog } from '../interaction/types.js';
+@@ -33,5 +34,5 @@ export interface PlayerPurse {
+   robbery: HomeRobberyCard | null;
+ }
+ export interface PlayerCharacter { character: NamedCharacter; profile: CharacterProfile; purse: PlayerPurse; needs: PlayerNeeds; actions: PlayerActionLog; road: LordRoad;
+-  prints: LipPrint<LordRegion>[]; scene: ClueScene | null }
++  prints: LipPrint<LordRegion>[]; scene: ClueScene | null; wander: WanderState }
+ export interface CharacterLifeSessionState extends NpcWorldSessionState { player: PlayerCharacter; profiles: CharacterProfile[] }
+diff --git a/packages/core/src/character/validate.ts b/packages/core/src/character/validate.ts
+index 8e4f8690c418f22699a2ed718d966dd34e15f6d4..9a64b68746c9abec319fca4090cfe0ba3a75d11f 100644
+--- a/packages/core/src/character/validate.ts
++++ b/packages/core/src/character/validate.ts
+@@ -1,4 +1,5 @@
+ import { isLordRoad, isNpcBondList } from '../bonds/invariants.js';
++import { isWanderRecord, isWanderState } from '../wander/invariants.js';
+ import { NPC_LIPSTICK } from '../lipstick/catalog.js';
+ import { isClueScene, isClueSceneRecord, isLipPrints } from '../lipstick/invariants.js';
+ import { PURSE_TRIAL } from './purse.js';
+@@ -93,8 +94,9 @@ export function isHistoricalPlayerCharacter(raw: unknown, withPurse = false): bo
+ 
+ export function isPlayerCharacter(raw: unknown): raw is PlayerCharacter {
+   try {
+-    return keysOf(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene']) && hasPlayerIdentity(raw) &&
++    return keysOf(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene', 'wander']) && hasPlayerIdentity(raw) &&
+       isPlayerNeeds(raw.needs) && hasValidPurse(raw.purse) && isPlayerActionLog(raw.actions) && isLordRoad(raw.road) &&
++      isWanderRecord(raw.wander, raw.actions.week) &&
+       isLipPrints(raw.prints, raw.actions.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])]) &&
+       isClueSceneRecord(raw.scene, raw.actions.week);
+   } catch { return false; }
+@@ -141,6 +143,7 @@ export function isLiveCharacterLifeSessionState(raw: unknown): raw is CharacterL
+ function hasCharacterLifeProfiles(raw: Record<string, unknown>, npcs: WorldNpc[]): boolean {
+   if (!isPlayerCharacter(raw.player) || !validTrainingCount(raw.city as CharacterLifeSessionState['city'], npcs, raw.player.needs.trainingSkill)) return false;
+   const city = raw.city as CharacterLifeSessionState['city'];
++  if (!isWanderState(raw.player.wander, { city, npcs })) return false;
+   if (!isClueScene(raw.player.scene, { city, npcs }) ||
+       !isLipPrints(raw.player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])])) return false;
+   // The condom of an open refusal may be gone by now, but it cannot be an item that does not exist yet.
+diff --git a/packages/core/src/data/npc-generator.json b/packages/core/src/data/npc-generator.json
+index f28b399837ce46d7239b7fa3bf87be16df700295..b6b0c383f8fb50f90baa328282d397532c67141f 100644
+--- a/packages/core/src/data/npc-generator.json
++++ b/packages/core/src/data/npc-generator.json
+@@ -165,6 +165,11 @@
+     "caravan": "sunroad"
+   },
+   "sources": {
++    "city": {
++      "status": "servant", "age": [30, 49], "mind": [20, 70], "skills": [15, 45],
++      "beauty": [40, 80], "obedience": [20, 45], "affection": [10, 25], "past": [1, 4],
++      "socialClass": ["common", "skilled"]
++    },
+     "guild": {
+       "status": "servant",
+       "mind": [
+diff --git a/packages/core/src/data/npc-wander-text.json b/packages/core/src/data/npc-wander-text.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..742856f2e05c645334046a890df9371f38ef77c5
+--- /dev/null
++++ b/packages/core/src/data/npc-wander-text.json
+@@ -0,0 +1,26 @@
++{
++  "empty": {
++    "market": "You walk among the stalls and buy nothing. The noise does you good.",
++    "tavern": "You drink alone, and for once nobody wants anything from you.",
++    "streets": "You walk until your head is clear."
++  },
++  "full": "You already know three women in the city. Going out is only a rest.",
++  "meeting": {
++    "market": "She weighs a ribbon in her hand and puts it back. \"My husband would ask what it cost.\"",
++    "tavern": "She sits by the window with a full cup. \"He is late again,\" she says, to nobody.",
++    "streets": "Her basket tips over at your feet. She laughs before you do."
++  },
++  "likes": { "gifts": "She looks at pretty things a little too long.", "company": "She is in no hurry to go home." },
++  "date": { "yes": "She stays until the candles are low.", "no": "\"Not tonight. He is home.\"" },
++  "intimacy": { "yes": "She does not ask you what time it is.", "no": "She steps back and fixes her sleeve. \"Not yet.\"" },
++  "warned": "{husband} has asked {name} where she was.",
++  "husband": "{husband} stands at your gate with his hat in his hand and his jaw set. He knows about {name}.",
++  "pay": "He counts it twice and does not look at you.",
++  "threaten": "He looks at your guards and goes. People saw it.",
++  "backOff": "You give him your word. {name} hears of it.",
++  "backedOff": "You left {husband} standing at the gate. You will have to stay away from {name} for a while.",
++  "persuade": { "yes": "{name} comes with one bag and does not look back.", "no": "\"I cannot. Do not ask me now,\" {name} says, and takes your hand all the same." },
++  "left": "{name} has stopped looking for you in the crowd.",
++  "returned": "{name}'s contract is over. {husband} was waiting at the gate, and she went with him.",
++  "joined": "She left {husband} and came to you."
++}
+diff --git a/packages/core/src/data/npc-wander.json b/packages/core/src/data/npc-wander.json
+new file mode 100644
+index 0000000000000000000000000000000000000000..f042f2b42aec72c01e3aefa75725a1c175b6974f
+--- /dev/null
++++ b/packages/core/src/data/npc-wander.json
+@@ -0,0 +1,19 @@
++{
++  "places": {
++    "market": { "building": "town-market", "percent": 50, "giftsPercent": 80, "classWeights": { "merchants": 3, "makers": 3, "free": 1, "luminaries": 0, "bound": 0 } },
++    "tavern": { "building": "tavern", "percent": 45, "giftsPercent": 20, "classWeights": { "merchants": 1, "makers": 3, "free": 3, "luminaries": 0, "bound": 0 } },
++    "streets": { "building": null, "percent": 30, "giftsPercent": 50, "classWeights": { "merchants": 1, "makers": 1, "free": 1, "luminaries": 1, "bound": 1 } }
++  },
++  "emptyBonus": 15, "meetCap": 90, "emptyStress": -5, "knownMax": 3, "actionsPerWeek": 2,
++  "start": { "affection": [10, 25], "trust": 10 }, "consentBase": 10, "likeBonus": 2,
++  "talk": { "affection": 3, "trust": 2 }, "intimacyAbove": 50,
++  "suspicion": { "talk": 2, "gift": 5, "date": 8, "intimacy": 10, "print": 10, "quietWeek": -15, "warnAt": 60, "cardAt": 100 },
++  "leaveAfterWeeks": 6,
++  "husband": {
++    "pay": { "goldByClass": { "free": 15, "bound": 15, "makers": 20, "merchants": 40, "luminaries": 40 }, "stepPercent": 50, "suspicion": 50 },
++    "threaten": { "standing": -3, "trust": -10, "affection": -5, "suspicion": 20 }, "backOff": { "affection": -10, "weeks": 4 }
++  },
++  "persuade": { "above": 80, "percent": 30, "affection": -10, "suspicion": 20, "waitWeeks": 2 },
++  "rival": { "live": 20, "core": 15 },
++  "families": ["Amberford", "Briarstead", "Cedarvale", "Dawnwick", "Elmbridge", "Ferncrest", "Glenward", "Hazelcombe", "Ivydell", "Juniperhall", "Kestrelwood", "Larkhaven", "Mossbank", "Northcott", "Oakwarden", "Pinefield", "Quillstead", "Rosecombe", "Sagewater", "Thistleford", "Umberhall", "Valecrest", "Willowbank", "Yarrowdale", "Alderwell", "Birchmere", "Clovergate", "Dovecott", "Elderfen", "Foxbridge", "Gorsewood", "Heatherholt", "Irongate", "Laurelstead", "Maplehurst", "Nettlecombe", "Orchardwell", "Primrosehill", "Ravenholt", "Sorrelbank"]
++}
+diff --git a/packages/core/src/data/tuning.json b/packages/core/src/data/tuning.json
+index d193bc4f2e83afaacf0db4db138499fdbb7eecd3..2ceebcd894d5eb528ce34e5a7d85f6ed1b11c562 100644
+--- a/packages/core/src/data/tuning.json
++++ b/packages/core/src/data/tuning.json
+@@ -201,7 +201,7 @@
+     "robberyChaseSuccessBpsPerSecurity": 250
+   },
+   "SOCIETY_TRIAL": {
+-    "rulesetId": "tile-society-21",
++    "rulesetId": "tile-society-22",
+     "standing": 50,
+     "laws": {
+       "active": [],
+diff --git a/packages/core/src/data/validate.ts b/packages/core/src/data/validate.ts
+index 9886f70502b2ee1d49bf1ab76271eccf02e2c789..db3a04f07085f50ed13f9a3b72589c9e954d6560 100644
+--- a/packages/core/src/data/validate.ts
++++ b/packages/core/src/data/validate.ts
+@@ -12,6 +12,10 @@ import type { CraftTrial, RecipeDefinition } from '../trial/recipes.js';
+ import itemJson from './items.json' with { type: 'json' };
+ import npcLifeJson from './npc-life.json' with { type: 'json' };
+ import tuningJson from './tuning.json' with { type: 'json' };
++import generatorNames from './npc-generator.json' with { type: 'json' };
++import acquisitionNames from './npc-acquisition.json' with { type: 'json' };
++import regularNames from './npc-ntr.json' with { type: 'json' };
++import wanderJson from './npc-wander.json' with { type: 'json' };
+ import {
+     BUILDS, CHARACTER_LIMITS, EYE_COLORS, FACE_FEATURES, FACE_SHAPES, HAIR_COLORS, HAIR_LENGTHS, HAIR_STYLES, HAIR_TEXTURES,
+     OUTFITS, PLACES, PLAYER_PROFESSIONS, REGIONS, SKIN_TONES, UPBRINGINGS,
+@@ -323,7 +327,7 @@ type GOODS_STOCK_TRIALData = Readonly<{
+     goldPerGoodsMilli: number;
+ }>;
+ type SOCIETY_TRIALData = Readonly<{
+-    readonly rulesetId: "tile-society-21";
++    readonly rulesetId: "tile-society-22";
+     readonly standing: 50;
+     readonly laws: Readonly<{
+         active: never[];
+@@ -468,6 +472,55 @@ export class CatalogError extends Error {
+         this.name = 'CatalogError';
+     }
+ }
++export type NpcWanderCatalog = typeof wanderJson;
++export function validateNpcWander(raw: unknown): NpcWanderCatalog {
++    const bad = (path: string, rule: string): never => {
++        const error = new CatalogError('npc-wander.json#', path, rule);
++        error.message = `npc-wander.json#${path}: ${rule}`;
++        throw error;
++    };
++    type Schema = ((value: unknown, path: string) => void) | { [key: string]: Schema };
++    const integer = (min: number, max: number) => (value: unknown, path: string) => {
++        if (!Number.isSafeInteger(value) || (value as number) < min || (value as number) > max) bad(path, `expected integer in [${min}, ${max}]`);
++    };
++    const percent = integer(0, 100), positive = integer(1, Number.MAX_SAFE_INTEGER), loss = integer(-100, 0);
++    const literal = (expected: unknown) => (value: unknown, path: string) => { if (value !== expected) bad(path, `expected ${expected}`); };
++    const weights = { merchants: percent, makers: percent, free: percent, luminaries: percent, bound: percent };
++    const place = (building: string | null) => ({ building: literal(building), percent, giftsPercent: percent, classWeights: weights });
++    const schema: Schema = {
++        places: { market: place('town-market'), tavern: place('tavern'), streets: place(null) },
++        emptyBonus: positive, meetCap: percent, emptyStress: loss, knownMax: positive, actionsPerWeek: positive,
++        start: { affection: (value, path) => {
++            const list = readDenseArray(value);
++            if (!list || list.length !== 2) bad(path, 'expected two integer bounds');
++            list!.forEach((n, index) => percent(n, path + '.' + index));
++            if ((list![0] as number) > (list![1] as number)) bad(path, 'expected ascending bounds');
++        }, trust: percent }, consentBase: percent, likeBonus: percent, talk: { affection: percent, trust: percent }, intimacyAbove: percent,
++        suspicion: { talk: percent, gift: percent, date: percent, intimacy: percent, print: percent, quietWeek: loss, warnAt: percent, cardAt: percent },
++        leaveAfterWeeks: positive,
++        husband: { pay: { goldByClass: { free: positive, bound: positive, makers: positive, merchants: positive, luminaries: positive }, stepPercent: percent, suspicion: percent },
++            threaten: { standing: loss, trust: loss, affection: loss, suspicion: percent }, backOff: { affection: loss, weeks: positive } },
++        persuade: { above: percent, percent, affection: loss, suspicion: percent, waitWeeks: positive }, rival: { live: percent, core: percent },
++        families: (value, path) => {
++            const list = readDenseArray(value);
++            if (!list || list.length !== 40 || new Set(list).size !== 40) bad(path, 'expected 40 unique family names');
++            const used = new Set([...Object.values(generatorNames.cultures).flatMap(c => [...c.given, ...c.epithets]),
++                ...acquisitionNames.rivalNames.flatMap(name => name.split(' ')), ...regularNames.regulars.names]);
++            for (const [i, name] of list!.entries()) if (typeof name !== 'string' || !/^[A-Z][a-z]+$/.test(name) || used.has(name))
++                bad(path + '.' + i, 'expected distinct family word outside other name catalogs');
++        },
++    };
++    const check = (value: unknown, shape: Schema, path = ''): void => {
++        if (typeof shape === 'function') return shape(value, path);
++        if (!hasWeeklyKeys(value, Object.keys(shape))) bad(path, 'expected exact plain data keys');
++        for (const [key, rule] of Object.entries(shape)) check((value as Record<string, unknown>)[key], rule, path ? path + '.' + key : key);
++    };
++    check(raw, schema);
++    const data = raw as NpcWanderCatalog;
++    if (data.suspicion.warnAt >= data.suspicion.cardAt) bad('suspicion.warnAt', 'expected below cardAt');
++    if (data.rival.core > data.rival.live) bad('rival.core', 'expected at most live');
++    return data;
++}
+ type Rule = (value: unknown, ref: string, field: string) => void;
+ const fail = (ref: string, field: string, rule: string): never => { throw new CatalogError(ref, field, rule); };
+ const child = (field: string, key: string) => field ? `${field}.${key}` : key;
+@@ -698,7 +751,7 @@ const tuningSchemas: Record<string, Rule> = {
+             "tension": nonnegative
+         })
+     }), "SOCIETY_TRIAL": object({
+-        "rulesetId": literal("tile-society-21"), "standing": nonnegative, "laws": object({
++        "rulesetId": literal("tile-society-22"), "standing": nonnegative, "laws": object({
+             "active": tuple([]), "votedWeek": literal(null), "repealedUntil": object({}), "promise": literal(null)
+         }), "order": object({
+             "security": nonnegative, "crime": nonnegative, "authority": nonnegative
+@@ -1098,8 +1151,9 @@ export function validateNpcLife(json: unknown): NpcLifeCatalog {
+ }
+ 
+ type NpcRange = readonly [number, number];
+-type NpcSourceId = 'guild' | 'auction-house' | 'slave-market' | 'auction-house-lot' | 'slave-market-lot';
++type NpcSourceId = 'guild' | 'auction-house' | 'slave-market' | 'auction-house-lot' | 'slave-market-lot' | 'city';
+ type NpcSourceProfile = Readonly<{
++    age?: NpcRange;
+     status: 'slave' | 'servant';
+     mind: NpcRange;
+     skills: NpcRange;
+@@ -1148,7 +1202,7 @@ export interface NpcGeneratorCatalog {
+         professionalAtCount: number; expertAtCount: number;
+     }>;
+ }
+-const npcSourceIds: readonly NpcSourceId[] = ['guild', 'auction-house', 'slave-market', 'auction-house-lot', 'slave-market-lot'];
++const npcSourceIds: readonly NpcSourceId[] = ['guild', 'auction-house', 'slave-market', 'auction-house-lot', 'slave-market-lot', 'city'];
+ const npcGeneratorFile = 'npc-generator.json';
+ const npcDataKey: Rule = (value, ref, field) => {
+     if (typeof value !== 'string' || !/^[a-z][a-z0-9_]*$/.test(value)) fail(ref, field, 'expected stable lowercase id');
+@@ -1264,9 +1318,10 @@ export function validateNpcGenerator(json: unknown): NpcGeneratorCatalog {
+         if (!npcSourceIds.includes(id as NpcSourceId)) fail(`${npcGeneratorFile}#${id}`, 'id', 'unknown id');
+     }
+     for (const id of npcSourceIds) {
+-        const guild = id === 'guild';
++        const guild = id === 'guild' || id === 'city';
+         record(sources[id], `${npcGeneratorFile}#sources`, id);
+         object({
++            ...(id === 'city' ? { age } : {}),
+             status: literal(guild ? 'servant' : 'slave'), mind: sourceRange, skills: sourceRange, beauty: sourceRange,
+             obedience: sourceRange, affection: sourceRange, past: ascending(nonnegative),
+             socialClass: denseChoices(guild ? oneOf('common', 'skilled') : literal('lower')),
+@@ -1772,4 +1827,4 @@ export function validateNpcCondition(value: unknown): NpcConditionCatalog {
+         if (error instanceof CatalogError && error.ref === ref) error.message = error.message.replace(ref + '.', ref);
+         throw error;
+     }
+-}
+\ No newline at end of file
++}
+diff --git a/packages/core/src/index.ts b/packages/core/src/index.ts
+index ae5c520f9a471d5e5c67fb092820fa63ebe448bb..dd12c3fa493ef6d485f3a7daf890b18af5a8dfc5 100644
+--- a/packages/core/src/index.ts
++++ b/packages/core/src/index.ts
+@@ -83,3 +83,7 @@ export { validateNpcCondition } from './data/validate.js';
+ export * from './condition/invariants.js';
+ export * from './condition/rules.js';
+ export * from './lipstick/rules.js';
++export * from './wander/types.js';
++export * from './wander/catalog.js';
++export * from './wander/invariants.js';
++export { validateNpcWander } from './data/validate.js';
+diff --git a/packages/core/src/trial/society.ts b/packages/core/src/trial/society.ts
+index ebda55fd2d3a09ab982231b4fd6308664a90d9a4..af7d9e6abb94999e5a9aab722dfaf1f3bf042d28 100644
+--- a/packages/core/src/trial/society.ts
++++ b/packages/core/src/trial/society.ts
+@@ -17,7 +17,7 @@ import { isMansionStructure } from '../mansion/invariants.js';
+ import { createMansionState } from '../mansion/rules.js';
+ import type { MansionState } from '../mansion/types.js';
+ 
+-export const SOCIETY_RULESET = 'tile-society-21';
++export const SOCIETY_RULESET = 'tile-society-22';
+ export type SocietyGroupKey = 'makers' | 'luminaries' | 'merchants';
+ export type SocietyClassKey = 'free' | SocietyGroupKey;
+ export interface SocietyState {
+diff --git a/packages/core/src/wander/__tests__/catalog.test.ts b/packages/core/src/wander/__tests__/catalog.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..6ba1ff9291f8aefd8386a9aa65096f0e8de699c3
+--- /dev/null
++++ b/packages/core/src/wander/__tests__/catalog.test.ts
+@@ -0,0 +1,31 @@
++import { expect, it } from 'vitest';
++import * as core from '../../index.js';
++import json from '../../data/npc-wander.json' with { type: 'json' };
++import generator from '../../data/npc-generator.json' with { type: 'json' };
++import acquisition from '../../data/npc-acquisition.json' with { type: 'json' };
++import ntr from '../../data/npc-ntr.json' with { type: 'json' };
++
++it('validates every wander numeric leaf and reports its data path', () => {
++  const validate = Reflect.get(core, 'validateNpcWander');
++  expect(validate).toBeTypeOf('function');
++  expect(validate(structuredClone(json))).toStrictEqual(json);
++  function numbers(value: unknown, path: string[] = []): string[][] {
++    if (typeof value === 'number') return [path];
++    if (value === null || typeof value !== 'object') return [];
++    return Object.entries(value).flatMap(([key, child]) => numbers(child, [...path, key]));
++  }
++  for (const path of numbers(json)) {
++    const broken = structuredClone(json);
++    let parent: Record<string, unknown> = broken;
++    for (const key of path.slice(0, -1)) parent = parent[key] as Record<string, unknown>;
++    parent[path.at(-1)!] = NaN;
++    expect(() => validate(broken), path.join('.')).toThrow('npc-wander.json#' + path.join('.'));
++  }
++});
++it('keeps 40 unique family words out of every other name catalog', () => {
++  expect(json.families).toHaveLength(40);
++  expect(new Set(json.families).size).toBe(40);
++  const words = [...Object.values(generator.cultures).flatMap(c => [...c.given, ...c.epithets]),
++    ...acquisition.rivalNames.flatMap(name => name.split(' ')), ...ntr.regulars.names];
++  expect(json.families.filter(name => words.includes(name))).toStrictEqual([]);
++});
+diff --git a/packages/core/src/wander/__tests__/invariants.test.ts b/packages/core/src/wander/__tests__/invariants.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..e1236876576f1e121166b636d6aa62be867b61f4
+--- /dev/null
++++ b/packages/core/src/wander/__tests__/invariants.test.ts
+@@ -0,0 +1,12 @@
++import { expect, it } from 'vitest';
++import * as core from '../../index.js';
++
++it('accepts empty wandering state and rejects extra fields', () => {
++  const empty = Reflect.get(core, 'emptyWander');
++  const valid = Reflect.get(core, 'isWanderState');
++  expect(empty).toBeTypeOf('function');
++  expect(valid).toBeTypeOf('function');
++  const city = core.createSocietyState();
++  expect(valid(empty(), { city, npcs: [] })).toBe(true);
++  expect(valid({ ...empty(), extra: true }, { city, npcs: [] })).toBe(false);
++});
+diff --git a/packages/core/src/wander/catalog.ts b/packages/core/src/wander/catalog.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..e2250f95c6c576436be3a2fefc445b8ce90da9a2
+--- /dev/null
++++ b/packages/core/src/wander/catalog.ts
+@@ -0,0 +1,8 @@
++import json from '../data/npc-wander.json' with { type: 'json' };
++import text from '../data/npc-wander-text.json' with { type: 'json' };
++import { deepFreeze, validateNpcWander } from '../data/validate.js';
++import type { WanderState } from './types.js';
++
++export const NPC_WANDER = deepFreeze(validateNpcWander(json));
++export const WANDER_TEXT = deepFreeze(text);
++export const emptyWander = (): WanderState => ({ bonus: 0, meeting: null, known: [] });
+diff --git a/packages/core/src/wander/invariants.ts b/packages/core/src/wander/invariants.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..c37817ed89d717288a7c53bb2e1c1cd87e95f42c
+--- /dev/null
++++ b/packages/core/src/wander/invariants.ts
+@@ -0,0 +1,49 @@
++import { hasWeeklyKeys } from '../domain/canonical-state.js';
++import { isLipstickColour } from '../lipstick/invariants.js';
++import { readDenseArray } from '../world/arrays.js';
++import { NPC_INTERACTION } from '../interaction/catalog.js';
++import { generateNpc } from '../world/npc-generator.js';
++import type { WorldNpc } from '../world/npc.js';
++import type { TileTrialState } from '../trial/types.js';
++import { NPC_WANDER } from './catalog.js';
++import type { WanderState } from './types.js';
++
++const count = (n: unknown): n is number => Number.isSafeInteger(n) && (n as number) >= 0;
++const meter = (n: unknown): n is number => count(n) && n <= 100;
++const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'];
++export function isWanderState(raw: unknown, { city, npcs }: { city: TileTrialState; npcs: readonly WorldNpc[] }): raw is WanderState {
++  return validWander(raw, city.world.week, { city, npcs });
++}
++export function isWanderRecord(raw: unknown, week: number): raw is WanderState {
++  return validWander(raw, week);
++}
++function validWander(raw: unknown, week: number, context?: { city: TileTrialState; npcs: readonly WorldNpc[] }): raw is WanderState {
++  try {
++    if (!hasWeeklyKeys(raw, ['bonus', 'meeting', 'known']) || !count(raw.bonus) || raw.bonus > 60 || raw.bonus % NPC_WANDER.emptyBonus) return false;
++    const known = readDenseArray(raw.known);
++    if (!known || known.length > NPC_WANDER.knownMax) return false;
++    const rows = [...known, ...(raw.meeting === null ? [] : [raw.meeting])];
++    const ids = new Set(context?.npcs.map(n => n.character.id)), names = new Set(context?.npcs.map(n => n.character.name));
++    for (const row of rows) {
++      if (!hasWeeklyKeys(row, ['id', 'place', 'nameSalt', 'husband', 'likes', 'affection', 'trust', 'suspicion', 'lastMetWeek', 'awayUntil',
++        'askFrom', 'payments', 'warned', 'card', 'intimacy', 'lipstick']) || typeof row.id !== 'string' || ids.has(row.id) ||
++        !['market', 'tavern', 'streets'].includes(row.place as string) || !count(row.nameSalt) || !['gifts', 'company'].includes(row.likes as string) ||
++        ![row.affection, row.trust, row.suspicion].every(meter) || !count(row.lastMetWeek) || row.lastMetWeek < 1 || row.lastMetWeek > week ||
++        ![row.awayUntil, row.askFrom].every(n => n === null || count(n)) || !count(row.payments) || typeof row.warned !== 'boolean' || typeof row.card !== 'boolean') return false;
++      const match = /^npc_w([1-9][0-9]*)_city_(0|[1-9][0-9]*)$/.exec(row.id);
++      if (!match || !Number.isSafeInteger(+match[1]) || +match[1] > week || +match[2] >= NPC_INTERACTION.actionPointsMax) return false;
++      if (!hasWeeklyKeys(row.husband, ['name', 'socialClass']) || typeof row.husband.name !== 'string' || !row.husband.name || row.husband.name.length > 64 ||
++        row.husband.name.trim() !== row.husband.name || !['free', 'makers', 'merchants', 'luminaries', 'bound'].includes(row.husband.socialClass as string)) return false;
++      if (!row.intimacy || typeof row.intimacy !== 'object' || !hasWeeklyKeys(row.intimacy, Object.keys(row.intimacy)) ||
++        !Object.entries(row.intimacy).every(([key, n]) => parts.includes(key) && count(n))) return false;
++      if (row.lipstick !== null && (!hasWeeklyKeys(row.lipstick, ['colour', 'untilWeek']) || !isLipstickColour(row.lipstick.colour) || !count(row.lipstick.untilWeek))) return false;
++      if (context) {
++        const { npc } = generateNpc(context.city.world.worldMetadata.worldSeed, +match[1], 'city', +match[2], row.nameSalt);
++        if (names.has(npc.character.name)) return false;
++        names.add(npc.character.name);
++      }
++      ids.add(row.id);
++    }
++    return true;
++  } catch { return false; }
++}
+diff --git a/packages/core/src/wander/types.ts b/packages/core/src/wander/types.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..04d1df8b860e424c310b61653dae18547e671731
+--- /dev/null
++++ b/packages/core/src/wander/types.ts
+@@ -0,0 +1,12 @@
++import type { LipstickColour } from '../lipstick/types.js';
++import type { NtrRegular } from '../ntr/types.js';
++import type { SexPart } from '../world/npc-life.js';
++
++export type WanderPlace = 'market' | 'tavern' | 'streets';
++export interface Acquaintance {
++  id: string; place: WanderPlace; nameSalt: number; husband: { name: string; socialClass: NtrRegular['socialClass'] };
++  likes: 'gifts' | 'company'; affection: number; trust: number; suspicion: number; lastMetWeek: number; awayUntil: number | null;
++  askFrom: number | null; payments: number; warned: boolean; card: boolean;
++  intimacy: Partial<Record<SexPart, number>>; lipstick: { colour: LipstickColour; untilWeek: number } | null;
++}
++export interface WanderState { bonus: number; meeting: Acquaintance | null; known: Acquaintance[] }
+diff --git a/packages/core/src/world/__tests__/npc-city-source.test.ts b/packages/core/src/world/__tests__/npc-city-source.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..ea55ae06a6bd7e6333ed648b3838b46126b7cd6f
+--- /dev/null
++++ b/packages/core/src/world/__tests__/npc-city-source.test.ts
+@@ -0,0 +1,23 @@
++import { describe, expect, it } from 'vitest';
++import * as core from '../../index.js';
++
++describe('P7-H city generator', () => {
++  it('regenerates 1,000 adult servants over 50 seeds with valid profiles', () => {
++    for (let seed = 0; seed < 50; seed++) for (let week = 1; week <= 20; week++) {
++      const generated = Reflect.apply(core.generateNpc, null, [seed, week, 'city', 0]);
++      const { npc, profile } = generated;
++      expect(npc.character.age).toBeGreaterThanOrEqual(30);
++      expect(npc.character.age).toBeLessThanOrEqual(49);
++      expect(npc.household.source).toBe('city');
++      expect(npc.household.status).toBe('servant');
++      expect(core.isNpcHousehold(npc.household)).toBe(true);
++      expect(core.isCharacterProfile(profile, npc.character)).toBe(true);
++      expect(Reflect.apply(core.generateNpc, null, [seed, week, 'city', 0])).toStrictEqual(generated);
++    }
++  });
++  it('values a city servant finitely and refuses a sale', () => {
++    const { npc } = Reflect.apply(core.generateNpc, null, [42, 1, 'city', 0]);
++    expect(Number.isFinite(Reflect.apply(core.npcValueMilli, null, [npc, 'city', false]))).toBe(true);
++    expect(core.npcSellMilli(npc)).toBe(0);
++  });
++});
+diff --git a/packages/core/src/world/npc-generator.ts b/packages/core/src/world/npc-generator.ts
+index 7221b1e741bfea3ccb47b4a3b6bb0f9c6393be6c..cda3a5daacfe42951ab17ef02368cb577c3ca7e0 100644
+--- a/packages/core/src/world/npc-generator.ts
++++ b/packages/core/src/world/npc-generator.ts
+@@ -12,8 +12,11 @@ import { WORLD_TRAITS } from './npc-content.js';
+ import { createNpcLifeFromDraws, NPC_HOBBIES, NPC_ORIGINS, npcLifeRandom, P7A_TRIAL, type SexPart } from './npc-life.js';
+ import type { NpcHousehold } from './npc-household.js';
+ import type { WorldNpc } from './npc.js';
++import { NPC_WANDER } from '../wander/catalog.js';
++import { NPC_INTERACTION } from '../interaction/catalog.js';
+ 
+ export type AcquisitionSource = 'guild' | 'auction-house' | 'slave-market';
++export type NpcSource = AcquisitionSource | 'city';
+ export const NPC_GENERATOR_CATALOG = deepFreeze(validateNpcGenerator(generatorJson));
+ export const P7B_TRIAL = NPC_GENERATOR_CATALOG.P7B_TRIAL;
+ 
+@@ -93,24 +96,27 @@ function rollPast(life: WorldNpc['life'], random: Random, range: readonly [numbe
+   for (const key of ['brothel.customers', 'act.threesome', 'act.withNpc']) counters[key] = drawRange(random, range);
+ }
+ 
+-export function generateNpc(seed: number, week: number, source: AcquisitionSource, slot: number | 'lot', nameSalt = 0):
++export function generateNpc(seed: number, week: number, source: NpcSource, slot: number | 'lot', nameSalt = 0):
+   { npc: WorldNpc; profile: CharacterProfile } {
+   if (!Number.isSafeInteger(seed) || seed < 0 || seed > 4294967295 ||
+       !Number.isSafeInteger(week) || week <= 0 || !Number.isSafeInteger(nameSalt) || nameSalt < 0 ||
+-      (source !== 'guild' && source !== 'auction-house' && source !== 'slave-market') ||
+-      (slot === 'lot' ? source === 'guild' : !Number.isSafeInteger(slot) || slot < 0 || slot >= P7B_TRIAL.stockSize))
++      (source !== 'guild' && source !== 'auction-house' && source !== 'slave-market' && source !== 'city') ||
++      (slot === 'lot' ? source === 'guild' || source === 'city' : !Number.isSafeInteger(slot) || slot < 0 || slot >=
++        (source === 'city' ? NPC_INTERACTION.actionPointsMax : P7B_TRIAL.stockSize)))
+     throw new RangeError('Invalid NPC generator key.');
+   const id = `npc_w${week}_${source}_${slot}`;
+   const random = npcLifeRandom(seed, id);
+   const catalog = NPC_GENERATOR_CATALOG;
+-  const sourceId: keyof typeof catalog.sources = slot === 'lot' && source !== 'guild' ? `${source}-lot` : source;
++  const sourceId: keyof typeof catalog.sources = slot === 'lot' && source !== 'guild' && source !== 'city' ? `${source}-lot` : source;
+   const row = catalog.sources[sourceId];
+   const origin = drawOne(random, Object.keys(NPC_ORIGINS));
+   const culture = catalog.cultures[catalog.originCulture[origin]];
+   const given = drawOne(random, culture.given), first = drawOne(random, culture.epithets);
+-  if (nameSalt >= culture.epithets.length) throw new RangeError('No more epithets are available for this NPC key.');
+-  const name = given + ' ' + drawEpithet(seed, id, culture.epithets, first, nameSalt);
+-  const age = drawRange(random, random() < P7B_TRIAL.ageWeightYoung ? P7B_TRIAL.youngAge : P7B_TRIAL.olderAge);
++  if (source !== 'city' && nameSalt >= culture.epithets.length) throw new RangeError('No more epithets are available for this NPC key.');
++  const family = source === 'city' ? drawOne(npcLifeRandom(seed, `${id}:family:${nameSalt}`), NPC_WANDER.families) : null;
++  const name = given + ' ' + (family ?? drawEpithet(seed, id, culture.epithets, first, nameSalt));
++  const age = source === 'city' ? drawRange(random, row.age!)
++    : drawRange(random, random() < P7B_TRIAL.ageWeightYoung ? P7B_TRIAL.youngAge : P7B_TRIAL.olderAge);
+   const skills = {
+     management: drawRange(random, row.skills), technical: drawRange(random, row.skills), medical: drawRange(random, row.skills),
+     combat: drawRange(random, row.skills), negotiation: drawRange(random, row.skills),
+diff --git a/packages/core/src/world/npc-household.ts b/packages/core/src/world/npc-household.ts
+index fce3348cb93883875bdb9be2c30f3b29b12407f6..e3d425f640dd5cde4fa49b1e10668a98dc0ad22c 100644
+--- a/packages/core/src/world/npc-household.ts
++++ b/packages/core/src/world/npc-household.ts
+@@ -3,7 +3,7 @@ import { isMansionRole, isSkillKey } from '../mansion/catalog.js';
+ import type { MansionRole, SkillKey } from '../mansion/types.js';
+ import { npcBeds } from '../trial/catalog.js';
+ import type { TileTrialState } from '../trial/types.js';
+-import { NPC_GENERATOR_CATALOG, P7B_TRIAL, type AcquisitionSource } from './npc-generator.js';
++import { NPC_GENERATOR_CATALOG, P7B_TRIAL, type NpcSource } from './npc-generator.js';
+ import type { WorldNpc } from './npc.js';
+ 
+ export type NpcStatus = 'slave' | 'servant' | 'lifelong';
+@@ -15,7 +15,7 @@ export interface NpcHousehold {
+   will: { preference: { id: string; strength: number }; flaw: { id: string; strength: number } };
+   notice: 'renewal' | 'lifelong' | 'request' | null;
+   lifelongAskWeek: number | null;
+-  source: AcquisitionSource;
++  source: NpcSource;
+   boughtWeek: number;
+   room: string | null;
+   role: MansionRole | null;
+@@ -48,9 +48,9 @@ function validHousehold(raw: unknown, historical: boolean): boolean {
+     if (typeof raw.home !== 'string' || !raw.home || raw.home !== raw.home.trim() ||
+         !stat(raw.obedience) || !positive(raw.boughtWeek) || !hasWeeklyKeys(raw.will, ['preference', 'flaw']) ||
+         !axis(raw.will.preference, NPC_GENERATOR_CATALOG.preferences) || !axis(raw.will.flaw, NPC_GENERATOR_CATALOG.flaws)) return false;
+-    if (raw.source !== 'guild' && raw.source !== 'auction-house' && raw.source !== 'slave-market') return false;
++    if (raw.source !== 'guild' && raw.source !== 'auction-house' && raw.source !== 'slave-market' && (historical || raw.source !== 'city')) return false;
+     const noContractNotice = raw.notice === null || !historical && raw.notice === 'request';
+-    if (raw.source !== 'guild') return raw.status === 'slave' && raw.contract === null && noContractNotice && raw.lifelongAskWeek === null;
++    if (raw.source !== 'guild' && raw.source !== 'city') return raw.status === 'slave' && raw.contract === null && noContractNotice && raw.lifelongAskWeek === null;
+     if (raw.lifelongAskWeek !== null && !positive(raw.lifelongAskWeek)) return false;
+     if (raw.status === 'lifelong') return raw.contract === null && noContractNotice;
+     if (raw.status !== 'servant' || (raw.notice !== null && raw.notice !== 'renewal' && raw.notice !== 'lifelong' &&
+diff --git a/packages/persistence/src/__tests__/upgrade-v21.test.ts b/packages/persistence/src/__tests__/upgrade-v21.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..cd8e2592cd4d76d90da607888ac12b6635644151
+--- /dev/null
++++ b/packages/persistence/src/__tests__/upgrade-v21.test.ts
+@@ -0,0 +1,41 @@
++import { readFileSync, readdirSync } from 'node:fs';
++import { expect, it } from 'vitest';
++import * as persistence from '../index.js';
++import * as core from '@haven/core';
++
++const fixtures = new URL('./fixtures/society-v21/', import.meta.url);
++it('upgrades ten v21 saves without changing anything but ruleset and empty wander', () => {
++  const files = readdirSync(fixtures);
++  expect(files).toHaveLength(10);
++  const upgrade = Reflect.get(persistence, 'upgradeV21Session'), upgradeCity = Reflect.get(persistence, 'upgradeV21City');
++  expect(upgrade).toBeTypeOf('function'); expect(upgradeCity).toBeTypeOf('function');
++  for (const file of files) {
++    const text = readFileSync(new URL(file, fixtures), 'utf8'), old = JSON.parse(text);
++    const next = file === 'new-game.json' ? upgradeCity(old.state) : upgrade(old.state, old.state.city.world.week);
++    expect(next, file).not.toBeNull();
++    const copy = structuredClone(next);
++    if (file === 'new-game.json') Reflect.set(copy.society, 'rulesetId', 'tile-society-21');
++    else {
++      expect(copy.player.wander).toStrictEqual({ bonus: 0, meeting: null, known: [] });
++      delete copy.player.wander;
++      copy.city.society.rulesetId = 'tile-society-21';
++      expect(core.isCharacterLifeSessionState(next)).toBe(true);
++      expect(persistence.deserializeCharacterLifeSave(text)).toStrictEqual({ success: true, state: next });
++      expect(persistence.recordsToSession(persistence.sessionToRecords('wander', old.state))).toStrictEqual(next);
++    }
++    expect(copy, file).toStrictEqual(old.state);
++    expect(readFileSync(new URL(file, fixtures), 'utf8')).toBe(text);
++  }
++});
++it.each(['wander', 'goOut', 'city'])('refuses v21 carrying %s and preserves its source', kind => {
++  const old = JSON.parse(readFileSync(new URL('life-new-game.json', fixtures), 'utf8')).state;
++  if (kind === 'wander') old.player.wander = { bonus: 0, meeting: null, known: [] };
++  if (kind === 'goOut') old.player.actions.entries = [{ seq: 0, action: 'goOut', npcId: null, outcome: 'done' }];
++  if (kind === 'city') {
++    const { npc, profile } = Reflect.apply(core.generateNpc, null, [old.outside.seed, 1, 'city', 0]);
++    old.npcs.push(npc); old.profiles.push(profile);
++  }
++  const before = JSON.stringify(old);
++  expect(Reflect.get(persistence, 'upgradeV21Session')(old, old.city.world.week)).toBeNull();
++  expect(JSON.stringify(old)).toBe(before);
++});
+diff --git a/packages/persistence/src/character-life-save.ts b/packages/persistence/src/character-life-save.ts
+index 40232c15c6aeedb45faae59073ddb7a2202761b5..65798247698596a969af22de9d6c03f357fd4a32 100644
+--- a/packages/persistence/src/character-life-save.ts
++++ b/packages/persistence/src/character-life-save.ts
+@@ -8,6 +8,7 @@ import { upgradeV17Session, V17_RULESET } from './upgrade-v17.js';
+ import { upgradeV18Session, V18_RULESET } from './upgrade-v18.js';
+ import { upgradeV19Session, V19_RULESET } from './upgrade-v19.js';
+ import { upgradeV20Session, V20_RULESET } from './upgrade-v20.js';
++import { upgradeV21Session, V21_RULESET } from './upgrade-v21.js';
+ 
+ // A separate format: NPC-world files never gain a Player and life files never load as NPC-world.
+ export const CHARACTER_LIFE_SAVE_FORMAT = 'haven.character-life-session.save';
+@@ -61,11 +62,11 @@ export function deserializeCharacterLifeSave(text: unknown): { success: true; st
+     const version = value.cityRulesetId;
+     if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state'])) {
+       return version === SOCIETY_RULESET ? fail('INVALID_SAVE_STATE', INVALID_STATE)
+-        : fail('INCOMPATIBLE_SAVE', version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET || version === V20_RULESET ? OLD : INCOMPATIBLE);
++        : fail('INCOMPATIBLE_SAVE', version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET || version === V20_RULESET || version === V21_RULESET ? OLD : INCOMPATIBLE);
+     }
+     const state = value.state;
+-    if (version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET || version === V20_RULESET) {
+-      const upgraded = version === V14_RULESET ? upgradeV14Session(state, savedSessionWeek(state)) : version === V15_RULESET ? upgradeV15Session(state, savedSessionWeek(state)) : version === V16_RULESET ? upgradeV16Session(state, savedSessionWeek(state)) : version === V17_RULESET ? upgradeV17Session(state, savedSessionWeek(state)) : version === V18_RULESET ? upgradeV18Session(state, savedSessionWeek(state)) : version === V19_RULESET ? upgradeV19Session(state, savedSessionWeek(state)) : upgradeV20Session(state, savedSessionWeek(state));
++    if (version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET || version === V20_RULESET || version === V21_RULESET) {
++      const upgraded = version === V14_RULESET ? upgradeV14Session(state, savedSessionWeek(state)) : version === V15_RULESET ? upgradeV15Session(state, savedSessionWeek(state)) : version === V16_RULESET ? upgradeV16Session(state, savedSessionWeek(state)) : version === V17_RULESET ? upgradeV17Session(state, savedSessionWeek(state)) : version === V18_RULESET ? upgradeV18Session(state, savedSessionWeek(state)) : version === V19_RULESET ? upgradeV19Session(state, savedSessionWeek(state)) : version === V20_RULESET ? upgradeV20Session(state, savedSessionWeek(state)) : upgradeV21Session(state, savedSessionWeek(state));
+       return upgraded ? { success: true, state: upgraded } : fail('INCOMPATIBLE_SAVE', OLD);
+     }
+     if (value.cityRulesetId !== SOCIETY_RULESET) return fail('INCOMPATIBLE_SAVE', OLD);
+diff --git a/packages/persistence/src/index.ts b/packages/persistence/src/index.ts
+index dc6d00ab87536235042d78d54a722d032098da41..9697d52b0b15e7b637464160af125136f3868ffb 100644
+--- a/packages/persistence/src/index.ts
++++ b/packages/persistence/src/index.ts
+@@ -13,3 +13,4 @@ export { V17_RULESET, upgradeV17City, upgradeV17WorldSession, upgradeV17NpcWorld
+ export { V18_RULESET, upgradeV18City, upgradeV18WorldSession, upgradeV18NpcWorldSession, upgradeV18Session } from './upgrade-v18.js';
+ export { V19_RULESET, upgradeV19City, upgradeV19WorldSession, upgradeV19NpcWorldSession, upgradeV19Session } from './upgrade-v19.js';
+ export * from './upgrade-v20.js';
++export * from './upgrade-v21.js';
+diff --git a/packages/persistence/src/session-records.ts b/packages/persistence/src/session-records.ts
+index c91a02ee0392258eb2c777e38f7b3b4ef39c25d0..4203f0b4c6c28d57280c540cbc31f9c6876cf1ec 100644
+--- a/packages/persistence/src/session-records.ts
++++ b/packages/persistence/src/session-records.ts
+@@ -10,6 +10,7 @@ import { upgradeV17City, upgradeV17NpcWorldSession, upgradeV17Session, V17_RULES
+ import { upgradeV18City, upgradeV18NpcWorldSession, upgradeV18Session, V18_RULESET } from './upgrade-v18.js';
+ import { isV19Items, upgradeV19City, upgradeV19NpcWorldSession, upgradeV19Session, V19_RULESET } from './upgrade-v19.js';
+ import { isV20PlayerCharacter, upgradeV20City, upgradeV20NpcWorldSession, upgradeV20Session, V20_RULESET } from './upgrade-v20.js';
++import { isV21PlayerCharacter, upgradeV21City, upgradeV21NpcWorldSession, upgradeV21Session, V21_RULESET } from './upgrade-v21.js';
+ import { hasAcquisitionRosterProof, isAcquisitionReplay } from '@haven/core';
+ import { ITEM_CATALOG, RECIPES, isItemsState, isOpenItemSlot, isWearable, type ItemsState, type ItemInstance } from '@haven/core';
+ import { isClueScene, isLipPrints, NPC_LIPSTICK } from '@haven/core';
+@@ -34,6 +35,7 @@ function isStoredCity(raw: unknown): raw is CharacterLifeSessionState['city'] {
+     if (ruleset === V18_RULESET) return upgradeV18City(raw) !== null;
+     if (ruleset === V19_RULESET) return upgradeV19City(raw) !== null;
+     if (ruleset === V20_RULESET) return upgradeV20City(raw) !== null;
++    if (ruleset === V21_RULESET) return upgradeV21City(raw) !== null;
+     const version = typeof ruleset === 'string' ? historicalSocietyRuleset.exec(ruleset) : null;
+     if (!version || !isCanonicalGameState(raw.world) || !raw.world.activeSettlementId || !count(raw.revision) ||
+         !['planning','report'].includes(raw.phase as string) || typeof raw.happiness !== 'number' ||
+@@ -89,7 +91,7 @@ function withDrugShelf(raw: unknown): unknown {
+   const { workshops, ...rest } = raw;
+   return { ...rest, drugShelf: [], ...(Object.hasOwn(raw, 'workshops') ? { workshops } : {}) };
+ }
+-const usesDetachedItems = (ruleset: string) => ruleset === SOCIETY_RULESET || ruleset === V14_RULESET || ruleset === V15_RULESET || ruleset === V16_RULESET || ruleset === V17_RULESET || ruleset === V18_RULESET || ruleset === V19_RULESET || ruleset === V20_RULESET;
++const usesDetachedItems = (ruleset: string) => ruleset === SOCIETY_RULESET || ruleset === V14_RULESET || ruleset === V15_RULESET || ruleset === V16_RULESET || ruleset === V17_RULESET || ruleset === V18_RULESET || ruleset === V19_RULESET || ruleset === V20_RULESET || ruleset === V21_RULESET;
+ 
+ export function sessionToRecords(slotId: string, session: CharacterLifeSessionState): StoredRecord[] {
+   const record = (table: TableName, id: string, value: unknown): StoredRecord => ({ slotId,id,table,schemaVersion: 1,value });
+@@ -114,7 +116,7 @@ export function sessionToRecords(slotId: string, session: CharacterLifeSessionSt
+   return structuredClone([
+     record('meta','session',{ saveFormat: CHARACTER_LIFE_SAVE_FORMAT, rulesetId: session.city.society?.rulesetId, revision: session.city.revision, phase: session.city.phase }),
+     record('city','city',city),record('world','outside',session.outside),
+-    ...(session.city.society?.rulesetId === SOCIETY_RULESET || session.city.society?.rulesetId === V17_RULESET || session.city.society?.rulesetId === V18_RULESET || session.city.society?.rulesetId === V19_RULESET || session.city.society?.rulesetId === V20_RULESET ? [record('world','bonds',session.bonds)] : []),
++    ...(session.city.society?.rulesetId === SOCIETY_RULESET || session.city.society?.rulesetId === V17_RULESET || session.city.society?.rulesetId === V18_RULESET || session.city.society?.rulesetId === V19_RULESET || session.city.society?.rulesetId === V20_RULESET || session.city.society?.rulesetId === V21_RULESET ? [record('world','bonds',session.bonds)] : []),
+     record('characters',session.player.character.id,{ kind: 'player', player: session.player, profile: session.player.profile }),
+     ...session.npcs.map((npc,order) => record('characters',npc.character.id,{ kind: 'npc',npc,order,...profile(npc.character.id) })),
+     ...itemRecords,
+@@ -136,7 +138,7 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+   if(typeof storedRuleset==='string'&&storedRuleset!==meta.rulesetId)throw new StoreRecordError('meta:session');
+   const itemRows=records.filter(r=>r.table==='items');
+   const storedItems = storedSociety && typeof storedSociety === 'object' ? Object.getOwnPropertyDescriptor(storedSociety,'items')?.value : undefined;
+-  const hasShelf = meta.rulesetId === SOCIETY_RULESET || meta.rulesetId === V20_RULESET, itemKeys = ['nextItemId','materials','market','goals',...(hasShelf ? ['drugShelf'] : [])];
++  const hasShelf = meta.rulesetId === SOCIETY_RULESET || meta.rulesetId === V20_RULESET || meta.rulesetId === V21_RULESET, itemKeys = ['nextItemId','materials','market','goals',...(hasShelf ? ['drugShelf'] : [])];
+   const detachedItems = hasWeeklyKeys(storedItems,itemKeys) || hasWeeklyKeys(storedItems,[...itemKeys,'workshops']);
+   if (usesDetachedItems(meta.rulesetId) || (historicalNpcLifeRuleset.test(meta.rulesetId) && detachedItems)) {
+     const society=Object.getOwnPropertyDescriptor(city,'society')?.value;
+@@ -207,22 +209,24 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+   const v18 = meta.rulesetId === V18_RULESET;
+   const v19 = meta.rulesetId === V19_RULESET;
+   const v20 = meta.rulesetId === V20_RULESET;
++  const v21 = meta.rulesetId === V21_RULESET;
+   if (!isStoredCity(city)) throw new StoreRecordError('city:city');
+   if (meta.rulesetId !== city.society?.rulesetId || meta.revision !== city.revision || meta.phase !== city.phase) throw new StoreRecordError('meta:session');
+   const outside = get('world','outside');
+   if (!isWorldSessionState({ city: createSocietyState(), outside })) throw new StoreRecordError('world:outside');
+   let player: PlayerCharacter | undefined;
+   const npcs: { npc: WorldNpc; order: number }[] = [], profiles: { profile: CharacterProfile; order: number }[] = [];
+-  const validPlayer = current ? isPlayerCharacter : v20 || v19 || v18 || v17 ? isV20PlayerCharacter : v16 ? isV16PlayerCharacter : v15 ? isV15PlayerCharacter : (raw: unknown) => isHistoricalPlayerCharacter(raw, v14);
++  const validPlayer = current ? isPlayerCharacter : v21 ? isV21PlayerCharacter : v20 || v19 || v18 || v17 ? isV20PlayerCharacter : v16 ? isV16PlayerCharacter : v15 ? isV15PlayerCharacter : (raw: unknown) => isHistoricalPlayerCharacter(raw, v14);
+   for (const r of records.filter(r => r.table === 'characters')) {
+     const v = r.value as { kind: string; player: PlayerCharacter; npc: WorldNpc; order: number; profile: CharacterProfile; profileOrder: number };
+     if (!v || !v.profile || v.profile.id !== r.id) bad(r);
+     if (v.kind === 'player') { if (player || !validPlayer(v.player) || v.player.character.id !== r.id || !isCharacterProfile(v.profile,v.player.character)) bad(r); player = v.player; }
+     else if (v.kind === 'npc') {
+       // Recover only on an owned plain-data NPC, never on the source store row.
+-      const npc = (current || v20 || v19 || v18 ? captureSaveData(v.npc) : v.npc) as WorldNpc;
++      const npc = (current || v21 || v20 || v19 || v18 ? captureSaveData(v.npc) : v.npc) as WorldNpc;
+       const candidate = [...npcs.map(n => n.npc), npc];
+       const validNpcList = current ? recoverV18NtrPlans(candidate, (raw): raw is WorldNpc[] => isWorldNpcList(raw, city))
++        : v21 ? upgradeV21NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+         : v20 ? upgradeV20NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+         : v19 ? upgradeV19NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+         : v18 ? upgradeV18NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+@@ -256,9 +260,9 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+     } catch { throw new StoreRecordError('world:bonds'); }
+   };
+   const state = { city,outside,npcs: roster,
+-    ...(current || v20 || v19 || v18 || v17 ? { bonds: readBonds() } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
+-  if (v14 || v15 || v16 || v17 || v18 || v19 || v20) {
+-    const upgraded = v14 ? upgradeV14Session(state, city.world.week) : v15 ? upgradeV15Session(state, city.world.week) : v16 ? upgradeV16Session(state, city.world.week) : v17 ? upgradeV17Session(state, city.world.week) : v18 ? upgradeV18Session(state, city.world.week) : v19 ? upgradeV19Session(state, city.world.week) : upgradeV20Session(state, city.world.week);
++    ...(current || v21 || v20 || v19 || v18 || v17 ? { bonds: readBonds() } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
++  if (v14 || v15 || v16 || v17 || v18 || v19 || v20 || v21) {
++    const upgraded = v14 ? upgradeV14Session(state, city.world.week) : v15 ? upgradeV15Session(state, city.world.week) : v16 ? upgradeV16Session(state, city.world.week) : v17 ? upgradeV17Session(state, city.world.week) : v18 ? upgradeV18Session(state, city.world.week) : v19 ? upgradeV19Session(state, city.world.week) : v20 ? upgradeV20Session(state, city.world.week) : upgradeV21Session(state, city.world.week);
+     if (!upgraded) throw new StoreRecordError('city:city');
+     return upgraded;
+   }
+diff --git a/packages/persistence/src/upgrade-v20.ts b/packages/persistence/src/upgrade-v20.ts
+index 533ab5618e11423ee83b2f809980b79826162768..5abf76b09c9d009cb17881cd8acf0f7e6d1d5234 100644
+--- a/packages/persistence/src/upgrade-v20.ts
++++ b/packages/persistence/src/upgrade-v20.ts
+@@ -5,6 +5,7 @@ import {
+ } from '@haven/core';
+ import { recoverV18NtrPlans } from './character-life-save.js';
+ import { captureSaveData } from './world-session-save.js';
++import { isV21PlayerCharacter, upgradeV21City, upgradeV21WorldSession, upgradeV21NpcWorldSession, upgradeV21Session, V21_RULESET } from './upgrade-v21.js';
+ 
+ export const V20_RULESET = 'tile-society-20';
+ type Data = Record<string, unknown>;
+@@ -18,13 +19,13 @@ const oldActions = (raw: unknown) => record(raw) && Array.isArray(raw.entries) &
+ export function isV20PlayerCharacter(raw: unknown): raw is Omit<PlayerCharacter, 'prints' | 'scene'> {
+   try {
+     return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road']) && oldActions(raw.actions) &&
+-      isPlayerCharacter({ ...raw, prints: [], scene: null });
++      isV21PlayerCharacter({ ...raw, prints: [], scene: null });
+   } catch { return false; }
+ }
+ function cityToV21(raw: unknown): boolean {
+   if (!hasWeeklyKeys(raw, ['world', 'revision', 'phase', 'tiles', 'happiness', 'goodsStock', 'society']) ||
+       !record(raw.society) || raw.society.rulesetId !== V20_RULESET || !record(raw.society.items) || holdsNewItem(raw.society.items)) return false;
+-  raw.society.rulesetId = SOCIETY_RULESET;
++  raw.society.rulesetId = V21_RULESET;
+   return true;
+ }
+ function npcsToV21(raw: unknown, seed: unknown): boolean {
+@@ -46,21 +47,22 @@ function rosterToV21(snapshot: Data): boolean {
+   if (!cityToV21(snapshot.city) || !record(snapshot.city) || !record(snapshot.city.world) || !record(snapshot.city.world.worldMetadata)) return false;
+   return npcsToV21(snapshot.npcs, snapshot.city.world.worldMetadata.worldSeed);
+ }
+-function convert<T>(raw: unknown, change: (snapshot: Data) => boolean, valid: (raw: unknown) => raw is T, recover = false): T | null {
++function convert<T>(raw: unknown, change: (snapshot: Data) => boolean, finish: (raw: unknown) => T | null, recover = false): T | null {
+   try {
+     const snapshot: unknown = structuredClone(captureSaveData(raw));
+     if (!record(snapshot) || !change(snapshot)) return null;
+-    return recover ? recoverV18NtrPlans(snapshot, valid) ? snapshot : null : valid(snapshot) ? snapshot : null;
++    if (recover && !recoverV18NtrPlans(snapshot, (value): value is Data => record(value))) return null;
++    return finish(snapshot);
+   } catch { return null; }
+ }
+ export function upgradeV20City(raw: unknown): TileTrialState | null {
+-  return convert(raw, cityToV21, isTileTrialState);
++  return convert(raw, cityToV21, upgradeV21City);
+ }
+ export function upgradeV20WorldSession(raw: unknown): WorldSessionState | null {
+-  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV21(snapshot.city), isWorldSessionState);
++  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside']) && cityToV21(snapshot.city), upgradeV21WorldSession);
+ }
+ export function upgradeV20NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
+-  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds']) && rosterToV21(snapshot), isNpcWorldSessionState, true);
++  return convert(raw, snapshot => hasWeeklyKeys(snapshot, ['city', 'outside', 'npcs', 'bonds']) && rosterToV21(snapshot), upgradeV21NpcWorldSession, true);
+ }
+ export function upgradeV20Session(raw: unknown, week: number): CharacterLifeSessionState | null {
+   if (!Number.isSafeInteger(week) || week < 1) return null;
+@@ -70,5 +72,5 @@ export function upgradeV20Session(raw: unknown, week: number): CharacterLifeSess
+         !record(snapshot.city.world) || snapshot.city.world.week !== week) return false;
+     Object.assign(snapshot.player, { prints: [], scene: null });
+     return true;
+-  }, isCharacterLifeSessionState, true);
++  }, snapshot => upgradeV21Session(snapshot, week), true);
+ }
+diff --git a/packages/persistence/src/upgrade-v21.ts b/packages/persistence/src/upgrade-v21.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..040944e33e054779fddd7aa7bc76c4a1ea1724e5
+--- /dev/null
++++ b/packages/persistence/src/upgrade-v21.ts
+@@ -0,0 +1,45 @@
++import {
++  emptyWander, hasWeeklyKeys, isCharacterLifeSessionState, isNpcWorldSessionState, isPlayerCharacter, isTileTrialState, isWorldSessionState, SOCIETY_RULESET,
++  type CharacterLifeSessionState, type NpcWorldSessionState, type PlayerCharacter, type TileTrialState, type WorldSessionState,
++} from '@haven/core';
++import { captureSaveData } from './world-session-save.js';
++
++export const V21_RULESET = 'tile-society-21';
++type Data = Record<string, unknown>;
++const record = (raw: unknown): raw is Data => !!raw && typeof raw === 'object' && !Array.isArray(raw);
++export function isV21PlayerCharacter(raw: unknown): raw is Omit<PlayerCharacter, 'wander'> {
++  return hasWeeklyKeys(raw, ['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene']) &&
++    record(raw.actions) && Array.isArray(raw.actions.entries) && raw.actions.entries.every(entry => record(entry) && !['goOut', 'visit', 'persuade'].includes(entry.action as string)) &&
++    isPlayerCharacter({ ...raw, wander: emptyWander() });
++}
++function cityToV22(raw: unknown): boolean {
++  if (!hasWeeklyKeys(raw, ['world', 'revision', 'phase', 'tiles', 'happiness', 'goodsStock', 'society']) ||
++      !record(raw.society) || raw.society.rulesetId !== V21_RULESET) return false;
++  raw.society.rulesetId = SOCIETY_RULESET;
++  return true;
++}
++function oldNpcs(raw: unknown): boolean {
++  return Array.isArray(raw) && raw.every(npc => record(npc) && record(npc.household) && npc.household.source !== 'city');
++}
++function convert<T>(raw: unknown, change: (snapshot: Data) => boolean, valid: (raw: unknown) => raw is T): T | null {
++  try {
++    const copy: unknown = structuredClone(captureSaveData(raw));
++    return record(copy) && change(copy) && valid(copy) ? copy : null;
++  } catch { return null; }
++}
++export function upgradeV21City(raw: unknown): TileTrialState | null { return convert(raw, cityToV22, isTileTrialState); }
++export function upgradeV21WorldSession(raw: unknown): WorldSessionState | null {
++  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside']) && cityToV22(copy.city), isWorldSessionState);
++}
++export function upgradeV21NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
++  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds']) && oldNpcs(copy.npcs) && cityToV22(copy.city), isNpcWorldSessionState);
++}
++export function upgradeV21Session(raw: unknown, week: number): CharacterLifeSessionState | null {
++  if (!Number.isSafeInteger(week) || week < 1) return null;
++  return convert(raw, copy => {
++    if (!hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) || !isV21PlayerCharacter(copy.player) ||
++        !record(copy.city) || !record(copy.city.world) || copy.city.world.week !== week || !oldNpcs(copy.npcs) || !cityToV22(copy.city)) return false;
++    Object.assign(copy.player, { wander: emptyWander() });
++    return true;
++  }, isCharacterLifeSessionState);
++}
+diff --git a/packages/persistence/src/world-session-save.ts b/packages/persistence/src/world-session-save.ts
+index 81010d4f51409cea43d7bd9040eef98f502d79ee..531708c2c24e529e7d76f2755e507915c71394c7 100644
+--- a/packages/persistence/src/world-session-save.ts
++++ b/packages/persistence/src/world-session-save.ts
+@@ -7,6 +7,7 @@ import { upgradeV17WorldSession, V17_RULESET } from './upgrade-v17.js';
+ import { upgradeV18WorldSession, V18_RULESET } from './upgrade-v18.js';
+ import { upgradeV19WorldSession, V19_RULESET } from './upgrade-v19.js';
+ import { upgradeV20WorldSession, V20_RULESET } from './upgrade-v20.js';
++import { upgradeV21WorldSession, V21_RULESET } from './upgrade-v21.js';
+ 
+ export const WORLD_SESSION_SAVE_FORMAT = 'haven.world-session.save';
+ export type WorldSaveFailure = { success: false; error: { code: 'INVALID_SAVE' | 'INCOMPATIBLE_SAVE' | 'INVALID_SAVE_STATE' | 'SAVE_TOO_LARGE' | 'SAVE_FAILED'; message: string } };
+@@ -66,12 +67,12 @@ export function deserializeWorldSessionSave(text: unknown): { success: true; sta
+     if (typeof text !== 'string') return fail('INVALID_SAVE', 'Choose a world session checkpoint JSON file.');
+     if (tooLarge(text)) return fail('SAVE_TOO_LARGE', 'Checkpoint exceeds the 1 MiB limit.');
+     const value: unknown = JSON.parse(text);
+-    if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state']) || value.format !== WORLD_SESSION_SAVE_FORMAT || value.schemaVersion !== 1 || (value.cityRulesetId !== SOCIETY_RULESET && value.cityRulesetId !== V14_RULESET && value.cityRulesetId !== V15_RULESET && value.cityRulesetId !== V16_RULESET && value.cityRulesetId !== V17_RULESET && value.cityRulesetId !== V18_RULESET && value.cityRulesetId !== V19_RULESET && value.cityRulesetId !== V20_RULESET)) {
++    if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state']) || value.format !== WORLD_SESSION_SAVE_FORMAT || value.schemaVersion !== 1 || (value.cityRulesetId !== SOCIETY_RULESET && value.cityRulesetId !== V14_RULESET && value.cityRulesetId !== V15_RULESET && value.cityRulesetId !== V16_RULESET && value.cityRulesetId !== V17_RULESET && value.cityRulesetId !== V18_RULESET && value.cityRulesetId !== V19_RULESET && value.cityRulesetId !== V20_RULESET && value.cityRulesetId !== V21_RULESET)) {
+       return fail('INCOMPATIBLE_SAVE', 'Unsupported world checkpoint format, version or city ruleset. No migration was performed.');
+     }
+     const state = value.state;
+-    if (value.cityRulesetId === V14_RULESET || value.cityRulesetId === V15_RULESET || value.cityRulesetId === V16_RULESET || value.cityRulesetId === V17_RULESET || value.cityRulesetId === V18_RULESET || value.cityRulesetId === V19_RULESET || value.cityRulesetId === V20_RULESET) {
+-      const upgraded = value.cityRulesetId === V14_RULESET ? upgradeV14WorldSession(state) : value.cityRulesetId === V15_RULESET ? upgradeV15WorldSession(state) : value.cityRulesetId === V16_RULESET ? upgradeV16WorldSession(state) : value.cityRulesetId === V17_RULESET ? upgradeV17WorldSession(state) : value.cityRulesetId === V18_RULESET ? upgradeV18WorldSession(state) : value.cityRulesetId === V19_RULESET ? upgradeV19WorldSession(state) : upgradeV20WorldSession(state);
++    if (value.cityRulesetId === V14_RULESET || value.cityRulesetId === V15_RULESET || value.cityRulesetId === V16_RULESET || value.cityRulesetId === V17_RULESET || value.cityRulesetId === V18_RULESET || value.cityRulesetId === V19_RULESET || value.cityRulesetId === V20_RULESET || value.cityRulesetId === V21_RULESET) {
++      const upgraded = value.cityRulesetId === V14_RULESET ? upgradeV14WorldSession(state) : value.cityRulesetId === V15_RULESET ? upgradeV15WorldSession(state) : value.cityRulesetId === V16_RULESET ? upgradeV16WorldSession(state) : value.cityRulesetId === V17_RULESET ? upgradeV17WorldSession(state) : value.cityRulesetId === V18_RULESET ? upgradeV18WorldSession(state) : value.cityRulesetId === V19_RULESET ? upgradeV19WorldSession(state) : value.cityRulesetId === V20_RULESET ? upgradeV20WorldSession(state) : upgradeV21WorldSession(state);
+       return upgraded ? { success: true, state: upgraded } : fail('INCOMPATIBLE_SAVE', 'Unsupported city economy.');
+     }
+     const city = state && typeof state === 'object' ? Object.getOwnPropertyDescriptor(state, 'city')?.value : undefined;
+diff --git a/packages/simulation/src/__tests__/wander-fixture.ts b/packages/simulation/src/__tests__/wander-fixture.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..bc8662964d732d670e8c232e1546783cb7c63d25
+--- /dev/null
++++ b/packages/simulation/src/__tests__/wander-fixture.ts
+@@ -0,0 +1,12 @@
++import { generateNpc, type Acquaintance } from '@haven/core';
++import { town } from './acquisition-fixture.js';
++export const woman = (week = 1): Acquaintance => ({ id: 'npc_w1_city_0', place: 'streets', nameSalt: 0,
++  husband: { name: 'Aldric', socialClass: 'free' }, likes: 'company', affection: 55, trust: 10, suspicion: 0,
++  lastMetWeek: week, awayUntil: null, askFrom: null, payments: 0, warned: false, card: false, intimacy: {}, lipstick: null });
++export function wandering() {
++  let seed = 0;
++  while (['greedy'].includes(generateNpc(seed, 1, 'city', 0).npc.household.will.flaw.id)) seed++;
++  const s = town(seed);
++  s.player.wander.known = [woman()];
++  return s;
++}
+diff --git a/packages/simulation/src/__tests__/wander-name-space-stop.test.ts b/packages/simulation/src/__tests__/wander-name-space-stop.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..85c33595ebe9ec1a56377f6cf56fbbb74963836f
+--- /dev/null
++++ b/packages/simulation/src/__tests__/wander-name-space-stop.test.ts
+@@ -0,0 +1,31 @@
++import { expect, it } from 'vitest';
++import { createPlayerActionLog, generateNpc, isCharacterLifeSessionState, NPC_WANDER } from '@haven/core';
++import { populate, town } from './acquisition-fixture.js';
++
++it('STOP-001: a valid 40-NPC roster occupies every possible name of a future city key', () => {
++  const session = town(42);
++  populate(session, Array<string>(40).fill('estate-2'));
++  const week = session.city.world.week, seed = session.city.world.worldMetadata.worldSeed;
++  session.player.actions = createPlayerActionLog(week);
++  const next = generateNpc(seed, week, 'city', 0);
++  const given = next.npc.character.name.split(' ')[0];
++  session.npcs.forEach((npc, i) => {
++    // Custom identities and unique display names are accepted by main's portable reader.
++    npc.character.id = session.profiles[i].id = 'saturated-' + i;
++    npc.character.name = given + ' ' + NPC_WANDER.families[i];
++  });
++  expect(isCharacterLifeSessionState(session)).toBe(true);
++  const occupied = new Set(session.npcs.map(npc => npc.character.name));
++  const drawn = new Set<string>();
++  for (let salt = 0; salt < 1024; salt++) {
++    const name = generateNpc(seed, week, 'city', 0, salt).npc.character.name;
++    expect(name.startsWith(given + ' ')).toBe(true);
++    expect(occupied.has(name)).toBe(true);
++    drawn.add(name);
++  }
++  expect(drawn.size).toBe(40);
++  expect(session.player.wander.known).toHaveLength(0);
++  console.log(JSON.stringify({ stop: 'STOP-001', validRoster: true, residents: 40, known: 0,
++    seed, week, slot: 0, possibleNames: 40, occupiedNames: 40, examinedSalts: 1024,
++    conflict: 'Decisions 1, 2, 4 and 8 have no name-allocation outcome for a successful outing.' }));
++});
+diff --git a/packages/simulation/src/__tests__/wander-visits.test.ts b/packages/simulation/src/__tests__/wander-visits.test.ts
+new file mode 100644
+index 0000000000000000000000000000000000000000..974eefd573192ebca88084d0c185edf2ea157ed4
+--- /dev/null
++++ b/packages/simulation/src/__tests__/wander-visits.test.ts
+@@ -0,0 +1,51 @@
++import { describe, expect, it } from 'vitest';
++import * as core from '@haven/core';
++import { command, succeeded, town } from './acquisition-fixture.js';
++import { wandering } from './wander-fixture.js';
++
++describe('wandering visits', () => {
++  it('shows the meeting chance and blocks staffed places that are closed', () => {
++    const s = town(), chance = Reflect.get(core, 'meetPercent');
++    expect(chance).toBeTypeOf('function');
++    expect(['market', 'tavern', 'streets'].map(p => chance(s, p))).toStrictEqual([50, 45, 30]);
++    expect(command(s, 'GO_OUT', { place: 'market' })).toMatchObject({ success: false, error: { code: 'NO_PLACE' } });
++  });
++  it('spends one point, introduces a meeting or rests without going below zero Stress', () => {
++    let s = town(); s.player.character.emotions.stress = 2;
++    s = succeeded(s, 'GO_OUT', { place: 'streets' }).next;
++    expect(s.player.actions.entries).toStrictEqual([{ seq: 0, action: 'goOut', npcId: null, outcome: 'done' }]);
++    if (s.player.wander.meeting) {
++      s = succeeded(s, 'ANSWER_MEETING', { choice: 'introduce' }).next;
++      expect(s.player.wander.known).toHaveLength(1); expect(s.player.wander.meeting).toBeNull();
++    } else { expect(s.player.character.emotions.stress).toBe(0); expect(s.player.wander.bonus).toBe(15); }
++  });
++  it('Talk adds 3 Affection, 2 Trust, 2 Suspicion and spends exactly one point', () => {
++    const s = wandering(), row = s.player.wander.known[0], bytes = JSON.stringify(s);
++    const next = succeeded(s, 'VISIT', { id: row.id, action: 'talk' }).next;
++    expect(next.player.wander.known[0]).toMatchObject({ affection: 58, trust: 12, suspicion: 2 });
++    expect(next.player.actions.entries).toStrictEqual([{ seq: 0, action: 'visit', npcId: row.id, outcome: 'done' }]);
++    expect(JSON.stringify(s)).toBe(bytes);
++  });
++  it('blocks her third visit without blocking a different woman', () => {
++    let s = wandering(); const id = s.player.wander.known[0].id;
++    s = succeeded(s, 'VISIT', { id, action: 'talk' }).next;
++    s = succeeded(s, 'VISIT', { id, action: 'talk' }).next;
++    const bytes = JSON.stringify(s);
++    expect(command(s, 'VISIT', { id, action: 'talk' })).toMatchObject({ success: false, error: { code: 'VISITS_USED' } });
++    expect(JSON.stringify(s)).toBe(bytes);
++  });
++  it.each(['GO_OUT', 'VISIT', 'PERSUADE'])('blocks %s while a household refusal must stay the last log entry', type => {
++    const s = wandering(), id = s.player.wander.known[0].id;
++    s.player.actions.entries = [{ seq: 0, action: 'date', npcId: 'departed', outcome: 'refused' }];
++    s.player.actions.pending = { seq: 0, action: 'date', npcId: 'departed', part: null };
++    const bytes = JSON.stringify(s), fields = type === 'GO_OUT' ? { place: 'streets' } : type === 'VISIT' ? { id, action: 'talk' } : { id, homeTileId: 'estate-1' };
++    expect(command(s, type, fields)).toMatchObject({ success: false, error: { code: 'REFUSAL_OPEN' } });
++    expect(JSON.stringify(s)).toBe(bytes); expect(core.isPlayerActionLog(s.player.actions)).toBe(true);
++  });
++  it('refuses Intimacy at 50 and accepts the availability boundary at 51', () => {
++    const s = wandering(), row = s.player.wander.known[0]; row.affection = 50;
++    expect(command(s, 'VISIT', { id: row.id, action: 'intimacy', part: 'hand' })).toMatchObject({ success: false, error: { code: 'TOO_EARLY' } });
++    row.affection = 51;
++    expect(command(s, 'VISIT', { id: row.id, action: 'intimacy', part: 'hand' }).success).toBe(true);
++  });
++});
+diff --git a/packages/ui/src/character-life-session.ts b/packages/ui/src/character-life-session.ts
+index 49c78a67621f2b9c9d9a1b33ea4bd66d2f0e85bc..7677a3b60459bdfebb23e3da1583869570491fc5 100644
+--- a/packages/ui/src/character-life-session.ts
++++ b/packages/ui/src/character-life-session.ts
+@@ -1,5 +1,5 @@
+ ﻿import { SOCIETY_RULESET, type CharacterLifeSessionState, isCharacterLifeSessionState } from '@haven/core';
+-import { captureSaveData, deserializeCharacterLifeSave, serializeCharacterLifeSave, createMemoryGameStore, sessionToRecords, recordsToSession, savedCityRuleset, savedSessionWeek, upgradeV14Session, upgradeV15Session, upgradeV16Session, upgradeV17Session, upgradeV18Session, upgradeV19Session, upgradeV20Session, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET, V19_RULESET, V20_RULESET, type GameStore, type StoredRecord } from '@haven/persistence';
++import { captureSaveData, deserializeCharacterLifeSave, serializeCharacterLifeSave, createMemoryGameStore, sessionToRecords, recordsToSession, savedCityRuleset, savedSessionWeek, upgradeV14Session, upgradeV15Session, upgradeV16Session, upgradeV17Session, upgradeV18Session, upgradeV19Session, upgradeV20Session, upgradeV21Session, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET, V19_RULESET, V20_RULESET, V21_RULESET, type GameStore, type StoredRecord } from '@haven/persistence';
+ import { createIndexedDbGameStore } from './indexeddb-store.js';
+ import { prepareNpcWorldSessionLoad } from './world-npc-session.js';
+ export const CHARACTER_LIFE_CHECKPOINT_SOCIETY_KEY = 'haven.character-life-session-society.checkpoint.v1';
+@@ -8,7 +8,7 @@ export const SESSION_ONLY_CHECKPOINT_MESSAGE = 'Saved for this session only. Use
+ export const DAMAGED_CHECKPOINT_MESSAGE = 'This checkpoint file is damaged or was changed and cannot be loaded. Your game was preserved.';
+ // Outfits have a style since ruleset 19. The upgraded state does not say that it was upgraded, so the readers remember it.
+ const BEFORE_STYLES: readonly string[] = [V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET];
+-const UPGRADED: readonly string[] = [...BEFORE_STYLES, V19_RULESET, V20_RULESET];
++const UPGRADED: readonly string[] = [...BEFORE_STYLES, V19_RULESET, V20_RULESET, V21_RULESET];
+ const readBeforeStyles = new WeakSet<CharacterLifeSessionState>();
+ // The one-time notice for a state just opened from local storage, or from the text of an imported file.
+ export function upgradeNotice(state: CharacterLifeSessionState, text?: string): string {
+@@ -58,7 +58,7 @@ export function prepareCharacterLifeLoad(live: CharacterLifeSessionState, loaded
+       : version === V16_RULESET ? upgradeV16Session(snapshot, savedSessionWeek(snapshot))
+       : version === V17_RULESET ? upgradeV17Session(snapshot, savedSessionWeek(snapshot))
+       : version === V18_RULESET ? upgradeV18Session(snapshot, savedSessionWeek(snapshot))
+-      : version === V19_RULESET ? upgradeV19Session(snapshot, savedSessionWeek(snapshot)) : version === V20_RULESET ? upgradeV20Session(snapshot, savedSessionWeek(snapshot)) : snapshot;
++      : version === V19_RULESET ? upgradeV19Session(snapshot, savedSessionWeek(snapshot)) : version === V20_RULESET ? upgradeV20Session(snapshot, savedSessionWeek(snapshot)) : version === V21_RULESET ? upgradeV21Session(snapshot, savedSessionWeek(snapshot)) : snapshot;
+     if (!isCharacterLifeSessionState(captured)) return fail('Checkpoint must contain a valid complete Character Life session in Planning.');
+     const base = prepareNpcWorldSessionLoad(live, { city: captured.city,outside: captured.outside,npcs: captured.npcs,bonds: captured.bonds },expectedRevision);
+     if (!base.success) return base;
+diff --git a/packages/ui/src/world-npc-session.ts b/packages/ui/src/world-npc-session.ts
+index 2304f224bc62499b8b490b61aff35ab6908a1e22..8ad5b9d4ca9d1818cb217856d85d677875c271bf 100644
+--- a/packages/ui/src/world-npc-session.ts
++++ b/packages/ui/src/world-npc-session.ts
+@@ -1,5 +1,5 @@
+ import { isNpcWorldSessionState, isWorldNpcList, type NpcWorldSessionState } from '@haven/core';
+-import { captureSaveData, savedCityRuleset, upgradeV14NpcWorldSession, upgradeV15NpcWorldSession, upgradeV16NpcWorldSession, upgradeV17NpcWorldSession, upgradeV18NpcWorldSession, upgradeV19NpcWorldSession, upgradeV20NpcWorldSession, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET, V19_RULESET, V20_RULESET } from '@haven/persistence';
++import { captureSaveData, savedCityRuleset, upgradeV14NpcWorldSession, upgradeV15NpcWorldSession, upgradeV16NpcWorldSession, upgradeV17NpcWorldSession, upgradeV18NpcWorldSession, upgradeV19NpcWorldSession, upgradeV20NpcWorldSession, upgradeV21NpcWorldSession, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET, V19_RULESET, V20_RULESET, V21_RULESET } from '@haven/persistence';
+ import { prepareWorldSessionLoad } from './world-session.js';
+ 
+ type Failure = { success: false; message: string };
+@@ -10,7 +10,7 @@ export function prepareNpcWorldSessionLoad(live: NpcWorldSessionState, loaded: u
+   try {
+     const snapshot = captureSaveData(loaded);
+     const version = savedCityRuleset(snapshot);
+-    const captured = version === V14_RULESET ? upgradeV14NpcWorldSession(snapshot) : version === V15_RULESET ? upgradeV15NpcWorldSession(snapshot) : version === V16_RULESET ? upgradeV16NpcWorldSession(snapshot) : version === V17_RULESET ? upgradeV17NpcWorldSession(snapshot) : version === V18_RULESET ? upgradeV18NpcWorldSession(snapshot) : version === V19_RULESET ? upgradeV19NpcWorldSession(snapshot) : version === V20_RULESET ? upgradeV20NpcWorldSession(snapshot) : snapshot;
++    const captured = version === V14_RULESET ? upgradeV14NpcWorldSession(snapshot) : version === V15_RULESET ? upgradeV15NpcWorldSession(snapshot) : version === V16_RULESET ? upgradeV16NpcWorldSession(snapshot) : version === V17_RULESET ? upgradeV17NpcWorldSession(snapshot) : version === V18_RULESET ? upgradeV18NpcWorldSession(snapshot) : version === V19_RULESET ? upgradeV19NpcWorldSession(snapshot) : version === V20_RULESET ? upgradeV20NpcWorldSession(snapshot) : version === V21_RULESET ? upgradeV21NpcWorldSession(snapshot) : snapshot;
+     if (!isNpcWorldSessionState(captured)) return fail('Checkpoint must contain a valid complete NPC world session in Planning.');
+     const prepared = prepareWorldSessionLoad({ city: live.city, outside: live.outside }, { city: captured.city, outside: captured.outside }, expectedRevision);
+     if (!prepared.success) return prepared;
+diff --git a/packages/ui/src/world-session.ts b/packages/ui/src/world-session.ts
+index 71f8fd687d0331d1fbac49a1fb69552eb8cd7879..e5f136895451d38b9011d63a5c23b89183be80da 100644
+--- a/packages/ui/src/world-session.ts
++++ b/packages/ui/src/world-session.ts
+@@ -1,5 +1,5 @@
+ import { isWorldSessionState, type WorldSessionState } from '@haven/core';
+-import { captureSaveData, savedCityRuleset, upgradeV14WorldSession, upgradeV15WorldSession, upgradeV16WorldSession, upgradeV17WorldSession, upgradeV18WorldSession, upgradeV19WorldSession, upgradeV20WorldSession, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET, V19_RULESET, V20_RULESET } from '@haven/persistence';
++import { captureSaveData, savedCityRuleset, upgradeV14WorldSession, upgradeV15WorldSession, upgradeV16WorldSession, upgradeV17WorldSession, upgradeV18WorldSession, upgradeV19WorldSession, upgradeV20WorldSession, upgradeV21WorldSession, V14_RULESET, V15_RULESET, V16_RULESET, V17_RULESET, V18_RULESET, V19_RULESET, V20_RULESET, V21_RULESET } from '@haven/persistence';
+ import { executeTileTrialCommand } from '@haven/simulation';
+ 
+ type Failure = { success: false; message: string };
+@@ -9,7 +9,7 @@ export function prepareWorldSessionLoad(live: WorldSessionState, loaded: unknown
+   try {
+     const snapshot = captureSaveData(loaded);
+     const version = savedCityRuleset(snapshot);
+-    const captured = version === V14_RULESET ? upgradeV14WorldSession(snapshot) : version === V15_RULESET ? upgradeV15WorldSession(snapshot) : version === V16_RULESET ? upgradeV16WorldSession(snapshot) : version === V17_RULESET ? upgradeV17WorldSession(snapshot) : version === V18_RULESET ? upgradeV18WorldSession(snapshot) : version === V19_RULESET ? upgradeV19WorldSession(snapshot) : version === V20_RULESET ? upgradeV20WorldSession(snapshot) : snapshot;
++    const captured = version === V14_RULESET ? upgradeV14WorldSession(snapshot) : version === V15_RULESET ? upgradeV15WorldSession(snapshot) : version === V16_RULESET ? upgradeV16WorldSession(snapshot) : version === V17_RULESET ? upgradeV17WorldSession(snapshot) : version === V18_RULESET ? upgradeV18WorldSession(snapshot) : version === V19_RULESET ? upgradeV19WorldSession(snapshot) : version === V20_RULESET ? upgradeV20WorldSession(snapshot) : version === V21_RULESET ? upgradeV21WorldSession(snapshot) : snapshot;
+     if (!isWorldSessionState(captured)) return fail('Checkpoint must contain a valid complete world session in Planning.');
+     const result = executeTileTrialCommand(live.city, { type: 'LOAD_TRIAL', expectedRevision, snapshot: captured.city });
+     return result.success ? { success: true, next: { city: result.nextState, outside: captured.outside } } : fail(result.error.message);

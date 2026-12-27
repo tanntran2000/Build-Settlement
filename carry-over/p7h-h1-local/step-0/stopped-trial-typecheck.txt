@@ -1,0 +1,23 @@
+UTC: 2026-12-27T00:14:47.544Z
+Base/HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+HEAD tree: 95d9a2a3856bd8a6e1a9aee50a099aa5fc2082c9
+Command: npm run typecheck
+
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+packages/core/src/character/__tests__/validate.test.ts(28,141): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(session: CharacterLifeSessionState, keys: readonly NpcTestKey[]): CharacterLifeSessionState', gave the following error.
+    Property 'wander' is missing in type '{ character: NamedCharacter; profile: CharacterProfile; purse: { moneyMilli: number; levyPercent: number; donatedThisWeekMilli: number; robbery: null; }; ... 4 more ...; scene: null; }' but required in type 'PlayerCharacter'.
+  Overload 2 of 2, '(session: NpcWorldSessionState, keys: readonly NpcTestKey[]): NpcWorldSessionState', gave the following error.
+    Object literal may only specify known properties, and 'player' does not exist in type 'NpcWorldSessionState'.
+packages/core/src/world/npc-price.ts(21,36): error TS2345: Argument of type 'NpcSource' is not assignable to parameter of type 'AcquisitionSource'.
+  Type '"city"' is not assignable to type 'AcquisitionSource'.
+
+Exit: 2
+End UTC: 2026-12-27T00:14:56.850Z

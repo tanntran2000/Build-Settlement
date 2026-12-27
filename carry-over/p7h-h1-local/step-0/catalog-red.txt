@@ -1,0 +1,42 @@
+UTC: 2026-12-27T00:01:53.225Z
+Base/HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+HEAD tree: 95d9a2a3856bd8a6e1a9aee50a099aa5fc2082c9
+Command: npm test -- packages/core/src/wander/__tests__/catalog.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/wander/__tests__/catalog.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/core/src/wander/__tests__/catalog.test.ts (2 tests | 1 failed) 10ms
+   × validates every wander numeric leaf and reports its data path 6ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+   Start at  07:01:54
+   Duration  1.05s (transform 636ms, setup 0ms, import 846ms, tests 10ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/wander/__tests__/catalog.test.ts > validates every wander numeric leaf and reports its data path
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/core/src/wander/__tests__/catalog.test.ts:10:20
+      8| it('validates every wander numeric leaf and reports its data path', ()…
+      9|   const validate = Reflect.get(core, 'validateNpcWander');
+     10|   expect(validate).toBeTypeOf('function');
+       |                    ^
+     11|   expect(validate(structuredClone(json))).toStrictEqual(json);
+     12|   function numbers(value: unknown, path: string[] = []): string[][] {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T00:01:55.187Z

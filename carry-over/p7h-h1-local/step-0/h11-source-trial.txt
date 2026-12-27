@@ -1,0 +1,63 @@
+UTC: 2026-12-27T00:03:12.716Z
+Base/HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+HEAD tree: 95d9a2a3856bd8a6e1a9aee50a099aa5fc2082c9
+Command: npm test -- packages/core/src/world/__tests__/npc-city-source.test.ts packages/core/src/wander/__tests__/catalog.test.ts packages/core/src/wander/__tests__/invariants.test.ts packages/core/src/world/__tests__/npc-generator.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/world/__tests__/npc-city-source.test.ts packages/core/src/wander/__tests__/catalog.test.ts packages/core/src/wander/__tests__/invariants.test.ts packages/core/src/world/__tests__/npc-generator.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/core/src/world/__tests__/npc-generator.test.ts (67 tests | 1 failed) 266ms
+     × pins the complete frozen data including all 80 globally distinct given names 11ms
+ ❯ packages/core/src/world/__tests__/npc-city-source.test.ts (2 tests | 1 failed) 349ms
+     × values a city servant finitely and refuses a sale 6ms
+
+ Test Files  2 failed | 2 passed (4)
+      Tests  2 failed | 70 passed (72)
+   Start at  07:03:13
+   Duration  1.73s (transform 2.98s, setup 0ms, import 4.44s, tests 642ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-city-source.test.ts > P7-H city generator > values a city servant finitely and refuses a sale
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/world/__tests__/npc-city-source.test.ts:20:92
+     18|   it('values a city servant finitely and refuses a sale', () => {
+     19|     const { npc } = Reflect.apply(core.generateNpc, null, [42, 1, 'cit…
+     20|     expect(Number.isFinite(Reflect.apply(core.npcValueMilli, null, [np…
+       |                                                                                            ^
+     21|     expect(core.npcSellMilli(npc)).toBe(0);
+     22|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > NPC generator catalog > pins the complete frozen data including all 80 globally distinct given names
+AssertionError: expected '24a9b1ed5f3ba1a6748880c36131af2f894b3…' to be 'ad57befafbe267dd2d858310d530ac670c5ee…' // Object.is equality
+
+Expected: "ad57befafbe267dd2d858310d530ac670c5eef8c4d90432be2f750803b37ca14"
+Received: "24a9b1ed5f3ba1a6748880c36131af2f894b329f365b16eafaf1f7c50e727d71"
+
+ ❯ packages/core/src/world/__tests__/npc-generator.test.ts:252:25
+    250|       heightCm: [168, 174, 162], weightKg: [58, 70, 55], measurements:…
+    251|         { chestCm: 92, waistCm: 72, hipsCm: 99, disclosure: 'unknown' …
+    252|     expect(sha(before)).toBe('ad57befafbe267dd2d858310d530ac670c5eef8c…
+       |                         ^
+    253|     expect(sha(data)).toBe('3af3c659608cd51b0d2881fdc6a352aaf98dbfe2a5…
+    254|     expect(Object.isFrozen(data.cultures.saltmere.given)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T00:03:15.495Z
