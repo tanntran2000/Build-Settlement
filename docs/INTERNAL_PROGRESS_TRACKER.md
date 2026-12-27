@@ -2351,3 +2351,26 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Duyệt spec son môi v0.2", "Duyệt kế hoạch son môi", "Duyệt file và test L2", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
 - **Disclosed.** The Builder (T3) wrote all code and tests. Claude's Step 0 audit missed the order of two limits that TASK-56 found (Lychee at full closeness). The Builder's first full unit run failed on the time limit of one new test, which was shortened; its checks stayed. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** Lipstick L3 (screens). Its Step 0 runs in the Builder thread "Lipstick L3". By the owner's decision of 2026-12-26 ("Cho art chạy song song, lên khung art ngay đi") the art work runs beside it.
+
+## Lipstick L3 screens: shop, prints, clue scenes, the bath — PR #167 G6 (2026-12-27 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `b8a2b5a`.
+
+- **What changed.** PR L3 of `docs/superpowers/plans/2026-12-25-lipstick.md`. The six lipsticks are in the Drug Store and the gift panel, prints show on her body map and on the Lord's page with the Bath button, and clue scenes are switched on (`scene.enabled: true`) with their card, the reminder beside End Week and the reasons on blocked controls. One rule line changed: History names an allowed man only after the Player has discovered him. This closes the lipstick package.
+- **Merge.** PR #167 (`feat/lipstick-screens`) merged under G5 at 2026-12-26T23:28:57Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `b8a2b5a38ed1a0c9625798bfe205a02992ff04a3`, with parents `f017c90` and `522da51`.
+  - Accepted head: `522da51df6def2042e86cfcc77a1994439b922b1`.
+- **Trees.** The merge tree `95d9a2a3856bd8a6e1a9aee50a099aa5fc2082c9` is identical to the accepted head tree `95d9a2a3856bd8a6e1a9aee50a099aa5fc2082c9`.
+- **Main CI.** Quality Gate run [52025019506](https://github.com/tanntran2000/Build-Settlement/actions/runs/52025019506) (push, at the merge SHA). SUCCESS:
+  - unit: 6,199 tests in 251 files;
+  - smoke: 709 passed (33.2 min);
+  - the dependency audit reported 0 vulnerabilities.
+- **Pre-merge.**
+  - Tester (cloud) at `522da51d`: gates 1–7 exit 0, unit 6,199; full `CI=1` smoke 709/709, no retry (9.6 min, Chromium override, 3 workers); guard bot 40 games, 46,165 steps, 0 violations; first download 239,795 B gzip.
+  - Builder (TUF): gates 7/7, unit 6,199; browser set 430/430; first download 240,521 B.
+  - PR CI: run 51968065400 success (unit 6,199, smoke 709); claude-review success.
+  - Review: Codex Cloud, thread `6b2f9622-7a9c-83ec-9b06-85370dfc1089`. TASK-58 **FAIL** (three P2, all fixed), TASK-59 **PASS** at the final head (reports `3847c3c1`, `bf840f70`).
+- **Evidence.** [`docs/verification/lipstick-l3-pr167/`](https://github.com/tanntran2000/Build-Settlement/tree/87b7cc3c17da0d9bf437dadaa00f3f21317314ba/docs/verification/lipstick-l3-pr167) on `docs/p7-npc-design` (`87b7cc3`).
+- **Owner instructions** (verbatim): "Duyệt cả 4 điểm L3", "Duyệt sửa 3 lỗi L3", "Ok làm đi"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** The Builder (T3) wrote all code and tests. Claude's Step 0 audit missed the three findings of TASK-58; one of them came from L2. The new test L3_F02 was on hold once under AGENTS §4 and corrected with the owner's approval. In TASK-59 the reviewer's executor did not start, so it ran no repository test. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** P7-H, wandering women and netori: spec and plan approved on 2026-12-27 ("Duyệt spec P7-H", "Duyệt kế hoạch P7-H"). Its Step 0 runs in the Builder thread "P7-H H1".
