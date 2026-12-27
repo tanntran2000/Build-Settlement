@@ -50,7 +50,7 @@ it('appends empty bonds and the zero road to new games', () => { // S001
   expect(Reflect.get(state, 'bonds')).toStrictEqual([]);
   expect(Reflect.get(state.player, 'road')).toStrictEqual(ZERO_ROAD);
   expect(Object.keys(state)).toStrictEqual(['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']);
-  expect(Object.keys(state.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene']);
+  expect(Object.keys(state.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene', 'wander']);
   const world = core.createNpcWorldSession(42); expect(world.success).toBe(true);
   if (!world.success) throw Error(world.error.message);
   expect(Object.keys(world.value)).toStrictEqual(['city', 'outside', 'npcs', 'bonds']);

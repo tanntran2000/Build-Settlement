@@ -93,7 +93,7 @@ it('upgrades a v16 life save with only the approved v17 paths', () => { // U001
   const upgrade = required<Upgrade>('upgradeV16Session'), old = source(), before = JSON.stringify(old);
   const next = full(upgrade, old); expect(next).toStrictEqual(expected(old));
   expect(Object.keys(next)).toStrictEqual(['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']);
-  expect(Object.keys(next.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene']);
+  expect(Object.keys(next.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene', 'wander']);
   for (const npc of next.npcs) expect(Object.keys(npc)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition']);
   const restored = stripD1(next); Reflect.set(restored.city.society!, 'rulesetId', 'tile-society-16');
   expect(JSON.stringify(restored)).toBe(before); expect(JSON.stringify(old)).toBe(before);

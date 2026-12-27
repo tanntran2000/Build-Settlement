@@ -1,0 +1,76 @@
+import { expect, it } from 'vitest';
+import * as core from '@haven/core';
+const weekRules = await import('../' + 'npc-wander-week.js').catch(() => ({runWanderWeek() { throw Error('runWanderWeek is absent on main'); }}));
+import { command, succeeded } from './acquisition-fixture.js';
+import { wandering } from './wander-fixture.js';
+
+it('uses the closed log week after the city has advanced, with one print charge per woman', () => {
+  const s = wandering(), row = s.player.wander.known[0];
+  row.suspicion = 50; s.city.world.week = 2;
+  s.player.actions.entries = [{ seq: 0, action: 'visit' as core.LogAction, npcId: row.id, outcome: 'refused' }];
+  s.player.prints = [0, 1].map(() => ({ from: row.id, name: 'City woman', colour: 'peach', region: 'cheek', untilWeek: 1 }));
+  expect(weekRules.runWanderWeek(s, {week: 2})).toMatchObject([{line: 'warned'}]);
+  expect(row.suspicion).toBe(60); expect(row.lastMetWeek).toBe(1);
+});
+it('closes an ignored husband card once and covers the next four weeks without reopening', () => {
+  const s = wandering(), row = s.player.wander.known[0]; row.card = true; row.suspicion = 100;
+  s.city.world.week = 2;
+  const lines = weekRules.runWanderWeek(s, {week: 2});
+  expect(lines.filter(line => line.line === 'backedOff')).toHaveLength(1);
+  expect(lines.some(line => line.line === 'husband')).toBe(false);
+  expect(row).toMatchObject({card: false, suspicion: 85, awayUntil: 5, affection: 45, lastMetWeek: 2});
+  s.player.actions = core.createPlayerActionLog(2);
+  expect(command(s, 'VISIT', {id: row.id, action: 'talk'})).toMatchObject({success: false, error: {code: 'STAY_AWAY'}});
+});
+it('warns again only after falling below 60 and removes her after six closed quiet weeks', () => {
+  const s = wandering(), row = s.player.wander.known[0]; row.suspicion = 70;
+  for (let closed = 1; closed <= 6; closed++) {
+    s.city.world.week = closed + 1; s.player.actions = core.createPlayerActionLog(closed);
+    const lines = weekRules.runWanderWeek(s, {week: closed + 1});
+    if (closed < 6) expect(lines?.some(r => r.line === 'left')).toBe(false);
+  }
+  expect(s.player.wander.known).toHaveLength(1);
+  s.city.world.week = 8; s.player.actions = core.createPlayerActionLog(7);
+  expect(weekRules.runWanderWeek(s, {week: 8})).toMatchObject([{line: 'left'}]);
+  expect(s.player.wander.known).toHaveLength(0);
+});
+it.each([['free', 15000, 23000], ['makers', 20000, 30000], ['merchants', 40000, 60000]] as const)('charges the Purse for %s with whole-Money ceiling', (socialClass, first, second) => {
+  let s = wandering(); const row = s.player.wander.known[0]; row.card = true; row.suspicion = 100; s.city.world.week = 3; s.player.actions = core.createPlayerActionLog(3); row.husband.socialClass = socialClass;
+  s.player.purse.moneyMilli = first - 1;
+  expect(command(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'pay'})).toMatchObject({success: false, error: {code: 'NOT_ENOUGH_MONEY'}});
+  s.player.purse.moneyMilli = first + second;
+  s = succeeded(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'pay'}).next;
+  expect(s.player.purse.moneyMilli).toBe(second); expect(s.player.wander.known[0].suspicion).toBe(50);
+  s.player.wander.known[0].card = true; s.player.wander.known[0].suspicion = 100;
+  s = succeeded(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'pay'}).next;
+  expect(s.player.purse.moneyMilli).toBe(0);
+});
+it('Threaten clamps meters; clicked Back off covers the current week and three more', () => {
+  let s = wandering(); const row = s.player.wander.known[0]; row.card = true; row.suspicion = 100;
+  const standing = s.city.society!.standing;
+  s = succeeded(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'threaten'}).next;
+  expect(s.city.society!.standing).toBe(Math.max(0, standing - 3));
+  expect(s.player.wander.known[0]).toMatchObject({affection: 50, trust: 0, suspicion: 20, card: false});
+  s.player.wander.known[0].card = true; s.player.wander.known[0].suspicion = 100;
+  s = succeeded(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'backOff'}).next;
+  expect(s.player.wander.known[0]).toMatchObject({affection: 40, awayUntil: 4});
+});
+it('refuses an escalated price beyond the largest possible Purse without discounting it', () => {
+  const s = wandering(), row = s.player.wander.known[0]; row.card = true; row.suspicion = 100; row.payments = 80; row.lastMetWeek = 81; s.city.world.week = 81; s.player.actions = core.createPlayerActionLog(81);
+  s.player.purse.moneyMilli = Number.MAX_SAFE_INTEGER;
+  expect(core.husbandPriceMilli(row)).toBeGreaterThan(Number.MAX_SAFE_INTEGER);
+  const before = JSON.stringify(s);
+  expect(command(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'pay'})).toMatchObject({success: false, error: {code: 'NOT_ENOUGH_MONEY'}});
+  expect(JSON.stringify(s)).toBe(before);
+});
+it('does not count four off-limit weeks toward the six quiet weeks', () => {
+  const s = wandering(), row = s.player.wander.known[0];
+  Object.assign(row, { card: true, suspicion: 100 });
+  s.city.world.week = 2; s.player.actions = core.createPlayerActionLog(2);
+  let current = succeeded(s, 'ANSWER_HUSBAND', { id: row.id, choice: 'backOff' }).next;
+  for (let closed = 2; closed <= 11; closed++) {
+    current.city.world.week = closed + 1; current.player.actions = core.createPlayerActionLog(closed);
+    weekRules.runWanderWeek(current, { week: closed + 1 });
+    expect(current.player.wander.known).toHaveLength(closed < 11 ? 1 : 0);
+  }
+});

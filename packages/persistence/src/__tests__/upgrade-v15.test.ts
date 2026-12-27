@@ -73,7 +73,7 @@ it('upgrades each v15 fixture to v17 with only version and appended interaction 
     expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-21');
     const expected = expectedV17(old.state);
     expect(decoded.state).toStrictEqual(expected);
-    expect(Object.keys(decoded.state.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene']);
+    expect(Object.keys(decoded.state.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene', 'wander']);
     const wanted = JSON.stringify({ ...old, cityRulesetId: 'tile-society-21', state: expected });
     expect(exportText(decoded.state)).toBe(wanted);
     const shelf = `,"drugShelf":${JSON.stringify(expected.city.society!.items.drugShelf)}`;

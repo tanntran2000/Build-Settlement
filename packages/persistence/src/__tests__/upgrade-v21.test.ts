@@ -1,0 +1,71 @@
+import { readFileSync, readdirSync } from 'node:fs';
+import { expect, it } from 'vitest';
+import * as persistence from '../index.js';
+import * as core from '@haven/core';
+import { limitCases, limitSession } from '../../../core/src/wander/__tests__/limits.js';
+
+const fixtures = new URL('./fixtures/society-v21/', import.meta.url);
+it('upgrades ten v21 saves without changing anything but ruleset and empty wander', () => {
+  const files = readdirSync(fixtures);
+  expect(files).toHaveLength(10);
+  const upgrade = Reflect.get(persistence, 'upgradeV21Session'), upgradeCity = Reflect.get(persistence, 'upgradeV21City');
+  expect(upgrade).toBeTypeOf('function'); expect(upgradeCity).toBeTypeOf('function');
+  for (const file of files) {
+    const text = readFileSync(new URL(file, fixtures), 'utf8'), old = JSON.parse(text);
+    const next = file === 'new-game.json' ? upgradeCity(old.state) : upgrade(old.state, old.state.city.world.week);
+    expect(next, file).not.toBeNull();
+    if (next === null) throw Error('Upgrade failed: ' + file);
+    const copy = structuredClone(next);
+    if (!('player' in copy)) Reflect.set(copy.society!, 'rulesetId', 'tile-society-21');
+    else {
+      expect(copy.player.wander).toStrictEqual({ bonus: 0, meeting: null, known: [] });
+      Reflect.deleteProperty(copy.player, 'wander');
+      Reflect.set(copy.city.society!, 'rulesetId', 'tile-society-21');
+      expect(core.isCharacterLifeSessionState(next)).toBe(true);
+      expect(persistence.deserializeCharacterLifeSave(text)).toStrictEqual({ success: true, state: next });
+      expect(persistence.recordsToSession(persistence.sessionToRecords('wander', old.state))).toStrictEqual(next);
+    }
+    expect(copy, file).toStrictEqual(old.state);
+    expect(readFileSync(new URL(file, fixtures), 'utf8')).toBe(text);
+  }
+});
+it.each(limitCases)('checks %s in the core guard, Import and detached rows without changing input', (_name, valid, invalid) => {
+  const state = limitSession(); valid(state);
+  expect(core.isCharacterLifeSessionState(state)).toBe(true);
+  expect(persistence.recordsToSession(persistence.sessionToRecords('limit', state))).toStrictEqual(state);
+  invalid(state); const before = JSON.stringify(state);
+  expect(core.isCharacterLifeSessionState(state)).toBe(false);
+  const text = JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-22', state });
+  expect(persistence.deserializeCharacterLifeSave(text).success).toBe(false);
+  expect(() => persistence.recordsToSession(persistence.sessionToRecords('limit', state))).toThrow();
+  expect(JSON.stringify(state)).toBe(before);
+});
+it('refuses a v21 city departure without rewriting the old save', () => {
+  const old = JSON.parse(readFileSync(new URL('life-new-game.json', fixtures), 'utf8'));
+  old.state.city.society.acquisition = { ...core.emptyAcquisition(), week: 1,
+    departures: [{ kind: 'released', id: 'npc_w1_city_0', name: 'Aldric' }] };
+  const before = JSON.stringify(old);
+  expect(Reflect.get(persistence, 'upgradeV21Session')(old.state, 1)).toBeNull();
+  expect(persistence.deserializeCharacterLifeSave(before).success).toBe(false);
+  expect(JSON.stringify(old)).toBe(before);
+});
+it('refuses an old recoverable wrong part together with a second damaged plan field', () => {
+  const old = JSON.parse(readFileSync(new URL('../../../core/src/lipstick/__tests__/fixtures/occupied-v20.json', import.meta.url), 'utf8')).state;
+  const npc = old.npcs[0];
+  npc.ntr.planned = { week: 7, kind: 'harassment', laneId: 'strangers', venue: 'hall', part: 'vagina', absent: 'wrong' };
+  const before = JSON.stringify(old);
+  expect(persistence.upgradeV20Session(old, 7)).toBeNull();
+  expect(JSON.stringify(old)).toBe(before);
+});
+it.each(['wander', 'goOut', 'city'])('refuses v21 carrying %s and preserves its source', kind => {
+  const old = JSON.parse(readFileSync(new URL('life-new-game.json', fixtures), 'utf8')).state;
+  if (kind === 'wander') old.player.wander = { bonus: 0, meeting: null, known: [] };
+  if (kind === 'goOut') old.player.actions.entries = [{ seq: 0, action: 'goOut', npcId: null, outcome: 'done' }];
+  if (kind === 'city') {
+    const { npc, profile } = Reflect.apply(core.generateNpc, null, [old.outside.seed, 1, 'city', 0]);
+    old.npcs.push(npc); old.profiles.push(profile);
+  }
+  const before = JSON.stringify(old);
+  expect(Reflect.get(persistence, 'upgradeV21Session')(old, old.city.world.week)).toBeNull();
+  expect(JSON.stringify(old)).toBe(before);
+});
