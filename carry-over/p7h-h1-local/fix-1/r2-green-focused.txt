@@ -1,0 +1,32 @@
+UTC: 2026-12-27T04:06:18.674Z
+HEAD: d9412dd945f44bf74af14e6ffbcf0986376e3d39
+Tree: 0fffeb30240b77dcaa140cc6a9553cf16301682e
+Dirty: true
+Command: npm test -- packages/core/src/wander/__tests__ packages/persistence/src/__tests__/upgrade-v21.test.ts packages/simulation/src/__tests__/wander-husband.test.ts packages/simulation/src/__tests__/wander-join.test.ts packages/simulation/src/__tests__/wander-visits.test.ts packages/simulation/src/__tests__/wander-name-space-stop.test.ts --maxWorkers=4 --reporter=default --reporter=json --outputFile=<packet>/r2-green-focused.raw.json
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/wander/__tests__ packages/persistence/src/__tests__/upgrade-v21.test.ts packages/simulation/src/__tests__/wander-husband.test.ts packages/simulation/src/__tests__/wander-join.test.ts packages/simulation/src/__tests__/wander-visits.test.ts packages/simulation/src/__tests__/wander-name-space-stop.test.ts --maxWorkers=4 --reporter=default --reporter=json --outputFile=<packet>/r2-green-focused.raw.json
+
+
+ RUN  v4.1.12 <worktree>
+
+ ✓ packages/core/src/wander/__tests__/catalog.test.ts (67 tests) 27ms
+ ✓ packages/core/src/wander/__tests__/invariants.test.ts (48 tests) 258ms
+ ✓ packages/simulation/src/__tests__/wander-visits.test.ts (18 tests) 235ms
+ ✓ packages/simulation/src/__tests__/wander-husband.test.ts (10 tests) 152ms
+ ✓ packages/persistence/src/__tests__/upgrade-v21.test.ts (54 tests) 867ms
+ ✓ packages/simulation/src/__tests__/wander-name-space-stop.test.ts (1 test) 54ms
+ ✓ packages/simulation/src/__tests__/wander-join.test.ts (23 tests) 1586ms
+   ✓ round-trips the hundredth recruit, same-week release=false  600ms
+   ✓ round-trips the hundredth recruit, same-week release=true  544ms
+
+ Test Files  7 passed (7)
+      Tests  221 passed (221)
+   Start at  11:06:19
+   Duration  3.25s (transform 3.09s, setup 0ms, import 5.14s, tests 3.18s, environment 1ms)
+
+JSON report written to <packet>/r2-green-focused.raw.json
+
+Exit: 0
+End UTC: 2026-12-27T04:06:22.789Z

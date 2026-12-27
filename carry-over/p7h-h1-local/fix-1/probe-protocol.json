@@ -1,0 +1,22 @@
+{
+  "head": "3ffe95ff7a89430a49a8ae37afc4b997b6af9800",
+  "hashes": {
+    "p7h-h1-fuzz.test.ts": "57aa7910f1c1bd605b6be69d030fe3edefaefe0330791427096572a38ac69eda",
+    "p7h-h1-court.test.ts": "28a92720fd9f1b588093525d1cfd2037074be785dc6c9f366b74689cfa5f4192"
+  },
+  "runsPerFile": 1,
+  "simultaneous": true,
+  "maxWorkers": 4,
+  "fuzz": {
+    "first": 1,
+    "ms": 60000
+  },
+  "court": {
+    "first": 1,
+    "n": 40,
+    "weeks": 104,
+    "mode": "chaos",
+    "chaos": 0.35
+  },
+  "policy": "Two independent Vitest invocations, maxWorkers=4 in each; one supplied test file per invocation, unsharded. No rerun or committed probe copy."
+}
