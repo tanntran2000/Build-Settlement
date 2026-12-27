@@ -1,0 +1,50 @@
+{
+  "total": 66,
+  "passed": 60,
+  "failed": 6,
+  "pending": 0,
+  "files": [
+    {
+      "file": "simulation/src/__tests__/wander-husband.test.ts",
+      "status": "failed",
+      "passed": 17,
+      "failed": 4,
+      "failures": [
+        {
+          "name": "caps the ignored card after End Week at M minus 3, card=true",
+          "message": "Error: END_WEEK: EXECUTION_ERROR: The action failed validation; the original session was preserved.\n    at succeeded (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "caps the ignored card after End Week at M minus 2, card=true",
+          "message": "Error: END_WEEK: EXECUTION_ERROR: The action failed validation; the original session was preserved.\n    at succeeded (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "caps the ignored card after End Week at M minus 1, card=true",
+          "message": "Error: END_WEEK: EXECUTION_ERROR: The action failed validation; the original session was preserved.\n    at succeeded (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "caps clicked Back off at M minus 1",
+          "message": "Error: ANSWER_HUSBAND: EXECUTION_ERROR: The action failed validation; the original session was preserved.\n    at succeeded (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "file": "simulation/src/__tests__/wander-visits.test.ts",
+      "status": "failed",
+      "passed": 43,
+      "failed": 2,
+      "failures": [
+        {
+          "name": "caps a refused Persuade retry at M from M minus one",
+          "message": "Error: PERSUADE: EXECUTION_ERROR: The action failed validation; the original session was preserved.\n    at succeeded (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "caps a gifted peach lipstick at M from M minus one",
+          "message": "Error: VISIT: EXECUTION_ERROR: The action failed validation; the original session was preserved.\n    at succeeded (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        }
+      ],
+      "message": ""
+    }
+  ]
+}
