@@ -32,6 +32,9 @@ export function goOutAvailability(state: State, place: WanderPlace): Refusal | n
   return planning(state) ?? (!placeOpen(state.city, place) ? error('NO_PLACE')
     : state.player.wander.meeting ? error('MEETING_OPEN') : null);
 }
+export function meetingAvailability(state: State): Refusal | null {
+  return planning(state, false) ?? (!state.player.wander.meeting ? error('NO_MEETING') : null);
+}
 function held(state: State, id: unknown) {
   const items = state.city.society!.items;
   return [...items.inventory, ...items.consumables, ...items.storage.map(row => row.item)].find(item => item.id === id);
@@ -214,7 +217,7 @@ function commandRefusal(state: State, raw: Raw): Refusal | null {
   if (raw.type === 'VISIT') return visitAvailability(state, raw.id as string, raw.action as string, raw.itemId, raw.part);
   if (raw.type === 'ANSWER_HUSBAND') return husbandAvailability(state, raw.id as string, raw.choice as string);
   if (raw.type === 'PERSUADE') return persuadeAvailability(state, raw.id as string, raw.homeTileId as string);
-  return planning(state, false) ?? (!state.player.wander.meeting ? error('NO_MEETING') : null);
+  return meetingAvailability(state);
 }
 export function executeWanderCommand(state: State, raw: Raw): CharacterLifeCommandResult {
   const type = raw.type as WanderCommandType;

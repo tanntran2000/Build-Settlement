@@ -1,6 +1,7 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { AcquisitionPanel, MansionPanel } from './lazy-panel.js';
+  import { AcquisitionPanel, MansionPanel, OutingPanel } from './lazy-panel.js';
+  import { WANDER_TEXT } from '@haven/core';
   import { tick } from 'svelte';
   import { SCENE_OPEN, sceneOpen, applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
   import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
@@ -33,6 +34,8 @@
   export let onopenreports: () => void;
   $: upkeepBps = difficultyProfile(state.society!.difficulty).upkeepBps;
   let managementHeading: HTMLHeadingElement | undefined;
+  let outingOpen = false;
+  $: if (session.player.wander.meeting || session.player.wander.known.some(row => row.card)) outingOpen = true;
   let moveDrafts: Record<string, string> = {};
   let roomDrafts: Record<string, string> = {};
   let moveContext = '';
@@ -104,6 +107,10 @@
   }
 </script>
 
+  {#key uiEpoch}<details open={outingOpen} ontoggle={event => { outingOpen = event.currentTarget.open; }}>
+    <summary>{WANDER_TEXT.labels.goOut}</summary>
+    {#if outingOpen}<LazyPanel panel={OutingPanel} {session} {oncommand} />{/if}
+  </details>{/key}
   <InsideCity {session} {state} {npcs} {purse} {selectedId} {uiEpoch} {locked} {managementError} {onselect} {oncommand} />
   <LibraryPanel {state} {locked} {managementError} {oncommand} />
   <div class="layout">
@@ -235,6 +242,7 @@
 </section>
 <style>
   section { min-width: 0; overflow-wrap: anywhere; }
+  summary { min-height: 44px; cursor: pointer; padding-block: 12px; }
   .card { margin-bottom: 16px; background: var(--bg-tertiary); padding: 20px; } h3 { font-size: var(--life-card-heading); margin-bottom: 12px; }
   p { margin: 8px 0; line-height: 1.5; }
   .layout { display: grid; grid-template-columns: minmax(0, 1.66fr) minmax(0, 1fr); gap: 22px; align-items: start; }

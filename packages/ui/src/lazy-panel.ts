@@ -43,3 +43,4 @@ export const SoloWeekReport = lazyPanel('SoloWeekReport', () => import('./SoloWe
 
 export const LordPrints = lazyPanel('LordPrints', () => import('./LordPrints.svelte'));
 export const SceneCard = lazyPanel('SceneCard', () => import('./SceneCard.svelte'));
+export const OutingPanel = lazyPanel('OutingPanel', () => import('./OutingPanel.svelte'));
