@@ -124,10 +124,18 @@ it('adds no light-road welcome bonus and plans no rival event in the Mansion', (
 });
 it('joins as the hundredth NPC, releases in the same week and round-trips both rosters', () => {
   let s = wandering();
-  while (core.npcLifeRandom(s.outside.seed, 'persuade:100:0')() >= 0.3) s = wandering(s.outside.seed + 1);
-  populate(s, Array.from({ length: 99 }, (_, i) => i < 50 ? 'estate-2' : 'house-5'));
-  s.player.actions = core.createPlayerActionLog(100);
-  Object.assign(s.player.wander.known[0], { affection: 85, lastMetWeek: 100 });
+  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:0')() >= 0.3) s = wandering(s.outside.seed + 1);
+  s.city.society!.wallRing = 3;
+  for (const tileId of ['estate-2', 'house-5'])
+    s.city.tiles.find(tile => tile.id === tileId)!.building = { typeId: 'retainers-hall', level: 2, workers: 0, enabled: true };
+  const prototype = core.generateNpc(s.outside.seed, 1, 'guild', 0);
+  for (let i = 0; i < 99; i++) {
+    const { npc, profile } = structuredClone(prototype);
+    npc.character.id = profile.id = 'resident-' + i; npc.character.name = 'Resident ' + i;
+    npc.household.home = i < 50 ? 'estate-2' : 'house-5'; npc.household.room = null;
+    s.npcs.push(npc); s.profiles.push(profile);
+  }
+  s.player.wander.known[0].affection = 85;
   const id = s.player.wander.known[0].id;
   s = succeeded(s, 'PERSUADE', { id, homeTileId: 'house-5' }).next;
   expect(s.npcs).toHaveLength(100); roundTrip(s);
