@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),{gzipSync}=require('node:zlib'),{createHash}=require('node:crypto');
+const root=process.argv[2],variant=process.argv[3],dist=path.join(root,'packages/ui/regression/dist');
+const html=fs.readFileSync(path.join(dist,'index.html'),'utf8'),tags=html.match(/<(script|link)\b[^>]*>/g)||[];
+const files=tags.flatMap(tag=>{const file=/\s(?:src|href)="\/(assets\/[^"\s]+\.(?:js|css))"/.exec(tag)?.[1];
+ if(!file)return[];return tag.startsWith('<script')?/\stype="module"/.test(tag)?[file]:[]:/\srel="(?:modulepreload|stylesheet)"/.test(tag)?[file]:[];
+});
+const rows=files.map(file=>{const bytes=fs.readFileSync(path.join(dist,file));return{file,bytes:bytes.length,gzip:gzipSync(bytes).length,sha256:createHash('sha256').update(bytes).digest('hex')};});
+const gzip=rows.reduce((a,r)=>a+r.gzip,0),result={variant,buildMode:'regression',input:'packages/ui/regression/dist/index.html',gzip,budget:250000,belowBudget:gzip<250000,files:rows};
+fs.writeFileSync(path.join(__dirname,'download-'+variant+'.json'),JSON.stringify(result,null,2)+'\n');console.log(JSON.stringify(result));
+if(gzip>=250000)process.exitCode=2;

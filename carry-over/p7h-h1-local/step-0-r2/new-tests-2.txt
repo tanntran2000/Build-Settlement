@@ -1,0 +1,38 @@
+UTC: 2026-12-27T01:31:16.347Z
+Base HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+Command: npm test -- wander npc-city-source upgrade-v21
+
+
+> build-settlement@0.1.0 test
+> vitest run wander npc-city-source upgrade-v21
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/wander-guard.test.ts (2 tests | 1 failed) 152760ms
+   × 10,000 real engine rolls match outing, displayed consent and fixed persuasion probabilities 152649ms
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 45 passed (46)
+   Start at  08:31:16
+   Duration  154.62s (transform 6.77s, setup 0ms, import 11.58s, tests 153.90s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-guard.test.ts > 10,000 real engine rolls match outing, displayed consent and fixed persuasion probabilities
+Error: Test timed out in 120000ms.
+If this is a long-running test, pass a timeout value as the last argument or configure it globally with "testTimeout".
+ ❯ packages/simulation/src/__tests__/wander-guard.test.ts:25:1
+     23|   if(process.env.P7H_PACKET)writeFileSync(join(process.env.P7H_PACKET,…
+     24| });
+     25| it('10,000 real engine rolls match outing, displayed consent and fixed…
+       | ^
+     26|   const met={market:0,tavern:0,streets:0};let persuaded=0;
+     27|   for(let seed=0;seed<10000;seed++){
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T01:33:51.693Z

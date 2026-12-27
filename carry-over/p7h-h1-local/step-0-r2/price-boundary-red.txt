@@ -1,0 +1,37 @@
+UTC: 2026-12-27T01:49:29.554Z
+Base HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+Command: npm test -- packages/simulation/src/__tests__/wander-husband.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/wander-husband.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts (8 tests | 1 failed) 154ms
+   × refuses an escalated price beyond the largest possible Purse without discounting it 8ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  08:49:30
+   Duration  2.56s (transform 1.58s, setup 0ms, import 2.08s, tests 154ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > refuses an escalated price beyond the largest possible Purse without discounting it
+AssertionError: expected 9007199254740991 to be greater than 9007199254740991
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts:61:39
+     59|   const s = wandering(), row = s.player.wander.known[0]; row.card = tr…
+     60|   s.player.purse.moneyMilli = Number.MAX_SAFE_INTEGER;
+     61|   expect(core.husbandPriceMilli(row)).toBeGreaterThan(Number.MAX_SAFE_…
+       |                                       ^
+     62|   const before = JSON.stringify(s);
+     63|   expect(command(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'pay'})).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T01:49:33.678Z

@@ -1,0 +1,77 @@
+UTC: 2026-12-27T01:41:48.553Z
+Base HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+Command: npm test -- packages/persistence/src/__tests__/upgrade-v15.test.ts packages/persistence/src/__tests__/upgrade-v16.test.ts packages/persistence/src/__tests__/upgrade-v17.test.ts packages/persistence/src/__tests__/upgrade-v18.test.ts packages/persistence/src/__tests__/upgrade-v19.test.ts packages/persistence/src/__tests__/upgrade-v20.test.ts packages/persistence/src/__tests__/society-new-game-fixture.test.ts packages/simulation/src/__tests__/catalog-golden.test.ts packages/simulation/src/__tests__/crisis-fixtures.test.ts packages/simulation/src/__tests__/law-fixture.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/persistence/src/__tests__/upgrade-v15.test.ts packages/persistence/src/__tests__/upgrade-v16.test.ts packages/persistence/src/__tests__/upgrade-v17.test.ts packages/persistence/src/__tests__/upgrade-v18.test.ts packages/persistence/src/__tests__/upgrade-v19.test.ts packages/persistence/src/__tests__/upgrade-v20.test.ts packages/persistence/src/__tests__/society-new-game-fixture.test.ts packages/simulation/src/__tests__/catalog-golden.test.ts packages/simulation/src/__tests__/crisis-fixtures.test.ts packages/simulation/src/__tests__/law-fixture.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts (4 tests | 1 failed) 188ms
+   × upgrades each v15 fixture to v17 with only version and appended interaction fields 76ms
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts (7 tests | 1 failed) 1086ms
+   × upgrades a v16 life save with only the approved v17 paths 88ms
+
+ Test Files  2 failed | 8 passed (10)
+      Tests  2 failed | 177 passed (179)
+   Start at  08:41:49
+   Duration  11.35s (transform 9.32s, setup 0ms, import 16.54s, tests 28.78s, environment 2ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > upgrades each v15 fixture to v17 with only version and appended interaction fields
+AssertionError: expected [ 'character', 'profile', …(7) ] to strictly equal [ 'character', 'profile', …(6) ]
+
+- Expected
++ Received
+
+@@ -5,6 +5,7 @@
+    "needs",
+    "actions",
+    "road",
+    "prints",
+    "scene",
++   "wander",
+  ]
+
+ ❯ packages/persistence/src/__tests__/upgrade-v15.test.ts:76:47
+     74|     const expected = expectedV17(old.state);
+     75|     expect(decoded.state).toStrictEqual(expected);
+     76|     expect(Object.keys(decoded.state.player)).toStrictEqual(['characte…
+       |                                               ^
+     77|     const wanted = JSON.stringify({ ...old, cityRulesetId: 'tile-socie…
+     78|     expect(exportText(decoded.state)).toBe(wanted);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > upgrades a v16 life save with only the approved v17 paths
+AssertionError: expected [ 'character', 'profile', …(7) ] to strictly equal [ 'character', 'profile', …(6) ]
+
+- Expected
++ Received
+
+@@ -5,6 +5,7 @@
+    "needs",
+    "actions",
+    "road",
+    "prints",
+    "scene",
++   "wander",
+  ]
+
+ ❯ packages/persistence/src/__tests__/upgrade-v16.test.ts:96:36
+     94|   const next = full(upgrade, old); expect(next).toStrictEqual(expected…
+     95|   expect(Object.keys(next)).toStrictEqual(['city', 'outside', 'npcs', …
+     96|   expect(Object.keys(next.player)).toStrictEqual(['character', 'profil…
+       |                                    ^
+     97|   for (const npc of next.npcs) expect(Object.keys(npc)).toStrictEqual(…
+     98|   const restored = stripD1(next); Reflect.set(restored.city.society!, …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T01:42:00.934Z

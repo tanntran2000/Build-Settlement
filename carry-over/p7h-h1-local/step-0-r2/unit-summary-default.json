@@ -1,0 +1,49 @@
+{
+  "total": 6256,
+  "passed": 6248,
+  "failed": 8,
+  "pending": 0,
+  "files": 260,
+  "failures": [
+    {
+      "file": "persistence/src/__tests__/upgrade-v15.test.ts",
+      "test": "upgrades each v15 fixture to v17 with only version and appended interaction fields",
+      "message": "AssertionError: expected [ 'character', 'profile', …(7) ] to strictly equal [ 'character', 'profile', …(6) ]\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>\n    at file:///<local-path>"
+    },
+    {
+      "file": "persistence/src/__tests__/upgrade-v16.test.ts",
+      "test": "upgrades a v16 life save with only the approved v17 paths",
+      "message": "AssertionError: expected [ 'character', 'profile', …(7) ] to strictly equal [ 'character', 'profile', …(6) ]\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>\n    at file:///<local-path>"
+    },
+    {
+      "file": "simulation/src/__tests__/guard-bot-self.test.ts",
+      "test": "real executor seed 1 normal survives four weeks and replays exactly",
+      "message": "AssertionError: expected [ Array(67) ] to deeply equal [ Array(62) ]\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>\n    at file:///<local-path>"
+    },
+    {
+      "file": "simulation/src/__tests__/guard-bot.test.ts",
+      "test": "guard bot fixed set tries all 62 command types across the six fixed baselines",
+      "message": "AssertionError: expected [ Array(67) ] to have a length of 62 but got 67\n    at Proxy.<anonymous> (file:///<local-path>\n    at Proxy.<anonymous> (file:///<local-path>\n    at Proxy.methodWrapper (file:///<local-path>\n    at <local-path>\n    at measure (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+    },
+    {
+      "file": "simulation/src/__tests__/wander-guard.test.ts",
+      "test": "10,000 real engine rolls match outing, displayed consent and fixed persuasion probabilities",
+      "message": "Error: STACK_TRACE_ERROR\n    at task (file:///<local-path>\n    at Object.<anonymous> (file:///<local-path>\n    at Object.<anonymous> (file:///<local-path>\n    at chain (file:///<local-path>\n    at <local-path>\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at VitestModuleEvaluator._runInlinedModule (file:///<local-path>\n    at VitestModuleRunner.directRequest (file:///<local-path>\n    at VitestModuleRunner.cachedRequest (file:///<local-path>\n    at VitestModuleRunner.import (file:///<local-path>"
+    },
+    {
+      "file": "ui/src/__tests__/inspector-build.test.ts",
+      "test": "builds production itself and excludes every inspector module and marker",
+      "message": "Error: STACK_TRACE_ERROR\n    at task (file:///<local-path>\n    at Object.<anonymous> (file:///<local-path>\n    at Object.<anonymous> (file:///<local-path>\n    at chain (file:///<local-path>\n    at <local-path>\n    at processTicksAndRejections (node:internal/process/task_queues:104:5)\n    at VitestModuleEvaluator._runInlinedModule (file:///<local-path>\n    at VitestModuleRunner.directRequest (file:///<local-path>\n    at VitestModuleRunner.cachedRequest (file:///<local-path>\n    at VitestModuleRunner.import (file:///<local-path>"
+    },
+    {
+      "file": "core/src/bonds/__tests__/npc-bonds-state.test.ts",
+      "test": "appends empty bonds and the zero road to new games",
+      "message": "AssertionError: expected [ 'character', 'profile', …(7) ] to strictly equal [ 'character', 'profile', …(6) ]\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>\n    at file:///<local-path>"
+    },
+    {
+      "file": "core/src/interaction/__tests__/npc-interaction-data.test.ts",
+      "test": "new game appends the Player road and generated NPC intent arc and secret",
+      "message": "AssertionError: expected [ 'character', 'profile', …(7) ] to strictly equal [ 'character', 'profile', …(6) ]\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>\n    at file:///<local-path>"
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+UTC: 2026-12-27T01:24:27.909Z
+Base HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+Command: npm test -- packages/simulation/src/__tests__/wander-visits.test.ts packages/simulation/src/__tests__/wander-husband.test.ts packages/simulation/src/__tests__/wander-join.test.ts packages/core/src/world/__tests__/npc-city-source.test.ts packages/persistence/src/__tests__/upgrade-v21.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/wander-visits.test.ts packages/simulation/src/__tests__/wander-husband.test.ts packages/simulation/src/__tests__/wander-join.test.ts packages/core/src/world/__tests__/npc-city-source.test.ts packages/persistence/src/__tests__/upgrade-v21.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts (8 tests | 1 failed) 88ms
+     × shows the meeting chance and blocks staffed places that are closed 28ms
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts (7 tests | 1 failed) 88ms
+   × closes an ignored husband card once and covers the next four weeks without reopening 12ms
+
+ Test Files  2 failed | 3 passed (5)
+      Tests  2 failed | 26 passed (28)
+   Start at  08:24:28
+   Duration  1.52s (transform 3.64s, setup 0ms, import 5.33s, tests 770ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > closes an ignored husband card once and covers the next four weeks without reopening
+AssertionError: expected [ { line: 'backedOff', …(1) }, …(1) ] to match object [ { line: 'backedOff' } ]
+
+- Expected
++ Received
+
+  [
+    {
+      "line": "backedOff",
++     "text": "You left Aldric standing at the gate. You will have to stay away from Nerys Alderwell for a while.",
++   },
++   {
++     "line": "warned",
++     "text": "Aldric has asked Nerys Alderwell where she was.",
+    },
+  ]
+
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts:18:49
+     16|   const s = wandering(), row = s.player.wander.known[0]; row.card = tr…
+     17|   s.city.world.week = 2;
+     18|   expect(weekRules.runWanderWeek(s, {week: 2})).toMatchObject([{line: …
+       |                                                 ^
+     19|   expect(row).toMatchObject({card: false, suspicion: 85, awayUntil: 5,…
+     20|   expect(command(s, 'VISIT', {id: row.id, action: 'talk'})).toMatchObj…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > wandering visits > shows the meeting chance and blocks staffed places that are closed
+AssertionError: expected { success: true, next: { …(6) } } to match object { success: false, …(1) }
+(7 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "NO_PLACE",
+-   },
+-   "success": false,
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:11:55
+      9|     expect(chance).toBeTypeOf('function');
+     10|     expect(['market', 'tavern', 'streets'].map(p => chance(s, p))).toS…
+     11|     expect(command(s, 'GO_OUT', { place: 'market' })).toMatchObject({ …
+       |                                                       ^
+     12|   });
+     13|   it('spends one point, introduces a meeting or rests without going be…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T01:24:30.157Z

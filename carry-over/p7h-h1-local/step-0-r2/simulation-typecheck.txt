@@ -1,0 +1,12 @@
+UTC: 2026-12-27T01:25:10.090Z
+Base HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+Command: npm run typecheck:simulation
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+packages/simulation/src/__tests__/wander-visits.test.ts(10,63): error TS2345: Argument of type 'string' is not assignable to parameter of type 'WanderPlace'.
+
+Exit: 2
+End UTC: 2026-12-27T01:25:16.115Z

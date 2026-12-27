@@ -1,0 +1,347 @@
+UTC: 2026-12-27T00:28:34.519Z
+Base HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+Command: npm test -- packages/simulation/src/__tests__/wander-visits.test.ts packages/simulation/src/__tests__/wander-husband.test.ts packages/simulation/src/__tests__/wander-join.test.ts packages/core/src/world/__tests__/npc-city-source.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/wander-visits.test.ts packages/simulation/src/__tests__/wander-husband.test.ts packages/simulation/src/__tests__/wander-join.test.ts packages/core/src/world/__tests__/npc-city-source.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/core/src/world/__tests__/npc-city-source.test.ts (2 tests | 1 failed) 913ms
+     × values a city servant using the Guild base 10ms
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts (7 tests | 7 failed) 147ms
+   × uses the closed log week after the city has advanced, with one print charge per woman 40ms
+   × closes an ignored husband card once and covers the next four weeks without reopening 9ms
+   × warns again only after falling below 60 and removes her after six closed quiet weeks 6ms
+   × charges the Purse for free with whole-Money ceiling 37ms
+   × charges the Purse for makers with whole-Money ceiling 19ms
+   × charges the Purse for merchants with whole-Money ceiling 12ms
+   × Threaten clamps meters; clicked Back off covers the current week and three more 20ms
+ ❯ packages/simulation/src/__tests__/wander-join.test.ts (7 tests | 7 failed) 117ms
+   × retains source, history, rival and roster proof when joined later=false 44ms
+   × retains source, history, rival and roster proof when joined later=true 6ms
+   × never sells a city servant and rejects a sold city detached departure 11ms
+   × accepts a city death departure, same or later admission=false 9ms
+   × accepts a city death departure, same or later admission=true 7ms
+   × returns to her husband at contract end only outside the Mansion with r1 leading at Willing 11ms
+   × checks strict affection, the bed and roster cap before charging a persuasion point 28ms
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts (8 tests | 8 failed) 200ms
+     × shows the meeting chance and blocks staffed places that are closed 44ms
+     × spends one point, introduces a meeting or rests without going below zero Stress 19ms
+     × Talk adds 3 Affection, 2 Trust, 2 Suspicion and spends exactly one point 15ms
+     × blocks her third visit without blocking a different woman 16ms
+     × blocks GO_OUT while a household refusal must stay the last log entry 25ms
+     × blocks VISIT while a household refusal must stay the last log entry 18ms
+     × blocks PERSUADE while a household refusal must stay the last log entry 29ms
+     × refuses Intimacy at 50 and accepts the availability boundary at 51 31ms
+
+ Test Files  4 failed (4)
+      Tests  23 failed | 1 passed (24)
+   Start at  07:28:36
+   Duration  4.54s (transform 8.69s, setup 0ms, import 12.62s, tests 1.38s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > uses the closed log week after the city has advanced, with one print charge per woman
+TypeError: runWanderWeek is not a function
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts:12:20
+     10|   s.player.actions.entries = [{ seq: 0, action: 'visit' as core.LogAct…
+     11|   s.player.prints = [0, 1].map(() => ({ from: row.id, name: 'City woma…
+     12|   expect(weekRules.runWanderWeek(s, {week: 2})).toMatchObject([{line: …
+       |                    ^
+     13|   expect(row.suspicion).toBe(60); expect(row.lastMetWeek).toBe(1);
+     14| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > closes an ignored husband card once and covers the next four weeks without reopening
+TypeError: runWanderWeek is not a function
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts:18:20
+     16|   const s = wandering(), row = s.player.wander.known[0]; row.card = tr…
+     17|   s.city.world.week = 2;
+     18|   expect(weekRules.runWanderWeek(s, {week: 2})).toMatchObject([{line: …
+       |                    ^
+     19|   expect(row).toMatchObject({card: false, suspicion: 85, awayUntil: 5,…
+     20|   expect(command(s, 'VISIT', {id: row.id, action: 'talk'})).toMatchObj…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > warns again only after falling below 60 and removes her after six closed quiet weeks
+TypeError: runWanderWeek is not a function
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts:26:29
+     24|   for (let closed = 1; closed <= 6; closed++) {
+     25|     s.city.world.week = closed + 1; s.player.actions = core.createPlay…
+     26|     const lines = weekRules.runWanderWeek(s, {week: closed + 1});
+       |                             ^
+     27|     if (closed < 6) expect(lines?.some(r => r.line === 'left')).toBe(f…
+     28|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > charges the Purse for free with whole-Money ceiling
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > charges the Purse for makers with whole-Money ceiling
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > charges the Purse for merchants with whole-Money ceiling
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "NOT_ENOUGH_MONEY",
++     "code": "UNSUPPORTED_ACTION",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts:37:69
+     35|   let s = wandering(); const row = s.player.wander.known[0]; row.card …
+     36|   s.player.purse.moneyMilli = first - 1;
+     37|   expect(command(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'pay'})).to…
+       |                                                                     ^
+     38|   s.player.purse.moneyMilli = first + second;
+     39|   s = succeeded(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'pay'}).next;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > Threaten clamps meters; clicked Back off covers the current week and three more
+Error: ANSWER_HUSBAND: UNSUPPORTED_ACTION: This action is not supported in Character Life.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts:48:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-join.test.ts > retains source, history, rival and roster proof when joined later=false
+ FAIL  packages/simulation/src/__tests__/wander-join.test.ts > retains source, history, rival and roster proof when joined later=true
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ joined packages/simulation/src/__tests__/wander-join.test.ts:11:59
+      9|   const s = wandering(), row = s.player.wander.known[0]; row.affection…
+     10|   if (later) { s.city.world.week = 3; s.player.actions = core.createPl…
+     11|   const join = Reflect.get(core, 'joinNpc'); expect(join).toBeTypeOf('…
+       |                                                           ^
+     12|   const result = join(s, row, 'estate-2', null);
+     13|   s.npcs.push(result.npc); s.profiles.push(result.profile); s.player.w…
+ ❯ packages/simulation/src/__tests__/wander-join.test.ts:24:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-join.test.ts > never sells a city servant and rejects a sold city detached departure
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ joined packages/simulation/src/__tests__/wander-join.test.ts:11:59
+      9|   const s = wandering(), row = s.player.wander.known[0]; row.affection…
+     10|   if (later) { s.city.world.week = 3; s.player.actions = core.createPl…
+     11|   const join = Reflect.get(core, 'joinNpc'); expect(join).toBeTypeOf('…
+       |                                                           ^
+     12|   const result = join(s, row, 'estate-2', null);
+     13|   s.npcs.push(result.npc); s.profiles.push(result.profile); s.player.w…
+ ❯ packages/simulation/src/__tests__/wander-join.test.ts:34:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-join.test.ts > accepts a city death departure, same or later admission=false
+ FAIL  packages/simulation/src/__tests__/wander-join.test.ts > accepts a city death departure, same or later admission=true
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ joined packages/simulation/src/__tests__/wander-join.test.ts:11:59
+      9|   const s = wandering(), row = s.player.wander.known[0]; row.affection…
+     10|   if (later) { s.city.world.week = 3; s.player.actions = core.createPl…
+     11|   const join = Reflect.get(core, 'joinNpc'); expect(join).toBeTypeOf('…
+       |                                                           ^
+     12|   const result = join(s, row, 'estate-2', null);
+     13|   s.npcs.push(result.npc); s.profiles.push(result.profile); s.player.w…
+ ❯ packages/simulation/src/__tests__/wander-join.test.ts:41:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-join.test.ts > returns to her husband at contract end only outside the Mansion with r1 leading at Willing
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ joined packages/simulation/src/__tests__/wander-join.test.ts:11:59
+      9|   const s = wandering(), row = s.player.wander.known[0]; row.affection…
+     10|   if (later) { s.city.world.week = 3; s.player.actions = core.createPl…
+     11|   const join = Reflect.get(core, 'joinNpc'); expect(join).toBeTypeOf('…
+       |                                                           ^
+     12|   const result = join(s, row, 'estate-2', null);
+     13|   s.npcs.push(result.npc); s.profiles.push(result.profile); s.player.w…
+ ❯ packages/simulation/src/__tests__/wander-join.test.ts:47:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-join.test.ts > checks strict affection, the bed and roster cap before charging a persuasion point
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "TOO_EARLY",
++     "code": "UNSUPPORTED_ACTION",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-join.test.ts:54:72
+     52| it('checks strict affection, the bed and roster cap before charging a …
+     53|   const s = wandering(), row = s.player.wander.known[0]; row.affection…
+     54|   expect(command(s, 'PERSUADE', {id: row.id, homeTileId: 'estate-2'}))…
+       |                                                                        ^
+     55|   row.affection = 81;
+     56|   const bytes = JSON.stringify(s);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > wandering visits > shows the meeting chance and blocks staffed places that are closed
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:9:20
+      7|   it('shows the meeting chance and blocks staffed places that are clos…
+      8|     const s = town(), chance = Reflect.get(core, 'meetPercent');
+      9|     expect(chance).toBeTypeOf('function');
+       |                    ^
+     10|     expect(['market', 'tavern', 'streets'].map(p => chance(s, p))).toS…
+     11|     expect(command(s, 'GO_OUT', { place: 'market' })).toMatchObject({ …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > wandering visits > spends one point, introduces a meeting or rests without going below zero Stress
+Error: GO_OUT: UNSUPPORTED_ACTION: This action is not supported in Character Life.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:15:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > wandering visits > Talk adds 3 Affection, 2 Trust, 2 Suspicion and spends exactly one point
+Error: VISIT: UNSUPPORTED_ACTION: This action is not supported in Character Life.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:24:18
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > wandering visits > blocks her third visit without blocking a different woman
+Error: VISIT: UNSUPPORTED_ACTION: This action is not supported in Character Life.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:31:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > wandering visits > blocks GO_OUT while a household refusal must stay the last log entry
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > wandering visits > blocks VISIT while a household refusal must stay the last log entry
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > wandering visits > blocks PERSUADE while a household refusal must stay the last log entry
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "REFUSAL_OPEN",
++     "code": "UNSUPPORTED_ACTION",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:42:38
+     40|     s.player.actions.pending = { seq: 0, action: 'date', npcId: 'depar…
+     41|     const bytes = JSON.stringify(s), fields = type === 'GO_OUT' ? { pl…
+     42|     expect(command(s, type, fields)).toMatchObject({ success: false, e…
+       |                                      ^
+     43|     expect(JSON.stringify(s)).toBe(bytes); expect(core.isPlayerActionL…
+     44|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > wandering visits > refuses Intimacy at 50 and accepts the availability boundary at 51
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "TOO_EARLY",
++     "code": "UNSUPPORTED_ACTION",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:47:83
+     45|   it('refuses Intimacy at 50 and accepts the availability boundary at …
+     46|     const s = wandering(), row = s.player.wander.known[0]; row.affecti…
+     47|     expect(command(s, 'VISIT', { id: row.id, action: 'intimacy', part:…
+       |                                                                                   ^
+     48|     row.affection = 51;
+     49|     expect(command(s, 'VISIT', { id: row.id, action: 'intimacy', part:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/23]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc-city-source.test.ts > P7-H city generator > values a city servant using the Guild base
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/world/__tests__/npc-city-source.test.ts:20:92
+     18|   it('values a city servant using the Guild base', () => {
+     19|     const { npc } = Reflect.apply(core.generateNpc, null, [42, 1, 'cit…
+     20|     expect(Number.isFinite(Reflect.apply(core.npcValueMilli, null, [np…
+       |                                                                                            ^
+     21|     expect(Reflect.apply(core.npcValueMilli, null, [npc, 'city', false…
+     22|     expect(Number.isFinite(core.npcSellMilli(npc))).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/23]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T00:28:41.299Z

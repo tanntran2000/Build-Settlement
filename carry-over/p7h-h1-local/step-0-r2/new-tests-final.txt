@@ -1,0 +1,39 @@
+UTC: 2026-12-27T01:36:05.284Z
+Base HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+Command: npm test -- wander npc-city-source upgrade-v21
+
+
+> build-settlement@0.1.0 test
+> vitest run wander npc-city-source upgrade-v21
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/wander-guard.test.ts (2 tests | 1 failed) 1113ms
+   × 10,000 real engine rolls match outing, displayed consent and fixed persuasion probabilities 803ms
+
+ Test Files  1 failed | 8 passed (9)
+      Tests  1 failed | 45 passed (46)
+   Start at  08:36:06
+   Duration  4.05s (transform 10.50s, setup 0ms, import 17.01s, tests 3.50s, environment 2ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-guard.test.ts > 10,000 real engine rolls match outing, displayed consent and fixed persuasion probabilities
+Error: Build failed with 1 error:
+packages/simulation/src/__tests__/acquisition-fixture.ts:3:39: ERROR: Could not resolve "<local-path>" (originally "@haven/core/testing/npcs")
+ ❯ failureErrorWithLog node_modules/esbuild/lib/main.js:1467:15
+ ❯ node_modules/esbuild/lib/main.js:926:25
+ ❯ node_modules/esbuild/lib/main.js:878:52
+ ❯ buildResponseToResult node_modules/esbuild/lib/main.js:924:7
+ ❯ node_modules/esbuild/lib/main.js:951:16
+ ❯ responseCallbacks.<computed> node_modules/esbuild/lib/main.js:603:9
+ ❯ handleIncomingPacket node_modules/esbuild/lib/main.js:658:12
+ ❯ Socket.readFromStdout node_modules/esbuild/lib/main.js:581:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T01:36:10.336Z

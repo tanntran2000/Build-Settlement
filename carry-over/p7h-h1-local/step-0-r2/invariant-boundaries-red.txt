@@ -1,0 +1,64 @@
+UTC: 2026-12-27T01:45:43.797Z
+Base HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+Command: npm test -- packages/core/src/wander/__tests__/invariants.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/wander/__tests__/invariants.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/core/src/wander/__tests__/invariants.test.ts (3 tests | 2 failed) 20ms
+   × accepts meeting and three known; rejects duplicates, future weeks, malformed meters and keys 11ms
+   × does not let a known woman reuse a departed identity or name in the same week 4ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed (3)
+   Start at  08:45:44
+   Duration  1.59s (transform 956ms, setup 0ms, import 1.27s, tests 20ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/wander/__tests__/invariants.test.ts > accepts meeting and three known; rejects duplicates, future weeks, malformed meters and keys
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/core/src/wander/__tests__/invariants.test.ts:32:107
+     30|     (s: typeof valid) => { s.known[0].lipstick = {colour: 'peach', unt…
+     31|     (s: typeof valid) => { s.known[0].lipstick = {colour: 'strawberry'…
+     32|   ]) { const broken = structuredClone(valid); mutate(broken); expect(c…
+       |                                                                                                           ^
+     33|   const npc = core.wanderNpc(city.world.worldMetadata.worldSeed, woman…
+     34|   npc.character.id = 'different-id';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/core/src/wander/__tests__/invariants.test.ts > does not let a known woman reuse a departed identity or name in the same week
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/core/src/wander/__tests__/invariants.test.ts:40:89
+     38|   const city = core.createSocietyState(), row = woman(), name = core.w…
+     39|   city.society!.acquisition = {...core.emptyAcquisition(), week: 1, de…
+     40|   expect(core.isWanderState({bonus: 0, meeting: null, known: [row]}, {…
+       |                                                                                         ^
+     41| });
+     42|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T01:45:46.584Z

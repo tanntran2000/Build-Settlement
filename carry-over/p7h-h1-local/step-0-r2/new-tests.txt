@@ -1,0 +1,50 @@
+UTC: 2026-12-27T01:25:10.107Z
+Base HEAD: b8a2b5a38ed1a0c9625798bfe205a02992ff04a3
+Command: npm test -- wander npc-city-source upgrade-v21
+
+
+> build-settlement@0.1.0 test
+> vitest run wander npc-city-source upgrade-v21
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts (7 tests | 1 failed) 129ms
+   × closes an ignored husband card once and covers the next four weeks without reopening 21ms
+
+ Test Files  1 failed | 7 passed (8)
+      Tests  1 failed | 31 passed (32)
+   Start at  08:25:10
+   Duration  2.14s (transform 6.83s, setup 0ms, import 11.40s, tests 1.14s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > closes an ignored husband card once and covers the next four weeks without reopening
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "STAY_AWAY",
++     "code": "INVALID_STATE",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts:22:61
+     20|   expect(lines.some(line => line.line === 'husband')).toBe(false);
+     21|   expect(row).toMatchObject({card: false, suspicion: 85, awayUntil: 5,…
+     22|   expect(command(s, 'VISIT', {id: row.id, action: 'talk'})).toMatchObj…
+       |                                                             ^
+     23| });
+     24| it('warns again only after falling below 60 and removes her after six …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T01:25:13.106Z
