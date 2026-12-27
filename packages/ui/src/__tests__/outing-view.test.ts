@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { meetPercent, wanderNpc } from '@haven/core';
+import { actionPointsLeft, meetPercent, NPC_INTERACTION, wanderNpc } from '@haven/core';
 import { goOutAvailability, husbandAvailability, persuadeAvailability, visitAvailability } from '../../../simulation/src/npc-wander-command.js';
 import { town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
 import { woman } from '../../../simulation/src/__tests__/wander-fixture.js';
@@ -46,13 +46,15 @@ describe('acquaintance screens', () => {
     it('uses the command reasons for every visit when ' + mode, async () => {
       const { acquaintanceView } = await import('../outing-view.js');
       const s = game(), row = s.player.wander.known[0];
-      if (mode === 'no points') s.player.actions.entries = Array.from({ length: 4 }, (_, seq) => ({ seq, npcId: null, action: 'training' as const, outcome: 'done' as const }));
+      if (mode === 'no points') s.player.actions.entries = Array.from({ length: NPC_INTERACTION.actionPointsPerWeek }, (_, seq) => ({ seq, npcId: null, action: 'training' as const, outcome: 'done' as const }));
       if (mode === 'refusal') s.player.actions.pending = { npcId: 'another', seq: 0 } as never;
       if (mode === 'husband') row.card = true;
       if (mode === 'away') row.awayUntil = 5;
       if (mode === 'used visits') s.player.actions.entries = [0, 1].map(seq => ({ seq, npcId: row.id, action: 'visit' as const, outcome: 'done' as const }));
       if (mode === 'stale') s.player.actions.week = 1;
       const view = acquaintanceView(s, row, {});
+      if (mode === 'no points') expect(actionPointsLeft(s)).toBe(0);
+      if (mode === 'no points') expect(view.actions.map(action => action.reason)).toEqual(Array(4).fill('No action points remain this week.'));
       for (const action of view.actions) expect(action.reason).toBe(visitAvailability(s, row.id, action.action, undefined, 'hand')?.message ?? null);
       expect(view.persuade.reason).toBe(persuadeAvailability(s, row.id, '')?.message ?? null);
     });
