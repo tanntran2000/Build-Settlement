@@ -60,8 +60,9 @@ it('plays eight prepared games from Affection 85 with guard checks on every tran
   for (let seed = 1; seed <= 8; seed++) {
     let s = wandering(seed), weeks = 0, attempts = 0, steps = 0;
     s.player.wander.known[0].affection = 85; s.player.purse.moneyMilli = 1_000_000;
-    for (const [id, typeId] of [['service-1', 'tavern'], ['slum-1', 'town-market']] as const)
+    for (const [id, typeId] of [['service-1', 'tavern'], ['spec-1', 'town-market']] as const)
       s.city.tiles.find(t => t.id === id)!.building = { typeId, level: 1, workers: core.buildingWorkerCap(typeId, 1), enabled: true };
+    expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
     const random = core.createSeededRandom(seed);
     while (weeks < 4 && steps < 400) {
       const base = { expectedRevision: s.city.revision }, society = s.city.society!;

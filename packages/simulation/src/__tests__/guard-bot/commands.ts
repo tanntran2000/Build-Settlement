@@ -6,9 +6,11 @@ import {
   type CharacterLifeSessionState, type MansionRole,
 } from '@haven/core';
 import type { CharacterLifeActionType } from '../../character-life-command.js';
+import { goOutAvailability, visitAvailability, husbandAvailability, persuadeAvailability } from '../../npc-wander-command.js';
 
 export const ALL_COMMAND_TYPES = [
   'BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC', 'APPLY_LIPSTICK', 'BATHE', 'ANSWER_SCENE',
+  'GO_OUT', 'ANSWER_MEETING', 'VISIT', 'ANSWER_HUSBAND', 'PERSUADE',
   'NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO',
   'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
   'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
@@ -219,6 +221,19 @@ function roleChoices(s: S, c: Context) {
 
 function remainingFields(s: S, c: Context, type: CommandType, random: Random, npcId: string, roomId: string): Record<string, unknown> {
   switch (type) {
+    case 'GO_OUT': return {place: pick(['market', 'tavern', 'streets'], random, 'streets')};
+    case 'ANSWER_MEETING': return {choice: random() < 0.8 ? 'introduce' : 'walk'};
+    case 'VISIT': {
+      const row = pick(s.player.wander.known, random, s.player.wander.known[0]);
+      const action = pick(['talk', 'gift', 'date', 'intimacy'], random, 'talk');
+      const items = [...c.items.inventory, ...c.items.consumables, ...c.items.storage.map(r => r.item)];
+      return {id: row?.id ?? 'missing-woman', action, ...(action === 'gift' ? {itemId: pick(items, random, items[0])?.id ?? 0} : {}),
+        ...(action === 'intimacy' ? {part: pick(parts, random, 'hand')} : {})};
+    }
+    case 'ANSWER_HUSBAND': return {id: pick(s.player.wander.known.filter(r => r.card), random, s.player.wander.known[0])?.id ?? 'missing-woman',
+      choice: pick(['pay', 'threaten', 'backOff'], random, 'backOff')};
+    case 'PERSUADE': return {id: pick(s.player.wander.known.filter(r => r.affection > 80), random, s.player.wander.known[0])?.id ?? 'missing-woman',
+      homeTileId: pick(c.homes, random, c.homes[0])?.id ?? 'estate-2'};
     case 'PLACE_CRAFT_ORDER': {
       const legal = craftChoices(s, c);
       if (legal.length) return pick(legal, random, legal[0]);
@@ -453,6 +468,11 @@ function ready(s: S, c: Context, type: CommandType): boolean {
   if (s.city.phase === 'report') return type === 'NEXT_WEEK' || (type === 'CHOOSE_CARD_OPTION' && c.society.pendingCard !== null);
   const npc = s.npcs.length > 0, money = s.player.purse.moneyMilli;
   switch (type) {
+    case 'GO_OUT': return !goOutAvailability(s, 'streets');
+    case 'ANSWER_MEETING': return s.player.wander.meeting !== null;
+    case 'VISIT': return s.player.wander.known.some(row => !visitAvailability(s, row.id, 'talk'));
+    case 'ANSWER_HUSBAND': return s.player.wander.known.some(row => !husbandAvailability(s, row.id, 'backOff'));
+    case 'PERSUADE': return s.player.wander.known.some(row => c.homes.some(home => !persuadeAvailability(s, row.id, home.id)));
     case 'NEXT_WEEK': return false;
     case 'BUILD': return c.available.some(tile => tile.building === null);
     case 'REPLACE': case 'UPGRADE': case 'SET_WORKERS': case 'SET_ENABLED': return c.buildings.length > 0;

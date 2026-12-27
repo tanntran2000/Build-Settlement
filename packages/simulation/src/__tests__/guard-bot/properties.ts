@@ -32,6 +32,10 @@ export function checkHeadcount(before: CharacterLifeSessionState, raw: unknown,
   const type = typeof command.type === 'string' ? command.type : 'MALFORMED';
   let allowedCohorts = 0, allowedNpcs = 0;
   if (type === 'BUY_NPC') allowedNpcs = 1;
+  else if (type === 'PERSUADE') {
+    const entry = result.next.player.actions.entries[before.player.actions.entries.length];
+    if (entry?.action === 'persuade' && entry.outcome === 'done') allowedNpcs = 1;
+  }
   else if (type === 'SELL_NPC' || type === 'RELEASE_NPC' ||
     (type === 'ANSWER_NOTICE' && command.choice === 'release')) allowedNpcs = -1;
   else if (type === 'BID_NPC') {
@@ -80,6 +84,8 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
       return failure('P1', 'Successful command returned an invalid live session.');
     const ntrFailure = checkNtrInvariants(result.next);
     if (ntrFailure) return ntrFailure;
+    const wanderFailure = checkWander(result.next);
+    if (wanderFailure) return wanderFailure;
     const lipstickFailure = checkLipstick(before, result.next);
     if (lipstickFailure) return lipstickFailure;
     const gearFailure = result.next.city.world.week === before.city.world.week + 1 ? checkGear(before, result.next) : null;
@@ -107,6 +113,17 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
   if (observe) {
     try { observation.observeCharacterLife(result.next, result.report ?? null); }
     catch (error) { return failure('P6', 'Observation threw: ' + String(error)); }
+  }
+  return null;
+}
+
+export function checkWander(s: CharacterLifeSessionState): GuardFailure | null {
+  const rows = s.player.wander.known, ids = new Set(s.npcs.map(n => n.character.id)), visits = new Map<string, number>();
+  if (rows.length > 3 || rows.some(row => ids.has(row.id) || [row.affection, row.trust, row.suspicion].some(n => !Number.isInteger(n) || n < 0 || n > 100)) ||
+      !Number.isSafeInteger(s.player.purse.moneyMilli) || s.player.purse.moneyMilli < 0) return failure('P1', 'Wander meters, roster or Purse invariant failed.');
+  for (const entry of s.player.actions.entries) if (entry.npcId && (entry.action === 'visit' || entry.action === 'persuade')) {
+    const count = (visits.get(entry.npcId) ?? 0) + 1; visits.set(entry.npcId, count);
+    if (count > 2) return failure('P1', 'A city woman received more than two weekly visits.');
   }
   return null;
 }
