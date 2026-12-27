@@ -1,0 +1,43 @@
+HEAD 9416e334d01b393f91fe3158fd679732501cb58f
+TREE b54898e2b252caa0bc9451ccc4023c21a43e8b67
+UTC 2026-12-27T23:42:05.902Z
+npm test -- packages/ui/src/__tests__/outing-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/outing-view.test.ts
+
+
+ RUN  v4.1.12 <local path>
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts (15 tests | 1 failed) 149ms
+     × uses the command reasons for every visit when no points 7ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  06:42:04
+   Duration  1.52s (transform 1.02s, setup 0ms, import 1.21s, tests 149ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > uses the command reasons for every visit when no points
+AssertionError: expected 1 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 1
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:56:61
+     54|       if (mode === 'stale') s.player.actions.week = 1;
+     55|       const view = acquaintanceView(s, row, {});
+     56|       if (mode === 'no points') expect(actionPointsLeft(s)).toBe(0);
+       |                                                             ^
+     57|       for (const action of view.actions) expect(action.reason).toBe(vi…
+     58|       expect(view.persuade.reason).toBe(persuadeAvailability(s, row.id…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1

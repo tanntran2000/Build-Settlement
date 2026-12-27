@@ -1,0 +1,73 @@
+UTC 2026-12-27T23:10:57.507Z
+npm test -- packages/ui/src/__tests__/outing-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/outing-view.test.ts
+
+
+ RUN  v4.1.12 <local path>
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts (4 tests | 4 failed) 13ms
+     × shows the same chances and reasons as GO_OUT at all three places 7ms
+     × blocks a stale action log with the command message before a press 2ms
+     × regenerates the meeting name, adult age and short looks 1ms
+     × keeps the exact empty outing copy and the reason for zero chance 2ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  06:10:56
+   Duration  1.38s (transform 915ms, setup 0ms, import 1.18s, tests 13ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > outing screens > shows the same chances and reasons as GO_OUT at all three places
+Error: Cannot find module '/packages/ui/src/outing-view.js' imported from <local path>
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:9:30
+      7| describe('outing screens', () => {
+      8|   it('shows the same chances and reasons as GO_OUT at all three places…
+      9|     const { outingPlaces } = await import('../outing-view.js');
+       |                              ^
+     10|     const s = town(); s.player.wander.bonus = 15;
+     11|     for (const row of outingPlaces(s)) {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > outing screens > blocks a stale action log with the command message before a press
+Error: Cannot find module '/packages/ui/src/outing-view.js' imported from <local path>
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:20:30
+     18|
+     19|   it('blocks a stale action log with the command message before a pres…
+     20|     const { outingPlaces } = await import('../outing-view.js');
+       |                              ^
+     21|     const s = town(); s.player.actions.week = 0;
+     22|     expect(outingPlaces(s).map(row => row.reason)).toEqual(Array(3).fi…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > outing screens > regenerates the meeting name, adult age and short looks
+Error: Cannot find module '/packages/ui/src/outing-view.js' imported from <local path>
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:26:29
+     24|
+     25|   it('regenerates the meeting name, adult age and short looks', async …
+     26|     const { meetingView } = await import('../outing-view.js');
+       |                             ^
+     27|     const s = town(); s.player.wander.meeting = woman();
+     28|     const view = meetingView(s)!;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > outing screens > keeps the exact empty outing copy and the reason for zero chance
+Error: Cannot find module '/packages/ui/src/outing-view.js' imported from <local path>
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:37:28
+     35|
+     36|   it('keeps the exact empty outing copy and the reason for zero chance…
+     37|     const { outingCopy } = await import('../outing-view.js');
+       |                            ^
+     38|     expect(outingCopy.empty.streets).toBe('You walk until your head is…
+     39|     expect(outingCopy.full).toBe('You already know three women in the …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+EXIT 1

@@ -1,0 +1,20 @@
+UTC 2026-12-27T23:31:04.812Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts tests/e2e/character-life-navigation.spec.ts --grep new husband|saved husband|reference layout --trace off --output test-results-h2-focus
+
+Running 7 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 320px (1.0s)
+  ok 2 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 375px (899ms)
+  ok 3 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 1280px (822ms)
+  ok 4 [chromium] › tests\e2e\character-life-navigation.spec.ts:24:3 › reference layout keeps navigation persistent at 1600px (895ms)
+  ok 5 [chromium] › tests\e2e\outing.spec.ts:120:1 › a saved husband card returns without taking focus after reload (632ms)
+  ok 6 [chromium] › tests\e2e\outing.spec.ts:129:44 › a new husband card takes focus on returning to the city; panel opened: false (629ms)
+  ok 7 [chromium] › tests\e2e\outing.spec.ts:129:44 › a new husband card takes focus on returning to the city; panel opened: true (672ms)
+
+  7 passed (9.2s)
+[WebServer] (node:23584) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:12236) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 0

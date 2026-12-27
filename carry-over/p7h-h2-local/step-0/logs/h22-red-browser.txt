@@ -1,0 +1,165 @@
+UTC 2026-12-27T23:16:06.888Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --trace off
+
+Running 7 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\outing.spec.ts:15:1 › Go out loads on opening and meeting focus returns to its place button (1.3s)
+  x  2 [chromium] › tests\e2e\outing.spec.ts:31:1 › a reloaded meeting remains open without taking focus (5.6s)
+  x  3 [chromium] › tests\e2e\outing.spec.ts:45:34 › three acquaintances and two husbands fit at 1280 (5.7s)
+  x  4 [chromium] › tests\e2e\outing.spec.ts:45:34 › three acquaintances and two husbands fit at 375 (5.8s)
+  x  5 [chromium] › tests\e2e\outing.spec.ts:58:1 › a visit result and a husband answer keep focus inside their card (5.7s)
+  x  6 [chromium] › tests\e2e\outing.spec.ts:68:1 › Persuade names a free home and records its result once in the report (1.0m)
+  ok 7 [chromium] › tests\e2e\outing.spec.ts:83:1 › a stale log gives its reason before the press and End Week repairs it (860ms)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:31:1 › a reloaded meeting remains open without taking focus 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByRole('button', { name: /^The streets/ })
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByRole('button', { name: /^The streets/ }) with timeout 5000ms
+      - waiting for getByRole('button', { name: /^The streets/ })
+        14 × locator resolved to <button type="button" aria-disabled="false" class="svelte-15jykpx">The streets · 30% · 1 action point</button>
+           - unexpected value "inactive"
+
+
+      40 |   await expect(page.getByTestId('outing-meeting-heading')).not.toBeFocused();
+      41 |   await keyActivate(page, page.getByRole('button', { name: 'Walk on', exact: true }));
+    > 42 |   await expect(page.getByRole('button', { name: /^The streets/ })).toBeFocused();
+         |                                                                    ^
+      43 | });
+      44 |
+      45 | for (const width of [1280, 375]) test('three acquaintances and two husbands fit at ' + width, async ({ page }) => {
+        at <local path>
+
+    Error Context: test-results\outing-a-reloaded-meeting-remains-open-without-taking-focus-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\outing.spec.ts:45:34 › three acquaintances and two husbands fit at 1280 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('acquaintance-card')
+    Expected: 2
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('acquaintance-card') with timeout 5000ms
+      - waiting for getByTestId('acquaintance-card')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      46 |   await page.setViewportSize({ width, height: 900 });
+      47 |   await page.goto('/'); await importLife(page, acquaintances(2)); await go(page, 'city');
+    > 48 |   await expect(page.getByTestId('acquaintance-card')).toHaveCount(2);
+         |                                                       ^
+      49 |   await expect(page.getByTestId('husband-card')).toHaveCount(2);
+      50 |   for (const card of await page.getByTestId('acquaintance-card').all()) {
+      51 |     await expect(card.getByRole('button', { name: /^Talk/ })).toHaveAttribute('aria-disabled', 'true');
+        at <local path>
+
+    Error Context: test-results\outing-three-acquaintances-and-two-husbands-fit-at-1280-chromium\error-context.md
+
+  3) [chromium] › tests\e2e\outing.spec.ts:45:34 › three acquaintances and two husbands fit at 375 ─
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  getByTestId('acquaintance-card')
+    Expected: 2
+    Received: 0
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" getByTestId('acquaintance-card') with timeout 5000ms
+      - waiting for getByTestId('acquaintance-card')
+        14 × locator resolved to 0 elements
+           - unexpected value "0"
+
+
+      46 |   await page.setViewportSize({ width, height: 900 });
+      47 |   await page.goto('/'); await importLife(page, acquaintances(2)); await go(page, 'city');
+    > 48 |   await expect(page.getByTestId('acquaintance-card')).toHaveCount(2);
+         |                                                       ^
+      49 |   await expect(page.getByTestId('husband-card')).toHaveCount(2);
+      50 |   for (const card of await page.getByTestId('acquaintance-card').all()) {
+      51 |     await expect(card.getByRole('button', { name: /^Talk/ })).toHaveAttribute('aria-disabled', 'true');
+        at <local path>
+
+    Error Context: test-results\outing-three-acquaintances-and-two-husbands-fit-at-375-chromium\error-context.md
+
+  4) [chromium] › tests\e2e\outing.spec.ts:58:1 › a visit result and a husband answer keep focus inside their card 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('acquaintance-card').first().getByRole('button', { name: /^Threaten him/ })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('acquaintance-card').first().getByRole('button', { name: /^Threaten him/ }) with timeout 5000ms
+      - waiting for getByTestId('acquaintance-card').first().getByRole('button', { name: /^Threaten him/ })
+
+
+       at character-life-navigation.helpers.ts:56
+
+      54 | // Traverse the real tab order; never manufacture focus or skip hidden-view checks.
+      55 | export async function tabTo(page: Page, target: Locator) {
+    > 56 |   await expect(target).toBeVisible();
+         |                        ^
+      57 |   for (let step = 0; step < 160; step++) {
+      58 |     if (await target.evaluate(node => node === document.activeElement)) return;
+      59 |     await page.keyboard.press('Tab');
+        at tabTo (<local path>)
+        at keyActivate (<local path>)
+        at <local path>
+
+    Error Context: test-results\outing-a-visit-result-and--277b5-eep-focus-inside-their-card-chromium\error-context.md
+
+  5) [chromium] › tests\e2e\outing.spec.ts:68:1 › Persuade names a free home and records its result once in the report 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for locator('[data-acquaintance-summary]').first()
+
+
+      69 |   await page.goto('/'); await importLife(page, acquaintances()); await go(page, 'city');
+      70 |   await page.getByText('Go out', { exact: true }).click();
+    > 71 |   const summary = page.locator('[data-acquaintance-summary]').first(); await summary.click();
+         |                                                                                      ^
+      72 |   const card = page.getByTestId('acquaintance-card').first();
+      73 |   await card.getByLabel(/^Home for/).selectOption('estate-2');
+      74 |   await expect(card.getByRole('button', { name: /^Persuade/ })).toContainText('30%');
+        at <local path>
+
+    Error Context: test-results\outing-Persuade-names-a-fr-560a0-s-result-once-in-the-report-chromium\error-context.md
+
+  5 failed
+    [chromium] › tests\e2e\outing.spec.ts:31:1 › a reloaded meeting remains open without taking focus 
+    [chromium] › tests\e2e\outing.spec.ts:45:34 › three acquaintances and two husbands fit at 1280 ─
+    [chromium] › tests\e2e\outing.spec.ts:45:34 › three acquaintances and two husbands fit at 375 ──
+    [chromium] › tests\e2e\outing.spec.ts:58:1 › a visit result and a husband answer keep focus inside their card 
+    [chromium] › tests\e2e\outing.spec.ts:68:1 › Persuade names a free home and records its result once in the report 
+  2 passed (1.6m)
+(node:16560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:3064) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:12092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15764) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14092) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

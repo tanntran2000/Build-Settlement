@@ -1,0 +1,43 @@
+UTC 2026-12-27T23:34:21.113Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --grep repeated husband --trace off --output test-results/h2-repeat
+
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests\e2e\outing.spec.ts:101:1 › a repeated husband answer keeps the shared refusal instead of an unknown failure (5.8s)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:101:1 › a repeated husband answer keeps the shared refusal instead of an unknown failure 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('life-shell').locator('[data-life-error][role="alert"]')
+    Expected: "Her husband is not at your gate."
+    Received: "The action failed. Download the error log for review."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('life-shell').locator('[data-life-error][role="alert"]') with timeout 5000ms
+      - waiting for getByTestId('life-shell').locator('[data-life-error][role="alert"]')
+        14 × locator resolved to <p role="alert" data-life-error="" class="svelte-w9sbey">The action failed. Download the error log for rev…</p>
+           - unexpected value "The action failed. Download the error log for review."
+
+
+      103 |   const button = page.getByTestId('husband-card').getByRole('button', { name: /^Threaten him/ });
+      104 |   await button.evaluate(element => { (element as HTMLButtonElement).click(); (element as HTMLButtonElement).click(); });
+    > 105 |   await expect(page.getByTestId('life-shell').locator('[data-life-error][role="alert"]')).toHaveText('Her husband is not at your gate.');
+          |                                                                                           ^
+      106 | });
+      107 |
+      108 | test('Persuade names a free home and records its result once in the report', async ({ page }) => {
+        at <local path>
+
+    Error Context: test-results\h2-repeat\outing-a-repeated-husband--f21fb-stead-of-an-unknown-failure-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\outing.spec.ts:101:1 › a repeated husband answer keeps the shared refusal instead of an unknown failure 
+[WebServer] (node:9220) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:11124) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

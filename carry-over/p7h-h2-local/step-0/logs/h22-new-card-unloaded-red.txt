@@ -1,0 +1,41 @@
+UTC 2026-12-27T23:24:17.748Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --grep panel opened: false --trace off
+
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests\e2e\outing.spec.ts:129:44 › a new husband card takes focus on returning to the city; panel opened: false (6.0s)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:129:44 › a new husband card takes focus on returning to the city; panel opened: false 
+
+    Error: expect(locator).toBeFocused() failed
+
+    Locator:  getByTestId('husband-card').getByRole('heading')
+    Expected: focused
+    Received: inactive
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toBeFocused" getByTestId('husband-card').getByRole('heading') with timeout 5000ms
+      - waiting for getByTestId('husband-card').getByRole('heading')
+        14 × locator resolved to <h4 tabindex="-1" id="c2husband" class="svelte-1tndvz0">Aldric at the gate</h4>
+           - unexpected value "inactive"
+
+
+      136 |   await page.getByRole('button', { name: 'Plan next week', exact: true }).click();
+      137 |   await go(page, 'city');
+    > 138 |   await expect(page.getByTestId('husband-card').getByRole('heading')).toBeFocused();
+          |                                                                       ^
+      139 |   await expect(page.locator('#life-wander-reminder')).toContainText('husbands at the gate: 1');
+      140 |   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
+      141 | });
+        at <local path>
+
+    Error Context: test-results\outing-a-new-husband-card--4c7ae-the-city-panel-opened-false-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\outing.spec.ts:129:44 › a new husband card takes focus on returning to the city; panel opened: false 
+(node:14340) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

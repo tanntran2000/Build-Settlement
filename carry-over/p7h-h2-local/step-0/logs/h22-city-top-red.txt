@@ -1,0 +1,41 @@
+UTC 2026-12-27T23:22:24.578Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --grep Go out loads --trace off
+
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests\e2e\outing.spec.ts:20:1 › Go out loads on opening and meeting focus returns to its place button (5.6s)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:20:1 › Go out loads on opening and meeting focus returns to its place button 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-life-view="city"] > :first-child')
+    Expected substring: "Go out"
+    Received string:    "City Requirements No resolved week yet Food Food requirements Current inventory Food stock40 Goods Goods requirements Current inventoryGoods stock30"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-life-view="city"] > :first-child') with timeout 5000ms
+      - waiting for locator('[data-life-view="city"] > :first-child')
+        14 × locator resolved to <section aria-label="City Requirements" class="card life-requirements svelte-68buw">…</section>
+           - unexpected value "City Requirements No resolved week yet Food Food requirements Current inventory Food stock40 Goods Goods requirements Current inventoryGoods stock30"
+
+
+      22 |   const requested: string[] = []; page.on('request', r => requested.push(r.url()));
+      23 |   await page.goto('/'); await importLife(page, makeLife(42)); await go(page, 'city');
+    > 24 |   await expect(page.locator('[data-life-view="city"] > :first-child')).toContainText('Go out');
+         |                                                                        ^
+      25 |   expect(requested.some(url => /OutingPanel-.*\.js/.test(url))).toBe(false);
+      26 |   await keyActivate(page, page.getByText('Go out', { exact: true }));
+      27 |   const panel = page.getByRole('region', { name: 'Go out', exact: true });
+        at <local path>
+
+    Error Context: test-results\outing-Go-out-loads-on-ope-da6da-returns-to-its-place-button-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\outing.spec.ts:20:1 › Go out loads on opening and meeting focus returns to its place button 
+(node:8784) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

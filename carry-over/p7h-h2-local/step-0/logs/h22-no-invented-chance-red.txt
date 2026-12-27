@@ -1,0 +1,45 @@
+UTC 2026-12-27T23:28:37.538Z
+npm test -- packages/ui/src/__tests__/outing-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/outing-view.test.ts
+
+
+ RUN  v4.1.12 <local path>
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts (15 tests | 1 failed) 152ms
+     × shows numbered meters, visits, chance terms and suspicion costs 7ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 14 passed (15)
+   Start at  06:28:36
+   Duration  1.42s (transform 937ms, setup 0ms, import 1.11s, tests 152ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > shows numbered meters, visits, chance terms and suspicion costs
+AssertionError: expected [ 100, 100 ] to deeply equal [ null, null ]
+
+- Expected
++ Received
+
+  [
+-   null,
+-   null,
++   100,
++   100,
+  ]
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:67:102
+     65|     expect(view.visits).toBe(2); expect(view.weeksSince).toBe(0);
+     66|     expect(view.actions.map(a => a.suspicion)).toEqual([2, 5, 8, 10]);
+     67|     expect(view.actions.filter(a => a.action === 'talk' || a.action ==…
+       |                                                                                                      ^
+     68|     expect(view.actions.find(a => a.action === 'date')!.terms.length).…
+     69|     expect(view.persuade.percent).toBe(30);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1

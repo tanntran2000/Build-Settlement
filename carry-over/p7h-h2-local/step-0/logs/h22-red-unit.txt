@@ -1,0 +1,98 @@
+UTC 2026-12-27T23:14:30.344Z
+npm test -- packages/ui/src/__tests__/outing-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/outing-view.test.ts
+
+
+ RUN  v4.1.12 <local path>
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts (15 tests | 11 failed) 145ms
+     × uses the command reasons for every visit when ready 5ms
+     × uses the command reasons for every visit when no points 3ms
+     × uses the command reasons for every visit when refusal 2ms
+     × uses the command reasons for every visit when husband 2ms
+     × uses the command reasons for every visit when away 2ms
+     × uses the command reasons for every visit when used visits 2ms
+     × uses the command reasons for every visit when stale 2ms
+     × shows numbered meters, visits, chance terms and suspicion costs 3ms
+     × gives the exact growing husband price and Purse reason 2ms
+     × uses recruitment space and the same pre-roll refusal for a taken bed and the resident cap 2ms
+     × shows each wander report event and log action once, outside the household 90ms
+
+ Test Files  1 failed (1)
+      Tests  11 failed | 4 passed (15)
+   Start at  06:14:28
+   Duration  1.31s (transform 872ms, setup 0ms, import 1.01s, tests 145ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 11 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > uses the command reasons for every visit when ready
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > uses the command reasons for every visit when no points
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > uses the command reasons for every visit when refusal
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > uses the command reasons for every visit when husband
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > uses the command reasons for every visit when away
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > uses the command reasons for every visit when used visits
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > uses the command reasons for every visit when stale
+TypeError: acquaintanceView is not a function
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:55:20
+     53|       if (mode === 'used visits') s.player.actions.entries = [0, 1].ma…
+     54|       if (mode === 'stale') s.player.actions.week = 1;
+     55|       const view = acquaintanceView(s, row, {});
+       |                    ^
+     56|       for (const action of view.actions) expect(action.reason).toBe(vi…
+     57|       expect(view.persuade.reason).toBe(persuadeAvailability(s, row.id…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/11]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > shows numbered meters, visits, chance terms and suspicion costs
+TypeError: acquaintanceView is not a function
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:63:62
+     61|   it('shows numbered meters, visits, chance terms and suspicion costs'…
+     62|     const { acquaintanceView } = await import('../outing-view.js');
+     63|     const s = game(), row = s.player.wander.known[0], view = acquainta…
+       |                                                              ^
+     64|     expect(view.meters.map(m => m.value)).toEqual([55, 10, 0]);
+     65|     expect(view.visits).toBe(2); expect(view.weeksSince).toBe(0);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/11]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > gives the exact growing husband price and Purse reason
+TypeError: husbandView is not a function
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:74:12
+     72|     const { husbandView } = await import('../outing-view.js');
+     73|     const s = game(), row = s.player.wander.known[0]; row.card = true;…
+     74|     expect(husbandView(s, row).price).toBe(15_000);
+       |            ^
+     75|     row.payments = 1; s.player.purse.moneyMilli = 22_000;
+     76|     const view = husbandView(s, row);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/11]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > uses recruitment space and the same pre-roll refusal for a taken bed and the resident cap
+TypeError: acquaintanceView is not a function
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:86:14
+     84|     const s = game(), row = s.player.wander.known[0]; row.affection = …
+     85|     for (const home of ['', 'estate-1', 'estate-2']) {
+     86|       expect(acquaintanceView(s, row, { home }).persuade.reason).toBe(…
+       |              ^
+     87|     }
+     88|     s.npcs = Array.from({ length: 100 }, () => ({ household: { home: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/11]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > shows each wander report event and log action once, outside the household
+TypeError: wanderReportLines is not a function
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:101:19
+     99|       { action: 'goOut', npcId: null, outcome: 'done' }, { action: 'vi…
+    100|     ] } as never;
+    101|     const lines = wanderReportLines(report, context, []);
+       |                   ^
+    102|     expect(lines).toHaveLength(8);
+    103|     for (const event of events) expect(lines.filter(line => line === e…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/11]⎯
+
+
+EXIT 1

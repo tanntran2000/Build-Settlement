@@ -1,0 +1,76 @@
+UTC 2026-12-27T23:07:19.848Z
+npm test -- packages/core/src/__tests__/shipped-data.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/__tests__/shipped-data.test.ts
+
+
+ RUN  v4.1.12 <local path>
+
+ ❯ packages/core/src/__tests__/shipped-data.test.ts (4 tests | 4 failed) 24ms
+     × checks every shipped table successfully 8ms
+     × covers every exported data validator exactly once 3ms
+     × names the table and path when a shipped number is wrong 1ms
+     × imports catalogs without executing or loading data validators 10ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  06:07:19
+   Duration  584ms (transform 170ms, setup 0ms, import 212ms, tests 24ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/core/src/__tests__/shipped-data.test.ts > shipped data checks > checks every shipped table successfully
+Error: Cannot find module '/packages/core/src/data/check.js' imported from <local path>
+ ❯ packages/core/src/__tests__/shipped-data.test.ts:9:34
+      7| describe('shipped data checks', () => {
+      8|   it('checks every shipped table successfully', async () => {
+      9|     const { checkShippedData } = await import('../data/check.js');
+       |                                  ^
+     10|     expect(() => checkShippedData()).not.toThrow();
+     11|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/core/src/__tests__/shipped-data.test.ts > shipped data checks > covers every exported data validator exactly once
+Error: Cannot find module '/packages/core/src/data/check.js' imported from <local path>
+ ❯ packages/core/src/__tests__/shipped-data.test.ts:14:32
+     12|
+     13|   it('covers every exported data validator exactly once', async () => {
+     14|     const { SHIPPED_CHECKS } = await import('../data/check.js');
+       |                                ^
+     15|     expect(Object.keys(SHIPPED_CHECKS).sort()).toEqual(Object.keys(val…
+     16|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/core/src/__tests__/shipped-data.test.ts > shipped data checks > names the table and path when a shipped number is wrong
+Error: Cannot find module '/packages/core/src/data/check.js' imported from <local path>
+ ❯ packages/core/src/__tests__/shipped-data.test.ts:19:34
+     17|
+     18|   it('names the table and path when a shipped number is wrong', async …
+     19|     const { checkShippedData } = await import('../data/check.js');
+       |                                  ^
+     20|     expect(() => checkShippedData({ 'npc-wander.json': { ...wander, me…
+     21|     expect(() => checkShippedData({ 'npc-wander.json': { ...wander, me…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/core/src/__tests__/shipped-data.test.ts > shipped data checks > imports catalogs without executing or loading data validators
+Error: [vitest] There was an error when mocking a module. If you are using "vi.mock" factory, make sure there are no top level variables inside, since this call is hoisted to top of the file. Read more: https://vitest.dev/api/vi.html#vi-mock
+ ❯ packages/core/src/wander/catalog.ts:3:1
+      1| import json from '../data/npc-wander.json' with { type: 'json' };
+      2| import text from '../data/npc-wander-text.json' with { type: 'json' };
+      3| import { deepFreeze, validateNpcWander } from '../data/validate.js';
+       | ^
+      4| import type { WanderState } from './types.js';
+      5|
+
+Caused by: Error: Runtime catalog loaded the shipped-data validators
+ ❯ packages/core/src/__tests__/shipped-data.test.ts:26:52
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+EXIT 1

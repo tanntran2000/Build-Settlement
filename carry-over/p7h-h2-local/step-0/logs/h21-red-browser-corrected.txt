@@ -1,0 +1,96 @@
+UTC 2026-12-27T23:13:07.298Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --trace off
+
+Running 3 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\outing.spec.ts:5:1 › Go out loads on opening and meeting focus returns to its place button (5.6s)
+  x  2 [chromium] › tests\e2e\outing.spec.ts:21:1 › a reloaded meeting remains open without taking focus (5.7s)
+  x  3 [chromium] › tests\e2e\outing.spec.ts:33:1 › a stale log gives its reason before the press and End Week repairs it (1.0m)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:5:1 › Go out loads on opening and meeting focus returns to its place button 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Go out', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Go out', { exact: true }) with timeout 5000ms
+      - waiting for getByText('Go out', { exact: true })
+
+
+       at character-life-navigation.helpers.ts:56
+
+      54 | // Traverse the real tab order; never manufacture focus or skip hidden-view checks.
+      55 | export async function tabTo(page: Page, target: Locator) {
+    > 56 |   await expect(target).toBeVisible();
+         |                        ^
+      57 |   for (let step = 0; step < 160; step++) {
+      58 |     if (await target.evaluate(node => node === document.activeElement)) return;
+      59 |     await page.keyboard.press('Tab');
+        at tabTo (<local path>)
+        at keyActivate (<local path>)
+        at <local path>
+
+    Error Context: test-results\outing-Go-out-loads-on-ope-da6da-returns-to-its-place-button-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\outing.spec.ts:21:1 › a reloaded meeting remains open without taking focus 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('outing-meeting')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('outing-meeting') with timeout 5000ms
+      - waiting for getByTestId('outing-meeting')
+
+
+      27 |   expect(s.player.wander.meeting).not.toBeNull();
+      28 |   await page.goto('/'); await importLife(page, s); await go(page, 'city');
+    > 29 |   await expect(page.getByTestId('outing-meeting')).toBeVisible();
+         |                                                    ^
+      30 |   await expect(page.getByTestId('outing-meeting-heading')).not.toBeFocused();
+      31 | });
+      32 |
+        at <local path>
+
+    Error Context: test-results\outing-a-reloaded-meeting-remains-open-without-taking-focus-chromium\error-context.md
+
+  3) [chromium] › tests\e2e\outing.spec.ts:33:1 › a stale log gives its reason before the press and End Week repairs it 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Call log:
+      - waiting for getByText('Go out', { exact: true })
+
+
+      34 |   const s = makeLife(); s.player.actions.week = 2;
+      35 |   await page.goto('/'); await importLife(page, s); await go(page, 'city');
+    > 36 |   await page.getByText('Go out', { exact: true }).click();
+         |                                                   ^
+      37 |   const panel = page.getByRole('region', { name: 'Go out', exact: true });
+      38 |   await expect(panel.getByRole('button', { name: /^The streets/ })).toHaveAttribute('aria-disabled', 'true');
+      39 |   await expect(panel.getByText('The plan changed. Refresh the action before retrying.')).toHaveCount(3);
+        at <local path>
+
+    Error Context: test-results\outing-a-stale-log-gives-i-f9504-ess-and-End-Week-repairs-it-chromium\error-context.md
+
+  3 failed
+    [chromium] › tests\e2e\outing.spec.ts:5:1 › Go out loads on opening and meeting focus returns to its place button 
+    [chromium] › tests\e2e\outing.spec.ts:21:1 › a reloaded meeting remains open without taking focus 
+    [chromium] › tests\e2e\outing.spec.ts:33:1 › a stale log gives its reason before the press and End Week repairs it 
+(node:22932) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16928) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1
