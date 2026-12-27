@@ -40,4 +40,33 @@ describe('shipped data checks', () => {
       import('../world/npc-generator.js'), import('../world/npc-life.js'),
     ]);
   });
+
+  it('preserves catalog values, array order and recursive freezing', async () => {
+    const { SHIPPED_CHECKS } = await import('../data/check.js');
+    const core = await import('../index.js');
+    const values: Record<string, unknown> = { ...core, ...await import('../world/npc-generator.js') };
+    const frozen = (value: unknown): void => {
+      if (value && typeof value === 'object') {
+        expect(Object.isFrozen(value)).toBe(true);
+        for (const child of Object.values(value)) frozen(child);
+      }
+    };
+    const same = (key: string, expected: unknown) => { expect(values[key], key).toEqual(expected); frozen(values[key]); };
+    const checked = Object.fromEntries(Object.entries(SHIPPED_CHECKS).map(([key, row]) => [key, row.check(row.json)])) as Record<string, Record<string, unknown>>;
+    for (const [key, value] of Object.entries(checked.validateTuning)) same(key, value);
+    for (const [key, validator] of [
+      ['NPC_BONDS', 'validateNpcBonds'], ['NPC_CONDITION', 'validateNpcCondition'], ['NPC_INTERACTION', 'validateNpcInteraction'],
+      ['NPC_LIPSTICK', 'validateNpcLipstick'], ['NPC_NTR', 'validateNpcNtr'], ['NPC_WANDER', 'validateNpcWander'],
+      ['NPC_GENERATOR_CATALOG', 'validateNpcGenerator'], ['RESEARCH_TOPICS', 'validateResearch'], ['OUTSIDE_PLOTS', 'validateOutsidePlots'],
+    ]) same(key, checked[validator]);
+    for (const [key, validator, field] of [
+      ['TRIAL_BUILDINGS', 'validateBuildings', 'trial'], ['SOCIETY_BUILDINGS', 'validateBuildings', 'society'],
+      ['LAW_CATALOG', 'validateLaws', 'catalog'], ['LAW_TRIAL', 'validateLaws', 'trial'], ['LAW_MESSAGES', 'validateLaws', 'messages'],
+      ['ITEM_CATALOG', 'validateItems', 'definitions'], ['ITEM_TRIAL', 'validateItems', 'ITEM_TRIAL'],
+      ['RECIPES', 'validateRecipes', 'recipes'], ['CRAFT_TRIAL', 'validateRecipes', 'CRAFT_TRIAL'],
+      ['NPC_ORIGINS', 'validateNpcLife', 'origins'], ['NPC_HOBBIES', 'validateNpcLife', 'hobbies'], ['P7A_TRIAL', 'validateNpcLife', 'P7A_TRIAL'],
+      ['AUCTION_TRIAL', 'validateNpcAcquisition', 'AUCTION_TRIAL'], ['CARD_TRIAL', 'validateNpcAcquisition', 'CARD_TRIAL'],
+    ]) same(key, checked[validator][field]);
+    frozen(core.DEFAULT_PLAYER_DRAFT); frozen(core.PLAYER_APPEARANCE_PRESETS); frozen(core.MANSION_CATALOG);
+  });
 });

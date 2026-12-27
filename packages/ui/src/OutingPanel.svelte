@@ -1,13 +1,33 @@
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import { WANDER_TEXT, type CharacterLifeSessionState } from '@haven/core';
-  import { meetingView, outingCopy as text, outingPlaces, outingText, type OutingPlace } from './outing-view.js';
-  let { session, oncommand }: { session: CharacterLifeSessionState; oncommand: (type: string, fields?: Record<string, unknown>) => boolean } = $props();
+  import LazyPanel from './LazyPanel.svelte';
+  import { AcquaintanceCard } from './lazy-panel.js';
+  import { meetingView, outingCopy as text, outingPlaces, outingText, womanView, type OutingPlace } from './outing-view.js';
+  let { session, oncommand, visible = true, focusOnCard = null, oncardfocused = () => {} }: {
+    session: CharacterLifeSessionState; oncommand: (type: string, fields?: Record<string, unknown>) => boolean;
+    visible?: boolean; focusOnCard?: string | null; oncardfocused?: () => void;
+  } = $props();
   const id = $props.id();
   const places = $derived(outingPlaces(session)), meeting = $derived(meetingView(session));
   let heading: HTMLElement | undefined = $state(), resultNode: HTMLElement | undefined = $state();
   let opener: HTMLButtonElement | undefined;
   let result = $state('');
+  let expanded = $state<Record<string, boolean>>(untrack(() => Object.fromEntries(session.player.wander.known.map(row => [row.id, row.card]))));
+  let focusCard = $state<string | null>(null);
+  const known = $derived([...session.player.wander.known].sort((a, b) => Number(b.card) - Number(a.card) || a.id.localeCompare(b.id)));
+  function womanName(key: string) { return womanView(session, session.player.wander.known.find(row => row.id === key)!).name; }
+  $effect(() => {
+    if (visible && focusOnCard) {
+      expanded = { ...untrack(() => expanded), [focusOnCard]: true };
+      focusCard = focusOnCard;
+    }
+  });
+  async function showPersuadeResult(name: string) {
+    await tick();
+    result = outingText(text.persuade[session.player.actions.entries.at(-1)?.outcome === 'done' ? 'yes' : 'no'], { name });
+    await tick(); resultNode?.focus();
+  }
   async function go(place: OutingPlace, button: HTMLButtonElement) {
     if (places.find(row => row.place === place)?.reason) return;
     opener = button;
@@ -18,14 +38,15 @@
     if (session.player.wander.meeting) heading?.focus(); else resultNode?.focus();
   }
   async function answer(choice: 'introduce' | 'walk') {
+    const place = meeting?.place;
     if (meeting?.reason || !oncommand('ANSWER_MEETING', { choice })) return;
-    await tick(); opener?.focus();
+    await tick(); (opener ?? document.getElementById(id + place + 'button'))?.focus();
   }
 </script>
 
 <section aria-label={WANDER_TEXT.labels.goOut}>
   <div class="places">{#each places as place (place.place)}<div>
-    <button type="button" aria-disabled={!!place.reason} aria-describedby={place.reason ? id + place.place : undefined}
+    <button id={id + place.place + 'button'} type="button" aria-disabled={!!place.reason} aria-describedby={place.reason ? id + place.place : undefined}
       onclick={event => go(place.place, event.currentTarget)}>{place.label} · {place.percent}% · {outingText(text.ui.cost, { points: place.cost })}</button>
     {#if place.reason}<p id={id + place.place}>{place.reason}</p>{/if}
   </div>{/each}</div>
@@ -42,6 +63,13 @@
       {#if meeting.reason}<p id={id + 'answer'}>{meeting.reason}</p>{/if}
     </section>
   {/if}
+  {#if known.length}<h3>{text.ui.acquaintances}</h3>{/if}
+  {#each known as row (row.id)}
+    <details open={expanded[row.id] ?? false} ontoggle={event => { expanded = { ...expanded, [row.id]: event.currentTarget.open }; }}>
+      <summary data-acquaintance-summary onclick={() => { if (!expanded[row.id]) focusCard = row.id; }}>{womanName(row.id)}</summary>
+      {#if expanded[row.id]}<LazyPanel panel={AcquaintanceCard} {session} {row} {oncommand} onresult={showPersuadeResult} focusOnOpen={focusCard === row.id} onfocused={() => { focusCard = null; if (focusOnCard === row.id) oncardfocused(); }} />{/if}
+    </details>
+  {/each}
 </section>
 <style>
   section { min-width: 0; overflow-wrap: anywhere; padding: 16px; margin-block: 12px; border: 1px solid var(--ink-muted); }

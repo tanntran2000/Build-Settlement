@@ -11,7 +11,7 @@
   import LazyPanel from './LazyPanel.svelte';
   import { SoloWeekReport, type PanelLoader } from './lazy-panel.js';
   import { homeRobberyReportText } from './report-labels.js';
-  import type { WeekReportNpcContext } from './report-letters.js';
+  import type { WeekReportNpcContext, WanderReportContext } from './report-letters.js';
   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
   import { type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
@@ -51,6 +51,7 @@
   let checkpointAction = 0;
   let report: Readonly<TileTrialReport> | null = null;
   let reportNpcs: WeekReportNpcContext[] = [];
+  let reportWander: WanderReportContext | null = null;
   let reportOpened = false;
   let reportLoad: ReturnType<typeof SoloWeekReport.load> | undefined;
   const reportPanel: PanelLoader = {
@@ -112,6 +113,7 @@
       return false;
     }
     if (result.report) {
+      reportWander = player ? { seed: state.world.worldMetadata.worldSeed, rows: structuredClone(player.wander.known), entries: structuredClone(player.actions.entries) } : null;
       report = result.report;
       reportNpcs = [...result.next.npcs, ...(npcs ?? []).filter(npc => !result.next.npcs.some(nextNpc => nextNpc.character.id === npc.character.id))];
       const acquisition = state.society?.acquisition;
@@ -303,6 +305,7 @@
       <p>{player!.character.name}</p><p>Leader of Haven</p>
     {/snippet}
     {#snippet city()}
+      {#snippet requirements()}
       <section class="card life-requirements" aria-label="City Requirements">
         <header><h3>City Requirements</h3>
         {#if report}<p>Last resolved week: {formatLifeWeek(report.week)}</p>
@@ -332,8 +335,9 @@
           </div>
         </div>
       </section>
+      {/snippet}
       {#if npcs && outside && player && profiles}
-      <CharacterLifeCity session={{city:state,outside,npcs,bonds,player,profiles}} bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
+      <CharacterLifeCity {requirements} visible={destination === 'city' && activeWindow === null} session={{city:state,outside,npcs,bonds,player,profiles}} bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
         onselect={id => { selectTile(id); void openLifeCity(true); }} onworkersinput={() => { workforceError = ''; }} onworkersinvalid={() => errorLog.record('RUNTIME','INVALID_WORKFORCE_INPUT')} oncommand={command} onopenreports={() => { destination = 'reports'; activeWindow = null; void focusLifeReport(); }} />
       {/if}
     {/snippet}
@@ -347,7 +351,7 @@
     {/snippet}
     {#snippet reports()}
       {#if reportOpened}
-        <LazyPanel panel={reportPanel} {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} />
+        <LazyPanel panel={reportPanel} {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} wanderLog={reportWander} />
       {/if}
       <button class="ledger-wax" aria-disabled={!locked} onclick={event => { if (event.detail < 2) nextLifeWeek(); }}>Plan next week</button>
     {/snippet}

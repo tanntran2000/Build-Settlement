@@ -2,7 +2,7 @@
   import LazyPanel from './LazyPanel.svelte';
   import { AcquisitionPanel, MansionPanel, OutingPanel } from './lazy-panel.js';
   import { WANDER_TEXT } from '@haven/core';
-  import { tick } from 'svelte';
+  import { tick, type Snippet } from 'svelte';
   import { SCENE_OPEN, sceneOpen, applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
   import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
   import OutsideCity from './OutsideCity.svelte';
@@ -22,6 +22,8 @@
   export let npcs: WorldNpc[];
   export let selectedId: string;
   export let uiEpoch: number;
+  export let visible = true;
+  export let requirements: Snippet | undefined = undefined;
   export let typeId: string;
   export let workers: string;
   export let workforceError: string;
@@ -35,6 +37,15 @@
   $: upkeepBps = difficultyProfile(state.society!.difficulty).upkeepBps;
   let managementHeading: HTMLHeadingElement | undefined;
   let outingOpen = false;
+  let wanderFocusId: string | null = null;
+  let wanderEpoch = uiEpoch;
+  let seenWanderCards = new Set(session.player.wander.known.filter(row => row.card).map(row => row.id));
+  $: {
+    const cards = new Set(session.player.wander.known.filter(row => row.card).map(row => row.id));
+    if (wanderEpoch !== uiEpoch) { wanderEpoch = uiEpoch; wanderFocusId = null; }
+    else wanderFocusId = [...cards].find(id => !seenWanderCards.has(id)) ?? (wanderFocusId && cards.has(wanderFocusId) ? wanderFocusId : null);
+    seenWanderCards = cards;
+  }
   $: if (session.player.wander.meeting || session.player.wander.known.some(row => row.card)) outingOpen = true;
   let moveDrafts: Record<string, string> = {};
   let roomDrafts: Record<string, string> = {};
@@ -109,8 +120,9 @@
 
   {#key uiEpoch}<details open={outingOpen} ontoggle={event => { outingOpen = event.currentTarget.open; }}>
     <summary>{WANDER_TEXT.labels.goOut}</summary>
-    {#if outingOpen}<LazyPanel panel={OutingPanel} {session} {oncommand} />{/if}
+    {#if outingOpen}<LazyPanel panel={OutingPanel} {session} {oncommand} {visible} focusOnCard={wanderFocusId} oncardfocused={() => { wanderFocusId = null; }} />{/if}
   </details>{/key}
+  {@render requirements?.()}
   <InsideCity {session} {state} {npcs} {purse} {selectedId} {uiEpoch} {locked} {managementError} {onselect} {oncommand} />
   <LibraryPanel {state} {locked} {managementError} {oncommand} />
   <div class="layout">

@@ -95,10 +95,13 @@ type AcquisitionRefusal = keyof typeof ACQUISITION_MESSAGES;
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
 const refusal = (code: AcquisitionRefusal): CharacterLifeCommandResult => fail(code, ACQUISITION_MESSAGES[code]);
 
+export function recruitmentSpace({ city, npcs }: CharacterLifeSessionState, home: string): { free: number; roomId: string | null } {
+  return home === MANSION_TILE_ID ? mansionRecruitment(city, npcs) : { free: homeBeds(city, home) - homeResidents(npcs, home), roomId: null };
+}
 export function recruitCheck(session: CharacterLifeSessionState, home: string, price: number): { error: AcquisitionRefusal } | { roomId: string | null } {
   const { city, npcs } = session;
   if (city.world.settlements[city.world.activeSettlementId!].inventory.gold < price) return { error: 'NOT_ENOUGH_GOLD' };
-  const space = home === MANSION_TILE_ID ? mansionRecruitment(city, npcs) : { free: homeBeds(city, home) - homeResidents(npcs, home), roomId: null };
+  const space = recruitmentSpace(session, home);
   if (space.free <= 0) return { error: 'NO_BED' };
   if (npcs.length >= P7B_TRIAL.npcCap) return { error: 'NPC_CAP' };
   return { roomId: space.roomId };

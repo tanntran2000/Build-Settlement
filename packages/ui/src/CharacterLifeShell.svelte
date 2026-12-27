@@ -78,6 +78,12 @@
   $: sceneNpc = storageSession.npcs.find(npc => npc.character.id === storageSession.player.scene?.npcId);
   $: sceneReminder = !locked && storageSession.player.scene?.answer === null && sceneNpc
     ? `A scene with ${sceneNpc.character.name} is unanswered. End Week counts as saying nothing.` : '';
+  let wanderReminderText = '';
+  let wanderReminderLoad: Promise<void> | undefined;
+  $: meetings = Number(!!storageSession.player.wander.meeting);
+  $: husbands = storageSession.player.wander.known.filter(row => row.card).length;
+  $: if (meetings + husbands && !wanderReminderLoad) wanderReminderLoad = import('./outing-text.json').then(module => { wanderReminderText = module.default.ui.reminder; });
+  $: wanderReminder = !locked && meetings + husbands ? wanderReminderText.replace('{meetings}', String(meetings)).replace('{husbands}', String(husbands)).replace('{scenes}', String(Number(!!sceneReminder))) : '';
   $: robbery = storageSession.player.purse.robbery;
   $: mansion = mansionPlanningEffects(storageSession);
   $: endWeekReason = state.society?.pendingCard ? 'Answer the crisis first.' : robbery ? 'Answer the robbery first.' : '';
@@ -124,8 +130,8 @@
       <span class="balance-gold">Gold {formatMilli(settlement.inventory.gold)}</span>
       <span class="balance-money" data-testid="purse-money">Money {formatMilli(storageSession.player.purse.moneyMilli)}</span>
     </div>
-    <button class="ledger-wax" data-testid="life-end-week" aria-describedby={sceneReminder ? 'life-scene-reminder' : undefined} disabled={!!endWeekReason} aria-disabled={locked || !!endWeekReason} onmousedown={event => { if (locked) event.preventDefault(); }} onclick={event => { endWeekClickTime = event.timeStamp; onendweek(event.currentTarget); }}>{endWeekReason || (locked ? 'Report open — Plan next week in Report' : 'End Week')}</button>
-    {#if sceneReminder}<p id="life-scene-reminder">{sceneReminder}</p>{/if}
+    <button class="ledger-wax" data-testid="life-end-week" aria-describedby={wanderReminder ? 'life-wander-reminder' : sceneReminder ? 'life-scene-reminder' : undefined} disabled={!!endWeekReason} aria-disabled={locked || !!endWeekReason} onmousedown={event => { if (locked) event.preventDefault(); }} onclick={event => { endWeekClickTime = event.timeStamp; onendweek(event.currentTarget); }}>{endWeekReason || (locked ? 'Report open — Plan next week in Report' : 'End Week')}</button>
+    {#if wanderReminder}<p id="life-wander-reminder">{wanderReminder}</p>{:else if sceneReminder}<p id="life-scene-reminder">{sceneReminder}</p>{/if}
     {#if unapplied.length}
       <p>Unapplied changes ({unapplied.length})</p>
       {#each unapplied as entry (entry.id)}<button onclick={entry.onopen}>{entry.label}</button>{/each}
