@@ -94,3 +94,64 @@ it('keeps an opaque old departed reference in a v21 log and print', () => {
   expect(persistence.recordsToSession(persistence.sessionToRecords('old', old.state))).toStrictEqual(next);
   expect(JSON.stringify(old)).toBe(before);
 });
+
+function clockState(kind: 'known' | 'meeting' | 'goOut' | 'visit' | 'persuade' | 'empty') {
+  const s = limitSession(), row = s.player.wander.known[0];
+  s.city.world.week = 3; s.player.actions = core.createPlayerActionLog(3); row.lastMetWeek = 1;
+  s.player.wander = core.emptyWander();
+  if (kind === 'known') s.player.wander.known.push(row);
+  if (kind === 'meeting') {
+    Object.assign(row, { id: 'npc_w3_city_0', lastMetWeek: 3, affection: 20 });
+    s.player.wander.meeting = row;
+    s.player.actions.entries.push({ seq: 0, action: 'goOut', npcId: null, outcome: 'done' });
+  }
+  if (kind === 'goOut' || kind === 'visit' || kind === 'persuade')
+    s.player.actions.entries.push({ seq: 0, action: kind, npcId: kind === 'goOut' ? null : row.id, outcome: 'done' });
+  return s;
+}
+function clockText(s: core.CharacterLifeSessionState, v21 = false) {
+  return JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1,
+    cityRulesetId: v21 ? 'tile-society-21' : 'tile-society-22', state: s });
+}
+function expectClockRefused(s: core.CharacterLifeSessionState) {
+  const before = JSON.stringify(s);
+  expect(core.isCharacterLifeSessionState(s)).toBe(false);
+  expect(core.isLiveCharacterLifeSessionState(s)).toBe(false);
+  expect(persistence.deserializeCharacterLifeSave(clockText(s)).success).toBe(false);
+  expect(() => persistence.recordsToSession(persistence.sessionToRecords('clock', s))).toThrow();
+  expect(JSON.stringify(s)).toBe(before);
+}
+it.each((['known', 'meeting', 'goOut', 'visit', 'persuade'] as const).flatMap(kind =>
+  [-1, 1].map(offset => [kind, offset] as const)))('refuses %s with log week offset %s in every reader', (kind, offset) => {
+  const s = clockState(kind);
+  expect(core.isCharacterLifeSessionState(s)).toBe(true);
+  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+  expect(persistence.deserializeCharacterLifeSave(clockText(s))).toStrictEqual({ success: true, state: s });
+  expect(persistence.recordsToSession(persistence.sessionToRecords('clock', s))).toStrictEqual(s);
+  s.player.actions.week += offset;
+  expectClockRefused(s);
+});
+it.each([-1, 1].flatMap(offset => [false, true].flatMap(talk => [false, true].map(v21 => [offset, talk, v21] as const))))(
+  'loads legacy log offset %s, talk=%s, v21=%s without rewriting its source', (offset, talk, v21) => {
+    const expected = clockState('empty'); expected.player.actions.week += offset;
+    if (talk) expected.player.actions.entries.push({ seq: 0, action: 'talk', npcId: 'departed-person', outcome: 'done' });
+    expect(core.isCharacterLifeSessionState(expected)).toBe(true);
+    expect(core.isLiveCharacterLifeSessionState(expected)).toBe(true);
+    const source = structuredClone(expected);
+    if (v21) { Reflect.deleteProperty(source.player, 'wander'); Reflect.set(source.city.society!, 'rulesetId', 'tile-society-21'); }
+    const before = JSON.stringify(source);
+    expect(persistence.deserializeCharacterLifeSave(clockText(source, v21))).toStrictEqual({ success: true, state: expected });
+    expect(persistence.recordsToSession(persistence.sessionToRecords('clock', source))).toStrictEqual(expected);
+    expect(JSON.stringify(source)).toBe(before);
+  });
+it.each(['future card', 'stale visit', 'stale visit with outing'])('refuses TASK-61 finding 2: %s at load', kind => {
+  const s = clockState('known'), row = s.player.wander.known[0]; s.city.world.week = 2; row.suspicion = 100;
+  s.player.actions = core.createPlayerActionLog(kind === 'future card' ? 3 : 1);
+  if (kind === 'future card') row.card = true;
+  else {
+    row.awayUntil = 4;
+    if (kind === 'stale visit with outing') s.player.actions.entries.push({ seq: 0, action: 'goOut', npcId: null, outcome: 'done' });
+    s.player.actions.entries.push({ seq: s.player.actions.entries.length, action: 'visit', npcId: row.id, outcome: 'done' });
+  }
+  expectClockRefused(s);
+});

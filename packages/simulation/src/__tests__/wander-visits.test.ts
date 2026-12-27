@@ -3,6 +3,9 @@ import * as core from '@haven/core';
 import { command, succeeded, town } from './acquisition-fixture.js';
 import { wandering, woman } from './wander-fixture.js';
 import { withNpcs, NPC_TEST_KEYS } from '@haven/core/testing/npcs';
+import * as persistence from '@haven/persistence';
+import { executeWanderCommand, husbandAvailability, persuadeAvailability, visitAvailability } from '../npc-wander-command.js';
+import { ACQUISITION_MESSAGES } from '../npc-acquisition.js';
 
 describe('wandering visits', () => {
   it('shows the meeting chance and blocks staffed places that are closed', () => {
@@ -135,3 +138,67 @@ it('agreed Intimacy leaves a Peach print and the household Tsundere reacts to it
   s = succeeded(s, 'NPC_ACTION', {npcId: s.npcs[0].character.id, action: 'talk'}).next;
   expect(s.npcs[0].interaction.noticed).toBe('scolded');
 });
+
+const staleWander = { success: false, error: { code: 'STALE_COMMAND', message: ACQUISITION_MESSAGES.STALE_COMMAND } };
+function legacyClock(seed: number, offset: number, talk = false, v21 = false) {
+  const s = town(seed); s.city.world.week = 3; s.player.actions = core.createPlayerActionLog(3 + offset);
+  if (talk) s.player.actions.entries.push({ seq: 0, action: 'talk', npcId: 'departed-person', outcome: 'done' });
+  if (v21) { Reflect.deleteProperty(s.player, 'wander'); Reflect.set(s.city.society!, 'rulesetId', 'tile-society-21'); }
+  const text = JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1,
+    cityRulesetId: v21 ? 'tile-society-21' : 'tile-society-22', state: s });
+  const loaded = persistence.deserializeCharacterLifeSave(text); expect(loaded.success).toBe(true);
+  if (!loaded.success) throw Error(loaded.error.message);
+  return loaded.state;
+}
+it.each([-1, 1].flatMap(offset => [false, true].flatMap(talk => [false, true].map(v21 => [offset, talk, v21] as const))))(
+  'refuses all five commands unchanged from a loaded legacy log offset %s, talk=%s, v21=%s', (offset, talk, v21) => {
+    const s = legacyClock(9, offset, talk, v21), before = JSON.stringify(s);
+    for (const [type, fields] of [
+      ['GO_OUT', { place: 'streets' }], ['ANSWER_MEETING', { choice: 'introduce' }],
+      ['VISIT', { id: 'npc_w1_city_0', action: 'talk' }], ['ANSWER_HUSBAND', { id: 'npc_w1_city_0', choice: 'pay' }],
+      ['PERSUADE', { id: 'npc_w1_city_0', homeTileId: 'estate-2' }],
+    ] as const) {
+      expect(command(s, type, fields), type).toStrictEqual(staleWander);
+      expect(JSON.stringify(s), type).toBe(before);
+    }
+  });
+it.each([0, 9])('refuses GO_OUT before the empty/meeting roll on seed %s', seed => {
+  const s = town(seed); s.player.actions.week = 2;
+  expect(core.npcLifeRandom(seed, 'outing:1:0')() < 0.3).toBe(seed === 9);
+  const before = JSON.stringify(s);
+  expect(command(s, 'GO_OUT', { place: 'streets' })).toStrictEqual(staleWander);
+  expect(JSON.stringify(s)).toBe(before);
+});
+it.each(['points', 'refusal'])('prioritizes the stale log over %s in all five availability paths', obstacle => {
+  const s = legacyClock(9, -1), id = 'npc_w1_city_0';
+  if (obstacle === 'points') s.player.actions.entries = Array.from({ length: core.NPC_INTERACTION.actionPointsPerWeek },
+    (_, seq) => ({ seq, action: 'talk', npcId: 'departed-person', outcome: 'done' }));
+  else {
+    s.player.actions.entries = [{ seq: 0, action: 'date', npcId: 'departed-person', outcome: 'refused' }];
+    s.player.actions.pending = { seq: 0, action: 'date', npcId: 'departed-person', part: null };
+  }
+  const before = JSON.stringify(s);
+  for (const check of [() => command(s, 'GO_OUT', { place: 'streets' }),
+    () => executeWanderCommand(s, { type: 'ANSWER_MEETING', expectedRevision: s.city.revision, choice: 'introduce' }),
+    () => ({ success: false, error: visitAvailability(s, id, 'talk') }),
+    () => ({ success: false, error: husbandAvailability(s, id, 'pay') }),
+    () => ({ success: false, error: persuadeAvailability(s, id, 'estate-2') })]) {
+    expect(check()).toStrictEqual(staleWander); expect(JSON.stringify(s)).toBe(before);
+  }
+});
+it.each(['GO_OUT', 'ANSWER_MEETING'])('preserves the wrong-revision answer for %s', type => {
+  const s = legacyClock(9, -1), fields = type === 'GO_OUT' ? { place: 'streets' } : { choice: 'introduce' };
+  const before = JSON.stringify(s);
+  expect(command(s, type, { ...fields, expectedRevision: s.city.revision + 1 })).toStrictEqual(staleWander);
+  expect(JSON.stringify(s)).toBe(before);
+});
+it.each([-1, 1].flatMap(offset => [false, true].flatMap(talk => [false, true].map(v21 => [offset, talk, v21] as const))))(
+  'repairs log offset %s via End Week/Next Week, talk=%s, v21=%s, then allows GO_OUT', (offset, talk, v21) => {
+    const s = legacyClock(9, offset, talk, v21), before = JSON.stringify(s);
+    const ended = succeeded(s, 'END_WEEK', { expectedWeek: 3 });
+    expect(ended.next.player.actions.week).toBe(ended.next.city.world.week);
+    const next = succeeded(ended.next, 'NEXT_WEEK').next;
+    expect(next.player.actions.week).toBe(next.city.world.week);
+    expect(command(next, 'GO_OUT', { place: 'streets' }).success).toBe(true);
+    expect(JSON.stringify(s)).toBe(before);
+  });
