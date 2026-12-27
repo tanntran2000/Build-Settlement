@@ -1,0 +1,26 @@
+UTC: 2026-12-27T02:47:35.516Z
+HEAD: 28fa6006f8ad100ee14b7a70d8b361ef08e72283
+Tree: da3645dbb0855bc6bddb7b6b2384d07e66fb885b
+Dirty: true
+Command: npm run typecheck
+
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+packages/simulation/src/__tests__/wander-guard.test.ts(81,42): error TS2345: Argument of type 'CharacterLifeCommandResult' is not assignable to parameter of type '{ success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport> | undefined; robberyResolution?: Readonly<...> | undefined; }'.
+  Property 'next' is missing in type '{ success: false; error: { code: string; message: string; }; }' but required in type '{ success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport> | undefined; robberyResolution?: Readonly<...> | undefined; }'.
+packages/simulation/src/__tests__/wander-husband.test.ts(19,23): error TS7006: Parameter 'line' implicitly has an 'any' type.
+packages/simulation/src/__tests__/wander-husband.test.ts(20,21): error TS7006: Parameter 'line' implicitly has an 'any' type.
+packages/simulation/src/__tests__/wander-husband.test.ts(30,40): error TS7006: Parameter 'r' implicitly has an 'any' type.
+
+Exit: 2
+End UTC: 2026-12-27T02:47:44.549Z

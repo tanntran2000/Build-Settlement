@@ -1,0 +1,1 @@
+Pace §12 chưa nói rõ: khi Affection >80 nhưng Persuade còn bị chặn bởi Suspicion >60 hoặc wait, policy rush có tiếp tục Gift để dùng hai lượt/tuần hay dừng? Phép đo này tiếp tục Gift; careful dừng ở Suspicion ≥70. Careful có median 14 tuần (so với 23, −39,1%) và 19 điểm (so với 28, −32,1%). Xin chốt policy đo trước khi cân lại số; Builder không sửa số TRIAL theo kết quả này.

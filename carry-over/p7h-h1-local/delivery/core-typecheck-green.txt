@@ -1,0 +1,777 @@
+UTC: 2026-12-27T02:47:58.187Z
+HEAD: 28fa6006f8ad100ee14b7a70d8b361ef08e72283
+Tree: da3645dbb0855bc6bddb7b6b2384d07e66fb885b
+Dirty: true
+Command: npm run typecheck
+
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+packages/core/src/bonds/invariants.ts(5,27): error TS6059: File '<worktree>/packages/core/src/bonds/catalog.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/bonds/invariants.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/bonds/secrets.ts'
+    Imported via '../bonds/catalog.js' from file '<worktree>/packages/core/src/condition/rules.ts'
+    Imported via '../bonds/catalog.js' from file '<worktree>/packages/core/src/condition/outfit.ts'
+    Imported via '../bonds/catalog.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../bonds/catalog.js' from file '<worktree>/packages/core/src/condition/gear.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/bonds/rules.ts'
+    Imported via './bonds/catalog.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/character/types.ts(1,31): error TS6059: File '<worktree>/packages/core/src/bonds/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../bonds/types.js' from file '<worktree>/packages/core/src/character/types.ts'
+    Imported via '../bonds/types.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via '../bonds/types.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/bonds/invariants.ts'
+    Imported via '../bonds/types.js' from file '<worktree>/packages/core/src/interaction/types.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/bonds/secrets.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/bonds/rules.ts'
+    Imported via './bonds/types.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/character/types.ts(2,34): error TS6059: File '<worktree>/packages/core/src/wander/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../wander/types.js' from file '<worktree>/packages/core/src/character/types.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/wander/catalog.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/wander/invariants.ts'
+    Imported via './wander/types.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+packages/core/src/character/validate.ts(2,47): error TS6059: File '<worktree>/packages/core/src/wander/invariants.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../wander/invariants.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via './wander/invariants.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/character/validate.ts(5,29): error TS6059: File '<worktree>/packages/core/src/character/purse.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './purse.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via './purse.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via "./character/purse.js" from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/condition/catalog.ts(4,42): error TS6059: File '<worktree>/packages/core/src/condition/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './types.js' from file '<worktree>/packages/core/src/condition/catalog.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/condition/outfit.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/condition/rules.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/condition/gear.ts'
+    Imported via '../condition/types.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/condition/invariants.ts'
+    Imported via './condition/types.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/condition/rules.ts(2,30): error TS6059: File '<worktree>/packages/core/src/lipstick/rules.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../lipstick/rules.js' from file '<worktree>/packages/core/src/condition/rules.ts'
+    Imported via '../lipstick/rules.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via './lipstick/rules.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/condition/rules.ts(8,27): error TS6059: File '<worktree>/packages/core/src/condition/outfit.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './outfit.js' from file '<worktree>/packages/core/src/condition/rules.ts'
+    Imported via '../condition/outfit.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via './outfit.js' from file '<worktree>/packages/core/src/condition/gear.ts'
+    Imported via './condition/outfit.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/data/validate.ts(1,42): error TS6059: File '<worktree>/packages/core/src/condition/catalog.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../condition/catalog.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via '../condition/catalog.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/condition/rules.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/condition/outfit.ts'
+    Imported via '../condition/catalog.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/condition/gear.ts'
+    Imported via '../condition/catalog.js' from file '<worktree>/packages/core/src/world/npc-price.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/condition/invariants.ts'
+    Imported via './condition/catalog.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/data/validate.ts(4,36): error TS6059: File '<worktree>/packages/core/src/ntr/catalog.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../ntr/catalog.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/ntr/body.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/ntr/rules.ts'
+    Imported via '../ntr/catalog.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../ntr/catalog.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/ntr/invariants.ts'
+    Imported via '../ntr/catalog.js' from file '<worktree>/packages/core/src/lipstick/invariants.ts'
+    Imported via './ntr/catalog.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../ntr/catalog.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+packages/core/src/data/validate.ts(6,70): error TS6059: File '<worktree>/packages/core/src/trial/catalog.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../trial/catalog.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via '../trial/catalog.js' from file '<worktree>/packages/core/src/world/npc-household.ts'
+    Imported via '../trial/catalog.js' from file '<worktree>/packages/core/src/bonds/rules.ts'
+    Imported via '../trial/catalog.js' from file '<worktree>/packages/core/src/world/session.ts'
+    Imported via "./catalog.js" from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via "./catalog.js" from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via '../trial/catalog.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via "./trial/catalog.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../trial/catalog.js' from file '<worktree>/packages/core/src/character/describe.ts'
+    Imported via '../trial/catalog.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+packages/core/src/domain/canonical-state.ts(2,36): error TS6059: File '<worktree>/packages/core/src/domain/gamestate.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./gamestate.js" from file '<worktree>/packages/core/src/domain/canonical-state.ts'
+    Imported via '../domain/gamestate.js' from file '<worktree>/packages/core/src/mansion/catalog.ts'
+    Imported via '../domain/gamestate.js' from file '<worktree>/packages/core/src/mansion/types.ts'
+    Imported via '../domain/gamestate.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../domain/gamestate.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via "./domain/gamestate.js" from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/domain/canonical-state.ts(3,63): error TS6059: File '<worktree>/packages/core/src/domain/population.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./population.js" from file '<worktree>/packages/core/src/domain/canonical-state.ts'
+    Imported via "../domain/population.js" from file '<worktree>/packages/core/src/social/types.ts'
+    Imported via "./domain/population.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via "./domain/population.js" from file '<worktree>/packages/core/src/weekly.ts'
+    Imported via "../domain/population.js" from file '<worktree>/packages/core/src/social/calculator.ts'
+    Imported via "../domain/population.js" from file '<worktree>/packages/core/src/social/workforce.ts'
+packages/core/src/domain/character.ts(1,59): error TS6059: File '<worktree>/packages/core/src/domain/relationship.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./relationship.js" from file '<worktree>/packages/core/src/domain/character.ts'
+    Imported via "./domain/relationship.js" from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/domain/character.ts(2,24): error TS6059: File '<worktree>/packages/core/src/domain/memory.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./memory.js" from file '<worktree>/packages/core/src/domain/character.ts'
+    Imported via "./domain/memory.js" from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/domain/population.ts(1,54): error TS6059: File '<worktree>/packages/core/src/domain/character.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./character.js" from file '<worktree>/packages/core/src/domain/population.ts'
+    Imported via '../domain/character.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../domain/character.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via "../domain/character.js" from file '<worktree>/packages/core/src/social/types.ts'
+    Imported via '../domain/character.js' from file '<worktree>/packages/core/src/character/catalog.ts'
+    Imported via '../domain/character.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via '../domain/character.js' from file '<worktree>/packages/core/src/character/types.ts'
+    Imported via "./domain/character.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../domain/character.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via '../domain/character.js' from file '<worktree>/packages/core/src/character/describe.ts'
+    Imported via '../domain/character.js' from file '<worktree>/packages/core/src/character/session.ts'
+packages/core/src/index.ts(1,15): error TS6059: File '<worktree>/packages/core/src/lipstick/invariants.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './lipstick/invariants.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../lipstick/invariants.js' from file '<worktree>/packages/core/src/ntr/invariants.ts'
+    Imported via '../lipstick/invariants.js' from file '<worktree>/packages/core/src/condition/invariants.ts'
+    Imported via '../lipstick/invariants.js' from file '<worktree>/packages/core/src/wander/invariants.ts'
+    Imported via '../lipstick/invariants.js' from file '<worktree>/packages/core/src/character/validate.ts'
+packages/core/src/index.ts(9,15): error TS6059: File '<worktree>/packages/core/src/weekly.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+packages/core/src/index.ts(26,15): error TS6059: File '<worktree>/packages/core/src/character/validate.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./character/validate.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via './validate.js' from file '<worktree>/packages/core/src/character/session.ts'
+    Imported via '../../character/validate.js' from file '<worktree>/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/index.ts(31,15): error TS6059: File '<worktree>/packages/core/src/character/describe.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+packages/core/src/index.ts(32,15): error TS6059: File '<worktree>/packages/core/src/character/session.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+packages/core/src/index.ts(89,15): error TS6059: File '<worktree>/packages/core/src/wander/rules.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+packages/core/src/interaction/invariants.ts(3,33): error TS6059: File '<worktree>/packages/core/src/interaction/catalog.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/interaction/invariants.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../interaction/catalog.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via './interaction/catalog.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../interaction/catalog.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+packages/core/src/interaction/invariants.ts(4,80): error TS6059: File '<worktree>/packages/core/src/interaction/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './types.js' from file '<worktree>/packages/core/src/interaction/invariants.ts'
+    Imported via '../interaction/types.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../interaction/types.js' from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via '../interaction/types.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via '../interaction/types.js' from file '<worktree>/packages/core/src/character/types.ts'
+    Imported via './interaction/types.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/interaction/rules.ts(8,27): error TS6059: File '<worktree>/packages/core/src/condition/gear.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../condition/gear.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via './condition/gear.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/interaction/rules.ts(10,31): error TS6059: File '<worktree>/packages/core/src/bonds/rules.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../bonds/rules.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via './bonds/rules.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/lipstick/invariants.ts(1,48): error TS6059: File '<worktree>/packages/core/src/character/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/lipstick/invariants.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/lipstick/rules.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/ntr/rules.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/condition/rules.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/condition/outfit.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/condition/gear.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/bonds/rules.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via "./character/types.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/character/purse.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/character/describe.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/character/session.ts'
+    Imported via '../character/types.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+    Imported via '../../character/types.js' from file '<worktree>/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/lipstick/rules.ts(4,35): error TS6059: File '<worktree>/packages/core/src/ntr/rules.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../ntr/rules.js' from file '<worktree>/packages/core/src/lipstick/rules.ts'
+    Imported via '../ntr/rules.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../ntr/rules.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via './ntr/rules.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/lipstick/rules.ts(5,30): error TS6059: File '<worktree>/packages/core/src/lipstick/catalog.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/lipstick/rules.ts'
+    Imported via '../lipstick/catalog.js' from file '<worktree>/packages/core/src/condition/rules.ts'
+    Imported via '../lipstick/catalog.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../lipstick/catalog.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via '../lipstick/catalog.js' from file '<worktree>/packages/core/src/condition/invariants.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/lipstick/invariants.ts'
+    Imported via './lipstick/catalog.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../lipstick/catalog.js' from file '<worktree>/packages/core/src/wander/invariants.ts'
+    Imported via '../lipstick/catalog.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via '../../lipstick/catalog.js' from file '<worktree>/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/lipstick/types.ts(1,29): error TS6059: File '<worktree>/packages/core/src/ntr/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../ntr/types.js' from file '<worktree>/packages/core/src/lipstick/types.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/ntr/body.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/ntr/rules.ts'
+    Imported via '../ntr/types.js' from file '<worktree>/packages/core/src/condition/rules.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/ntr/invariants.ts'
+    Imported via '../ntr/types.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../ntr/types.js' from file '<worktree>/packages/core/src/wander/types.ts'
+    Imported via './ntr/types.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/mansion/catalog.ts(6,129): error TS6059: File '<worktree>/packages/core/src/mansion/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './types.js' from file '<worktree>/packages/core/src/mansion/catalog.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/mansion/invariants.ts'
+    Imported via '../mansion/types.js' from file '<worktree>/packages/core/src/world/npc-household.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/mansion/rules.ts'
+    Imported via '../mansion/types.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/mansion/needs.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/mansion/furniture.ts'
+    Imported via '../mansion/types.js' from file '<worktree>/packages/core/src/character/types.ts'
+    Imported via './mansion/types.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/mansion/effects.ts(9,41): error TS6059: File '<worktree>/packages/core/src/mansion/needs.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './needs.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via './mansion/needs.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/mansion/effects.ts(10,108): error TS6059: File '<worktree>/packages/core/src/mansion/furniture.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './furniture.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via './mansion/furniture.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/mansion/invariants.ts(5,97): error TS6059: File '<worktree>/packages/core/src/mansion/catalog.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/mansion/invariants.ts'
+    Imported via '../mansion/catalog.js' from file '<worktree>/packages/core/src/world/npc-household.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/mansion/rules.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/mansion/needs.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/mansion/furniture.ts'
+    Imported via './mansion/catalog.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/mansion/rules.ts(2,31): error TS6059: File '<worktree>/packages/core/src/world/npc.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/mansion/rules.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/bonds/invariants.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/mansion/invariants.ts'
+    Imported via './npc.js' from file '<worktree>/packages/core/src/world/npc-content.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/lipstick/rules.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/ntr/rules.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/condition/rules.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/condition/outfit.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/condition/gear.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/bonds/rules.ts'
+    Imported via './npc.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via './npc.js' from file '<worktree>/packages/core/src/world/npc-household.ts'
+    Imported via './npc.js' from file '<worktree>/packages/core/src/world/npc-price.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/trial/acquisition-replay.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/mansion/furniture.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/character/types.ts'
+    Imported via "./world/npc.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/wander/invariants.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/character/describe.ts'
+    Imported via '../world/npc.js' from file '<worktree>/packages/core/src/character/session.ts'
+    Imported via '../../world/npc.js' from file '<worktree>/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/ntr/types.ts(1,30): error TS6059: File '<worktree>/packages/core/src/world/npc-life.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/ntr/types.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/condition/catalog.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/condition/types.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/bonds/invariants.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/interaction/types.ts'
+    Imported via './npc-life.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/bonds/secrets.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/ntr/body.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/ntr/rules.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/lipstick/catalog.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/condition/gear.ts'
+    Imported via './npc-life.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/trial/acquisition.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/ntr/invariants.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/mansion/furniture.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/wander/types.ts'
+    Imported via "./world/npc-life.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../world/npc-life.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+packages/core/src/social/profile.ts(1,63): error TS6059: File '<worktree>/packages/core/src/social/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./types.js" from file '<worktree>/packages/core/src/social/profile.ts'
+    Imported via "./types.js" from file '<worktree>/packages/core/src/social/calculator.ts'
+    Imported via "./types.js" from file '<worktree>/packages/core/src/social/workforce.ts'
+packages/core/src/social/workforce.ts(36,8): error TS6059: File '<worktree>/packages/core/src/status/effects.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+packages/core/src/status/effects.ts(6,8): error TS6059: File '<worktree>/packages/core/src/status/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+packages/core/src/trial/acquisition-replay.ts(4,8): error TS6059: File '<worktree>/packages/core/src/trial/acquisition.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './acquisition.js' from file '<worktree>/packages/core/src/trial/acquisition-replay.ts'
+    Imported via './acquisition.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via '../trial/acquisition.js' from file '<worktree>/packages/core/src/wander/invariants.ts'
+    Imported via './trial/acquisition.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../../trial/acquisition.js' from file '<worktree>/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/trial/acquisition.ts(7,31): error TS6059: File '<worktree>/packages/core/src/world/npc-price.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../world/npc-price.js' from file '<worktree>/packages/core/src/trial/acquisition.ts'
+    Imported via '../world/npc-price.js' from file '<worktree>/packages/core/src/trial/acquisition-replay.ts'
+    Imported via "./world/npc-price.js" from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/catalog.ts(4,35): error TS6059: File '<worktree>/packages/core/src/trial/society-map.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './society-map.js' from file '<worktree>/packages/core/src/trial/catalog.ts'
+    Imported via './society-map.js' from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via '../trial/society-map.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via './trial/society-map.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/crime.ts(4,36): error TS6059: File '<worktree>/packages/core/src/world/random.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../world/random.js' from file '<worktree>/packages/core/src/trial/crime.ts'
+    Imported via './random.js' from file '<worktree>/packages/core/src/world/generate.ts'
+    Imported via '../world/random.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via './random.js' from file '<worktree>/packages/core/src/world/npc-life.ts'
+    Imported via '../world/random.js' from file '<worktree>/packages/core/src/character/purse.ts'
+    Imported via './world/random.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/crisis.ts(3,31): error TS6059: File '<worktree>/packages/core/src/domain/canonical-state.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/trial/crisis.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/trial/event-card.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/trial/outside.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/trial/order.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/trial/law.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/bonds/invariants.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/interaction/invariants.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/mansion/invariants.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/mansion/catalog.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/world/npc-household.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/world/session.ts'
+    Imported via "../domain/canonical-state.js" from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/trial/acquisition.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/world/generate.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/ntr/invariants.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/condition/invariants.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via "../domain/canonical-state.js" from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/world/npc-life.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/lipstick/invariants.ts'
+    Imported via "./domain/canonical-state.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/wander/invariants.ts'
+    Imported via '../domain/canonical-state.js' from file '<worktree>/packages/core/src/character/validate.ts'
+packages/core/src/trial/crisis.ts(4,62): error TS6059: File '<worktree>/packages/core/src/trial/event-card.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './event-card.js' from file '<worktree>/packages/core/src/trial/crisis.ts'
+    Imported via './event-card.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via './trial/event-card.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/items.ts(2,35): error TS6059: File '<worktree>/packages/core/src/mansion/rules.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../mansion/rules.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via './rules.js' from file '<worktree>/packages/core/src/mansion/invariants.ts'
+    Imported via '../mansion/rules.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../mansion/rules.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via './rules.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via './rules.js' from file '<worktree>/packages/core/src/mansion/furniture.ts'
+    Imported via '../mansion/rules.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via '../mansion/rules.js' from file '<worktree>/packages/core/src/character/session.ts'
+    Imported via './mansion/rules.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/items.ts(12,38): error TS6059: File '<worktree>/packages/core/src/trial/recipes.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './recipes.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via '../trial/recipes.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via './trial/recipes.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/law.ts(4,32): error TS6059: File '<worktree>/packages/core/src/world/arrays.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/trial/law.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/bonds/invariants.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/interaction/invariants.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/mansion/invariants.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/mansion/catalog.ts'
+    Imported via './arrays.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/trial/acquisition.ts'
+    Imported via './arrays.js' from file '<worktree>/packages/core/src/world/session.ts'
+    Imported via './arrays.js' from file '<worktree>/packages/core/src/world/generate.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/ntr/invariants.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/condition/invariants.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via './arrays.js' from file '<worktree>/packages/core/src/world/npc-life.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/lipstick/invariants.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/wander/invariants.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via '../world/arrays.js' from file '<worktree>/packages/core/src/character/session.ts'
+packages/core/src/trial/order.ts(4,39): error TS6059: File '<worktree>/packages/core/src/trial/crime.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './crime.js' from file '<worktree>/packages/core/src/trial/order.ts'
+    Imported via './crime.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via '../trial/crime.js' from file '<worktree>/packages/core/src/character/purse.ts'
+    Imported via './trial/crime.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/society-map.ts(4,38): error TS6059: File '<worktree>/packages/core/src/trial/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './types.js' from file '<worktree>/packages/core/src/trial/society-map.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/trial/order.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/trial/crime.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/trial/law.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via '../trial/types.js' from file '<worktree>/packages/core/src/mansion/rules.ts'
+    Imported via '../trial/types.js' from file '<worktree>/packages/core/src/mansion/invariants.ts'
+    Imported via '../trial/types.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../trial/types.js' from file '<worktree>/packages/core/src/world/npc-household.ts'
+    Imported via '../trial/types.js' from file '<worktree>/packages/core/src/ntr/rules.ts'
+    Imported via "./types.js" from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/trial/acquisition.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/trial/acquisition-replay.ts'
+    Imported via '../trial/types.js' from file '<worktree>/packages/core/src/world/types.ts'
+    Imported via '../trial/types.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via "./trial/types.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../trial/types.js' from file '<worktree>/packages/core/src/wander/invariants.ts'
+    Imported via '../trial/types.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+packages/core/src/trial/society.ts(3,45): error TS6059: File '<worktree>/packages/core/src/trial/law.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './law.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via './law.js' from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via '../trial/law.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via './trial/law.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/society.ts(10,55): error TS6059: File '<worktree>/packages/core/src/trial/goods-stock.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './goods-stock.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via './goods-stock.js' from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via './goods-stock.js' from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via './trial/goods-stock.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/society.ts(12,65): error TS6059: File '<worktree>/packages/core/src/trial/items.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './items.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via '../trial/items.js' from file '<worktree>/packages/core/src/ntr/rules.ts'
+    Imported via '../trial/items.js' from file '<worktree>/packages/core/src/condition/outfit.ts'
+    Imported via '../trial/items.js' from file '<worktree>/packages/core/src/condition/gear.ts'
+    Imported via '../trial/items.js' from file '<worktree>/packages/core/src/world/session.ts'
+    Imported via './items.js' from file '<worktree>/packages/core/src/trial/recipes.ts'
+    Imported via './items.js' from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via '../trial/items.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via '../trial/items.js' from file '<worktree>/packages/core/src/character/describe.ts'
+    Imported via './trial/items.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../../trial/items.js' from file '<worktree>/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/trial/state.ts(10,37): error TS6059: File '<worktree>/packages/core/src/trial/acquisition-replay.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './acquisition-replay.js' from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via '../trial/acquisition-replay.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via './trial/acquisition-replay.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/types.ts(1,63): error TS6059: File '<worktree>/packages/core/src/trial/crisis.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './crisis.js' from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via './crisis.js' from file '<worktree>/packages/core/src/trial/event-card.ts'
+    Imported via './crisis.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via './trial/crisis.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/types.ts(2,36): error TS6059: File '<worktree>/packages/core/src/trial/outside.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './outside.js' from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via './outside.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via './outside.js' from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via '../trial/outside.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via './trial/outside.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/types.ts(3,33): error TS6059: File '<worktree>/packages/core/src/trial/order.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './order.js' from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via './order.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via './trial/order.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/types.ts(4,35): error TS6059: File '<worktree>/packages/core/src/trial/society.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './society.js' from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via './society.js' from file '<worktree>/packages/core/src/trial/law.ts'
+    Imported via '../trial/society.js' from file '<worktree>/packages/core/src/world/session.ts'
+    Imported via './society.js' from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via '../trial/society.js' from file '<worktree>/packages/core/src/world/generate.ts'
+    Imported via '../trial/society.js' from file '<worktree>/packages/core/src/world/scenario.ts'
+    Imported via './society.js' from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via '../trial/society.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via './trial/society.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/trial/types.ts(10,40): error TS6059: File '<worktree>/packages/core/src/mansion/effects.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../mansion/effects.js' from file '<worktree>/packages/core/src/trial/types.ts'
+    Imported via '../mansion/effects.js' from file '<worktree>/packages/core/src/character/purse.ts'
+    Imported via './mansion/effects.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/wander/types.ts(1,37): error TS6059: File '<worktree>/packages/core/src/lipstick/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../lipstick/types.js' from file '<worktree>/packages/core/src/wander/types.ts'
+    Imported via '../lipstick/types.js' from file '<worktree>/packages/core/src/condition/types.ts'
+    Imported via '../lipstick/types.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/lipstick/rules.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/lipstick/catalog.ts'
+    Imported via '../lipstick/types.js' from file '<worktree>/packages/core/src/ntr/types.ts'
+    Imported via '../lipstick/types.js' from file '<worktree>/packages/core/src/character/types.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/lipstick/invariants.ts'
+    Imported via './lipstick/types.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/weekly.ts(2,50): error TS6059: File '<worktree>/packages/core/src/social/calculator.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via "./social/calculator.js" from file '<worktree>/packages/core/src/weekly.ts'
+    Imported via "./calculator.js" from file '<worktree>/packages/core/src/social/workforce.ts'
+packages/core/src/weekly.ts(4,50): error TS6059: File '<worktree>/packages/core/src/social/workforce.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+packages/core/src/world/generate.ts(5,67): error TS6059: File '<worktree>/packages/core/src/world/types.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './types.js' from file '<worktree>/packages/core/src/world/generate.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/world/session.ts'
+    Imported via './types.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via "./world/types.js" from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc-generator.ts(1,27): error TS6059: File '<worktree>/packages/core/src/bonds/secrets.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../bonds/secrets.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via './bonds/secrets.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc-generator.ts(2,44): error TS6059: File '<worktree>/packages/core/src/ntr/body.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../ntr/body.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via './ntr/body.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../ntr/body.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+packages/core/src/world/npc-generator.ts(3,35): error TS6059: File '<worktree>/packages/core/src/condition/rules.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../condition/rules.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via '../condition/rules.js' from file '<worktree>/packages/core/src/interaction/rules.ts'
+    Imported via '../condition/rules.js' from file '<worktree>/packages/core/src/world/npc-price.ts'
+    Imported via './condition/rules.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc-generator.ts(7,38): error TS6059: File '<worktree>/packages/core/src/interaction/rules.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../interaction/rules.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via '../interaction/rules.js' from file '<worktree>/packages/core/src/character/session.ts'
+    Imported via './interaction/rules.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../interaction/rules.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+packages/core/src/world/npc-generator.ts(8,39): error TS6059: File '<worktree>/packages/core/src/social/profile.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../social/profile.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via '../social/profile.js' from file '<worktree>/packages/core/src/world/npc-price.ts'
+    Imported via '../social/profile.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via "./profile.js" from file '<worktree>/packages/core/src/social/calculator.ts'
+    Imported via "./social/profile.js" from file '<worktree>/packages/core/src/weekly.ts'
+    Imported via "./social/profile.js" from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc-generator.ts(15,28): error TS6059: File '<worktree>/packages/core/src/wander/catalog.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../wander/catalog.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via '../wander/catalog.js' from file '<worktree>/packages/core/src/trial/acquisition.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/wander/invariants.ts'
+    Imported via '../wander/catalog.js' from file '<worktree>/packages/core/src/character/session.ts'
+    Imported via './wander/catalog.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+packages/core/src/world/npc-household.ts(6,66): error TS6059: File '<worktree>/packages/core/src/world/npc-generator.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './npc-generator.js' from file '<worktree>/packages/core/src/world/npc-household.ts'
+    Imported via './npc-generator.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../world/npc-generator.js' from file '<worktree>/packages/core/src/trial/acquisition.ts'
+    Imported via './npc-generator.js' from file '<worktree>/packages/core/src/world/npc-price.ts'
+    Imported via '../world/npc-generator.js' from file '<worktree>/packages/core/src/trial/acquisition-replay.ts'
+    Imported via "./world/npc-generator.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../world/npc-generator.js' from file '<worktree>/packages/core/src/wander/invariants.ts'
+    Imported via '../world/npc-generator.js' from file '<worktree>/packages/core/src/wander/rules.ts'
+    Imported via '../../world/npc-generator.js' from file '<worktree>/packages/core/src/__tests__/helpers/npcs.ts'
+packages/core/src/world/npc-life.ts(2,45): error TS6059: File '<worktree>/packages/core/src/data/validate.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/world/npc-life.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/condition/catalog.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/ntr/catalog.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/catalog.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/society-map.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/crisis.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/outside.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/order.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/crime.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/law.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/goods-stock.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/bonds/catalog.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/interaction/catalog.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/mansion/catalog.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/lipstick/catalog.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/wander/catalog.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/acquisition.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/difficulty.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/items.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/trial/recipes.ts'
+    Imported via "./data/validate.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/character/purse.ts'
+    Imported via '../data/validate.js' from file '<worktree>/packages/core/src/character/session.ts'
+    Imported via './data/validate.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via './data/validate.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via './data/validate.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via './data/validate.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via './data/validate.js' from file '<worktree>/packages/core/src/index.ts'
+    Imported via './data/validate.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(2,67): error TS6059: File '<worktree>/packages/core/src/bonds/invariants.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../bonds/invariants.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../bonds/invariants.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via './bonds/invariants.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(4,34): error TS6059: File '<worktree>/packages/core/src/interaction/invariants.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../interaction/invariants.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../interaction/invariants.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via './interaction/invariants.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(6,32): error TS6059: File '<worktree>/packages/core/src/mansion/invariants.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../mansion/invariants.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../mansion/invariants.js' from file '<worktree>/packages/core/src/trial/state.ts'
+    Imported via '../mansion/invariants.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via '../mansion/invariants.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via './mansion/invariants.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(11,57): error TS6059: File '<worktree>/packages/core/src/world/npc-content.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './npc-content.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via './npc-content.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via '../world/npc-content.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via "./world/npc-content.js" from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(13,87): error TS6059: File '<worktree>/packages/core/src/world/npc-household.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './npc-household.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via './npc-household.js' from file '<worktree>/packages/core/src/world/npc-generator.ts'
+    Imported via '../world/npc-household.js' from file '<worktree>/packages/core/src/mansion/rules.ts'
+    Imported via "./world/npc-household.js" from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(15,34): error TS6059: File '<worktree>/packages/core/src/character/catalog.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../character/catalog.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via '../character/catalog.js' from file '<worktree>/packages/core/src/data/validate.ts'
+    Imported via "./character/catalog.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/character/validate.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/character/describe.ts'
+    Imported via './catalog.js' from file '<worktree>/packages/core/src/character/session.ts'
+packages/core/src/world/npc.ts(16,56): error TS6059: File '<worktree>/packages/core/src/world/session.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './session.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via "./world/session.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../world/session.js' from file '<worktree>/packages/core/src/character/validate.ts'
+packages/core/src/world/npc.ts(21,37): error TS6059: File '<worktree>/packages/core/src/ntr/invariants.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../ntr/invariants.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via './ntr/invariants.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/npc.ts(24,32): error TS6059: File '<worktree>/packages/core/src/condition/invariants.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../condition/invariants.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via './condition/invariants.js' from file '<worktree>/packages/core/src/index.ts'
+packages/core/src/world/session.ts(5,42): error TS6059: File '<worktree>/packages/core/src/trial/state.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../trial/state.js' from file '<worktree>/packages/core/src/world/session.ts'
+    Imported via "./trial/state.js" from file '<worktree>/packages/core/src/index.ts'
+    Imported via '../trial/state.js' from file '<worktree>/packages/core/src/character/validate.ts'
+packages/core/src/world/session.ts(7,36): error TS6059: File '<worktree>/packages/core/src/world/generate.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via './generate.js' from file '<worktree>/packages/core/src/world/session.ts'
+    Imported via './generate.js' from file '<worktree>/packages/core/src/world/scenario.ts'
+packages/core/src/world/session.ts(8,82): error TS6059: File '<worktree>/packages/core/src/world/scenario.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+packages/core/src/world/session.ts(11,35): error TS6059: File '<worktree>/packages/core/src/trial/difficulty.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '../trial/difficulty.js' from file '<worktree>/packages/core/src/world/session.ts'
+    Imported via '../trial/difficulty.js' from file '<worktree>/packages/core/src/world/npc.ts'
+    Imported via './difficulty.js' from file '<worktree>/packages/core/src/trial/society.ts'
+    Imported via '../trial/difficulty.js' from file '<worktree>/packages/core/src/mansion/effects.ts'
+    Imported via '../trial/difficulty.js' from file '<worktree>/packages/core/src/character/purse.ts'
+    Imported via '../trial/difficulty.js' from file '<worktree>/packages/core/src/character/session.ts'
+    Imported via './trial/difficulty.js' from file '<worktree>/packages/core/src/index.ts'
+packages/persistence/src/__tests__/upgrade-v21.test.ts(5,42): error TS6059: File '<worktree>/packages/core/src/wander/__tests__/limits.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+packages/persistence/src/character-life-save.ts(1,147): error TS6059: File '<worktree>/packages/core/src/index.ts' is not under 'rootDir' '<worktree>/packages/persistence/src'. 'rootDir' is expected to contain all source files.
+  The file is in the program because:
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/character-life-save.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/world-session-save.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/upgrade-v14.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/upgrade-v15.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/upgrade-v20.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/upgrade-v21.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/upgrade-v16.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/upgrade-v17.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/upgrade-v18.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/upgrade-v19.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/session-records.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/session-records.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/session-records.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/session-records.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/session-records.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/character-life-save.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/craft-records.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/tile-trial.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/tile-trial-apply.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/society-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/tile-trial-apply.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/workshop-operation.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/order-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/tile-trial-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/craft-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/law-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/crime-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/society-facilities.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/crisis-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/tile-trial-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/outside-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via "@haven/core" from file '<worktree>/packages/simulation/src/tile-trial-immigration.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/tile-trial-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/mansion-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/world-npc.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/mansion-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/character-life-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/world-npc-apply.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/item-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-life-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-acquisition.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-auction.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-bonds-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/purse-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/purse-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/household-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-interaction-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-body-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-ntr-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-lipstick-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-care-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-secret-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-basics-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-gift-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-ntr-command.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-interaction-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/npc-arcs-week.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/simulation/src/character-life-observation.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/crisis-save.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/item-owner-import.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/item-records.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/items-canonical.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/items-rebuild-order.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/law-save.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/money-save.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/npc-life-records.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/session-records.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-new-game-fixture.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-save.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-v1-fixture.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-v2-fixture.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-v3-fixture.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-v4-fixture.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-v5-fixture.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-v6-fixture.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-v7-fixture.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-v8-fixture.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/society-v9-fixture.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/upgrade-v14.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/upgrade-v15.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/upgrade-v16.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/upgrade-v17.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/upgrade-v18.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/upgrade-v19.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/upgrade-v20.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/upgrade-v20.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/upgrade-v21.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '../../index.js' from file '<worktree>/packages/core/src/wander/__tests__/limits.ts'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/world-session-save.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+    Imported via '@haven/core' from file '<worktree>/packages/persistence/src/__tests__/world-session-save.test.ts' with packageId '@haven/core/src/index.ts@0.1.0'
+
+Exit: 2
+End UTC: 2026-12-27T02:48:10.696Z

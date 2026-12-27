@@ -1,0 +1,46 @@
+UTC: 2026-12-27T02:58:11.532Z
+HEAD: c6d44e181c2135a156ce46ea34fa133855d9f353
+Tree: 0c7cb094964fa194eb9aa8d63711e33b992bd984
+Dirty: true
+Command: npm test -- packages/simulation/src/__tests__/wander-guard.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/wander-guard.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/wander-guard.test.ts (3 tests | 1 failed) 35003ms
+   × plays eight prepared games from Affection 85 with guard checks on every transition 342ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  09:58:12
+   Duration  36.44s (transform 974ms, setup 0ms, import 1.27s, tests 35.00s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-guard.test.ts > plays eight prepared games from Affection 85 with guard checks on every transition
+AssertionError: expected +0 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ packages/simulation/src/__tests__/wander-guard.test.ts:92:19
+     90|       }
+     91|     }
+     92|     expect(weeks).toBe(4); games.push({ seed, weeks, steps });
+       |                   ^
+     93|   }
+     94|   if (process.env.P7H_PACKET) writeFileSync(join(process.env.P7H_PACKE…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T02:58:48.832Z

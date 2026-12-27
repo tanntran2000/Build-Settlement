@@ -1,0 +1,44 @@
+{
+  "head": "486fd049c7f1e5b3fbf3afe1294ea5fec8662d3f",
+  "tree": "438ee9064a338ab1176d965cdeb1f781b2e84378",
+  "results": [
+    {
+      "gate": 1,
+      "command": "git diff --check origin/main...HEAD",
+      "utc": "2026-12-27T03:01:47.438Z",
+      "exit": 0
+    },
+    {
+      "gate": 2,
+      "command": "npm run lint",
+      "utc": "2026-12-27T03:01:47.680Z",
+      "exit": 0
+    },
+    {
+      "gate": 3,
+      "command": "npm run typecheck",
+      "utc": "2026-12-27T03:01:57.407Z",
+      "exit": 0
+    },
+    {
+      "gate": 4,
+      "command": "npm run check:architecture",
+      "utc": "2026-12-27T03:02:20.156Z",
+      "exit": 0
+    },
+    {
+      "gate": 5,
+      "command": "npm run test:architecture",
+      "utc": "2026-12-27T03:02:24.651Z",
+      "exit": 0
+    },
+    {
+      "gate": 6,
+      "command": "npm test -- --reporter=default --reporter=json --outputFile=<packet>/unit.raw.json",
+      "utc": "2026-12-27T03:02:42.145Z",
+      "exit": 1
+    }
+  ],
+  "complete": false,
+  "localSmoke": "Not run by the explicit brief; Orchestrator/Tester runs smoke later"
+}

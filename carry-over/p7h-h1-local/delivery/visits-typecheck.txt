@@ -1,0 +1,23 @@
+UTC: 2026-12-27T02:52:21.382Z
+HEAD: e7326ddef60da9240e5a48feab8c3d3d14d13305
+Tree: 627e0c4b311a80cb98069cf1d79d2ec5dba7ca8e
+Dirty: true
+Command: npm run typecheck
+
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+packages/simulation/src/npc-wander-command.ts(8,32): error TS2459: Module '"./npc-acquisition.js"' declares 'recruitCheck' locally, but it is not exported.
+packages/simulation/src/npc-wander-command.ts(68,59): error TS7053: Element implicitly has an 'any' type because expression of type 'any' can't be used to index type 'Readonly<{ NO_BUILDING: "An enabled acquisition building is required."; OFFER_GONE: "That offer is no longer available."; NOT_ENOUGH_GOLD: "There is not enough Gold."; NO_BED: "That home has no free bed."; NPC_CAP: "The NPC roster is full."; STALE_COMMAND: "The plan changed. Refresh the action before retrying."; NOT...'.
+
+Exit: 2
+End UTC: 2026-12-27T02:52:30.557Z

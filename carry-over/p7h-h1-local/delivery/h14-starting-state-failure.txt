@@ -1,0 +1,52 @@
+UTC: 2026-12-27T02:56:21.059Z
+HEAD: 85f2abbf8bb1edd2af7338d20e78a37a9c3e4d1d
+Tree: 6801e36ac8ae19ac4a8c39c66f37265e2fe84342
+Dirty: true
+Command: npm test -- packages/simulation/src/__tests__/wander-join.test.ts
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/wander-join.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/wander-join.test.ts (22 tests | 1 failed) 1534ms
+   × checks strict affection, the bed and roster cap before charging a persuasion point 28ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  09:56:21
+   Duration  2.89s (transform 922ms, setup 0ms, import 1.19s, tests 1.53s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-join.test.ts > checks strict affection, the bed and roster cap before charging a persuasion point
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "NPC_CAP",
++     "code": "INVALID_STATE",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-join.test.ts:61:72
+     59|   populate(s, Array.from({length: 100}, (_, i) => i < 50 ? 'estate-2' …
+     60|   s.player.actions = core.createPlayerActionLog(s.city.world.week);
+     61|   expect(command(s, 'PERSUADE', {id: row.id, homeTileId: 'estate-1'}))…
+       |                                                                        ^
+     62| });
+     63| it.each(['meeting', 'card', 'wait'])('round-trips an open %s without r…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T02:56:24.739Z

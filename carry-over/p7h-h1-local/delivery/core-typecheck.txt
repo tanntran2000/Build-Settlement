@@ -1,0 +1,25 @@
+UTC: 2026-12-27T02:47:17.146Z
+HEAD: 28fa6006f8ad100ee14b7a70d8b361ef08e72283
+Tree: da3645dbb0855bc6bddb7b6b2384d07e66fb885b
+Dirty: true
+Command: npm run typecheck
+
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+packages/core/src/wander/invariants.ts(41,72): error TS18048: 'row.awayUntil' is possibly 'undefined'.
+packages/core/src/wander/invariants.ts(41,72): error TS2365: Operator '<' cannot be applied to types '{}' and 'number'.
+packages/core/src/wander/invariants.ts(41,96): error TS18048: 'row.awayUntil' is possibly 'undefined'.
+packages/core/src/wander/invariants.ts(41,96): error TS2365: Operator '>=' cannot be applied to types '{}' and 'number'.
+packages/core/src/wander/invariants.ts(42,35): error TS18048: 'row.askFrom' is possibly 'undefined'.
+packages/core/src/wander/invariants.ts(42,35): error TS2365: Operator '>' cannot be applied to types '{}' and 'number'.
+packages/core/src/wander/invariants.ts(54,11): error TS18046: 'row.affection' is of type 'unknown'.
+packages/core/src/wander/invariants.ts(54,60): error TS18046: 'row.affection' is of type 'unknown'.
+
+Exit: 2
+End UTC: 2026-12-27T02:47:20.770Z
