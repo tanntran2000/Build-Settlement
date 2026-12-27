@@ -1,0 +1,25 @@
+UTC: 2026-12-27T07:24:19.135Z
+HEAD: 49e16bbc41d52dc0bd3d5eb113b307d7112634a9
+Tree: ab4dfb4463d500b3c71fdbbde90cf0d9d8c953ba
+Dirty: true
+Command: npm test -- packages/simulation/src/__tests__/wander-husband.test.ts packages/simulation/src/__tests__/wander-visits.test.ts --maxWorkers=4 --reporter=default --reporter=json --outputFile=<packet>/green.raw.json
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/wander-husband.test.ts packages/simulation/src/__tests__/wander-visits.test.ts --maxWorkers=4 --reporter=default --reporter=json --outputFile=<packet>/green.raw.json
+
+
+ RUN  v4.1.12 <worktree>
+
+ ✓ packages/simulation/src/__tests__/wander-husband.test.ts (21 tests) 431ms
+ ✓ packages/simulation/src/__tests__/wander-visits.test.ts (45 tests) 578ms
+
+ Test Files  2 passed (2)
+      Tests  66 passed (66)
+   Start at  14:24:19
+   Duration  2.17s (transform 2.06s, setup 0ms, import 2.78s, tests 1.01s, environment 0ms)
+
+JSON report written to <packet>/green.raw.json
+
+Exit: 0
+End UTC: 2026-12-27T07:24:22.226Z

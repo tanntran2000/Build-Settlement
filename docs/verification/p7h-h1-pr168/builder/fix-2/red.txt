@@ -1,0 +1,2004 @@
+UTC: 2026-12-27T06:24:48.415Z
+HEAD: 3ffe95ff7a89430a49a8ae37afc4b997b6af9800
+Tree: 3a1edcac3b526b8613ec2fd2389e05019bfa15f9
+Dirty: true
+Command: npm test -- packages/persistence/src/__tests__/upgrade-v21.test.ts packages/simulation/src/__tests__/wander-visits.test.ts --maxWorkers=4 --reporter=default --reporter=json --outputFile=<packet>/red.raw.json
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/persistence/src/__tests__/upgrade-v21.test.ts packages/simulation/src/__tests__/wander-visits.test.ts --maxWorkers=4 --reporter=default --reporter=json --outputFile=<packet>/red.raw.json
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts (40 tests | 12 failed) 440ms
+     ✓ shows the meeting chance and blocks staffed places that are closed 15ms
+     ✓ spends one point, introduces a meeting or rests without going below zero Stress 7ms
+     ✓ Talk adds 3 Affection, 2 Trust, 2 Suspicion and spends exactly one point 9ms
+     ✓ blocks her third visit without blocking a different woman 13ms
+     ✓ blocks GO_OUT while a household refusal must stay the last log entry 5ms
+     ✓ blocks VISIT while a household refusal must stay the last log entry 4ms
+     ✓ blocks PERSUADE while a household refusal must stay the last log entry 5ms
+     ✓ refuses Intimacy at 50 and accepts the availability boundary at 51 9ms
+   ✓ answers a real meeting with introduce and resets the outing bonus 8ms
+   ✓ answers a real meeting with walk and resets the outing bonus 8ms
+   ✓ keeps an empty outing at the approved bonus cap of 60 15ms
+   ✓ shows zero meeting chance with three acquaintances 2ms
+   ✓ Date applies the shared music hobby multiplier: false 6ms
+   ✓ Date applies the shared music hobby multiplier: true 13ms
+   ✓ outings leave household attention, jealousy and neglect equal to the same closed week 41ms
+   ✓ gifts use rarity and preference, consume the item, and wear lipstick without its colour bonus 7ms
+   ✓ a refused date costs the point and Suspicion but opens no household refusal 10ms
+   ✓ agreed Intimacy leaves a Peach print and the household Tsundere reacts to it 15ms
+   × refuses all five commands unchanged from a loaded legacy log offset -1, talk=false, v21=false 16ms
+   × refuses all five commands unchanged from a loaded legacy log offset -1, talk=false, v21=true 11ms
+   × refuses all five commands unchanged from a loaded legacy log offset -1, talk=true, v21=false 7ms
+   × refuses all five commands unchanged from a loaded legacy log offset -1, talk=true, v21=true 8ms
+   × refuses all five commands unchanged from a loaded legacy log offset 1, talk=false, v21=false 7ms
+   × refuses all five commands unchanged from a loaded legacy log offset 1, talk=false, v21=true 9ms
+   × refuses all five commands unchanged from a loaded legacy log offset 1, talk=true, v21=false 8ms
+   × refuses all five commands unchanged from a loaded legacy log offset 1, talk=true, v21=true 8ms
+   × refuses GO_OUT before the empty/meeting roll on seed 0 15ms
+   × refuses GO_OUT before the empty/meeting roll on seed 9 6ms
+   × prioritizes the stale log over points in all five availability paths 5ms
+   × prioritizes the stale log over refusal in all five availability paths 4ms
+   ✓ preserves the wrong-revision answer for GO_OUT 4ms
+   ✓ preserves the wrong-revision answer for ANSWER_MEETING 5ms
+   ✓ repairs log offset -1 via End Week/Next Week, talk=false, v21=false, then allows GO_OUT 16ms
+   ✓ repairs log offset -1 via End Week/Next Week, talk=false, v21=true, then allows GO_OUT 18ms
+   ✓ repairs log offset -1 via End Week/Next Week, talk=true, v21=false, then allows GO_OUT 16ms
+   ✓ repairs log offset -1 via End Week/Next Week, talk=true, v21=true, then allows GO_OUT 16ms
+   ✓ repairs log offset 1 via End Week/Next Week, talk=false, v21=false, then allows GO_OUT 17ms
+   ✓ repairs log offset 1 via End Week/Next Week, talk=false, v21=true, then allows GO_OUT 18ms
+   ✓ repairs log offset 1 via End Week/Next Week, talk=true, v21=false, then allows GO_OUT 14ms
+   ✓ repairs log offset 1 via End Week/Next Week, talk=true, v21=true, then allows GO_OUT 16ms
+ ❯ packages/persistence/src/__tests__/upgrade-v21.test.ts (75 tests | 11 failed) 931ms
+   ✓ upgrades ten v21 saves without changing anything but ruleset and empty wander 175ms
+   ✓ checks away lower bound in the core guard, Import and detached rows without changing input 14ms
+   ✓ checks away upper bound in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks ask upper bound in the core guard, Import and detached rows without changing input 13ms
+   ✓ checks payment upper bound in the core guard, Import and detached rows without changing input 13ms
+   ✓ checks quiet-week upper bound in the core guard, Import and detached rows without changing input 13ms
+   ✓ checks card suspicion in the core guard, Import and detached rows without changing input 12ms
+   ✓ checks card while away in the core guard, Import and detached rows without changing input 13ms
+   ✓ checks unique husbands in the core guard, Import and detached rows without changing input 12ms
+   ✓ checks meeting phase in the core guard, Import and detached rows without changing input 8ms
+   ✓ checks meeting week in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks meeting affection lower in the core guard, Import and detached rows without changing input 9ms
+   ✓ checks meeting affection upper in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks meeting trust in the core guard, Import and detached rows without changing input 10ms
+   ✓ checks meeting initial suspicion in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks meeting initial payments in the core guard, Import and detached rows without changing input 10ms
+   ✓ checks meeting initial warned in the core guard, Import and detached rows without changing input 10ms
+   ✓ checks meeting initial card in the core guard, Import and detached rows without changing input 9ms
+   ✓ checks meeting initial awayUntil in the core guard, Import and detached rows without changing input 10ms
+   ✓ checks meeting initial askFrom in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks meeting initial intimacy in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks meeting initial lipstick in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks meeting with three known in the core guard, Import and detached rows without changing input 14ms
+   ✓ checks current known outing proof in the core guard, Import and detached rows without changing input 12ms
+   ✓ checks current meeting outing proof in the core guard, Import and detached rows without changing input 12ms
+   ✓ checks current resident outing proof in the core guard, Import and detached rows without changing input 18ms
+   ✓ checks current departed outing proof in the core guard, Import and detached rows without changing input 13ms
+   ✓ checks outing proof exact slot in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks visit city key in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks visit key week in the core guard, Import and detached rows without changing input 9ms
+   ✓ checks visit per-woman weekly bound in the core guard, Import and detached rows without changing input 10ms
+   ✓ checks visit while away in the core guard, Import and detached rows without changing input 12ms
+   ✓ checks visit with open card in the core guard, Import and detached rows without changing input 10ms
+   ✓ checks persuade city key in the core guard, Import and detached rows without changing input 10ms
+   ✓ checks persuade key week in the core guard, Import and detached rows without changing input 9ms
+   ✓ checks persuade per-woman weekly bound in the core guard, Import and detached rows without changing input 9ms
+   ✓ checks persuade while away in the core guard, Import and detached rows without changing input 10ms
+   ✓ checks persuade with open card in the core guard, Import and detached rows without changing input 12ms
+   ✓ checks mixed visits weekly bound in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks open card payment capacity in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks meeting-week card capacity in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks intimacy without current visits in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks intimacy with one current visit in the core guard, Import and detached rows without changing input 10ms
+   ✓ checks meeting-week intimacy capacity in the core guard, Import and detached rows without changing input 11ms
+   ✓ checks meeting husband distinct from known in the core guard, Import and detached rows without changing input 11ms
+   ✓ refuses a v21 city departure without rewriting the old save 4ms
+   ✓ refuses an old recoverable wrong part together with a second damaged plan field 8ms
+   ✓ refuses v21 carrying wander and preserves its source 3ms
+   ✓ refuses v21 carrying goOut and preserves its source 2ms
+   ✓ refuses v21 carrying city and preserves its source 3ms
+   ✓ refuses a v21 city key in npcId without changing the source 7ms
+   ✓ refuses a v21 city key in from without changing the source 7ms
+   ✓ refuses a v21 city key in id without changing the source 5ms
+   ✓ keeps an opaque old departed reference in a v21 log and print 15ms
+   × refuses known with log week offset -1 in every reader 14ms
+   × refuses known with log week offset 1 in every reader 12ms
+   ✓ refuses meeting with log week offset -1 in every reader 13ms
+   ✓ refuses meeting with log week offset 1 in every reader 15ms
+   × refuses goOut with log week offset -1 in every reader 10ms
+   × refuses goOut with log week offset 1 in every reader 8ms
+   × refuses visit with log week offset -1 in every reader 9ms
+   × refuses visit with log week offset 1 in every reader 9ms
+   × refuses persuade with log week offset -1 in every reader 10ms
+   × refuses persuade with log week offset 1 in every reader 10ms
+   ✓ loads legacy log offset -1, talk=false, v21=false without rewriting its source 11ms
+   ✓ loads legacy log offset -1, talk=false, v21=true without rewriting its source 14ms
+   ✓ loads legacy log offset -1, talk=true, v21=false without rewriting its source 11ms
+   ✓ loads legacy log offset -1, talk=true, v21=true without rewriting its source 12ms
+   ✓ loads legacy log offset 1, talk=false, v21=false without rewriting its source 8ms
+   ✓ loads legacy log offset 1, talk=false, v21=true without rewriting its source 12ms
+   ✓ loads legacy log offset 1, talk=true, v21=false without rewriting its source 8ms
+   ✓ loads legacy log offset 1, talk=true, v21=true without rewriting its source 11ms
+   × refuses TASK-61 finding 2: future card at load 3ms
+   × refuses TASK-61 finding 2: stale visit at load 3ms
+   × refuses TASK-61 finding 2: stale visit with outing at load 3ms
+
+ Test Files  2 failed (2)
+      Tests  23 failed | 92 passed (115)
+   Start at  13:24:49
+   Duration  2.07s (transform 1.64s, setup 0ms, import 2.19s, tests 1.37s, environment 0ms)
+
+JSON report written to <packet>/red.raw.json
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 23 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses known with log week offset -1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses known with log week offset 1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses goOut with log week offset -1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses goOut with log week offset 1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses visit with log week offset -1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses visit with log week offset 1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses persuade with log week offset -1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses persuade with log week offset 1 in every reader
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ expectClockRefused packages/persistence/src/__tests__/upgrade-v21.test.ts:118:47
+    116| function expectClockRefused(s: core.CharacterLifeSessionState) {
+    117|   const before = JSON.stringify(s);
+    118|   expect(core.isCharacterLifeSessionState(s)).toBe(false);
+       |                                               ^
+    119|   expect(core.isLiveCharacterLifeSessionState(s)).toBe(false);
+    120|   expect(persistence.deserializeCharacterLifeSave(clockText(s)).succes…
+ ❯ packages/persistence/src/__tests__/upgrade-v21.test.ts:132:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/23]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses TASK-61 finding 2: future card at load
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses TASK-61 finding 2: stale visit at load
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses TASK-61 finding 2: stale visit with outing at load
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ expectClockRefused packages/persistence/src/__tests__/upgrade-v21.test.ts:118:47
+    116| function expectClockRefused(s: core.CharacterLifeSessionState) {
+    117|   const before = JSON.stringify(s);
+    118|   expect(core.isCharacterLifeSessionState(s)).toBe(false);
+       |                                               ^
+    119|   expect(core.isLiveCharacterLifeSessionState(s)).toBe(false);
+    120|   expect(persistence.deserializeCharacterLifeSave(clockText(s)).succes…
+ ❯ packages/persistence/src/__tests__/upgrade-v21.test.ts:156:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset -1, talk=false, v21=false
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset -1, talk=false, v21=true
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset -1, talk=true, v21=false
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset -1, talk=true, v21=true
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset 1, talk=false, v21=false
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset 1, talk=false, v21=true
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset 1, talk=true, v21=false
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset 1, talk=true, v21=true
+AssertionError: GO_OUT: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "STALE_COMMAND",
+-     "message": "The plan changed. Refresh the action before retrying.",
++     "code": "EXECUTION_ERROR",
++     "message": "The action failed validation; the original session was preserved.",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:161:46
+    159|       ['PERSUADE', { id: 'npc_w1_city_0', homeTileId: 'estate-2' }],
+    160|     ] as const) {
+    161|       expect(command(s, type, fields), type).toStrictEqual(staleWander…
+       |                                              ^
+    162|       expect(JSON.stringify(s), type).toBe(before);
+    163|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses GO_OUT before the empty/meeting roll on seed 0
+AssertionError: expected { success: true, next: { …(6) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "STALE_COMMAND",
+-     "message": "The plan changed. Refresh the action before retrying.",
++   "next": {
++     "bonds": [],
++     "city": {
++       "goodsStock": {
++         "amountMilli": 30000,
++         "rulesetId": "tile-population-goods-01",
++       },
++       "happiness": 80,
++       "phase": "planning",
++       "revision": 1,
++       "society": {
++         "acquisition": {
++           "departures": [],
++           "lots": [],
++           "stock": [],
++           "week": 0,
++         },
++         "classes": {
++           "bound": {
++             "free": 0,
++             "luminaries": 0,
++             "makers": 0,
++             "merchants": 0,
++           },
++           "free": 55,
++           "luminaries": {
++             "common": 12,
++             "elite": 0,
++           },
++           "makers": {
++             "common": 20,
++             "elite": 0,
++           },
++           "merchants": {
++             "common": 13,
++             "elite": 0,
++           },
++         },
++         "corruption": 50,
++         "crisis": {
++           "calmStreak": 0,
++           "fallCause": null,
++           "hungerStreak": 0,
++           "lastChoice": null,
++           "promise": null,
++           "stage": "none",
++           "weeksInStage": 0,
++         },
++         "debtPressure": {
++           "free": 0,
++           "luminaries": 0,
++           "makers": 0,
++           "merchants": 0,
++         },
++         "desperation": 0,
++         "difficulty": "normal",
++         "items": {
++           "consumables": [],
++           "drugShelf": [
++             {
++               "defId": "mouth-gag",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "lace-bra",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "satin-bra",
++               "priceMilli": 15000,
++             },
++             {
++               "defId": "gem-barbell",
++               "priceMilli": 40000,
++             },
++           ],
++           "equipped": {},
++           "goals": {
++             "authority": false,
++             "authorityStreak": 0,
++             "calm": false,
++             "rebellionSeen": false,
++             "research": false,
++             "week52": false,
++           },
++           "inventory": [],
++           "market": [
++             {
++               "defId": "common-weapon-npc",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-set-npc",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-bottom",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "common-ring-npc",
++               "priceMilli": 5000,
++             },
++             {
++               "defId": "rare-bottom",
++               "priceMilli": 15000,
++             },
++             {
++               "defId": "rare-set-player",
++               "priceMilli": 15000,
++             },
++             {
++               "defId": "epic-bottom-player",
++               "priceMilli": 40000,
++             },
++             {
++               "defId": "epic-trade-set",
++               "priceMilli": 40000,
++             },
++           ],
++           "materials": {},
++           "nextItemId": 1,
++           "storage": [],
++         },
++         "laws": {
++           "active": [],
++           "promise": null,
++           "repealedUntil": {},
++           "votedWeek": null,
++         },
++         "luxuryStockMilli": 0,
++         "mansion": {
++           "nextRoomSeq": 4,
++           "rooms": [
++             {
++               "furniture": [],
++               "id": "room-1",
++               "level": 1,
++               "typeId": "master-suite",
++             },
++             {
++               "furniture": [],
++               "id": "room-2",
++               "level": 1,
++               "typeId": "throne-room",
++             },
++             {
++               "furniture": [],
++               "id": "room-3",
++               "level": 1,
++               "typeId": "maids-quarters",
++             },
++           ],
++         },
++         "order": {
++           "authority": 50,
++           "crime": 10,
++           "security": 30,
++         },
++         "outside": {
++           "field-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "field-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "field-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "field-4": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "field-5": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "forest-1": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": false,
++           },
++           "forest-2": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": false,
++           },
++           "forest-3": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "forest-4": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "forest-5": {
++             "capMilli": 60000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 60000,
++             "wild": true,
++           },
++           "meadow-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "meadow-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "meadow-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "ore-1": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": false,
++           },
++           "ore-2": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": false,
++           },
++           "ore-3": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": true,
++           },
++           "ore-4": {
++             "capMilli": 80000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 80000,
++             "wild": true,
++           },
++           "pasture-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "pasture-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "pasture-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-1": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-2": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-3": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-4": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": false,
++           },
++           "plain-5": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-6": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "plain-7": {
++             "capMilli": null,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": null,
++             "wild": true,
++           },
++           "rock-1": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++           "rock-2": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++           "rock-3": {
++             "capMilli": 100000,
++             "clearMilli": 0,
++             "clearPaid": false,
++             "clearWorkers": 0,
++             "deepShaft": false,
++             "depositMilli": 100000,
++             "wild": true,
++           },
++         },
++         "pendingCard": null,
++         "research": {
++           "completed": [],
++           "paid": [],
++           "progressMilli": {
++             "barracks-drill": 0,
++             "deep-mining": 0,
++             "watch-patrols": 0,
++           },
++           "topic": null,
++         },
++         "rulesetId": "tile-society-22",
++         "satisfaction": {
++           "bound": 80,
++           "free": 80,
++           "luminaries": 80,
++           "makers": 80,
++           "merchants": 80,
++         },
++         "standing": 50,
++         "stocksMilli": {
++           "cloth": 0,
++           "herbs": 0,
++           "stone": 0,
++           "wool": 0,
++         },
++         "tension": 0,
++         "training": {
++           "progressMilli": 0,
++           "target": null,
++         },
++         "wallRing": 1,
++       },
++       "tiles": [
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "farm",
++             "workers": 2,
++           },
++           "id": "field-1",
++           "terrain": "fertile",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "processor",
++             "workers": 2,
++           },
++           "id": "plain-1",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "forest-1",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-1",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "plain-2",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "plain-3",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "forest-2",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-2",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "field-2",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "plain-4",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "field-3",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "field-4",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "pasture-1",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "pasture-2",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "meadow-1",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "meadow-2",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "forest-3",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "rock-1",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "rock-2",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "plain-5",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "field-5",
++           "terrain": "fertile",
++         },
++         {
++           "building": null,
++           "id": "pasture-3",
++           "terrain": "pasture",
++         },
++         {
++           "building": null,
++           "id": "meadow-3",
++           "terrain": "meadow",
++         },
++         {
++           "building": null,
++           "id": "forest-4",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "forest-5",
++           "terrain": "forest",
++         },
++         {
++           "building": null,
++           "id": "ore-3",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "ore-4",
++           "terrain": "ore",
++         },
++         {
++           "building": null,
++           "id": "rock-3",
++           "terrain": "rock",
++         },
++         {
++           "building": null,
++           "id": "plain-6",
++           "terrain": "plain",
++         },
++         {
++           "building": null,
++           "id": "plain-7",
++           "terrain": "plain",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 3,
++             "typeId": "common-housing",
++             "workers": 0,
++           },
++           "id": "house-1",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "makers-rowhouses",
++             "workers": 0,
++           },
++           "id": "house-2",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 2,
++             "typeId": "scholars-quarters",
++             "workers": 0,
++           },
++           "id": "house-3",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "merchant-townhouses",
++             "workers": 0,
++           },
++           "id": "house-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-9",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-10",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-11",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-6",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "town-market",
++             "workers": 0,
++           },
++           "id": "spec-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-9",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-10",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-1",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-2",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-3",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-4",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-5",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-6",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-12",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-13",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "house-14",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "service-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-11",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "spec-12",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-7",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-8",
++           "terrain": "town",
++         },
++         {
++           "building": null,
++           "id": "slum-9",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "mansion",
++             "workers": 0,
++           },
++           "id": "estate-1",
++           "terrain": "town",
++         },
++         {
++           "building": {
++             "enabled": true,
++             "level": 1,
++             "typeId": "retainers-hall",
++             "workers": 0,
++           },
++           "id": "estate-2",
++           "terrain": "town",
++         },
++       ],
++       "world": {
++         "activeSettlementId": "settlement_haven_01",
++         "settlements": {
++           "settlement_haven_01": {
++             "cohorts": [
++               {
++                 "averageHealth": 80,
++                 "count": 100,
++                 "id": "weekly_middle",
++                 "legalStatus": "citizen",
++                 "livingStandard": "decent",
++                 "loyalty": 80,
++                 "morale": 80,
++                 "occupation": "worker",
++                 "productivity": 80,
++                 "resentment": 0,
++                 "socialClass": "common",
+                },
+-   "success": false,
++             ],
++             "foodProcessorOperational": true,
++             "id": "settlement_haven_01",
++             "inventory": {
++               "food": 40000,
++               "gold": 1000000,
++               "iron": 4000,
++               "wheat": 0,
++               "wood": 8000,
++             },
++             "name": "Haven",
++             "status": "active",
++           },
++         },
++         "week": 1,
++         "worldMetadata": {
++           "gameVersion": "0.1.0",
++           "worldSeed": 0,
++         },
++       },
++     },
++     "npcs": [],
++     "outside": {
++       "actors": [
++         "player",
++         "ai-1",
++         "ai-2",
++       ],
++       "generator": "outside-gen-01",
++       "scenarioId": "outside-trial-01",
++       "seed": 0,
++       "tiles": [
++         {
++           "feature": null,
++           "id": "o01",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o02",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o03",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o04",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o05",
++           "knownBy": [
++             "ai-1",
++           ],
++           "owner": "ai-1",
++         },
++         {
++           "feature": null,
++           "id": "o06",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o07",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o08",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o09",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o10",
++           "knownBy": [
++             "ai-2",
++           ],
++           "owner": "ai-2",
++         },
++         {
++           "feature": null,
++           "id": "o11",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o12",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o13",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o14",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o15",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o16",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o17",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o18",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "iron",
++           },
++           "id": "o19",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o20",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o21",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o22",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o23",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o24",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o25",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o26",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o27",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o28",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o29",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o30",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o31",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o32",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "iron",
++           },
++           "id": "o33",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o34",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o35",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o36",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o37",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o38",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o39",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o40",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o41",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o42",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o43",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o44",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o45",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o46",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o47",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o48",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wood",
++           },
++           "id": "o49",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o50",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o51",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o52",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o53",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o54",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o55",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o56",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o57",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o58",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o59",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o60",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "iron",
++           },
++           "id": "o61",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o62",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o63",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o64",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o65",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o66",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "kind": "deposit",
++             "resource": "wheat",
++           },
++           "id": "o67",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o68",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o69",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o70",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o71",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o72",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o73",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o74",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o75",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o76",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o77",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o78",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o79",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o80",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o81",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o82",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o83",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o84",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": {
++             "claimedBy": null,
++             "kind": "loot",
++           },
++           "id": "o85",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o86",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o87",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o88",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o89",
++           "knownBy": [],
++           "owner": null,
++         },
++         {
++           "feature": null,
++           "id": "o90",
++           "knownBy": [],
++           "owner": null,
++         },
++       ],
++     },
++     "player": {
++       "actions": {
++         "entries": [
++           {
++             "action": "goOut",
++             "npcId": null,
++             "outcome": "done",
++             "seq": 0,
++           },
++         ],
++         "pending": null,
++         "week": 2,
++       },
++       "character": {
++         "age": 25,
++         "emotions": {
++           "anger": 0,
++           "fear": 10,
++           "hope": 70,
++           "jealousy": 0,
++           "joy": 50,
++           "sadness": 10,
++           "shame": 0,
++           "stress": 15,
++         },
++         "gender": "other",
++         "health": 100,
++         "id": "player",
++         "legalStatus": "citizen",
++         "memories": [],
++         "name": "Market Keeper",
++         "needs": {
++           "autonomy": 60,
++           "intimacy": 40,
++           "nutrition": 80,
++           "purpose": 50,
++           "recognition": 50,
++           "safety": 70,
++         },
++         "occupation": "worker",
++         "relationshipToPlayer": {
++           "affection": 20,
++           "attraction": 10,
++           "dependency": 20,
++           "familiarity": 10,
++           "fear": 10,
++           "resentment": 0,
++           "respect": 30,
++           "trust": 30,
++         },
++         "skills": {
++           "combat": 20,
++           "management": 30,
++           "medical": 20,
++           "negotiation": 30,
++           "technical": 30,
++         },
++         "socialClass": "common",
++       },
++       "needs": {
++         "arousal": 0,
++         "graceEndsWeek": 9,
++         "lust": 0,
++         "trainingSkill": null,
++       },
++       "prints": [],
++       "profile": {
++         "appearance": {
++           "build": "average",
++           "eyeColor": "brown",
++           "face": {
++             "features": [],
++             "shape": "oval",
++           },
++           "hair": {
++             "color": "dark_brown",
++             "length": "short",
++             "style": "loose",
++             "texture": "straight",
++           },
++           "heightCm": 170,
++           "outfit": "role_default",
++           "presentation": "androgynous",
++           "skinTone": "olive",
++           "weightKg": 68,
++         },
++         "id": "player",
++         "identity": {
++           "biography": null,
++           "birthName": null,
++           "birthplaceId": "kestrel_ford",
++           "currentLocationId": "haven",
++           "label": null,
++           "origin": {
++             "regionId": "northreach",
++             "upbringing": "frontier",
++           },
++           "pronouns": "they",
++         },
++         "traits": {
++           "attractiveness": 50,
++           "learningAptitude": 50,
++           "warmth": 50,
++         },
++       },
++       "purse": {
++         "donatedThisWeekMilli": 0,
++         "levyPercent": 0,
++         "moneyMilli": 0,
++         "robbery": null,
++       },
++       "road": {
++         "dark": 0,
++         "light": 0,
++         "trait": null,
++       },
++       "scene": null,
++       "wander": {
++         "bonus": 15,
++         "known": [],
++         "meeting": null,
++       },
++     },
++     "profiles": [],
++   },
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:169:54
+    167|   expect(core.npcLifeRandom(seed, 'outing:1:0')() < 0.3).toBe(seed ===…
+    168|   const before = JSON.stringify(s);
+    169|   expect(command(s, 'GO_OUT', { place: 'streets' })).toStrictEqual(sta…
+       |                                                      ^
+    170|   expect(JSON.stringify(s)).toBe(before);
+    171| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses GO_OUT before the empty/meeting roll on seed 9
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "STALE_COMMAND",
+-     "message": "The plan changed. Refresh the action before retrying.",
++     "code": "EXECUTION_ERROR",
++     "message": "The action failed validation; the original session was preserved.",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:169:54
+    167|   expect(core.npcLifeRandom(seed, 'outing:1:0')() < 0.3).toBe(seed ===…
+    168|   const before = JSON.stringify(s);
+    169|   expect(command(s, 'GO_OUT', { place: 'streets' })).toStrictEqual(sta…
+       |                                                      ^
+    170|   expect(JSON.stringify(s)).toBe(before);
+    171| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > prioritizes the stale log over points in all five availability paths
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "STALE_COMMAND",
+-     "message": "The plan changed. Refresh the action before retrying.",
++     "code": "NO_ACTION_POINTS",
++     "message": "No action points remain this week.",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:186:21
+    184|     () => ({ success: false, error: husbandAvailability(s, id, 'pay') …
+    185|     () => ({ success: false, error: persuadeAvailability(s, id, 'estat…
+    186|     expect(check()).toStrictEqual(staleWander); expect(JSON.stringify(…
+       |                     ^
+    187|   }
+    188| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/23]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > prioritizes the stale log over refusal in all five availability paths
+AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "STALE_COMMAND",
+-     "message": "The plan changed. Refresh the action before retrying.",
++     "code": "REFUSAL_OPEN",
++     "message": "Answer the pending refusal first.",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:186:21
+    184|     () => ({ success: false, error: husbandAvailability(s, id, 'pay') …
+    185|     () => ({ success: false, error: persuadeAvailability(s, id, 'estat…
+    186|     expect(check()).toStrictEqual(staleWander); expect(JSON.stringify(…
+       |                     ^
+    187|   }
+    188| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/23]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T06:24:51.374Z

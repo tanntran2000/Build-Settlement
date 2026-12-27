@@ -1,0 +1,47 @@
+{
+ "tried": 3137,
+ "valid": 837,
+ "cmds": 9435,
+ "found": {
+  "GO_OUT  EXECUTION_ERROR": {
+   "n": 485,
+   "ex": "{\"W\":2,\"aw\":3,\"e\":[],\"w\":{\"bonus\":0,\"meeting\":null,\"known\":[]},\"f\":{\"place\":\"market\"},\"npc\":[],\"dep\":[]}"
+  },
+  "END_WEEK  EXECUTION_ERROR": {
+   "n": 2,
+   "ex": "{\"W\":3,\"aw\":4,\"e\":[\"visit:npc_w1_city_4\"],\"w\":{\"bonus\":0,\"meeting\":null,\"known\":[{\"id\":\"npc_w1_city_4\",\"place\":\"streets\",\"nameSalt\":0,\"husband\":{\"name\":\"Aldric\",\"socialClass\":\"makers\"},\"likes\":\"company\",\"affection\":100,\"trust\":65,\"suspicion\":100,\"lastMetWeek\":1,\"awayUntil\":6,\"askFrom\":3,\"payments\":0,\"warned\":false,\"card\":false,\"intimacy\":{},\"lipstick\":null}]},\"f\":{\"expectedWeek\":3},\"npc\":[],\"dep\":[]}"
+  },
+  "THEN END_WEEK after DONATE_MONEY": {
+   "n": 1,
+   "ex": "{\"W\":8,\"aw\":10,\"e\":[{\"seq\":0,\"action\":\"persuade\",\"npcId\":\"npc_w1_city_0\",\"outcome\":\"done\"},{\"seq\":1,\"action\":\"goOut\",\"npcId\":null,\"outcome\":\"done\"},{\"seq\":2,\"action\":\"persuade\",\"npcId\":\"npc_w6_city_2\",\"outcome\":\"done\"},{\"seq\":3,\"action\":\"visit\",\"npcId\":\"npc_w1_city_0\",\"outcome\":\"done\"},{\"seq\":4,\"action\":\"goOut\",\"npcId\":null,\"outcome\":\"done\"}],\"w\":{\"bonus\":60,\"meeting\":null,\"known\":[{\"id\":\"npc_w6_city_2\",\"place\":\"market\",\"nameSalt\":0,\"husband\":{\"name\":\"Aldric\",\"socialClass\":\"bound\"},\"likes\":\"gifts\",\"affection\":0,\"trust\":81,\"suspicion\":95,\"lastMetWeek\":6,\"awayUntil\":11,\"askFrom\":null,\"payments\":1,\"warned\":false,\"card\":false,\"intimacy\":{\"hand\":2},\"lipstick\":{\"colour\":\"blackberry\",\"untilWeek\":10}}]},\"f\":{\"amountMilli\":867000}}"
+  },
+  "THEN END_WEEK after SET_RESEARCH": {
+   "n": 2,
+   "ex": "{\"W\":8,\"aw\":10,\"e\":[{\"seq\":0,\"action\":\"persuade\",\"npcId\":\"npc_w1_city_0\",\"outcome\":\"done\"},{\"seq\":1,\"action\":\"goOut\",\"npcId\":null,\"outcome\":\"done\"},{\"seq\":2,\"action\":\"persuade\",\"npcId\":\"npc_w6_city_2\",\"outcome\":\"done\"},{\"seq\":3,\"action\":\"visit\",\"npcId\":\"npc_w1_city_0\",\"outcome\":\"done\"},{\"seq\":4,\"action\":\"goOut\",\"npcId\":null,\"outcome\":\"done\"}],\"w\":{\"bonus\":60,\"meeting\":null,\"known\":[{\"id\":\"npc_w6_city_2\",\"place\":\"market\",\"nameSalt\":0,\"husband\":{\"name\":\"Aldric\",\"socialClass\":\"bound\"},\"likes\":\"gifts\",\"affection\":0,\"trust\":81,\"suspicion\":95,\"lastMetWeek\":6,\"awayUntil\":11,\"askFrom\":null,\"payments\":1,\"warned\":false,\"card\":false,\"intimacy\":{\"hand\":2},\"lipstick\":{\"colour\":\"blackberry\",\"untilWeek\":10}}]},\"f\":{\"topic\":\"deep-mining\"}}"
+  },
+  "THEN END_WEEK after GO_OUT": {
+   "n": 2,
+   "ex": "{\"W\":3,\"aw\":4,\"e\":[{\"seq\":0,\"action\":\"visit\",\"npcId\":\"npc_w1_city_4\",\"outcome\":\"refused\"}],\"w\":{\"bonus\":0,\"meeting\":null,\"known\":[{\"id\":\"npc_w1_city_4\",\"place\":\"streets\",\"nameSalt\":0,\"husband\":{\"name\":\"Aldric\",\"socialClass\":\"makers\"},\"likes\":\"company\",\"affection\":100,\"trust\":65,\"suspicion\":100,\"lastMetWeek\":1,\"awayUntil\":6,\"askFrom\":3,\"payments\":0,\"warned\":false,\"card\":false,\"intimacy\":{},\"lipstick\":null}]},\"f\":{\"place\":\"market\"}}"
+  },
+  "VISIT talk EXECUTION_ERROR": {
+   "n": 3,
+   "ex": "{\"W\":8,\"aw\":7,\"e\":[],\"w\":{\"bonus\":60,\"meeting\":null,\"known\":[{\"id\":\"npc_w6_city_0\",\"place\":\"tavern\",\"nameSalt\":2,\"husband\":{\"name\":\"Aldric\",\"socialClass\":\"merchants\"},\"likes\":\"gifts\",\"affection\":81,\"trust\":59,\"suspicion\":85,\"lastMetWeek\":7,\"awayUntil\":null,\"askFrom\":null,\"payments\":0,\"warned\":true,\"card\":false,\"intimacy\":{},\"lipstick\":null}]},\"f\":{\"id\":\"npc_w6_city_0\",\"action\":\"talk\"},\"npc\":[],\"dep\":[]}"
+  },
+  "VISIT date EXECUTION_ERROR": {
+   "n": 3,
+   "ex": "{\"W\":8,\"aw\":7,\"e\":[],\"w\":{\"bonus\":60,\"meeting\":null,\"known\":[{\"id\":\"npc_w6_city_0\",\"place\":\"tavern\",\"nameSalt\":2,\"husband\":{\"name\":\"Aldric\",\"socialClass\":\"merchants\"},\"likes\":\"gifts\",\"affection\":81,\"trust\":59,\"suspicion\":85,\"lastMetWeek\":7,\"awayUntil\":null,\"askFrom\":null,\"payments\":0,\"warned\":true,\"card\":false,\"intimacy\":{},\"lipstick\":null}]},\"f\":{\"id\":\"npc_w6_city_0\",\"action\":\"date\"},\"npc\":[],\"dep\":[]}"
+  },
+  "THEN END_WEEK after VISIT": {
+   "n": 2,
+   "ex": "{\"W\":8,\"aw\":10,\"e\":[],\"w\":{\"bonus\":30,\"meeting\":null,\"known\":[{\"id\":\"npc_w1_city_4\",\"place\":\"market\",\"nameSalt\":0,\"husband\":{\"name\":\"Aldric\",\"socialClass\":\"luminaries\"},\"likes\":\"gifts\",\"affection\":34,\"trust\":0,\"suspicion\":60,\"lastMetWeek\":5,\"awayUntil\":null,\"askFrom\":null,\"payments\":6,\"warned\":true,\"card\":false,\"intimacy\":{\"hand\":0},\"lipstick\":null}]},\"f\":{\"id\":\"npc_w1_city_4\",\"action\":\"talk\"}}"
+  },
+  "VISIT intimacy EXECUTION_ERROR": {
+   "n": 1,
+   "ex": "{\"W\":8,\"aw\":7,\"e\":[],\"w\":{\"bonus\":60,\"meeting\":null,\"known\":[{\"id\":\"npc_w6_city_0\",\"place\":\"tavern\",\"nameSalt\":2,\"husband\":{\"name\":\"Aldric\",\"socialClass\":\"merchants\"},\"likes\":\"gifts\",\"affection\":81,\"trust\":59,\"suspicion\":85,\"lastMetWeek\":7,\"awayUntil\":null,\"askFrom\":null,\"payments\":0,\"warned\":true,\"card\":false,\"intimacy\":{},\"lipstick\":null}]},\"f\":{\"id\":\"npc_w6_city_0\",\"action\":\"intimacy\",\"part\":\"hand\"},\"npc\":[],\"dep\":[]}"
+  },
+  "PERSUADE  EXECUTION_ERROR": {
+   "n": 1,
+   "ex": "{\"W\":8,\"aw\":7,\"e\":[],\"w\":{\"bonus\":60,\"meeting\":null,\"known\":[{\"id\":\"npc_w6_city_0\",\"place\":\"tavern\",\"nameSalt\":2,\"husband\":{\"name\":\"Aldric\",\"socialClass\":\"merchants\"},\"likes\":\"gifts\",\"affection\":81,\"trust\":59,\"suspicion\":85,\"lastMetWeek\":7,\"awayUntil\":null,\"askFrom\":null,\"payments\":0,\"warned\":true,\"card\":false,\"intimacy\":{},\"lipstick\":null}]},\"f\":{\"id\":\"npc_w6_city_0\",\"homeTileId\":\"estate-2\"},\"npc\":[],\"dep\":[]}"
+  }
+ }
+}

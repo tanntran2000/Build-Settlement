@@ -1,0 +1,25 @@
+UTC: 2026-12-27T06:25:36.413Z
+HEAD: b8b41ce82584bf95704c36b432d60a244598f343
+Tree: 0a9a7bce00dab0d48df14e2d2d536bbda8156980
+Dirty: true
+Command: npm test -- packages/persistence/src/__tests__/upgrade-v21.test.ts packages/simulation/src/__tests__/wander-visits.test.ts --maxWorkers=4 --reporter=default --reporter=json --outputFile=<packet>/green.raw.json
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/persistence/src/__tests__/upgrade-v21.test.ts packages/simulation/src/__tests__/wander-visits.test.ts --maxWorkers=4 --reporter=default --reporter=json --outputFile=<packet>/green.raw.json
+
+
+ RUN  v4.1.12 <worktree>
+
+ ✓ packages/simulation/src/__tests__/wander-visits.test.ts (40 tests) 527ms
+ ✓ packages/persistence/src/__tests__/upgrade-v21.test.ts (75 tests) 1124ms
+
+ Test Files  2 passed (2)
+      Tests  115 passed (115)
+   Start at  13:25:37
+   Duration  2.50s (transform 1.97s, setup 0ms, import 2.66s, tests 1.65s, environment 0ms)
+
+JSON report written to <packet>/green.raw.json
+
+Exit: 0
+End UTC: 2026-12-27T06:25:39.872Z

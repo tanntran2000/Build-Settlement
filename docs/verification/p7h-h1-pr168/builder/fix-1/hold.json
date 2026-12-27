@@ -1,0 +1,95 @@
+{
+  "status": "HOLD",
+  "head": "6db86a58f17e957ee232d9e853ecbe010f449081",
+  "tree": "df4d40580a624aec6b2b21b228924ae202e73fd1",
+  "branch": "feat/wander-rules",
+  "remote": "6db86a58f17e957ee232d9e853ecbe010f449081",
+  "commitsCreated": 0,
+  "pushRun": false,
+  "productEdits": 0,
+  "staged": false,
+  "uncommittedFiles": [
+    {
+      "file": "packages/core/src/wander/__tests__/catalog.test.ts",
+      "added": 27,
+      "removed": 0
+    },
+    {
+      "file": "packages/core/src/wander/__tests__/invariants.test.ts",
+      "added": 6,
+      "removed": 2
+    },
+    {
+      "file": "packages/core/src/wander/__tests__/limits.ts",
+      "added": 39,
+      "removed": 0
+    },
+    {
+      "file": "packages/persistence/src/__tests__/upgrade-v21.test.ts",
+      "added": 25,
+      "removed": 0
+    },
+    {
+      "file": "packages/simulation/src/__tests__/wander-fixture.ts",
+      "added": 1,
+      "removed": 0
+    },
+    {
+      "file": "packages/simulation/src/__tests__/wander-guard.test.ts",
+      "added": 3,
+      "removed": 3
+    },
+    {
+      "file": "packages/simulation/src/__tests__/wander-husband.test.ts",
+      "added": 21,
+      "removed": 2
+    },
+    {
+      "file": "packages/simulation/src/__tests__/wander-join.test.ts",
+      "added": 9,
+      "removed": 8
+    },
+    {
+      "file": "packages/simulation/src/__tests__/wander-visits.test.ts",
+      "added": 14,
+      "removed": 5
+    }
+  ],
+  "outsideAllowlist": [],
+  "guardWeekModuleChanged": false,
+  "initialRed": {
+    "total": 224,
+    "passed": 173,
+    "failed": 51,
+    "exit": 1
+  },
+  "correctedRed": {
+    "total": 221,
+    "passed": 171,
+    "failed": 50,
+    "exit": 1,
+    "excludedPreviouslyPassing": "wander-guard.test.ts: 3 tests, including 10,000 real-engine draws per chance"
+  },
+  "expectedRedFailures": {
+    "coreLimits": 22,
+    "persistenceLimits": 22,
+    "v21ReservedIdentity": 3,
+    "bonusCapPins": 2
+  },
+  "hold": {
+    "file": "packages/simulation/src/__tests__/wander-husband.test.ts",
+    "line": 21,
+    "error": "ANSWER_HUSBAND: NOT_ENOUGH_MONEY",
+    "doubtfulAssumption": "Refilling moneyMilli to 30000 guarantees both 15000 payments after End Week; canSpendMoney also reserves purse.robbery.excessMilli.",
+    "rule": "AGENTS section 4: stop after two failed rounds on one subject."
+  },
+  "notRun": [
+    "GREEN",
+    "gates 1 to 7",
+    "supplied fuzz/court",
+    "40 bot seeds x 104 weeks",
+    "End Week timing",
+    "first download"
+  ],
+  "utc": "2026-12-27T03:56:04.157Z"
+}

@@ -1,0 +1,45 @@
+import { writeFileSync } from 'node:fs';
+import { it } from 'vitest';
+import * as core from '@haven/core';
+import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
+import { drawCommand } from './guard-bot/commands.js';
+import { command, town, stock } from './acquisition-fixture.js';
+const first = Number(process.env.C_FIRST), ms = Number(process.env.C_MS);
+it('fuzz', () => {
+  const rnd = core.createSeededRandom(first), R = (n: number) => Math.floor(rnd() * n), pick = <T,>(a: readonly T[]) => a[R(a.length)];
+  const found: Record<string, { n: number; ex: unknown }> = {}; let tried = 0, valid = 0, cmds = 0; const t0 = Date.now();
+  const bases: any[] = [];
+  for (const W of [1, 2, 3, 8, 30]) { const s = town(first + W); for (const [id, typeId] of [['service-1', 'tavern'], ['spec-1', 'town-market']] as const)
+      s.city.tiles.find(t => t.id === id)!.building = { typeId, level: 1, workers: core.buildingWorkerCap(typeId, 1), enabled: true };
+    s.player.purse.moneyMilli = 1_000_000; s.city.world.week = W; s.player.actions = core.createPlayerActionLog(W); bases.push(s); }
+  const joined = (s: any, id: string) => { const row = mk(s, id, 0); const r = core.joinNpc(s, row, 'estate-2', null); s.npcs.push(r.npc); s.profiles.push(r.profile); };
+  const names = ['Aldric', 'Bram', 'Caldor', 'Darian'];
+  const mk = (s: any, id: string, i: number): any => { const W = s.city.world.week, k = core.cityKey(id)!; return { id, place: pick(['market', 'tavern', 'streets']), nameSalt: R(3), husband: { name: R(8) ? names[i] : pick(names), socialClass: pick(['free', 'makers', 'merchants', 'luminaries', 'bound']) },
+    likes: pick(['gifts', 'company']), affection: pick([0, 10, 51, 81, 100, R(101)]), trust: R(101), suspicion: pick([0, 59, 60, 85, 90, 95, 99, 100, R(101)]), lastMetWeek: Math.max(k.week, W - R(8)),
+    awayUntil: R(3) ? null : W + R(4), askFrom: R(3) ? null : W + R(4) - 1, payments: R(2) ? 0 : R(W - k.week + 2), warned: !R(2), card: !R(3), intimacy: R(2) ? {} : { hand: R(2 * (W - k.week) + 4) }, lipstick: R(2) ? null : { colour: pick(['strawberry', 'peach', 'cherry', 'blackberry']), untilWeek: W + R(6) } }; };
+  while (Date.now() - t0 < ms) {
+    tried++; const s = structuredClone(pick(bases)), W = s.city.world.week, w = s.player.wander, n = R(6), e: any[] = [];
+    const goSlots: number[] = [];
+    const ids: string[] = []; for (let i = 0; i < R(4); i++) ids.push(`npc_w${Math.max(1, W - pick([0, 0, 1, 2, 7]))}_city_${R(5)}`);
+    for (let i = 0; i < n; i++) { const a = pick(['goOut', 'goOut', 'visit', 'persuade', 'bathe']); if (a === 'goOut') goSlots.push(i); e.push({ seq: i, action: a, npcId: a === 'goOut' || a === 'bathe' ? null : pick([...ids, 'npc_w1_city_0']), outcome: a === 'visit' || a === 'persuade' ? pick(['done', 'refused']) : 'done' }); }
+    if (!R(3)) { s.player.actions.week = Math.max(1, W + R(4) - 1); if (!R(2)) ids.length = 0; if (!R(2)) e.length = 0; }
+    s.player.actions.entries = e; w.known = ids.map((id, i) => mk(s, id, i)); w.bonus = 15 * R(5);
+    if (!R(4)) { const id = `npc_w${W}_city_${R(5)}`; w.meeting = { ...mk(s, id, 3), affection: 10 + R(16), trust: 10, suspicion: 0, lastMetWeek: W, awayUntil: null, askFrom: null, payments: 0, warned: false, card: false, intimacy: {}, lipstick: null }; }
+    if (!R(4)) try { joined(s, `npc_w${Math.max(1, W - R(2))}_city_${R(5)}`); if (!R(3)) { const x = s.npcs.pop()!; s.profiles.pop(); s.city.society!.acquisition = { ...core.emptyAcquisition(), week: W, departures: [{ kind: pick(['released', 'died'] as const), id: x.character.id, name: x.character.name }] }; } } catch { continue; }
+    if (!R(3) && ids.length) s.player.prints = [{ from: pick(ids), name: 'X', colour: 'peach', region: 'cheek', untilWeek: W + R(2) } as any];
+    if (!R(6)) s.player.purse.moneyMilli = pick([0, 15000]);
+    if (!core.isCharacterLifeSessionState(s)) continue;
+    const sv = serializeCharacterLifeSave(s); if (!sv.success) { found['SAVE'] ??= { n: 0, ex: w }; found['SAVE'].n++; continue; }
+    const back = deserializeCharacterLifeSave(sv.text); if (!back.success) { found['LOAD'] ??= { n: 0, ex: w }; found['LOAD'].n++; continue; }
+    valid++;
+    const all: [string, any][] = [['END_WEEK', { expectedWeek: W }], ['GO_OUT', { place: 'market' }], ['GO_OUT', { place: 'tavern' }], ['ANSWER_MEETING', { choice: 'introduce' }], ['ANSWER_MEETING', { choice: 'walk' }]];
+    for (const r of w.known) all.push(['VISIT', { id: r.id, action: 'talk' }], ['VISIT', { id: r.id, action: 'date' }], ['VISIT', { id: r.id, action: 'intimacy', part: 'hand' }], ['ANSWER_HUSBAND', { id: r.id, choice: 'pay' }], ['ANSWER_HUSBAND', { id: r.id, choice: 'threaten' }], ['ANSWER_HUSBAND', { id: r.id, choice: 'backOff' }], ['PERSUADE', { id: r.id, homeTileId: 'estate-2' }]);
+    for (const x of s.npcs) all.push(['RELEASE_NPC', { npcId: x.character.id }]);
+    for (let i = 0; i < 3; i++) { const d = drawCommand(s, rnd as any) as any; if (d) { const { type, expectedRevision, ...f } = d; if (expectedRevision === undefined || expectedRevision === s.city.revision) all.push([type, f]); } }
+    for (const [type, f] of all) { cmds++; let r: any; try { r = command(s, type, f); } catch (err) { r = { success: false, error: { code: 'THROW ' + String(err).slice(0, 80) } }; }
+      if (!r.success && (r.error.code === 'EXECUTION_ERROR' || r.error.code.startsWith('THROW') )) { const k = type + ' ' + (f.choice ?? f.action ?? '') + ' ' + r.error.code; const g = found[k] ??= { n: 0, ex: null }; g.n++; const ex = JSON.stringify({ W, aw: s.player.actions.week, e: e.map(x => x.action + ':' + x.npcId), w, f, npc: s.npcs.map(x => x.character.id), dep: s.city.society!.acquisition.departures }); if (!g.ex || ex.length < (g.ex as string).length) g.ex = ex; }
+      else if (r.success) { let nx = r.next; if (type === 'END_WEEK') { const q = command(nx, 'NEXT_WEEK'); if (!q.success) { found['NEXT'] ??= { n: 0, ex: null }; found['NEXT'].n++; continue; } nx = q.next; } const z = serializeCharacterLifeSave(nx); if (!z.success || !deserializeCharacterLifeSave(z.text).success) { found['SAVE AFTER ' + type] ??= { n: 0, ex: JSON.stringify(w) }; found['SAVE AFTER ' + type].n++; }
+        if (type !== 'END_WEEK' && nx.city.phase === 'planning') { cmds++; const q = command(nx, 'END_WEEK', { expectedWeek: W }); if (!q.success && q.error.code === 'EXECUTION_ERROR') { const k = 'THEN END_WEEK after ' + type; const g = found[k] ??= { n: 0, ex: JSON.stringify({ W, aw: s.player.actions.week, e, w, f }) }; g.n++; } } } }
+  }
+  writeFileSync(process.env.C_OUT!, JSON.stringify({ tried, valid, cmds, found }, null, 1));
+}, 600000);

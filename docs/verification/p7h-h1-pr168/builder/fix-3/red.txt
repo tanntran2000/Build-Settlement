@@ -1,0 +1,148 @@
+UTC: 2026-12-27T07:23:30.772Z
+HEAD: 73982a60892eda286e60483e9c0fd25d1ce3b97e
+Tree: 23e6a1f28282d691c0b1e08c12449aa8de81b343
+Dirty: true
+Command: npm test -- packages/simulation/src/__tests__/wander-husband.test.ts packages/simulation/src/__tests__/wander-visits.test.ts --maxWorkers=4 --reporter=default --reporter=json --outputFile=<packet>/red.raw.json
+
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/wander-husband.test.ts packages/simulation/src/__tests__/wander-visits.test.ts --maxWorkers=4 --reporter=default --reporter=json --outputFile=<packet>/red.raw.json
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts (21 tests | 4 failed) 342ms
+   ✓ opens two per-woman cards after one Talk each at 98 and answers each independently 64ms
+   ✓ uses the closed log week after the city has advanced, with one print charge per woman 3ms
+   ✓ closes an ignored husband card once and covers the next four weeks without reopening 4ms
+   ✓ warns again only after falling below 60 and removes her after six closed quiet weeks 3ms
+   ✓ charges the Purse for free with whole-Money ceiling 11ms
+   ✓ charges the Purse for makers with whole-Money ceiling 9ms
+   ✓ charges the Purse for merchants with whole-Money ceiling 10ms
+   ✓ Threaten clamps meters; clicked Back off covers the current week and three more 8ms
+   ✓ refuses an escalated price beyond the largest possible Purse without discounting it 4ms
+   ✓ does not count four off-limit weeks toward the six quiet weeks 7ms
+   ✓ caps the ignored card after End Week at M minus 4, card=false 28ms
+   ✓ caps the ignored card after End Week at M minus 4, card=true 25ms
+   ✓ caps the ignored card after End Week at M minus 3, card=false 26ms
+   × caps the ignored card after End Week at M minus 3, card=true 18ms
+   ✓ caps the ignored card after End Week at M minus 2, card=false 27ms
+   × caps the ignored card after End Week at M minus 2, card=true 13ms
+   ✓ caps the ignored card after End Week at M minus 1, card=false 22ms
+   × caps the ignored card after End Week at M minus 1, card=true 14ms
+   ✓ caps clicked Back off at M minus 3 16ms
+   ✓ caps clicked Back off at M minus 2 16ms
+   × caps clicked Back off at M minus 1 12ms
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts (45 tests | 2 failed) 491ms
+     ✓ shows the meeting chance and blocks staffed places that are closed 19ms
+     ✓ spends one point, introduces a meeting or rests without going below zero Stress 9ms
+     ✓ Talk adds 3 Affection, 2 Trust, 2 Suspicion and spends exactly one point 10ms
+     ✓ blocks her third visit without blocking a different woman 13ms
+     ✓ blocks GO_OUT while a household refusal must stay the last log entry 4ms
+     ✓ blocks VISIT while a household refusal must stay the last log entry 4ms
+     ✓ blocks PERSUADE while a household refusal must stay the last log entry 4ms
+     ✓ refuses Intimacy at 50 and accepts the availability boundary at 51 8ms
+   ✓ answers a real meeting with introduce and resets the outing bonus 9ms
+   ✓ answers a real meeting with walk and resets the outing bonus 8ms
+   ✓ keeps an empty outing at the approved bonus cap of 60 15ms
+   ✓ shows zero meeting chance with three acquaintances 2ms
+   ✓ Date applies the shared music hobby multiplier: false 5ms
+   ✓ Date applies the shared music hobby multiplier: true 13ms
+   ✓ outings leave household attention, jealousy and neglect equal to the same closed week 39ms
+   ✓ gifts use rarity and preference, consume the item, and wear lipstick without its colour bonus 7ms
+   ✓ a refused date costs the point and Suspicion but opens no household refusal 8ms
+   ✓ agreed Intimacy leaves a Peach print and the household Tsundere reacts to it 13ms
+   ✓ refuses all five commands unchanged from a loaded legacy log offset -1, talk=false, v21=false 13ms
+   ✓ refuses all five commands unchanged from a loaded legacy log offset -1, talk=false, v21=true 14ms
+   ✓ refuses all five commands unchanged from a loaded legacy log offset -1, talk=true, v21=false 10ms
+   ✓ refuses all five commands unchanged from a loaded legacy log offset -1, talk=true, v21=true 12ms
+   ✓ refuses all five commands unchanged from a loaded legacy log offset 1, talk=false, v21=false 10ms
+   ✓ refuses all five commands unchanged from a loaded legacy log offset 1, talk=false, v21=true 12ms
+   ✓ refuses all five commands unchanged from a loaded legacy log offset 1, talk=true, v21=false 12ms
+   ✓ refuses all five commands unchanged from a loaded legacy log offset 1, talk=true, v21=true 12ms
+   ✓ refuses GO_OUT before the empty/meeting roll on seed 0 3ms
+   ✓ refuses GO_OUT before the empty/meeting roll on seed 9 3ms
+   ✓ prioritizes the stale log over points in all five availability paths 5ms
+   ✓ prioritizes the stale log over refusal in all five availability paths 5ms
+   ✓ preserves the wrong-revision answer for GO_OUT 6ms
+   ✓ preserves the wrong-revision answer for ANSWER_MEETING 5ms
+   ✓ repairs log offset -1 via End Week/Next Week, talk=false, v21=false, then allows GO_OUT 14ms
+   ✓ repairs log offset -1 via End Week/Next Week, talk=false, v21=true, then allows GO_OUT 15ms
+   ✓ repairs log offset -1 via End Week/Next Week, talk=true, v21=false, then allows GO_OUT 13ms
+   ✓ repairs log offset -1 via End Week/Next Week, talk=true, v21=true, then allows GO_OUT 15ms
+   ✓ repairs log offset 1 via End Week/Next Week, talk=false, v21=false, then allows GO_OUT 14ms
+   ✓ repairs log offset 1 via End Week/Next Week, talk=false, v21=true, then allows GO_OUT 15ms
+   ✓ repairs log offset 1 via End Week/Next Week, talk=true, v21=false, then allows GO_OUT 12ms
+   ✓ repairs log offset 1 via End Week/Next Week, talk=true, v21=true, then allows GO_OUT 16ms
+   ✓ pins catalog durations for the five high-week deadline expressions 0ms
+   × caps a refused Persuade retry at M from M minus one 16ms
+   × caps a gifted peach lipstick at M from M minus one 12ms
+   ✓ caps a gifted strawberry lipstick at M from M minus one 16ms
+   ✓ caps a Peach print from an agreed visit at M from M minus one 17ms
+
+ Test Files  2 failed (2)
+      Tests  6 failed | 60 passed (66)
+   Start at  14:23:31
+   Duration  1.82s (transform 1.69s, setup 0ms, import 2.28s, tests 834ms, environment 0ms)
+
+JSON report written to <packet>/red.raw.json
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > caps the ignored card after End Week at M minus 3, card=true
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > caps the ignored card after End Week at M minus 2, card=true
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > caps the ignored card after End Week at M minus 1, card=true
+Error: END_WEEK: EXECUTION_ERROR: The action failed validation; the original session was preserved.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts:119:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-husband.test.ts > caps clicked Back off at M minus 1
+Error: ANSWER_HUSBAND: EXECUTION_ERROR: The action failed validation; the original session was preserved.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/simulation/src/__tests__/wander-husband.test.ts:132:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > caps a refused Persuade retry at M from M minus one
+Error: PERSUADE: EXECUTION_ERROR: The action failed validation; the original session was preserved.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:228:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > caps a gifted peach lipstick at M from M minus one
+Error: VISIT: EXECUTION_ERROR: The action failed validation; the original session was preserved.
+ ❯ succeeded packages/simulation/src/__tests__/acquisition-fixture.ts:20:30
+     18| export function succeeded(s: CharacterLifeSessionState, type: string, …
+     19|   const result = command(s, type, fields);
+     20|   if (!result.success) throw Error(type + ': ' + result.error.code + '…
+       |                              ^
+     21|   return result;
+     22| }
+ ❯ packages/simulation/src/__tests__/wander-visits.test.ts:237:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+
+Exit: 1
+End UTC: 2026-12-27T07:23:33.409Z

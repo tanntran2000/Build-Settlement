@@ -1,0 +1,67 @@
+UTC: 2026-12-27T04:15:20.579Z
+HEAD: 3ffe95ff7a89430a49a8ae37afc4b997b6af9800
+Tree: 3a1edcac3b526b8613ec2fd2389e05019bfa15f9
+Dirty: false
+Command: npm run build
+
+
+> build-settlement@0.1.0 build
+> npm run build --workspace=@haven/core && npm run build --workspace=@haven/simulation && npm run build --workspace=@haven/ui
+
+
+> @haven/core@0.1.0 build
+> tsc
+
+
+> @haven/simulation@0.1.0 build
+> tsc
+
+
+> @haven/ui@0.1.0 build
+> vite build
+
+vite v6.4.6 building for production...
+transforming...
+✓ 401 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                                   0.71 kB │ gzip:   0.41 kB
+dist/assets/PixelifySans-Variable-lrcDQVzA.ttf   79.16 kB
+dist/assets/RolePicker-BgwNWjpW.css               0.39 kB │ gzip:   0.26 kB
+dist/assets/LordPrints-CRwiVJHo.css               0.48 kB │ gzip:   0.29 kB
+dist/assets/DrugStorePanel-vEbwqXxR.css           0.54 kB │ gzip:   0.30 kB
+dist/assets/NpcGiftPanel-BL2aPRnA.css             0.59 kB │ gzip:   0.32 kB
+dist/assets/AcquisitionPanel-UiO7PClW.css         0.74 kB │ gzip:   0.36 kB
+dist/assets/SceneCard-BegOF6um.css                0.74 kB │ gzip:   0.39 kB
+dist/assets/MarketPanel-DrZ9KgzH.css              0.89 kB │ gzip:   0.44 kB
+dist/assets/ItemCard-CkCUtSXT.css                 1.02 kB │ gzip:   0.43 kB
+dist/assets/WorkshopPanel-C8IvObKn.css            1.81 kB │ gzip:   0.67 kB
+dist/assets/EquipmentView-QsmxE9M5.css            2.19 kB │ gzip:   0.79 kB
+dist/assets/MansionPanel-BXnyFyze.css             2.66 kB │ gzip:   0.77 kB
+dist/assets/SoloWeekReport-WaDJP6zV.css           4.26 kB │ gzip:   1.20 kB
+dist/assets/NpcSheet-DOtKQe1P.css                 9.19 kB │ gzip:   2.03 kB
+dist/assets/index-DoJjWli4.css                   28.06 kB │ gzip:   5.87 kB
+dist/assets/LordPrints-wG6N18uy.js                1.41 kB │ gzip:   0.82 kB
+dist/assets/RolePicker-Chc8xg1W.js                1.84 kB │ gzip:   0.97 kB
+dist/assets/NpcGiftPanel-DzMrZ5dk.js              2.54 kB │ gzip:   1.29 kB
+dist/assets/DrugStorePanel-CxHaPa5h.js            2.89 kB │ gzip:   1.42 kB
+dist/assets/MarketPanel-DANDA0D-.js               4.75 kB │ gzip:   2.04 kB
+dist/assets/ItemCard-Yz0v8JsS.js                  5.13 kB │ gzip:   1.92 kB
+dist/assets/SceneCard-DvLVuWfO.js                 5.66 kB │ gzip:   2.53 kB
+dist/assets/WorkshopPanel-DqZyjtBl.js             8.10 kB │ gzip:   3.32 kB
+dist/assets/AcquisitionPanel-DXXB2REN.js          9.49 kB │ gzip:   3.82 kB
+dist/assets/npc-sheet-view-B882mIHY.js           10.63 kB │ gzip:   3.76 kB
+dist/assets/EquipmentView-CUM7zlBh.js            12.67 kB │ gzip:   5.35 kB
+dist/assets/MansionPanel-nBqDRcPS.js             15.59 kB │ gzip:   5.09 kB
+dist/assets/SoloWeekReport-CpWVl7Jh.js           40.00 kB │ gzip:  12.24 kB
+dist/assets/NpcSheet-Dbg1sbO1.js                 55.93 kB │ gzip:  18.88 kB
+dist/assets/index-BnWjuOOz.js                   760.19 kB │ gzip: 242.57 kB
+✓ built in 3.55s
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+
+Exit: 0
+End UTC: 2026-12-27T04:15:37.049Z

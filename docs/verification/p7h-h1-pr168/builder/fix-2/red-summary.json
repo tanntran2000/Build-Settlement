@@ -1,0 +1,118 @@
+{
+  "total": 115,
+  "passed": 92,
+  "failed": 23,
+  "pending": 0,
+  "files": [
+    {
+      "file": "persistence/src/__tests__/upgrade-v21.test.ts",
+      "status": "failed",
+      "passed": 64,
+      "failed": 11,
+      "failures": [
+        {
+          "name": "refuses known with log week offset -1 in every reader",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "refuses known with log week offset 1 in every reader",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "refuses goOut with log week offset -1 in every reader",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "refuses goOut with log week offset 1 in every reader",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "refuses visit with log week offset -1 in every reader",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "refuses visit with log week offset 1 in every reader",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "refuses persuade with log week offset -1 in every reader",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "refuses persuade with log week offset 1 in every reader",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "refuses TASK-61 finding 2: future card at load",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "refuses TASK-61 finding 2: stale visit at load",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        },
+        {
+          "name": "refuses TASK-61 finding 2: stale visit with outing at load",
+          "message": "AssertionError: expected true to be false // Object.is equality\n    at expectClockRefused (<local-path>\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)"
+        }
+      ],
+      "message": ""
+    },
+    {
+      "file": "simulation/src/__tests__/wander-visits.test.ts",
+      "status": "failed",
+      "passed": 28,
+      "failed": 12,
+      "failures": [
+        {
+          "name": "refuses all five commands unchanged from a loaded legacy log offset -1, talk=false, v21=false",
+          "message": "AssertionError: GO_OUT: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "refuses all five commands unchanged from a loaded legacy log offset -1, talk=false, v21=true",
+          "message": "AssertionError: GO_OUT: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "refuses all five commands unchanged from a loaded legacy log offset -1, talk=true, v21=false",
+          "message": "AssertionError: GO_OUT: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "refuses all five commands unchanged from a loaded legacy log offset -1, talk=true, v21=true",
+          "message": "AssertionError: GO_OUT: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "refuses all five commands unchanged from a loaded legacy log offset 1, talk=false, v21=false",
+          "message": "AssertionError: GO_OUT: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "refuses all five commands unchanged from a loaded legacy log offset 1, talk=false, v21=true",
+          "message": "AssertionError: GO_OUT: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "refuses all five commands unchanged from a loaded legacy log offset 1, talk=true, v21=false",
+          "message": "AssertionError: GO_OUT: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "refuses all five commands unchanged from a loaded legacy log offset 1, talk=true, v21=true",
+          "message": "AssertionError: GO_OUT: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "refuses GO_OUT before the empty/meeting roll on seed 0",
+          "message": "AssertionError: expected { success: true, next: { …(6) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "refuses GO_OUT before the empty/meeting roll on seed 9",
+          "message": "AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "prioritizes the stale log over points in all five availability paths",
+          "message": "AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        },
+        {
+          "name": "prioritizes the stale log over refusal in all five availability paths",
+          "message": "AssertionError: expected { success: false, error: { …(2) } } to strictly equal { success: false, error: { …(2) } }\n    at <local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithCancel (file:///<local-path>\n    at file:///<local-path>\n    at new Promise (<anonymous>)\n    at runWithTimeout (file:///<local-path>"
+        }
+      ],
+      "message": ""
+    }
+  ]
+}
