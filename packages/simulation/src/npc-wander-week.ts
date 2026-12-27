@@ -10,7 +10,7 @@ export function runWanderWeek(session: CharacterLifeSessionState, { week }: { we
       text: WANDER_TEXT[kind].replaceAll('{name}', name).replaceAll('{husband}', row.husband.name) });
     const card = row.card;
     if (card) {
-      row.card = false; row.awayUntil = closed + NPC_WANDER.husband.backOff.weeks;
+      row.card = false; row.awayUntil = Math.min(Number.MAX_SAFE_INTEGER, closed + NPC_WANDER.husband.backOff.weeks);
       row.affection = Math.max(0, row.affection + NPC_WANDER.husband.backOff.affection);
       line('backedOff');
     }

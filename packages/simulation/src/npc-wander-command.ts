@@ -114,7 +114,7 @@ function visit(state: State, row: Acquaintance, action: VisitAction, itemId: unk
     const colour = item.defId.replace('-lipstick', '');
     if (Object.hasOwn(NPC_LIPSTICK.colours, colour)) {
       row.lipstick = { colour: colour as NonNullable<Acquaintance['lipstick']>['colour'],
-        untilWeek: week + (colour === 'strawberry' ? NPC_LIPSTICK.colours.strawberry.weeks : NPC_LIPSTICK.weeks) - 1 };
+        untilWeek: Math.min(Number.MAX_SAFE_INTEGER, week + (colour === 'strawberry' ? NPC_LIPSTICK.colours.strawberry.weeks : NPC_LIPSTICK.weeks) - 1) };
     }
     items.inventory = items.inventory.filter(item => item.id !== itemId);
     items.consumables = items.consumables.filter(item => item.id !== itemId);
@@ -133,7 +133,7 @@ function visit(state: State, row: Acquaintance, action: VisitAction, itemId: unk
       const draw = npcLifeRandom(seed, `print:${week}:${seq}`)();
       state.player.prints = leavePrint(state.player.prints, { from: row.id, name: npc.character.name, colour,
         region: regions[Math.floor(draw * regions.length)],
-        untilWeek: week + (colour === 'peach' ? NPC_LIPSTICK.colours.peach.printWeeks : NPC_LIPSTICK.printWeeks) - 1 });
+        untilWeek: Math.min(Number.MAX_SAFE_INTEGER, week + (colour === 'peach' ? NPC_LIPSTICK.colours.peach.printWeeks : NPC_LIPSTICK.printWeeks) - 1) });
     }
   }
   return true;
@@ -171,7 +171,7 @@ function executeHusband(state: State, raw: Raw): Outcome {
     row.suspicion = rule.suspicion;
   } else {
     row.affection = clamp(row.affection + NPC_WANDER.husband.backOff.affection);
-    row.awayUntil = state.city.world.week + NPC_WANDER.husband.backOff.weeks - 1;
+    row.awayUntil = Math.min(Number.MAX_SAFE_INTEGER, state.city.world.week + NPC_WANDER.husband.backOff.weeks - 1);
   }
   row.card = false;
   return 'done';
@@ -190,7 +190,7 @@ function executePersuade(state: State, raw: Raw): Outcome {
   } else {
     row.affection = clamp(row.affection + NPC_WANDER.persuade.affection);
     row.suspicion = clamp(row.suspicion + NPC_WANDER.persuade.suspicion);
-    row.askFrom = week + NPC_WANDER.persuade.waitWeeks;
+    row.askFrom = Math.min(Number.MAX_SAFE_INTEGER, week + NPC_WANDER.persuade.waitWeeks);
   }
   return agreed ? 'done' : 'refused';
 }
