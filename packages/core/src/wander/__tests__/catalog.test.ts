@@ -29,3 +29,30 @@ it('keeps 40 unique family words out of every other name catalog', () => {
     ...acquisition.rivalNames.flatMap(name => name.split(' ')), ...ntr.regulars.names];
   expect(json.families.filter(name => words.includes(name))).toStrictEqual([]);
 });
+
+const approved = {
+  places: {
+    market: { percent: 50, giftsPercent: 80, classWeights: { merchants: 3, makers: 3, free: 1, luminaries: 0, bound: 0 } },
+    tavern: { percent: 45, giftsPercent: 20, classWeights: { merchants: 1, makers: 3, free: 3, luminaries: 0, bound: 0 } },
+    streets: { percent: 30, giftsPercent: 50, classWeights: { merchants: 1, makers: 1, free: 1, luminaries: 1, bound: 1 } },
+  },
+  emptyBonus: 15, bonusCap: 60, meetCap: 90, emptyStress: -5, knownMax: 3, actionsPerWeek: 2,
+  start: { affection: [10, 25], trust: 10 }, consentBase: 10, likeBonus: 2, talk: { affection: 3, trust: 2 }, intimacyAbove: 50,
+  suspicion: { talk: 2, gift: 5, date: 8, intimacy: 10, print: 10, quietWeek: -15, warnAt: 60, cardAt: 100 }, leaveAfterWeeks: 6,
+  husband: {
+    pay: { goldByClass: { free: 15, bound: 15, makers: 20, merchants: 40, luminaries: 40 }, stepPercent: 50, suspicion: 50 },
+    threaten: { standing: -3, trust: -10, affection: -5, suspicion: 20 }, backOff: { affection: -10, weeks: 4 },
+  },
+  persuade: { above: 80, percent: 30, affection: -10, suspicion: 20, waitWeeks: 2 }, rival: { live: 20, core: 15 },
+};
+function numericLeaves(raw: unknown, path = ''): [string, number][] {
+  if (typeof raw === 'number') return [[path, raw]];
+  if (!raw || typeof raw !== 'object') return [];
+  return Object.entries(raw).flatMap(([key, value]) => numericLeaves(value, path ? path + '.' + key : key));
+}
+it.each(numericLeaves(approved))('pins approved npc-wander.json number %s = %s', (path, value) => {
+  expect(Object.fromEntries(numericLeaves(json))[path]).toBe(value);
+});
+it('pins every numeric leaf without omissions', () => {
+  expect(numericLeaves(json).map(([path]) => path).sort()).toStrictEqual(numericLeaves(approved).map(([path]) => path).sort());
+});

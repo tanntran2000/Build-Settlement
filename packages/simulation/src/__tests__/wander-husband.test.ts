@@ -5,6 +5,25 @@ const weekRules: { runWanderWeek: (state: core.CharacterLifeSessionState, input:
 import { command, succeeded } from './acquisition-fixture.js';
 import { wandering } from './wander-fixture.js';
 
+it('opens two per-woman cards after one Talk each at 98 and answers each independently', () => {
+  let s = wandering(); s.city.world.week = 2; s.player.actions = core.createPlayerActionLog(2);
+  const first = s.player.wander.known[0], second = structuredClone(first);
+  first.suspicion = second.suspicion = 98; second.id = 'npc_w1_city_1'; second.husband.name = 'Bram';
+  s.player.wander.known.push(second); s.player.purse.moneyMilli = 0;
+  for (const id of [first.id, second.id]) s = succeeded(s, 'VISIT', { id, action: 'talk' }).next;
+  const ended = succeeded(s, 'END_WEEK', { expectedWeek: 2 });
+  expect(ended.report?.interactions?.wander?.filter(row => row.line === 'husband')).toHaveLength(2);
+  expect(ended.next.player.wander.known.map(row => row.card)).toStrictEqual([true, true]);
+  s = succeeded(ended.next, 'NEXT_WEEK').next;
+  expect(s.player.purse.robbery).toBeNull();
+  s.player.purse.moneyMilli = 30000;
+  s = succeeded(s, 'ANSWER_HUSBAND', { id: first.id, choice: 'pay' }).next;
+  expect(s.player.wander.known.map(row => row.card)).toStrictEqual([false, true]);
+  s = succeeded(s, 'ANSWER_HUSBAND', { id: second.id, choice: 'pay' }).next;
+  expect(s.player.wander.known.map(row => row.card)).toStrictEqual([false, false]);
+  expect(s.player.purse.moneyMilli).toBe(0);
+});
+
 it('uses the closed log week after the city has advanced, with one print charge per woman', () => {
   const s = wandering(), row = s.player.wander.known[0];
   row.suspicion = 50; s.city.world.week = 2;
@@ -48,16 +67,17 @@ it.each([['free', 15000, 23000], ['makers', 20000, 30000], ['merchants', 40000, 
 });
 it('Threaten clamps meters; clicked Back off covers the current week and three more', () => {
   let s = wandering(); const row = s.player.wander.known[0]; row.card = true; row.suspicion = 100;
+  s.city.world.week = 2; s.player.actions = core.createPlayerActionLog(2);
   const standing = s.city.society!.standing;
   s = succeeded(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'threaten'}).next;
   expect(s.city.society!.standing).toBe(Math.max(0, standing - 3));
   expect(s.player.wander.known[0]).toMatchObject({affection: 50, trust: 0, suspicion: 20, card: false});
   s.player.wander.known[0].card = true; s.player.wander.known[0].suspicion = 100;
   s = succeeded(s, 'ANSWER_HUSBAND', {id: row.id, choice: 'backOff'}).next;
-  expect(s.player.wander.known[0]).toMatchObject({affection: 40, awayUntil: 4});
+  expect(s.player.wander.known[0]).toMatchObject({affection: 40, awayUntil: 5});
 });
 it('refuses an escalated price beyond the largest possible Purse without discounting it', () => {
-  const s = wandering(), row = s.player.wander.known[0]; row.card = true; row.suspicion = 100; row.payments = 80; row.lastMetWeek = 81; s.city.world.week = 81; s.player.actions = core.createPlayerActionLog(81);
+  const s = wandering(), row = s.player.wander.known[0]; row.card = true; row.suspicion = 100; row.payments = 80; row.lastMetWeek = 82; s.city.world.week = 82; s.player.actions = core.createPlayerActionLog(82);
   s.player.purse.moneyMilli = Number.MAX_SAFE_INTEGER;
   expect(core.husbandPriceMilli(row)).toBeGreaterThan(Number.MAX_SAFE_INTEGER);
   const before = JSON.stringify(s);

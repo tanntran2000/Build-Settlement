@@ -37,9 +37,9 @@ it('10,000 real engine rolls match outing, displayed consent and fixed persuasio
     for(let seed=0;seed<10000;seed++){
       s.outside.seed=s.city.world.worldMetadata.worldSeed=seed;s.city.tiles.find(t=>t.id==='service-1').building={typeId:'tavern',level:1,enabled:true,workers:core.buildingWorkerCap('tavern',1)};
       if(['market','tavern','streets'].includes(job)){const r=command(s,'GO_OUT',{place:job});assert(r.success);if(r.next.player.wander.meeting)count++;}
-      else{s.player.wander.known=[woman()];s.player.wander.known[0].affection=81;const row=s.player.wander.known[0];
-        if(job==='date'){const shown=core.visitChance(s,row,'date').percent,roll=core.npcLifeRandom(seed,'visit:1:0')()*100;
-          const r=command(s,'VISIT',{id:row.id,action:'date'});assert(r.success);assert.equal(r.next.player.actions.entries[0].outcome==='done',roll<shown);count++;}
+      else{s.player.actions.entries=[{seq:0,action:'goOut',npcId:null,outcome:'done'}];s.player.wander.known=[woman()];s.player.wander.known[0].affection=81;const row=s.player.wander.known[0];
+        if(job==='date'){const shown=core.visitChance(s,row,'date').percent,roll=core.npcLifeRandom(seed,'visit:1:1')()*100;
+          const r=command(s,'VISIT',{id:row.id,action:'date'});assert(r.success);assert.equal(r.next.player.actions.entries[1].outcome==='done',roll<shown);count++;}
         else{const r=command(s,'PERSUADE',{id:row.id,homeTileId:'estate-2'});assert(r.success);if(r.next.npcs.length===1)count++;}}
     }
     parentPort.postMessage({job,count});`,resolveDir:root,loader:'ts'},bundle:true,platform:'node',format:'cjs',write:false,

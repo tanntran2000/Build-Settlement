@@ -8,6 +8,7 @@ export function wandering(firstSeed = 0) {
   while (['tenderness', 'roleplay'].includes(generateNpc(seed, 1, 'city', 0).npc.household.will.preference.id) ||
     generateNpc(seed, 1, 'city', 0).npc.household.will.flaw.id === 'greedy') seed++;
   const s = town(seed);
+  s.player.actions.entries = [{ seq: 0, action: 'goOut', npcId: null, outcome: 'done' }];
   s.player.wander.known = [woman()];
   return s;
 }

@@ -8,6 +8,7 @@ import { runHouseholdWeek } from '../household-week.js';
 function joined(later = false) {
   const s = wandering(), row = s.player.wander.known[0]; row.affection = 90; row.trust = 71; row.intimacy = {hand: 2};
   if (later) { s.city.world.week = 3; s.player.actions = core.createPlayerActionLog(3); }
+  else for (let seq = 1; seq <= 2; seq++) s.player.actions.entries.push({ seq, action: 'visit', npcId: row.id, outcome: 'done' });
   const join = Reflect.get(core, 'joinNpc'); expect(join).toBeTypeOf('function');
   const result = join(s, row, 'estate-2', null);
   s.npcs.push(result.npc); s.profiles.push(result.profile); s.player.wander.known = [];
@@ -64,7 +65,7 @@ it('checks strict affection, the bed and roster cap before charging a persuasion
 it.each(['meeting', 'card', 'wait'])('round-trips an open %s without rolling again', kind => {
   const s = wandering(), row = s.player.wander.known[0];
   if (kind === 'meeting') {row.affection = 20; s.player.wander.meeting = row; s.player.wander.known = [];}
-  if (kind === 'card') {row.card = true; row.suspicion = 100;}
+  if (kind === 'card') {row.card = true; row.suspicion = 100; s.city.world.week = 2; s.player.actions = core.createPlayerActionLog(2);}
   if (kind === 'wait') row.askFrom = 3;
   roundTrip(s);
 });
@@ -76,7 +77,7 @@ it('records returned in the real End Week report and persists the departed roste
 });
 it.each([1, 3])('proves a week-one city resident released or dead in week %s through saves and detached rows', week => {
   for (const kind of ['released', 'died'] as const) {
-    const s = joined(), n = s.npcs[0]; s.city.world.week = week; s.player.actions = core.createPlayerActionLog(week);
+    const s = joined(), n = s.npcs[0]; s.city.world.week = week; if (week !== 1) s.player.actions = core.createPlayerActionLog(week);
     expect(n.household.boughtWeek).toBe(1); roundTrip(s);
     if (kind === 'released') roundTrip(succeeded(s, 'RELEASE_NPC', {npcId: n.character.id}).next);
     else {s.npcs = []; s.profiles = []; s.city.society!.acquisition = {...core.emptyAcquisition(), week,
@@ -84,7 +85,7 @@ it.each([1, 3])('proves a week-one city resident released or dead in week %s thr
   }
 });
 it.each([1, 3])('persists a week-one city resident returning at the End Week %s contract boundary', week => {
-  const s = joined(), n = s.npcs[0]; s.city.world.week = week; s.player.actions = core.createPlayerActionLog(week);
+  const s = joined(), n = s.npcs[0]; s.city.world.week = week; if (week !== 1) s.player.actions = core.createPlayerActionLog(week);
   n.household.contract!.weeksLeft = 1; n.ntr.lanes[1].live = 50; roundTrip(s);
   const ended = succeeded(s, 'END_WEEK', {expectedWeek: week});
   expect(ended.report?.interactions?.wander).toMatchObject([{line: 'returned'}]);
@@ -100,14 +101,14 @@ it.each(['curious', 'another man', 'Mansion', 'lifelong'])('keeps normal renewal
 });
 it('failed Persuade charges its point and numbers, then waits the current and next week', () => {
   let s = wandering();
-  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:0')() < 0.3) s = wandering(s.outside.seed + 1);
+  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:1')() < 0.3) s = wandering(s.outside.seed + 1);
   s.player.wander.known[0].affection = 90; const id = s.player.wander.known[0].id;
   s = succeeded(s, 'PERSUADE', { id, homeTileId: 'estate-2' }).next;
   expect(s.player.wander.known[0]).toMatchObject({ affection: 80, suspicion: 20, askFrom: 3 });
-  expect(s.player.actions.entries).toStrictEqual([{ seq: 0, action: 'persuade', npcId: id, outcome: 'refused' }]);
+  expect(s.player.actions.entries).toStrictEqual([{ seq: 0, action: 'goOut', npcId: null, outcome: 'done' }, { seq: 1, action: 'persuade', npcId: id, outcome: 'refused' }]);
   s.player.wander.known[0].affection = 81;
   for (const week of [1, 2]) {
-    s.city.world.week = week; s.player.actions = core.createPlayerActionLog(week);
+    s.city.world.week = week; if (week !== 1) s.player.actions = core.createPlayerActionLog(week);
     expect(command(s, 'PERSUADE', { id, homeTileId: 'estate-2' })).toMatchObject({ success: false, error: { code: 'ASK_LATER' } });
   }
   s.city.world.week = 3; s.player.actions = core.createPlayerActionLog(3);
@@ -115,7 +116,7 @@ it('failed Persuade charges its point and numbers, then waits the current and ne
 });
 it('adds no light-road welcome bonus and plans no rival event in the Mansion', () => {
   let s = wandering();
-  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:0')() >= 0.3) s = wandering(s.outside.seed + 1);
+  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:1')() >= 0.3) s = wandering(s.outside.seed + 1);
   s.player.road = { light: 10, dark: 0, trait: { road: 'light', tier: 3 } };
   Object.assign(s.player.wander.known[0], { affection: 85, trust: 71 });
   s = succeeded(s, 'PERSUADE', { id: s.player.wander.known[0].id, homeTileId: 'estate-1' }).next;
@@ -124,7 +125,7 @@ it('adds no light-road welcome bonus and plans no rival event in the Mansion', (
 });
 it.each([false, true])('round-trips the hundredth recruit, same-week release=%s', release => {
   let s = wandering();
-  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:0')() >= 0.3) s = wandering(s.outside.seed + 1);
+  while (core.npcLifeRandom(s.outside.seed, 'persuade:1:1')() >= 0.3) s = wandering(s.outside.seed + 1);
   s.city.society!.wallRing = 3;
   for (const tileId of ['estate-2', 'house-5'])
     s.city.tiles.find(tile => tile.id === tileId)!.building = { typeId: 'retainers-hall', level: 2, workers: 0, enabled: true };

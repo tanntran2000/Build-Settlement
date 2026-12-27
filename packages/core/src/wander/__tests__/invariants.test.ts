@@ -42,7 +42,11 @@ it('does not let a known woman reuse a departed identity or name in the same wee
 });
 it.each(limitCases)('enforces the last valid and first invalid %s', (_name, valid, invalid) => {
   const state = limitSession(); valid(state);
-  expect(core.isWanderState(state.player.wander, state)).toBe(true);
+  expect(core.isCharacterLifeSessionState(state)).toBe(true);
   invalid(state);
-  expect(core.isWanderState(state.player.wander, state)).toBe(false);
+  expect(core.isCharacterLifeSessionState(state)).toBe(false);
+});
+it('preserves legacy acceptance of a log week different from the city week', () => {
+  const state = limitSession(); state.player.wander = core.emptyWander(); state.player.actions.week = 2;
+  expect(core.isCharacterLifeSessionState(state)).toBe(true);
 });

@@ -25,7 +25,7 @@ describe('wandering visits', () => {
     const s = wandering(), row = s.player.wander.known[0], bytes = JSON.stringify(s);
     const next = succeeded(s, 'VISIT', { id: row.id, action: 'talk' }).next;
     expect(next.player.wander.known[0]).toMatchObject({ affection: 58, trust: 12, suspicion: 2 });
-    expect(next.player.actions.entries).toStrictEqual([{ seq: 0, action: 'visit', npcId: row.id, outcome: 'done' }]);
+    expect(next.player.actions.entries).toStrictEqual([...s.player.actions.entries, { seq: 1, action: 'visit', npcId: row.id, outcome: 'done' }]);
     expect(JSON.stringify(s)).toBe(bytes);
   });
   it('blocks her third visit without blocking a different woman', () => {
@@ -38,8 +38,8 @@ describe('wandering visits', () => {
   });
   it.each(['GO_OUT', 'VISIT', 'PERSUADE'])('blocks %s while a household refusal must stay the last log entry', type => {
     const s = wandering(), id = s.player.wander.known[0].id;
-    s.player.actions.entries = [{ seq: 0, action: 'date', npcId: 'departed', outcome: 'refused' }];
-    s.player.actions.pending = { seq: 0, action: 'date', npcId: 'departed', part: null };
+    s.player.actions.entries.push({ seq: 1, action: 'date', npcId: 'departed', outcome: 'refused' });
+    s.player.actions.pending = { seq: 1, action: 'date', npcId: 'departed', part: null };
     const bytes = JSON.stringify(s), fields = type === 'GO_OUT' ? { place: 'streets' } : type === 'VISIT' ? { id, action: 'talk' } : { id, homeTileId: 'estate-1' };
     expect(command(s, type, fields)).toMatchObject({ success: false, error: { code: 'REFUSAL_OPEN' } });
     expect(JSON.stringify(s)).toBe(bytes); expect(core.isPlayerActionLog(s.player.actions)).toBe(true);
@@ -62,6 +62,15 @@ it.each(['introduce', 'walk'])('answers a real meeting with %s and resets the ou
   expect(next.player.actions).toStrictEqual(met.player.actions);
   expect(next.player.wander.known).toStrictEqual(choice === 'introduce' ? [met.player.wander.meeting] : []);
 });
+it('keeps an empty outing at the approved bonus cap of 60', () => {
+  let s = town();
+  while (core.npcLifeRandom(s.outside.seed, 'outing:1:0')() < 0.9) s = town(s.outside.seed + 1);
+  s.player.wander.bonus = 60; s.player.character.emotions.stress = 10;
+  const next = succeeded(s, 'GO_OUT', { place: 'streets' }).next;
+  expect(next.player.wander.meeting).toBeNull();
+  expect(next.player.wander.bonus).toBe(60);
+  expect(next.player.character.emotions.stress).toBe(5);
+});
 it('shows zero meeting chance with three acquaintances', () => {
   const s = town();
   s.player.wander.known = [0, 1, 2].map(slot => ({ ...woman(), id: `npc_w1_city_${slot}`,
@@ -74,7 +83,7 @@ it.each([false, true])('Date applies the shared music hobby multiplier: %s', mus
     const row = s.player.wander.known[0]; row.likes = 'gifts';
     const npc = core.wanderNpc(s.outside.seed, row).npc;
     if (npc.life.hobbies.includes('music') === music &&
-        core.npcLifeRandom(s.outside.seed, 'visit:1:0')() * 100 < core.visitChance(s, row, 'date').percent) break;
+        core.npcLifeRandom(s.outside.seed, 'visit:1:1')() * 100 < core.visitChance(s, row, 'date').percent) break;
     s = wandering(s.outside.seed + 1);
   }
   s.city.tiles.find(t => t.id === 'service-1')!.building = { typeId: 'tavern', level: 1, enabled: true, workers: core.buildingWorkerCap('tavern', 1) };
@@ -104,7 +113,7 @@ it('a refused date costs the point and Suspicion but opens no household refusal'
   let s = wandering();
   while (true) {
     const row = s.player.wander.known[0]; row.affection = 1; row.lipstick = {colour: 'peach', untilWeek: 2};
-    if (core.npcLifeRandom(s.outside.seed, 'visit:1:0')() * 100 >= core.visitChance(s, row, 'date').percent) break;
+    if (core.npcLifeRandom(s.outside.seed, 'visit:1:1')() * 100 >= core.visitChance(s, row, 'date').percent) break;
     s = wandering(s.outside.seed + 1);
   }
   const row = s.player.wander.known[0];

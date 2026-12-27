@@ -69,3 +69,28 @@ it.each(['wander', 'goOut', 'city'])('refuses v21 carrying %s and preserves its 
   expect(Reflect.get(persistence, 'upgradeV21Session')(old, old.city.world.week)).toBeNull();
   expect(JSON.stringify(old)).toBe(before);
 });
+it.each(['npcId', 'from', 'id'])('refuses a v21 city key in %s without changing the source', field => {
+  const old = JSON.parse(readFileSync(new URL('life-new-game.json', fixtures), 'utf8'));
+  const state = old.state, id = 'npc_w1_city_0';
+  if (field === 'npcId') state.player.actions.entries = [{ seq: 0, action: 'talk', npcId: id, outcome: 'done' }];
+  if (field === 'from') state.player.prints = [{ from: id, name: 'Alice', colour: 'peach', region: 'cheek', untilWeek: 1 }];
+  if (field === 'id') {
+    const settlement = state.city.world.settlements[state.city.world.activeSettlementId];
+    settlement.cohorts[0].id = id;
+  }
+  const before = JSON.stringify(old);
+  expect(persistence.upgradeV21Session(state, 1)).toBeNull();
+  expect(persistence.deserializeCharacterLifeSave(before).success).toBe(false);
+  expect(() => persistence.recordsToSession(persistence.sessionToRecords('old', state))).toThrow();
+  expect(JSON.stringify(old)).toBe(before);
+});
+it('keeps an opaque old departed reference in a v21 log and print', () => {
+  const old = JSON.parse(readFileSync(new URL('life-new-game.json', fixtures), 'utf8'));
+  old.state.player.actions.entries = [{ seq: 0, action: 'talk', npcId: 'departed-person', outcome: 'done' }];
+  old.state.player.prints = [{ from: 'departed-person', name: 'Alice', colour: 'peach', region: 'cheek', untilWeek: 1 }];
+  const before = JSON.stringify(old), next = persistence.upgradeV21Session(old.state, 1);
+  expect(next).not.toBeNull();
+  expect(persistence.deserializeCharacterLifeSave(before)).toStrictEqual({ success: true, state: next });
+  expect(persistence.recordsToSession(persistence.sessionToRecords('old', old.state))).toStrictEqual(next);
+  expect(JSON.stringify(old)).toBe(before);
+});
