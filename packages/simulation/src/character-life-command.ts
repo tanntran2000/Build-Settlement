@@ -21,7 +21,6 @@ import { executeNtrCommand, NTR_COMMAND_TYPES, type NtrCommandType } from './npc
 import { runInteractionWeek } from './npc-interaction-week.js';
 import { dropNpcBonds } from './npc-bonds-week.js';
 import { closeOpenScene, executeLipstickCommand, LIPSTICK_COMMAND_TYPES, type LipstickCommandType } from './npc-lipstick-command.js';
-
 import { executeWanderCommand, WANDER_COMMAND_TYPES, type WanderCommandType } from './npc-wander-command.js';
 
 export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
@@ -193,6 +192,13 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
         report = Object.freeze({ ...report, npcLife: Object.freeze(npcLife) });
       }
       if (interactionWeek.report) report = Object.freeze({ ...report, interactions: interactionWeek.report });
+      if (householdWeek.returned.length) {
+        const base = report.interactions ?? {actions: [], requests: [], expired: []};
+        const wander = [...(base.wander ?? []), ...householdWeek.returned];
+        for (const row of wander) Object.freeze(row);
+        Object.freeze(wander); Object.freeze(base.actions); Object.freeze(base.requests); Object.freeze(base.expired);
+        report = Object.freeze({...report, interactions: Object.freeze({...base, wander})});
+      }
       if (closedScene.lines.length) {
         const body = [...closedScene.lines, ...(report.interactions?.body ?? [])];
         for (const row of body) Object.freeze(row);

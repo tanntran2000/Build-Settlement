@@ -58,6 +58,7 @@ it('checks strict affection, the bed and roster cap before charging a persuasion
   expect(JSON.stringify(s)).toBe(bytes);
   populate(s, Array.from({length: 100}, (_, i) => i < 50 ? 'estate-2' : 'house-5'));
   s.player.actions = core.createPlayerActionLog(s.city.world.week);
+  row.lastMetWeek = s.city.world.week;
   expect(command(s, 'PERSUADE', {id: row.id, homeTileId: 'estate-1'})).toMatchObject({success: false, error: {code: 'NPC_CAP'}});
 });
 it.each(['meeting', 'card', 'wait'])('round-trips an open %s without rolling again', kind => {
