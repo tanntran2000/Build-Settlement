@@ -1,0 +1,76 @@
+HEAD ed6677e11f9f5de39b3d88326e5405a9fd1ba540
+TREE 352bffdcb2c310e243e1ef2b990871dc237cf820
+UTC 2026-12-28T05:17:54.220Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --grep fix-3 closing Go out --trace off --output test-results/h2-fix3-red-results
+
+Running 2 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\outing.spec.ts:628:54 › fix-3 closing Go out discards its empty panel result (12.8s)
+  x  2 [chromium] › tests\e2e\outing.spec.ts:628:54 › fix-3 closing Go out discards its persuade panel result (11.8s)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:628:54 › fix-3 closing Go out discards its empty panel result 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-outing-result]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-outing-result]') with timeout 5000ms
+      - waiting for locator('[data-outing-result]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      638 |   await outingDetails(page).locator(':scope > summary').click();
+      639 |   await expect(page.getByRole('region', { name: 'Go out', exact: true })).toBeVisible();
+    > 640 |   await expect(page.locator('[data-outing-result]')).toHaveCount(0);
+          |                                                      ^
+      641 | });
+      642 |
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red-results\outing-fix-3-closing-Go-out-discards-its-empty-panel-result-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\outing.spec.ts:628:54 › fix-3 closing Go out discards its persuade panel result 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-outing-result]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-outing-result]') with timeout 5000ms
+      - waiting for locator('[data-outing-result]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      638 |   await outingDetails(page).locator(':scope > summary').click();
+      639 |   await expect(page.getByRole('region', { name: 'Go out', exact: true })).toBeVisible();
+    > 640 |   await expect(page.locator('[data-outing-result]')).toHaveCount(0);
+          |                                                      ^
+      641 | });
+      642 |
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red-results\outing-fix-3-closing-Go-ou-2d7e2-s-its-persuade-panel-result-chromium\error-context.md
+
+  2 failed
+    [chromium] › tests\e2e\outing.spec.ts:628:54 › fix-3 closing Go out discards its empty panel result 
+    [chromium] › tests\e2e\outing.spec.ts:628:54 › fix-3 closing Go out discards its persuade panel result 
+[WebServer] (node:25188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:4664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:3560) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11244) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

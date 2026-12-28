@@ -1,0 +1,321 @@
+HEAD ed6677e11f9f5de39b3d88326e5405a9fd1ba540
+TREE 352bffdcb2c310e243e1ef2b990871dc237cf820
+UTC 2026-12-28T05:16:56.340Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --grep fix-3 --trace off --output test-results/h2-fix3-red
+
+Running 11 tests using 1 worker
+
+  x   1 [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries OutingPanel after closing; next week: false (16.4s)
+  x   2 [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries OutingPanel after closing; next week: true (7.9s)
+  x   3 [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries AcquaintanceCard after closing; next week: false (8.7s)
+  ok  4 [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries AcquaintanceCard after closing; next week: true (4.5s)
+  x   5 [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries outing-text after closing; next week: false (9.2s)
+  x   6 [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries outing-text after closing; next week: true (10.3s)
+  x   7 [chromium] › tests\e2e\outing.spec.ts:576:48 › fix-3 closing the panel removes every control without changing the save (11.6s)
+  x   8 [chromium] › tests\e2e\outing.spec.ts:576:48 › fix-3 closing the card removes every control without changing the save (12.1s)
+  x   9 [chromium] › tests\e2e\outing.spec.ts:592:48 › fix-3 closing the panel retains home and part but discards gift and result (10.7s)
+  x  10 [chromium] › tests\e2e\outing.spec.ts:592:48 › fix-3 closing the card retains home and part but discards gift and result (9.1s)
+  x  11 [chromium] › tests\e2e\outing.spec.ts:615:1 › fix-3 a new week discards the chosen gift while retaining home and part (6.6s)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries OutingPanel after closing; next week: false 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('husband-card')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('husband-card') with timeout 5000ms
+      - waiting for getByTestId('husband-card')
+
+
+      564 |   await disclosure.locator(':scope > summary').click();
+      565 |   const husband = page.getByTestId('husband-card');
+    > 566 |   await expect(husband).toBeVisible();
+          |                         ^
+      567 |   expect(requests).toBeGreaterThan(failedRequests);
+      568 |   await husband.getByRole('button', { name: /^Threaten him/ }).click();
+      569 |   await expect(page.getByTestId('husband-card')).toHaveCount(0);
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red\outing-fix-3-retries-Outin-19e89-ter-closing-next-week-false-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries OutingPanel after closing; next week: true 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('husband-card')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('husband-card') with timeout 5000ms
+      - waiting for getByTestId('husband-card')
+
+
+      564 |   await disclosure.locator(':scope > summary').click();
+      565 |   const husband = page.getByTestId('husband-card');
+    > 566 |   await expect(husband).toBeVisible();
+          |                         ^
+      567 |   expect(requests).toBeGreaterThan(failedRequests);
+      568 |   await husband.getByRole('button', { name: /^Threaten him/ }).click();
+      569 |   await expect(page.getByTestId('husband-card')).toHaveCount(0);
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red\outing-fix-3-retries-Outin-63738-fter-closing-next-week-true-chromium\error-context.md
+
+  3) [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries AcquaintanceCard after closing; next week: false 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('husband-card')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('husband-card') with timeout 5000ms
+      - waiting for getByTestId('husband-card')
+
+
+      564 |   await disclosure.locator(':scope > summary').click();
+      565 |   const husband = page.getByTestId('husband-card');
+    > 566 |   await expect(husband).toBeVisible();
+          |                         ^
+      567 |   expect(requests).toBeGreaterThan(failedRequests);
+      568 |   await husband.getByRole('button', { name: /^Threaten him/ }).click();
+      569 |   await expect(page.getByTestId('husband-card')).toHaveCount(0);
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red\outing-fix-3-retries-Acqua-9de28-ter-closing-next-week-false-chromium\error-context.md
+
+  4) [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries outing-text after closing; next week: false 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('husband-card')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('husband-card') with timeout 5000ms
+      - waiting for getByTestId('husband-card')
+
+
+      564 |   await disclosure.locator(':scope > summary').click();
+      565 |   const husband = page.getByTestId('husband-card');
+    > 566 |   await expect(husband).toBeVisible();
+          |                         ^
+      567 |   expect(requests).toBeGreaterThan(failedRequests);
+      568 |   await husband.getByRole('button', { name: /^Threaten him/ }).click();
+      569 |   await expect(page.getByTestId('husband-card')).toHaveCount(0);
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red\outing-fix-3-retries-outin-e2001-ter-closing-next-week-false-chromium\error-context.md
+
+  5) [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries outing-text after closing; next week: true 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByTestId('husband-card')
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByTestId('husband-card') with timeout 5000ms
+      - waiting for getByTestId('husband-card')
+
+
+      564 |   await disclosure.locator(':scope > summary').click();
+      565 |   const husband = page.getByTestId('husband-card');
+    > 566 |   await expect(husband).toBeVisible();
+          |                         ^
+      567 |   expect(requests).toBeGreaterThan(failedRequests);
+      568 |   await husband.getByRole('button', { name: /^Threaten him/ }).click();
+      569 |   await expect(page.getByTestId('husband-card')).toHaveCount(0);
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red\outing-fix-3-retries-outin-33c1a-fter-closing-next-week-true-chromium\error-context.md
+
+  6) [chromium] › tests\e2e\outing.spec.ts:576:48 › fix-3 closing the panel removes every control without changing the save 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-life-view="city"] > details').first().locator('button,select,input,textarea')
+    Expected: 0
+    Received: 14
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-life-view="city"] > details').first().locator('button,select,input,textarea') with timeout 5000ms
+      - waiting for locator('[data-life-view="city"] > details').first().locator('button,select,input,textarea')
+        14 × locator resolved to 14 elements
+           - unexpected value "14"
+
+
+      581 |   await disclosure.locator(':scope > summary').click();
+      582 |   await expect(disclosure).toHaveJSProperty('open', false);
+    > 583 |   await expect(disclosure.locator('button,select,input,textarea')).toHaveCount(0);
+          |                                                                    ^
+      584 |   await disclosure.evaluate(node => { node.querySelectorAll('button').forEach(button => button.click()); });
+      585 |   expect(await exportLife(page)).toEqual(before); await go(page, 'city');
+      586 |   await disclosure.locator(':scope > summary').click();
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red\outing-fix-3-closing-the-p-29d6b-l-without-changing-the-save-chromium\error-context.md
+
+  7) [chromium] › tests\e2e\outing.spec.ts:576:48 › fix-3 closing the card removes every control without changing the save 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-acquaintance-summary]').first().locator('..').locator('button,select,input,textarea')
+    Expected: 0
+    Received: 11
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-acquaintance-summary]').first().locator('..').locator('button,select,input,textarea') with timeout 5000ms
+      - waiting for locator('[data-acquaintance-summary]').first().locator('..').locator('button,select,input,textarea')
+        14 × locator resolved to 11 elements
+           - unexpected value "11"
+
+
+      581 |   await disclosure.locator(':scope > summary').click();
+      582 |   await expect(disclosure).toHaveJSProperty('open', false);
+    > 583 |   await expect(disclosure.locator('button,select,input,textarea')).toHaveCount(0);
+          |                                                                    ^
+      584 |   await disclosure.evaluate(node => { node.querySelectorAll('button').forEach(button => button.click()); });
+      585 |   expect(await exportLife(page)).toEqual(before); await go(page, 'city');
+      586 |   await disclosure.locator(':scope > summary').click();
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red\outing-fix-3-closing-the-c-46d07-l-without-changing-the-save-chromium\error-context.md
+
+  8) [chromium] › tests\e2e\outing.spec.ts:592:48 › fix-3 closing the panel retains home and part but discards gift and result 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked')
+    Expected: "Choose an item"
+    Received: "Cherry Lipstick"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked') with timeout 5000ms
+      - waiting for locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked')
+        13 × locator resolved to <option value="1" class="svelte-1tndvz0">Cherry Lipstick</option>
+           - unexpected value "Cherry Lipstick"
+
+
+      406 | }
+      407 | async function expectFix2GiftReset(card: Locator, reason = 'Select an item in storage.') {
+    > 408 |   await expect(card.getByLabel(/^Gift for/).locator('option:checked')).toHaveText('Choose an item');
+          |                                                                        ^
+      409 |   const gift = card.getByRole('button', { name: /^Gift/ });
+      410 |   await expect(gift).toHaveAttribute('aria-disabled', 'true');
+      411 |   await expect(card.locator(`[id="${await gift.getAttribute('aria-describedby')}"]`)).toContainText(reason);
+        at expectFix2GiftReset ([local runtime path omitted]
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red\outing-fix-3-closing-the-p-d7036-ut-discards-gift-and-result-chromium\error-context.md
+
+  9) [chromium] › tests\e2e\outing.spec.ts:592:48 › fix-3 closing the card retains home and part but discards gift and result 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked')
+    Expected: "Choose an item"
+    Received: "Cherry Lipstick"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked') with timeout 5000ms
+      - waiting for locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked')
+        13 × locator resolved to <option value="1" class="svelte-1tndvz0">Cherry Lipstick</option>
+           - unexpected value "Cherry Lipstick"
+
+
+      406 | }
+      407 | async function expectFix2GiftReset(card: Locator, reason = 'Select an item in storage.') {
+    > 408 |   await expect(card.getByLabel(/^Gift for/).locator('option:checked')).toHaveText('Choose an item');
+          |                                                                        ^
+      409 |   const gift = card.getByRole('button', { name: /^Gift/ });
+      410 |   await expect(gift).toHaveAttribute('aria-disabled', 'true');
+      411 |   await expect(card.locator(`[id="${await gift.getAttribute('aria-describedby')}"]`)).toContainText(reason);
+        at expectFix2GiftReset ([local runtime path omitted]
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red\outing-fix-3-closing-the-c-772cb-ut-discards-gift-and-result-chromium\error-context.md
+
+  10) [chromium] › tests\e2e\outing.spec.ts:615:1 › fix-3 a new week discards the chosen gift while retaining home and part 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked')
+    Expected: "Choose an item"
+    Received: "Cherry Lipstick"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked') with timeout 5000ms
+      - waiting for locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked')
+        14 × locator resolved to <option value="1" class="svelte-1tndvz0">Cherry Lipstick</option>
+           - unexpected value "Cherry Lipstick"
+
+
+      406 | }
+      407 | async function expectFix2GiftReset(card: Locator, reason = 'Select an item in storage.') {
+    > 408 |   await expect(card.getByLabel(/^Gift for/).locator('option:checked')).toHaveText('Choose an item');
+          |                                                                        ^
+      409 |   const gift = card.getByRole('button', { name: /^Gift/ });
+      410 |   await expect(gift).toHaveAttribute('aria-disabled', 'true');
+      411 |   await expect(card.locator(`[id="${await gift.getAttribute('aria-describedby')}"]`)).toContainText(reason);
+        at expectFix2GiftReset ([local runtime path omitted]
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix3-red\outing-fix-3-a-new-week-di-6cd4c-ile-retaining-home-and-part-chromium\error-context.md
+
+  10 failed
+    [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries OutingPanel after closing; next week: false 
+    [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries OutingPanel after closing; next week: true 
+    [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries AcquaintanceCard after closing; next week: false 
+    [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries outing-text after closing; next week: false 
+    [chromium] › tests\e2e\outing.spec.ts:546:111 › fix-3 retries outing-text after closing; next week: true 
+    [chromium] › tests\e2e\outing.spec.ts:576:48 › fix-3 closing the panel removes every control without changing the save 
+    [chromium] › tests\e2e\outing.spec.ts:576:48 › fix-3 closing the card removes every control without changing the save 
+    [chromium] › tests\e2e\outing.spec.ts:592:48 › fix-3 closing the panel retains home and part but discards gift and result 
+    [chromium] › tests\e2e\outing.spec.ts:592:48 › fix-3 closing the card retains home and part but discards gift and result 
+    [chromium] › tests\e2e\outing.spec.ts:615:1 › fix-3 a new week discards the chosen gift while retaining home and part 
+  1 passed (2.0m)
+[WebServer] (node:10568) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:2856) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:14496) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23216) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16992) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14432) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6200) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:11608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5452) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21748) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1
