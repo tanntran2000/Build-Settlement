@@ -14,6 +14,7 @@
   import { mansionRoomChoices } from './mansion-view.js';
   import { buildOptions } from './society-view.js';
   import { formatMilli as units } from './milli-format.js';
+  import type { OutingMemory } from './outing-view.js';
 
   export let state: TileTrialState;
   export let session: import('@haven/core').CharacterLifeSessionState;
@@ -36,20 +37,23 @@
   export let onopenreports: () => void;
   $: upkeepBps = difficultyProfile(state.society!.difficulty).upkeepBps;
   let managementHeading: HTMLHeadingElement | undefined;
-  // Once opened, keep lazy drafts mounted while the player closes the panel.
-  let outingOpen: boolean | undefined;
+  let outingOpen = false;
   let wanderFocusId: string | null = null;
   let wanderEpoch = -1;
-  let seenWanderCards: string[] = [];
+  let outingMemory: OutingMemory = { expanded: {}, seen: [], choices: {} };
   $: {
     const cards = session.player.wander.known.filter(row => row.card).map(row => row.id).sort();
     const matters = [...cards, ...(session.player.wander.meeting ? [session.player.wander.meeting.id] : [])];
-    if (wanderEpoch !== uiEpoch) { wanderEpoch = uiEpoch; outingOpen = matters.length ? true : undefined; wanderFocusId = null; }
-    else {
-      if (matters.some(id => !seenWanderCards.includes(id))) outingOpen = true;
-      wanderFocusId = cards.find(id => !seenWanderCards.includes(id)) ?? (wanderFocusId && cards.includes(wanderFocusId) ? wanderFocusId : null);
+    if (wanderEpoch !== uiEpoch) {
+      wanderEpoch = uiEpoch; outingOpen = !!matters.length; wanderFocusId = null;
+      outingMemory = { expanded: {}, seen: [], choices: {} };
     }
-    seenWanderCards = matters;
+    else {
+      if (matters.some(id => !outingMemory.seen.includes(id))) outingOpen = true;
+      wanderFocusId = cards.find(id => !outingMemory.seen.includes(id)) ?? (wanderFocusId && cards.includes(wanderFocusId) ? wanderFocusId : null);
+    }
+    outingMemory.expanded = Object.fromEntries(session.player.wander.known.map(row => [row.id, row.card && !outingMemory.seen.includes(row.id) ? true : outingMemory.expanded[row.id]]));
+    outingMemory.seen = matters;
   }
   let moveDrafts: Record<string, string> = {};
   let roomDrafts: Record<string, string> = {};
@@ -124,7 +128,7 @@
 
   {#key uiEpoch}<details open={outingOpen} ontoggle={event => { outingOpen = event.currentTarget.open; if (!outingOpen) wanderFocusId = null; }}>
     <summary>{WANDER_TEXT.labels.goOut}</summary>
-    {#if outingOpen !== undefined}<LazyPanel panel={OutingPanel} {session} {oncommand} visible={visible && !!outingOpen} focusOnCard={wanderFocusId} oncardfocused={() => { wanderFocusId = null; }} />{/if}
+    {#if outingOpen}<LazyPanel panel={OutingPanel} {session} {oncommand} {visible} memory={outingMemory} focusOnCard={wanderFocusId} oncardfocused={() => { wanderFocusId = null; }} />{/if}
   </details>{/key}
   {@render requirements?.()}
   <InsideCity {session} {state} {npcs} {purse} {selectedId} {uiEpoch} {locked} {managementError} {onselect} {oncommand} />

@@ -1,21 +1,25 @@
 <script lang="ts">
   import { tick, untrack } from 'svelte';
   import { WANDER_TEXT, type Acquaintance, type CharacterLifeSessionState, type SexPart } from '@haven/core';
-  import { acquaintanceView, husbandView, outingCopy as text, outingText, type VisitDraft } from './outing-view.js';
-  let { session, row, oncommand, onresult, focusOnOpen = false, onfocused = () => {} }: {
+  import { acquaintanceView, husbandView, outingCopy as text, outingText, type OutingMemory, type VisitDraft } from './outing-view.js';
+  let { session, row, memory, oncommand, onresult, focusOnOpen = false, onfocused = () => {} }: {
     session: CharacterLifeSessionState; row: Acquaintance; oncommand: (type: string, fields?: Record<string, unknown>) => boolean;
+    memory: OutingMemory;
     onresult: (line: string) => Promise<void>; focusOnOpen?: boolean; onfocused?: () => void;
   } = $props();
   const id = $props.id();
-  let item = $state(''), part = $state<SexPart>('hand'), home = $state(''), result = $state('');
+  let item = $state(''), result = $state('');
+  let part = $state<SexPart>(untrack(() => memory.choices[row.id]?.part ?? 'hand'));
+  let home = $state(untrack(() => memory.choices[row.id]?.home ?? ''));
   let resultWeek = $state(untrack(() => session.city.world.week));
   const draft: VisitDraft = $derived({ itemId: item ? Number(item) : undefined, part, home });
   const view = $derived(acquaintanceView(session, row, draft)), husband = $derived(row.card ? husbandView(session, row) : null);
   let heading: HTMLElement | undefined = $state(), husbandHeading: HTMLElement | undefined = $state(), resultNode: HTMLElement | undefined = $state();
   $effect.pre(() => {
-    if (session.city.world.week !== resultWeek) { resultWeek = session.city.world.week; result = ''; }
+    if (session.city.world.week !== resultWeek) { resultWeek = session.city.world.week; result = ''; item = ''; }
     if (item && !view.gifts.some(gift => String(gift.id) === item)) item = '';
   });
+  $effect(() => { memory.choices[row.id] = { home, part }; });
   $effect(() => { if (focusOnOpen && heading) { (husbandHeading ?? heading).focus(); onfocused(); } });
   async function visit(action: typeof view.actions[number]) {
     if (action.reason) return;

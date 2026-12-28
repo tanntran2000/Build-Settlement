@@ -3,9 +3,10 @@
   import { WANDER_TEXT, type CharacterLifeSessionState } from '@haven/core';
   import LazyPanel from './LazyPanel.svelte';
   import { AcquaintanceCard } from './lazy-panel.js';
-  import { meetingView, outingCopy as text, outingPlaces, outingText, womanView, type OutingPlace } from './outing-view.js';
-  let { session, oncommand, visible = true, focusOnCard = null, oncardfocused = () => {} }: {
+  import { meetingView, outingCopy as text, outingPlaces, outingText, womanView, type OutingMemory, type OutingPlace } from './outing-view.js';
+  let { session, memory, oncommand, visible = true, focusOnCard = null, oncardfocused = () => {} }: {
     session: CharacterLifeSessionState; oncommand: (type: string, fields?: Record<string, unknown>) => boolean;
+    memory: OutingMemory;
     visible?: boolean; focusOnCard?: string | null; oncardfocused?: () => void;
   } = $props();
   const id = $props.id();
@@ -13,17 +14,14 @@
   let heading: HTMLElement | undefined = $state(), resultNode: HTMLElement | undefined = $state();
   let opener: HTMLButtonElement | undefined;
   let result = $state('');
-  let expanded = $state<Record<string, boolean | undefined>>(untrack(() => Object.fromEntries(session.player.wander.known.filter(row => row.card).map(row => [row.id, true]))));
-  let seenCards = $state(untrack(() => session.player.wander.known.filter(row => row.card).map(row => row.id)));
+  let expanded = $state.raw(untrack(() => memory.expanded));
   let resultWeek = $state(untrack(() => session.city.world.week));
   let focusCard = $state<string | null>(null);
   const known = $derived([...session.player.wander.known].sort((a, b) => Number(b.card) - Number(a.card) || a.id.localeCompare(b.id)));
   function womanName(key: string) { return womanView(session, session.player.wander.known.find(row => row.id === key)!).name; }
   $effect.pre(() => {
-    // New arrivals open together; unchanged cards retain the player's choice.
-    const previous = untrack(() => seenCards), open = untrack(() => expanded);
-    expanded = Object.fromEntries(known.map(row => [row.id, row.card && !previous.includes(row.id) ? true : open[row.id]]));
-    seenCards = known.filter(row => row.card).map(row => row.id);
+    expanded = memory.expanded;
+    memory.choices = Object.fromEntries(known.filter(row => memory.choices[row.id]).map(row => [row.id, memory.choices[row.id]]));
     if (session.city.world.week !== untrack(() => resultWeek)) {
       resultWeek = session.city.world.week; result = ''; opener = undefined; focusCard = null;
     } else if (!known.some(row => row.id === untrack(() => focusCard))) focusCard = null;
@@ -84,10 +82,11 @@
   {#each known as row (row.id)}
     <details open={expanded[row.id] ?? false} ontoggle={event => {
       expanded = { ...expanded, [row.id]: event.currentTarget.open };
+      memory.expanded = expanded;
       if (!event.currentTarget.open && focusCard === row.id) { focusCard = null; if (focusOnCard === row.id) oncardfocused(); }
     }}>
       <summary data-acquaintance-summary onclick={() => { if (!expanded[row.id]) focusCard = row.id; }}>{womanName(row.id)}</summary>
-      {#if expanded[row.id] !== undefined}<LazyPanel panel={AcquaintanceCard} {session} {row} {oncommand} onresult={showPersuadeResult} focusOnOpen={visible && expanded[row.id] === true && focusCard === row.id} onfocused={() => { focusCard = null; if (focusOnCard === row.id) oncardfocused(); }} />{/if}
+      {#if expanded[row.id]}<LazyPanel panel={AcquaintanceCard} {session} {row} {memory} {oncommand} onresult={showPersuadeResult} focusOnOpen={visible && focusCard === row.id} onfocused={() => { focusCard = null; if (focusOnCard === row.id) oncardfocused(); }} />{/if}
     </details>
   {/each}
 </section>

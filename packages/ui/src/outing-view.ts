@@ -28,6 +28,10 @@ export function meetingView(session: CharacterLifeSessionState) {
 export type OutingPlace = WanderPlace;
 
 export interface VisitDraft { itemId?: number; part?: SexPart; home?: string }
+export interface OutingMemory {
+  expanded: Record<string, boolean | undefined>; seen: string[];
+  choices: Record<string, { home: string; part: SexPart }>;
+}
 export function acquaintanceView(session: CharacterLifeSessionState, row: Acquaintance, draft: VisitDraft) {
   const identity = womanView(session, row), items = session.city.society!.items;
   const gifts = [...items.inventory, ...items.consumables, ...items.storage.map(value => value.item)]
