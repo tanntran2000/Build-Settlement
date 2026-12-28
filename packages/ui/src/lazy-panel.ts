@@ -30,6 +30,16 @@ export function lazyPanel(name: string, load: () => Promise<{ default: Component
   };
 }
 
+export function lazyText<T>(load: () => Promise<T>): () => Promise<T | undefined> {
+  let pending: Promise<T | undefined> | undefined;
+  return () => pending ??= load().catch(() => {
+    pending = undefined;
+    errorLog.record('RUNTIME', 'PANEL_LOAD_FAILED');
+    return undefined;
+  });
+}
+export const loadOutingText = lazyText(() => import('./outing-text.json').then(module => module.default));
+
 export const MansionPanel = lazyPanel('MansionPanel', () => import('./MansionPanel.svelte'));
 export const MarketPanel = lazyPanel('MarketPanel', () => import('./MarketPanel.svelte'));
 export const WorkshopPanel = lazyPanel('WorkshopPanel', () => import('./WorkshopPanel.svelte'));

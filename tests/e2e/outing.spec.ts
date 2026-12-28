@@ -319,8 +319,10 @@ for (const mansionFree of [false, true]) test('fix-1 every home option agrees wi
     await expect(persuade).toHaveAttribute('aria-disabled', String(full));
     if (full) {
       await expect(card.getByText('That home has no free bed.', { exact: true })).toBeVisible();
-      await persuade.click();
-      expect(await exportLife(page)).toEqual(s);
+      const before = await exportLife(page);
+      await go(page, 'city');
+      await keyActivate(page, persuade);
+      expect(await exportLife(page)).toEqual(before);
     } else {
       await expect(card.getByText('That home has no free bed.', { exact: true })).toHaveCount(0);
       await persuade.click();

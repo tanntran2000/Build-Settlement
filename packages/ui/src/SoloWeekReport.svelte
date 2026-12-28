@@ -8,6 +8,7 @@
   import SocietyReport from './SocietyReport.svelte';
   import { formatFulfillment, formatMilli } from './milli-format.js';
   import { formatLifeWeek } from './life-calendar.js';
+  import { loadOutingText } from './lazy-panel.js';
 
   export let report: Readonly<TileTrialReport> | null;
   export let npcs: readonly WeekReportNpcContext[];
@@ -16,10 +17,9 @@
   export let locked: boolean;
   export let wanderLog: WanderReportContext | null = null;
   let cityText = { report: '', times: '' };
-  let cityTextLoad: Promise<void> | undefined;
-  function loadCityText() { return import('./outing-text.json').then(module => { cityText = module.default.ui; }); }
+  function loadCityText(phase: boolean) { void loadOutingText().then(text => { if (text && phase === locked) cityText = text.ui; }); }
   $: cityLines = report ? wanderReportLines(report, wanderLog, npcs, cityText.times) : [];
-  $: if (cityLines.length && !cityTextLoad) cityTextLoad = loadCityText();
+  $: if (cityLines.length && !cityText.report) loadCityText(locked);
 
 </script>
 

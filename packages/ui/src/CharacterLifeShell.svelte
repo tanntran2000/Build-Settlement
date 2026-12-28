@@ -12,6 +12,7 @@
   import { formatLifeWeek } from './life-calendar.js';
   import { INTERACTION_LABELS, INTERACTION_OUTCOMES } from './report-labels.js';
   import type { LifeDestination, LifeWindow } from './character-life-navigation.js';
+  import { loadOutingText } from './lazy-panel.js';
 
   export let state: TileTrialState;
   export let storageSession: CharacterLifeSessionState;
@@ -79,10 +80,13 @@
   $: sceneReminder = !locked && storageSession.player.scene?.answer === null && sceneNpc
     ? `A scene with ${sceneNpc.character.name} is unanswered. End Week counts as saying nothing.` : '';
   let wanderReminderText: { meeting: string; husband: string; husbands: string } | undefined;
-  let wanderReminderLoad: Promise<void> | undefined;
+  function loadWanderReminder(session: CharacterLifeSessionState) {
+    if (session.player.wander.meeting || session.player.wander.known.some(row => row.card))
+      void loadOutingText().then(text => { if (text) wanderReminderText = text.ui.reminders; });
+  }
   $: meetings = Number(!!storageSession.player.wander.meeting);
   $: husbands = storageSession.player.wander.known.filter(row => row.card).length;
-  $: if (meetings + husbands && !wanderReminderLoad) wanderReminderLoad = import('./outing-text.json').then(module => { wanderReminderText = module.default.ui.reminders; });
+  $: if (!wanderReminderText) loadWanderReminder(storageSession);
   $: wanderReminder = !locked && wanderReminderText && meetings + husbands ? [meetings ? wanderReminderText.meeting : '',
     husbands ? (husbands === 1 ? wanderReminderText.husband : wanderReminderText.husbands.replace('{count}', String(husbands))) : '', sceneReminder].filter(Boolean).join(' ') : '';
   $: robbery = storageSession.player.purse.robbery;
