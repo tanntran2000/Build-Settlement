@@ -1,14 +1,14 @@
-import { expect, test, type Locator } from '@playwright/test';
+import { expect, test, type Locator, type Page } from '@playwright/test';
 import { join } from 'node:path';
 import { homeBeds, wanderNpc } from '../../packages/core/src/index.ts';
-import { withNpcs } from '../../packages/core/src/__tests__/helpers/npcs.ts';
+import { seedFixtureMansionBeds, withNpcs } from '../../packages/core/src/__tests__/helpers/npcs.ts';
 import { executeCharacterLifeCommand } from '../../packages/simulation/src/character-life-command.ts';
 import { recruitmentSpace } from '../../packages/simulation/src/npc-acquisition.ts';
-import { go, importLife, keyActivate, makeLife, withBrowserNpcs } from './character-life-navigation.helpers.ts';
+import { exportLife, go, importLife, keyActivate, makeLife, withBrowserNpcs } from './character-life-navigation.helpers.ts';
 import { woman } from '../../packages/simulation/src/__tests__/wander-fixture.ts';
 
-function acquaintances(cards = 0) {
-  const s = makeLife(42); s.city.world.week = 2; s.player.actions.week = 2;
+function acquaintances(cards = 0, seed = 42) {
+  const s = makeLife(seed); s.city.world.week = 2; s.player.actions.week = 2;
   s.player.wander.known = ['Aldric', 'Beren', 'Corvin'].map((name, index) => ({ ...woman(2),
     id: `npc_w1_city_${index}`, husband: { name, socialClass: 'free' as const }, affection: 91,
     suspicion: index < cards ? 100 : 0, card: index < cards }));
@@ -294,4 +294,87 @@ test('a stale log gives its reason before the press and End Week repairs it', as
   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
   await page.getByTestId('life-end-week').click();
   await expect(page.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
+});
+
+for (const mansionFree of [false, true]) test('fix-1 every home option agrees with its reason and the dispatched home; mansion free: ' + mansionFree, async ({ page }) => {
+  const s = acquaintances(0, 123456);
+  if (mansionFree) seedFixtureMansionBeds(s.city);
+  const probe = executeCharacterLifeCommand(s, { type: 'PERSUADE', id: s.player.wander.known[0].id, homeTileId: 'estate-2', expectedRevision: s.city.revision });
+  expect(probe.success && probe.next.npcs.some(npc => npc.character.id === s.player.wander.known[0].id)).toBe(true);
+  await page.goto('/'); await importLife(page, s); await go(page, 'city');
+  await page.getByText('Go out', { exact: true }).click(); await page.locator('[data-acquaintance-summary]').first().click();
+  const home = page.getByTestId('acquaintance-card').first().getByLabel(/^Home for/);
+  await expect(home).toBeVisible();
+  const options = await home.locator('option').evaluateAll(nodes => nodes.map(node => (node as HTMLOptionElement).value));
+  expect(options).toEqual(['estate-1', 'estate-2']);
+  for (const selected of options) {
+    await importLife(page, s); await go(page, 'city');
+    if (!await page.getByRole('region', { name: 'Go out', exact: true }).isVisible()) await page.getByText('Go out', { exact: true }).click();
+    if (!await page.getByTestId('acquaintance-card').first().isVisible()) await page.locator('[data-acquaintance-summary]').first().click();
+    const card = page.getByTestId('acquaintance-card').first(), box = card.getByLabel(/^Home for/), persuade = card.getByRole('button', { name: /^Persuade/ });
+    await box.selectOption(selected);
+    const full = selected === 'estate-1' && !mansionFree;
+    await expect(box.locator('option:checked')).toHaveText(selected === 'estate-1'
+      ? `Mansion (estate-1) · ${mansionFree ? 10 : 0} free beds` : "Retainers' Hall (estate-2) · 25 free beds");
+    await expect(persuade).toHaveAttribute('aria-disabled', String(full));
+    if (full) {
+      await expect(card.getByText('That home has no free bed.', { exact: true })).toBeVisible();
+      await persuade.click();
+      expect(await exportLife(page)).toEqual(s);
+    } else {
+      await expect(card.getByText('That home has no free bed.', { exact: true })).toHaveCount(0);
+      await persuade.click();
+      const after = await exportLife(page);
+      expect(after.npcs.find(npc => npc.character.id === s.player.wander.known[0].id)?.household.home).toBe(selected);
+    }
+  }
+});
+
+async function runtimeCodes(page: Page): Promise<string[]> {
+  return page.evaluate(() => JSON.parse(localStorage.getItem('haven.runtime-errors.v1') ?? '{"entries":[]}').entries.map((entry: { code: string }) => entry.code));
+}
+
+test('fix-1 failed reminder text is caught and retries on the next session change', async ({ page }) => {
+  let blocked = true, requests = 0;
+  const errors: string[] = [];
+  page.on('pageerror', error => { errors.push(error.name); });
+  await page.route('**/assets/outing-text-*', route => { requests++; return blocked ? route.abort() : route.continue(); });
+  await page.goto('/'); await importLife(page, acquaintances(1));
+  await expect.poll(() => requests).toBeGreaterThan(0);
+  await expect.poll(() => runtimeCodes(page).then(codes => codes.length)).toBeGreaterThan(0);
+  await expect(page.locator('#life-wander-reminder')).toHaveCount(0);
+  await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
+  const failedRequests = requests; blocked = false;
+  await page.locator('#life-nav-player').click();
+  await page.getByRole('button', { name: 'Increase weekly levy', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Player', exact: true }).getByRole('button', { name: 'Close', exact: true }).click();
+  await expect(page.locator('#life-wander-reminder')).toHaveText('A husband is at your gate. End Week counts as backing off.');
+  expect(requests).toBeGreaterThan(failedRequests);
+  expect(errors).toEqual([]);
+  expect(await runtimeCodes(page)).toContain('PANEL_LOAD_FAILED');
+  expect(await runtimeCodes(page)).not.toContain('UNHANDLED_REJECTION');
+  await page.getByTestId('life-end-week').click();
+  await expect(page.getByRole('heading', { name: /^Week .* report$/ })).toBeVisible();
+});
+
+test('fix-1 failed city-letter text is caught and retries after planning the next week', async ({ page }) => {
+  let blocked = true, requests = 0;
+  const errors: string[] = [];
+  page.on('pageerror', error => { errors.push(error.name); });
+  await page.route('**/assets/outing-text-*', route => { requests++; return blocked ? route.abort() : route.continue(); });
+  const s = acquaintances(); s.player.actions.entries = [{ seq: 0, action: 'goOut', npcId: null, outcome: 'done' }];
+  await page.goto('/'); await importLife(page, s); await page.getByTestId('life-end-week').click();
+  await expect.poll(() => requests).toBeGreaterThan(0);
+  await expect.poll(() => runtimeCodes(page).then(codes => codes.length)).toBeGreaterThan(0);
+  await expect(page.getByRole('region', { name: 'From the city', exact: true })).toHaveCount(0);
+  const next = page.getByRole('button', { name: 'Plan next week', exact: true });
+  await expect(next).toHaveAttribute('aria-disabled', 'false');
+  const failedRequests = requests; blocked = false;
+  await next.click();
+  await expect(page.getByRole('region', { name: 'From the city', exact: true }).getByText('Go out', { exact: true })).toBeVisible();
+  expect(requests).toBeGreaterThan(failedRequests);
+  expect(errors).toEqual([]);
+  expect(await runtimeCodes(page)).toContain('PANEL_LOAD_FAILED');
+  expect(await runtimeCodes(page)).not.toContain('UNHANDLED_REJECTION');
+  await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
 });

@@ -1,10 +1,37 @@
 import { describe, expect, it } from 'vitest';
+import type { ErrorEntry } from '../error-log.js';
 import { actionPointsLeft, describeShort, homeBeds, meetPercent, NPC_INTERACTION, wanderNpc, type CharacterLifeSessionState } from '@haven/core';
 import { goOutAvailability, husbandAvailability, persuadeAvailability, visitAvailability } from '../../../simulation/src/npc-wander-command.js';
 import { town } from '../../../simulation/src/__tests__/acquisition-fixture.js';
 import { woman } from '../../../simulation/src/__tests__/wander-fixture.js';
 
 describe('outing screens', () => {
+  it('fix-1 catches one shared text-load failure, records it once and retries successfully', async () => {
+    const { lazyText } = await import('../lazy-panel.js');
+    const { errorLog } = await import('../error-log.js');
+    let entries: readonly ErrorEntry[] = [];
+    const stop = errorLog.subscribe(state => { entries = state.entries; });
+    const before = entries.reduce((sum, entry) => sum + entry.occurrences, 0);
+    let attempts = 0;
+    const copy = { report: 'From the city' };
+    try {
+      const load = lazyText(async () => {
+        if (++attempts === 1) throw Error('network unavailable');
+        return copy;
+      });
+      const first = load(), shared = load();
+      expect(shared).toBe(first);
+      await expect(first).resolves.toBeUndefined();
+      await expect(shared).resolves.toBeUndefined();
+      expect(entries.at(-1)?.code).toBe('PANEL_LOAD_FAILED');
+      expect(entries.reduce((sum, entry) => sum + entry.occurrences, 0)).toBe(before + 1);
+      await expect(load()).resolves.toEqual({ report: 'From the city' });
+      await expect(load()).resolves.toBe(copy);
+      expect(attempts).toBe(2);
+      expect(entries.reduce((sum, entry) => sum + entry.occurrences, 0)).toBe(before + 1);
+    } finally { stop(); }
+  });
+
   it('shows the same chances and reasons as GO_OUT at all three places', async () => {
     const { outingPlaces } = await import('../outing-view.js');
     const s = town(); s.player.wander.bonus = 15;
