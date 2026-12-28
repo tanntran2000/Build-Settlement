@@ -65,6 +65,9 @@ Maintained by Claude. One row per task. Reviewed with Tân every 5 tasks to prop
 | TASK-61 | re-review (PR #168 fix-1 @ 3ffe95ff) | same launcher, resumed thread `6b30864a-6540-83ee-ab7b-4caca7295090` | report 04:38:13Z | yes | 2 P2, both confirmed; caused by Claude's decision on point 23, and Claude's fuzz kept both clocks equal; review `reviews/TASK-61.md` | owner asked under AGENTS §4: "Ok làm đi" | FAIL → fix-2 |
 | TASK-62 | re-review (PR #168 fix-2 @ 73982a60) | same launcher, resumed thread `6b30864a-6540-83ee-ab7b-4caca7295090` | report 06:52:25Z | yes | 1 P3, confirmed (weeks near the largest safe integer); review `reviews/TASK-62.md` | owner: "Duyệt sửa H1 lượt 3" | FAIL → fix-3 |
 | TASK-63 | re-review (PR #168 fix-3 @ c6873f5f) | same launcher, resumed thread `6b30864a-6540-83ee-ab7b-4caca7295090` | report 07:47:57Z | yes | closed, no new finding; review `reviews/TASK-63.md` | none | **PASS** |
+| TASK-64 | review (PR #169 P7-H H2 @ 5d830c68) | T3 Claude on TUF (2), new thread `6b31de1e-7bac-83ee-b6e7-1dc63214a0a4` | launch 03:57:11Z, end 04:03:35Z | yes | 3 findings (2 P2, 1 P3), all confirmed: only one of several new husbands opened, old result lines after a week, a shared gift stayed chosen; review `reviews/TASK-64.md` | none | FAIL → fix-2 |
+| TASK-65 | re-review (PR #169 fix-2 @ ed6677e1) | same launcher, resumed thread `6b31de1e-7bac-83ee-b6e7-1dc63214a0a4` | launch 04:43:18Z, end 04:47:16Z | yes | 1 P2, 1 P3, both confirmed; one cause, from the wording of Claude's fix-2 brief; review `reviews/TASK-65.md` | owner asked under AGENTS §4: "Duyệt sửa H2 lượt 3" | FAIL → fix-3 |
+| TASK-66 | re-review (PR #169 fix-3 @ 40861c3d) | same launcher, resumed thread `6b31de1e-7bac-83ee-b6e7-1dc63214a0a4` | launch 05:38:55Z, end 05:43:14Z | yes | closed, no new finding; review `reviews/TASK-66.md` | none | **PASS** |
 
 ## Assessment set: product PRs since TASK-03
 
