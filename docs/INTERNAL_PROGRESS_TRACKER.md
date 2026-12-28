@@ -2374,3 +2374,27 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Duyệt cả 4 điểm L3", "Duyệt sửa 3 lỗi L3", "Ok làm đi"; and the standing approval quoted in the PR #151 entry.
 - **Disclosed.** The Builder (T3) wrote all code and tests. Claude's Step 0 audit missed the three findings of TASK-58; one of them came from L2. The new test L3_F02 was on hold once under AGENTS §4 and corrected with the owner's approval. In TASK-59 the reviewer's executor did not start, so it ran no repository test. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** P7-H, wandering women and netori: spec and plan approved on 2026-12-27 ("Duyệt spec P7-H", "Duyệt kế hoạch P7-H"). Its Step 0 runs in the Builder thread "P7-H H1".
+
+## P7-H H1 wandering women: rules and state, ruleset 22 — PR #168 G6 (2026-12-28 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `e5a11fb`.
+
+- **What changed.** PR H1 of `docs/superpowers/plans/2026-12-27-p7h-wandering-women.md`: going out, meetings, at most three acquaintances, the husband's suspicion and his three answers, Persuade, her 20 weeks as a servant and her return. Rules, state and saves only (ruleset `tile-society-22`); the screens come with PR H2 (#169).
+- **Merge.** PR #168 (`feat/wander-rules`) merged under G5 at 2026-12-28T03:37:07Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `e5a11fbb689f17bc386287d978df66de4a5e9847`, with parents `b8a2b5a` and `c6873f5`.
+  - Accepted head: `c6873f5f63068acdc96d996d7b064c246614b292`.
+- **Trees.** The merge tree `8c122288ebebd5047184c9a02a8cf867fea599d2` is identical to the accepted head tree `8c122288ebebd5047184c9a02a8cf867fea599d2`.
+- **Main CI.** Quality Gate run [52218180834](https://github.com/tanntran2000/Build-Settlement/actions/runs/52218180834) (push, at the merge SHA). SUCCESS:
+  - unit: 6,493 tests in 260 files;
+  - smoke: 709 passed (24.4 min);
+  - the dependency audit reported 0 vulnerabilities.
+- **Pre-merge.**
+  - Tester (cloud) at `c6873f5f`: gates 1–7 exit 0, unit 6,493; full `CI=1` smoke 709/709, no retry (9.8 min, Chromium override, 3 workers); first download 248,228 B gzip; 52,030 commands on edited saves without an `EXECUTION_ERROR`.
+  - Plan H1.5 at `c6873f5f`: 500 seeds × 2 difficulties × 104 weeks, 1,000 games, 92,107 closed weeks, 0 violations; 40 games × 30 weeks without the feature equal to `main`; End Week on TUF 23.462 ms and 26.125 ms (limit 50 ms).
+  - Builder (TUF): gates 7/7, unit 6,493.
+  - PR CI: run 52075326833 success (unit 6,493, smoke 709); claude-review success.
+  - Review: Codex Cloud, thread `6b30864a-6540-83ee-ab7b-4caca7295090`. TASK-60, TASK-61 and TASK-62 **FAIL** (all fixed), TASK-63 **PASS** at the final head (`7bc65986`).
+- **Evidence.** [`docs/verification/p7h-h1-pr168/`](https://github.com/tanntran2000/Build-Settlement/tree/bae481638708fc1c93c92cfdcba2861196611242/docs/verification/p7h-h1-pr168) on `docs/p7-npc-design` (`bae4816`).
+- **Owner instructions** (verbatim): "Duyệt kế hoạch P7-H", "Duyệt file và test H1", "Cho sửa test, làm tiếp", "Ok làm đi", "Duyệt sửa H1 lượt 3", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** The Builder (T3) wrote all code and tests. The PR was first offered for merge with the H1.5 measurements of earlier heads; the audit before the merge stopped it, and they were repeated at the final head. The random bot never got a husband's card or a Persuade accepted in 500 seeds; those two commands are covered by the unit tests, the courting bot and the pace runs. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** PR H2, the screens: PR #169, in review.
