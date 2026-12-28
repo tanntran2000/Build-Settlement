@@ -76,11 +76,12 @@ it('rebuilds v12 detached rows with household NPCs and refuses the checkpoint wi
   delete city.society.acquisition;
   delete city.society.difficulty;
   delete city.society.mansion;
+  Reflect.deleteProperty(city.society, 'garrison');
   const playerRow = rows.find(row => row.table === 'characters' && row.id === 'player')!.value as { player: { purse?: unknown; needs?: unknown; actions?: unknown; road?: unknown; prints?: unknown; scene?: unknown } };
   Reflect.deleteProperty(playerRow.player, 'wander');
   const { purse, needs, actions, road, prints, scene, ...historicalPlayer } = playerRow.player;
   playerRow.player = historicalPlayer;
-  const historicalNpcs = current.npcs.map(value => { const { interaction, intent, arc, secret, ntr, body, condition, household: { room, role, training, ...household }, ...npc } = value as typeof value & { intent?: unknown; arc?: unknown; secret?: unknown }; return { ...npc, household }; });
+  const historicalNpcs = current.npcs.map(value => { const { interaction, intent, arc, secret, ntr, body, condition, postLead, household: { room, role, training, ...household }, ...npc } = value as typeof value & { intent?: unknown; arc?: unknown; secret?: unknown }; return { ...npc, household }; });
   const npcRows = rows.filter(row => row.table === 'characters' && row.id !== 'player');
   npcRows.forEach((row, index) => { (row.value as { npc: unknown }).npc = historicalNpcs[index]; });
   const before = structuredClone(rows);

@@ -88,3 +88,8 @@ export * from './wander/catalog.js';
 export * from './wander/invariants.js';
 export * from './wander/rules.js';
 export { validateNpcWander } from './data/validate.js';
+
+export * from './posts/catalog.js';
+export * from './posts/rules.js';
+export * from './posts/invariants.js';
+export { validateNpcPosts } from './data/validate.js';

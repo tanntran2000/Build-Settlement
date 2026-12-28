@@ -1,5 +1,6 @@
+import { V22_RULESET, upgradeV22City, upgradeV22WorldSession, upgradeV22NpcWorldSession, upgradeV22Session } from './upgrade-v22.js';
 import {
-  cityKey, emptyWander, hasWeeklyKeys, isCharacterLifeSessionState, isNpcWorldSessionState, isPlayerCharacter, isTileTrialState, isWorldSessionState, SOCIETY_RULESET,
+  cityKey, emptyWander, hasWeeklyKeys, isPlayerCharacter,
   type CharacterLifeSessionState, type NpcWorldSessionState, type PlayerCharacter, type TileTrialState, type WorldSessionState,
 } from '@haven/core';
 import { captureSaveData } from './world-session-save.js';
@@ -17,7 +18,7 @@ function cityToV22(raw: unknown): boolean {
       !record(raw.society) || raw.society.rulesetId !== V21_RULESET) return false;
   if (!record(raw.society.acquisition) || !Array.isArray(raw.society.acquisition.departures) ||
       raw.society.acquisition.departures.some(row => record(row) && typeof row.id === 'string' && /^npc_w[1-9][0-9]*_city_/.test(row.id))) return false;
-  raw.society.rulesetId = SOCIETY_RULESET;
+  raw.society.rulesetId = V22_RULESET;
   return true;
 }
 function oldNpcs(raw: unknown): boolean {
@@ -29,18 +30,18 @@ function hasCityReference(raw: unknown): boolean {
     ((field === 'id' || field === 'npcId' || field === 'from') && typeof value === 'string' && !!cityKey(value)) ||
     hasCityReference(value));
 }
-function convert<T>(raw: unknown, change: (snapshot: Data) => boolean, valid: (raw: unknown) => raw is T): T | null {
+function convert<T>(raw: unknown, change: (snapshot: Data) => boolean, finish: (raw: unknown) => T | null): T | null {
   try {
     const copy: unknown = structuredClone(captureSaveData(raw));
-    return record(copy) && !hasCityReference(copy) && change(copy) && valid(copy) ? copy : null;
+    return record(copy) && !hasCityReference(copy) && change(copy) ? finish(copy) : null;
   } catch { return null; }
 }
-export function upgradeV21City(raw: unknown): TileTrialState | null { return convert(raw, cityToV22, isTileTrialState); }
+export function upgradeV21City(raw: unknown): TileTrialState | null { return convert(raw, cityToV22, upgradeV22City); }
 export function upgradeV21WorldSession(raw: unknown): WorldSessionState | null {
-  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside']) && cityToV22(copy.city), isWorldSessionState);
+  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside']) && cityToV22(copy.city), upgradeV22WorldSession);
 }
 export function upgradeV21NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
-  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds']) && oldNpcs(copy.npcs) && cityToV22(copy.city), isNpcWorldSessionState);
+  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds']) && oldNpcs(copy.npcs) && cityToV22(copy.city), upgradeV22NpcWorldSession);
 }
 export function upgradeV21Session(raw: unknown, week: number): CharacterLifeSessionState | null {
   if (!Number.isSafeInteger(week) || week < 1) return null;
@@ -49,5 +50,5 @@ export function upgradeV21Session(raw: unknown, week: number): CharacterLifeSess
         !record(copy.city) || !record(copy.city.world) || copy.city.world.week !== week || !oldNpcs(copy.npcs) || !cityToV22(copy.city)) return false;
     Object.assign(copy.player, { wander: emptyWander() });
     return true;
-  }, isCharacterLifeSessionState);
+  }, copy => upgradeV22Session(copy, week));
 }

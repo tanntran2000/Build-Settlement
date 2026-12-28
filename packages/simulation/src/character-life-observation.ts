@@ -1,5 +1,5 @@
 import {
-  acquisitionEnabled, describeLong, describeShort, managerSlotTileIds, profileRows, REQUIRED_EMOTIONS, REQUIRED_NEEDS,
+  freePostPlaces, acquisitionEnabled, describeLong, describeShort, managerSlotTileIds, profileRows, REQUIRED_EMOTIONS, REQUIRED_NEEDS,
   REQUIRED_RELATIONSHIP, REQUIRED_SKILLS, summarizeOutside, TRIAL_BUILDINGS, WEEKLY_RESOURCE_KEYS,
   weeklyWorkforceMilli, WORLD_TRAITS, wornOutfitPhrase,
   type CharacterLifeSessionState, type CharacterView, type NamedCharacter, type Relationship8D,
@@ -98,8 +98,7 @@ export function observeCharacterLife(session: CharacterLifeSessionState, lastRep
   const city = session.city, settlement = city.world.settlements[city.world.activeSettlementId!];
   const postName = (tileId: string) => TRIAL_BUILDINGS[city.tiles.find(t => t.id === tileId)!.building!.typeId].name;
   const slotLabel = (tileId: string) => `Manager — ${postName(tileId)} (${tileId})`;
-  const held = new Set(session.npcs.map(n => n.postTileId));
-  const freeManagerSlots = managerSlotTileIds(city).filter(id => !held.has(id)).map(tileId => ({ tileId, label: slotLabel(tileId) }));
+  const freeManagerSlots = managerSlotTileIds(city).filter(id => freePostPlaces(session,id)>0).map(tileId => ({ tileId, label: slotLabel(tileId) }));
   const disabledReasons: string[] = [];
   const crisis = city.society?.pendingCard;
   const robbery = session.player.purse.robbery;

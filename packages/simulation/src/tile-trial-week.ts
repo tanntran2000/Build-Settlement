@@ -1,6 +1,6 @@
 import { resolveWorkshopOperation, trialSafe, scaled, itemOutput } from './workshop-operation.js';
 export { trialSafe } from './workshop-operation.js';
-import { lawTerms, ITEM_CATALOG, ITEM_TRIAL, ITEM_GOAL_IDS, itemRandom, drawDrugShelf, drawItemMarket, drawItemRarity, isMarketItem, NPC_CONDITION, RESEARCH_TOPICS, type ItemWeekContext, type ItemWeekReport } from '@haven/core';
+import { teamBonus, lawTerms, ITEM_CATALOG, ITEM_TRIAL, ITEM_GOAL_IDS, itemRandom, drawDrugShelf, drawItemMarket, drawItemRarity, isMarketItem, NPC_CONDITION, RESEARCH_TOPICS, type ItemWeekContext, type ItemWeekReport } from '@haven/core';
 import { completeCraftOrders } from './craft-week.js';
 import { resolveLawGold, resolveLawPromiseWeek } from './law-week.js';
 import { prepareCrimeWeek, resolveCrimeWeek } from './crime-week.js';
@@ -31,7 +31,7 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
   // Capture operation before land cleanup can remove exhausted buildings or release workers.
   const hospitalOperated=s.tiles.some(t=>t.building?.typeId==='hospital'&&operation.byTile[t.id].operating);
   const craftTiles=s.society.items.workshops?s.tiles.map(t=>({...t,building:t.building?{...t.building}:null})):[];
-  const materialPosts=s.tiles.flatMap(tile=>tile.building&&ctx?.postSkills[tile.id]?[{tileId:tile.id,typeId:tile.building.typeId}]:[]);
+  const materialPosts=s.tiles.flatMap(tile=>tile.building&&ctx?.posts[tile.id]?[{tileId:tile.id,typeId:tile.building.typeId}]:[]);
   const facilities = societyFacilities(s, operatingIds);
   if (mansion) mansion.tavernOperated = facilities.tavernLevels.length > 0;
   const withCHTaxMilli=scaled(baseTaxMilli,100+10*facilities.countingHouseLevels,100);
@@ -226,9 +226,9 @@ function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospital
   items.market=drawItemMarket(seed,s.world.week);
   items.drugShelf=drawDrugShelf(seed,s.world.week);
   let marketNegotiationPercent=0;
-  for(const tile of s.tiles)if(tile.building?.enabled&&tile.building.typeId==='town-market'&&ctx?.postSkills[tile.id]){
-    const effect=ITEM_TRIAL.effects,skill=ctx.postSkills[tile.id].negotiation;
-    marketNegotiationPercent=Math.max(marketNegotiationPercent,Math.min(effect.marketCapPercent,Math.floor(Math.max(0,skill-effect.threshold)/effect.marketStep)));
+  for(const tile of s.tiles)if(tile.building?.enabled&&tile.building.typeId==='town-market'&&ctx?.posts[tile.id]){
+    const effect=ITEM_TRIAL.effects;
+    marketNegotiationPercent=Math.max(marketNegotiationPercent,teamBonus(ctx.posts[tile.id],skills=>Math.min(effect.marketCapPercent,Math.floor(Math.max(0,skills.negotiation-effect.threshold)/effect.marketStep))));
   }
   if(marketNegotiationPercent)items.market=items.market.map(offer=>({...offer,priceMilli:scaled(offer.priceMilli,100-marketNegotiationPercent,100)}));
   return report;

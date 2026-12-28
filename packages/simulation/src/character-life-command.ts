@@ -1,4 +1,4 @@
-import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, npcCityPostActive, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
+import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, settlePostLeads, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
   SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
@@ -25,7 +25,7 @@ import { executeWanderCommand, WANDER_COMMAND_TYPES, type WanderCommandType } fr
 
 export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
   | WanderCommandType | LipstickCommandType | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
-  | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
+  | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'SET_POST_LEAD' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
 export type CharacterLifeCommandResult =
   | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
   | { success: false; error: { code: string; message: string } };
@@ -88,14 +88,14 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
   }
   const societyAction = ['ENACT_LAW', 'REPEAL_LAW', 'CHOOSE_CARD_OPTION', 'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT'].includes(type) &&
     live && !!session.city.society;
-  if (!['BUILD', 'REPLACE', 'UPGRADE', 'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE'].includes(type) && !societyAction) {
+  if (!['BUILD', 'REPLACE', 'UPGRADE', 'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'SET_POST_LEAD', 'MOVE_NPC_HOME', 'ANSWER_NOTICE'].includes(type) && !societyAction) {
     return fail('UNSUPPORTED_ACTION', 'This action is not supported in Character Life.');
   }
   if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
 
   if (type === 'ANSWER_NOTICE') return answerNotice(session, raw);
   if (session.city.phase === 'planning' && raw.expectedRevision === session.city.revision) {
-    const postFields = type === 'ASSIGN_NPC' ? ['npcId', 'tileId'] : type === 'UNASSIGN_NPC' ? ['npcId']
+    const postFields = type === 'ASSIGN_NPC' ? ['npcId', 'tileId'] : (type === 'UNASSIGN_NPC' || type === 'SET_POST_LEAD') ? ['npcId']
       : type === 'MOVE_NPC_HOME' ? ['npcId', 'homeTileId', ...(raw.homeTileId === 'estate-1' ? ['roomId'] : [])] : null;
     if (postFields && hasWeeklyKeys(raw, ['type', 'expectedRevision', ...postFields]) && typeof raw.npcId === 'string' && sceneOpen(session, raw.npcId))
       return { success: false, error: SCENE_OPEN };
@@ -123,10 +123,9 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       : undefined;
     const context = type === 'END_WEEK' ? buildItemWeekContext(opening) : undefined;
     // Who worked is an opening fact: this End Week can exhaust, rest or unpost her later.
-    const worked = context && new Set(opening.npcs.filter(npc => npc.postTileId !== null && npcCityPostActive(npc) && npc.life.working &&
-      Object.hasOwn(context.postSkills, npc.postTileId) && opening.city.tiles.some(tile => tile.id === npc.postTileId && tile.building?.enabled))
-      .map(npc => npc.character.id));
-    const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'MOVE_NPC_HOME'
+    const workedAt = context?.workedAt;
+    const worked = workedAt && new Set(workedAt.keys());
+    const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'SET_POST_LEAD' || type === 'MOVE_NPC_HOME'
       ? (session.player.actions.pending
         ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
         : executeWorldNpcCommand(world, raw))
@@ -184,6 +183,8 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
         next.profiles = next.profiles.filter(profile => !householdWeek.leftIds.has(profile.id));
         settleDepartingEquipment(next, householdWeek.leftIds);
       }
+      const promoted = settlePostLeads(next.npcs, next.city);
+      if (promoted.length) report = Object.freeze({...report, newLeads: [...(report.newLeads ?? []), ...promoted.map(npcId => ({npcId,tileId:next.npcs.find(npc=>npc.character.id===npcId)!.postTileId!}))]});
       const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed, worked });
       if (interactionWeek.recovered.length) {
         const npcLife = { ...(report.npcLife ?? { exhausted: [], recovered: [], birthdays: [] }),

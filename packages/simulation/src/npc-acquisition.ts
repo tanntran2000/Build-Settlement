@@ -1,5 +1,5 @@
 import {
-  ACQUISITION_SOURCES, acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, emptyAcquisition,
+  settlePostLeads, ACQUISITION_SOURCES, acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, emptyAcquisition,
   emptyHouseholdReport, generateNpc, hasWeeklyKeys, homeBeds, homeResidents, mansionRecruitment, MANSION_TILE_ID, isAcquisitionSource, isAuctionSource,
   isLiveCharacterLifeSessionState, lordTraitTier, marketNpcName, NPC_BONDS, npcSellMilli, npcValueMilli, P7B_TRIAL, playerRaise, returnEquippedToStorage,
   type AcquisitionSource, type AcquisitionState, type AuctionLot, type CharacterLifeSessionState, type HouseholdReport,
@@ -191,6 +191,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
         }
       }
     }
+    settlePostLeads(next.npcs, city);
     city.revision = trialSafe(city.revision + 1);
     if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
   } catch { /* return a structured refusal without publishing the clone */ }

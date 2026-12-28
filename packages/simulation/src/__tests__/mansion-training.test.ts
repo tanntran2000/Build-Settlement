@@ -50,7 +50,7 @@ it('suppresses a Hall post context for one closing week then resumes the saved p
   s.npcs[0].character.skills.management=80;s.npcs[0].life.stress=50;
   const control=buildItemWeekContext(s).posts['field-1'].members[0].skills;expect(control.management).toBe(80);
   s=roundtrip(assign(s,id,'management'));
-  expect(s.npcs[0].postTileId).toBe('field-1');expect(buildItemWeekContext(s).posts['field-1'].members[0].skills).toBeUndefined();
+  expect(s.npcs[0].postTileId).toBe('field-1');expect(buildItemWeekContext(s).posts['field-1']).toBeUndefined();
   const r=end(s);
   expect(r.next.npcs[0].postTileId).toBe('field-1');expect(r.next.npcs[0].household.training).toBeNull();
   expect(r.next.npcs[0].character.skills.management).toBe(81);

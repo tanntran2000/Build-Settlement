@@ -1,25 +1,16 @@
-import { npcCityPostActive, npcSkills, ntrPostSkills, LAW_CATALOG, lawTerms, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, isWearable, isOpenItemSlot,
+import { buildPostTeams, teamBonus, LAW_CATALOG, lawTerms, ITEM_TRIAL,
   applyDifficulty, difficultyProfile, TILE_TRIAL_BALANCE as B, OUTSIDE_TRIAL as O, buildingWorkerCap, npcBeds, trialBuilding,
   type ItemWeekContext, type TileTrialReport, type TileTrialState, type WeeklyResource, type WorldNpc } from '@haven/core';
 import { authorityTaxBps } from './order-week.js';
 import { FARM_GOLD_PER_BATCH_MILLI, FARM_MAX_BATCHES, FARM_WHEAT_PER_BATCH_MILLI } from './weekly.js';
 
-type PostContext=Pick<ItemWeekContext,'postSkills'|'postTraits'>;
+type PostContext=Pick<ItemWeekContext,'posts'>;
 export type WorkshopTileOperation={operating:boolean;reason?:'upkeep'|'herbs'|'disabled'|'staff'};
 
 // The panel has posted NPCs; End Week already has their effective item context.
 // Both forms feed the same allocation below, without a Player dependency.
 function postContext(state:TileTrialState,context:ItemWeekContext|readonly WorldNpc[]|undefined):PostContext|undefined {
-  if(!context||'postSkills' in context)return context;
-  const equipped=state.society!.items.equipped,postSkills:PostContext['postSkills']={},postTraits:PostContext['postTraits']={};
-  for(const npc of context)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
-    const worn=Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]);
-    const skills=ntrPostSkills(state,npc,effectiveSkills(npcSkills(npc),worn,npc.character.socialClass,state.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
-    if(!skills)continue;
-    postSkills[npc.postTileId]=skills;
-    postTraits[npc.postTileId]=worn.filter(d=>isWearable(d)&&isOpenItemSlot(d.slot)&&(!d.exclusiveClass||d.exclusiveClass===npc.character.socialClass)&&d.trait).map(d=>d.trait!);
-  }
-  return {postSkills,postTraits};
+  return !context || 'posts' in context ? context : {posts:buildPostTeams(state,context)};
 }
 
 export function trialSafe(n: number): number {
@@ -32,10 +23,10 @@ export function scaled(a: number, b: number, divisor = 1): number {
   return Number(result);
 }
 export function itemOutput(amount:number,tileId:string,skill:'management'|'technical',ctx?:PostContext):number {
-  const skills=ctx?.postSkills[tileId];if(!skills)return amount;
+  const team=ctx?.posts[tileId];if(!team)return amount;
   const effects=ITEM_TRIAL.effects;
-  const skillPercent=Math.min(effects.outputCapPercent,Math.floor(Math.max(0,skills[skill]-effects.threshold)/effects.outputStep)*effects.outputPercent);
-  const ledgerPercent=ctx?.postTraits[tileId]?.includes('ledger')?effects.ledgerOutputPercent:0;
+  const skillPercent=teamBonus(team,skills=>Math.min(effects.outputCapPercent,Math.floor(Math.max(0,skills[skill]-effects.threshold)/effects.outputStep)*effects.outputPercent));
+  const ledgerPercent=team.leadTraits.includes('ledger')?effects.ledgerOutputPercent:0;
   return scaled(amount,100+skillPercent+ledgerPercent,100);
 }
 

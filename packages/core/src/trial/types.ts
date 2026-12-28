@@ -58,6 +58,7 @@ export interface PurseWeekReport {
   moneyAfterMilli: number;
 }
 export interface TileTrialReport {
+  newLeads?: { tileId: string; npcId: string }[];
   interactions?: Readonly<InteractionReport>;
   mansion?: Readonly<MansionWeekReport>;
   purse?: Readonly<PurseWeekReport>;

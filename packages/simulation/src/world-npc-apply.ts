@@ -1,4 +1,4 @@
-import { managerSlotTileIds, type NpcWorldSessionState, type TileTrialState, type ItemWeekContext } from '@haven/core';
+import { settlePostLeads, managerSlotTileIds, type NpcWorldSessionState, type TileTrialState, type ItemWeekContext } from '@haven/core';
 import { applyTileTrialCommand } from './tile-trial-apply.js';
 import type { MansionWeekCharge } from './mansion-week.js';
 import type { WorldNpcCityResult } from './world-npc.js';
@@ -17,6 +17,8 @@ export function applyWorldNpcCityCommand(session: NpcWorldSessionState, raw: unk
     const replaced = type === "REPLACE" ? Object.getOwnPropertyDescriptor(raw, "tileId")?.value : undefined;
     const npcs = session.npcs.map(npc => structuredClone(npc)), bonds = structuredClone(session.bonds);
     for (const npc of npcs) if (npc.postTileId !== null && (!slots.includes(npc.postTileId) || npc.postTileId === replaced)) npc.postTileId = null;
-    return { success: true, next: { city, outside: structuredClone(session.outside) as NpcWorldSessionState["outside"], npcs, bonds }, ...(result.report ? { report: result.report } : {}) };
+    const promoted = settlePostLeads(npcs, city);
+    const report = result.report && promoted.length ? Object.freeze({...result.report, newLeads: promoted.map(npcId => ({npcId,tileId:npcs.find(npc=>npc.character.id===npcId)!.postTileId!}))}) : result.report;
+    return { success: true, next: { city, outside: structuredClone(session.outside) as NpcWorldSessionState["outside"], npcs, bonds }, ...(report ? { report } : {}) };
   } catch { return fail("EXECUTION_ERROR", "The action failed validation; the original session was preserved."); }
 }

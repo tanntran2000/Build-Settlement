@@ -69,7 +69,7 @@ it('D310 revision conflict and corrupt current condition preserve live state and
   const upgrade = Reflect.get(persistence, 'upgradeV18Session') as (raw: unknown, week: number) => core.CharacterLifeSessionState;
   const bad = upgrade(old, 7); bad.npcs[0].condition.parts.hand.wear = 101;
   expect(prepareCharacterLifeLoad(current, bad, 0)).toStrictEqual({ success: false, message: 'Checkpoint must contain a valid complete Character Life session in Planning.' });
-  expect(persistence.deserializeCharacterLifeSave(text(bad, 22))).toStrictEqual({ success: false, error: { code: 'INVALID_SAVE_STATE', message: 'Checkpoint must contain a valid complete Character Life session in Planning.' } });
+  expect(persistence.deserializeCharacterLifeSave(text(bad, 23))).toStrictEqual({ success: false, error: { code: 'INVALID_SAVE_STATE', message: 'Checkpoint must contain a valid complete Character Life session in Planning.' } });
   expect(JSON.stringify(current)).toBe(before); expect(JSON.stringify(await store.read('main'))).toBe(stored);
   await store.replaceSlot('main', persistence.sessionToRecords('main', bad)); const badStored = JSON.stringify(await store.read('main'));
   expect(await readLocalCharacterLife({ store, legacy: null })).toStrictEqual({ success: false, message: 'This checkpoint file is damaged or was changed and cannot be loaded. Your game was preserved.' });

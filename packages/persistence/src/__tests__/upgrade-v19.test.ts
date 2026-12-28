@@ -42,7 +42,9 @@ it('C1_P01 upgrades all ten frozen v19 saves to the frozen v20 saves, adding onl
     if (life) { const loaded = persistence.deserializeCharacterLifeSave(before); if (!loaded.success) throw Error(name + loaded.error.message); expect(encode(loaded.state, 23)).toBe(after); }
     else expect(JSON.stringify(required<(raw: unknown) => unknown>('upgradeV19City')(old.state))).toBe(JSON.stringify(next.state));
     expect(items.drugShelf).toStrictEqual(core.drawDrugShelf(city.world.worldMetadata.worldSeed, city.world.week));
-    if (life) withoutV23(withoutV21(next.state)); delete items.drugShelf; city.society.rulesetId = next[life ? 'cityRulesetId' : 'rulesetId'] = 'tile-society-19';
+    withoutV23(next.state);
+    if (life) withoutV21(next.state);
+    delete items.drugShelf; city.society.rulesetId = next[life ? 'cityRulesetId' : 'rulesetId'] = 'tile-society-19';
     expect(JSON.stringify(next)).toBe(before);
   }
 });

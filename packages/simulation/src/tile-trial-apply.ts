@@ -1,4 +1,4 @@
-import { LAW_IDS, LAW_MESSAGES, LAW_TRIAL, previewLawVote, type LawId, CARD_OPTIONS, CRISIS_TRIAL, crisisOptions, societyPopulation, type CardOption, type ItemWeekContext } from '@haven/core';
+import { trimGarrison, LAW_IDS, LAW_MESSAGES, LAW_TRIAL, previewLawVote, type LawId, CARD_OPTIONS, CRISIS_TRIAL, crisisOptions, societyPopulation, type CardOption, type ItemWeekContext } from '@haven/core';
 import { cityHappiness, societyCounts } from './society-week.js';
 import { RESEARCH_TOPICS,type ResearchTopic,OUTSIDE_TRIAL,RING4_TRIAL,RETAINERS_HALL_TRIAL,outsidePlot,hasWeeklyKeys,isTileTrialPlanningState,isTileTrialState,SOCIETY_BUILDINGS,societyPlot,buildingWorkerCap,trialBuilding,npcBeds,type TileTrialResult,type TileTrialState } from '@haven/core';
 import { runTileTrialWeek,trialSafe } from "./tile-trial-week.js";
@@ -175,16 +175,18 @@ export function applyTileTrialCommand(state: TileTrialState, raw: unknown, ctx: 
         const stone=level===3&&!homeConstruction?discounted(OUTSIDE_TRIAL.level3StoneMilli,discount):0;
         if(next.society!.stocksMilli.stone<stone)return fail('INSUFFICIENT_RESOURCES','Not enough Stone for level three.');
         next.society!.stocksMilli.stone-=stone;
+        if (c.type === "REPLACE") delete next.society!.garrison[tile.id];
         tile.building = { typeId, level, workers: c.type === "UPGRADE" ? tile.building!.workers : 0, enabled: c.type === "UPGRADE" ? tile.building!.enabled : true };
       } else {
         if (!tile.building) return fail("EMPTY_TILE", "Build a building on this tile first.");
         if (c.type === "SET_WORKERS") {
           if (!tile.building.enabled || !Number.isSafeInteger(c.workers) || (c.workers as number) < 0) return fail("INVALID_WORKFORCE", "Use whole nonnegative workers on an active building.");
           tile.building.workers = c.workers as number;
+          trimGarrison(next.society!, tile.id, tile.building.workers);
         } else {
           if (typeof c.enabled !== "boolean") return fail("INVALID_COMMAND", "Active must be true or false.");
           tile.building.enabled = c.enabled;
-          if (!c.enabled) tile.building.workers = 0;
+          if (!c.enabled) { tile.building.workers = 0; delete next.society!.garrison[tile.id]; }
         }
       }
     }

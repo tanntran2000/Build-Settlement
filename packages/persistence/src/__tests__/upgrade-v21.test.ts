@@ -139,7 +139,7 @@ it.each([-1, 1].flatMap(offset => [false, true].flatMap(talk => [false, true].ma
     expect(core.isCharacterLifeSessionState(expected)).toBe(true);
     expect(core.isLiveCharacterLifeSessionState(expected)).toBe(true);
     const source = structuredClone(expected);
-    if (v21) { Reflect.deleteProperty(source.player, 'wander'); Reflect.set(source.city.society!, 'rulesetId', 'tile-society-21'); }
+    if (v21) { withoutV23(source); Reflect.deleteProperty(source.player, 'wander'); Reflect.set(source.city.society!, 'rulesetId', 'tile-society-21'); }
     const before = JSON.stringify(source);
     expect(persistence.deserializeCharacterLifeSave(clockText(source, v21))).toStrictEqual({ success: true, state: expected });
     expect(persistence.recordsToSession(persistence.sessionToRecords('clock', source))).toStrictEqual(expected);

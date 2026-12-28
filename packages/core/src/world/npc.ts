@@ -1,3 +1,4 @@
+import { postPlaces } from '../posts/catalog.js';
 import type { NpcIntent, NpcArc, NpcSecret, NpcBond } from '../bonds/types.js';
 import { isNpcIntent, isNpcArc, isNpcSecret, isNpcBondList } from '../bonds/invariants.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
@@ -25,7 +26,7 @@ import { isNpcCondition } from '../condition/invariants.js';
 
 export interface TraitDefinition { id: string; name: string; summary: string }
 // `character.occupation` is background only; the current post is `postTileId`.
-export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null; ntr: NpcNtr; body: NpcBody; condition: NpcCondition }
+export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; postLead: boolean; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null; ntr: NpcNtr; body: NpcBody; condition: NpcCondition }
 export interface NpcWorldSessionState extends WorldSessionState { npcs: WorldNpc[]; bonds: NpcBond[] }
 
 const CHARACTER_KEYS = ['id', 'name', 'gender', 'age', 'occupation', 'socialClass', 'legalStatus', 'needs', 'emotions', 'relationshipToPlayer', 'memories', 'skills', 'health'];
@@ -64,15 +65,18 @@ export function isHistoricalHouseholdNpcList(raw: unknown, city: TileTrialState)
   return validNpcList(raw, city, true);
 }
 
-function validNpcList(raw: unknown, city: TileTrialState, historical: boolean): boolean {
+export function isWorldNpcRecord(raw: unknown, city: TileTrialState): raw is WorldNpc { return validNpcList([raw], city, false, false); }
+
+function validNpcList(raw: unknown, city: TileTrialState, historical: boolean, complete = true): boolean {
   try {
     const list = readDenseArray(raw);
     if (!list || list.length > P7B_TRIAL.npcCap) return false;
     const slots = managerSlotTileIds(city), traitIds = WORLD_TRAITS.map(t => t.id), ids = new Set<string>(), posts = new Set<string>();
-    const names = new Set<string>(), residents = new Map<string, number>();
+    const names = new Set<string>(), residents = new Map<string, number>(), counts = new Map<string, number>(), leads = new Map<string, number>();
+    const buildings = new Map(city.tiles.map(t => [t.id, t.building]));
     for (const npc of list) {
       const keys = ['character', 'traits', 'postTileId', 'life', 'household'];
-      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition']) || !isNpcLife(npc.life)) return false;
+      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead']) || !isNpcLife(npc.life)) return false;
       if (!historical && (!isNpcInteraction(npc.interaction) ||
           !(npc.interaction.lastRefusedWeek === null || npc.interaction.lastRefusedWeek <= city.world.week) ||
           !(npc.intent === null || isNpcIntent(npc.intent) && npc.intent.week <= city.world.week) ||
@@ -97,10 +101,15 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean): 
       if (used > capacity) return false;
       residents.set(household.home, used);
       const post = npc.postTileId;
-      if (post !== null && (household.home === 'estate-1' || typeof post !== 'string' || !slots.includes(post) || posts.has(post))) return false;
-      ids.add(c.id); names.add(c.name); if (post !== null) posts.add(post);
+      if (!historical && (typeof npc.postLead !== 'boolean' || post === null && npc.postLead)) return false;
+      if (post !== null && (household.home === 'estate-1' || typeof post !== 'string' || !slots.includes(post) || historical && posts.has(post))) return false;
+      ids.add(c.id); names.add(c.name); if (post !== null) {
+        posts.add(post); const used = (counts.get(post) ?? 0) + 1; counts.set(post, used); leads.set(post, (leads.get(post) ?? 0) + Number(npc.postLead));
+        const b = buildings.get(post); if (!historical && complete && (!b || used > postPlaces(b.typeId, b.level))) return false;
+      }
     }
-    return historical || isMansionState(city.society?.mansion, city, list as WorldNpc[]);
+    if (!historical && complete && [...posts].some(id => leads.get(id) !== 1)) return false;
+    return historical || !complete || isMansionState(city.society?.mansion, city, list as WorldNpc[]);
   } catch { return false; }
 }
 

@@ -134,7 +134,7 @@ it('D4_S02 the patient misses her post for that week only: no bonus, no everyday
   const s = clinic(), npcId = id(s); tile(s, 'field-1').building = { typeId: 'farm', level: 1, workers: 1, enabled: true };
   s.npcs[0].character.skills.management = 80; stock(s).wheat = 0; stock(s).food = 100_000; s.player.purse.moneyMilli = 20_000; part(s, 'hand', 100, true);
   const rolled: string[] = []; vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => { rolled.push(salt); return original.random!(seed, salt); });
-  const posted = ok(reload(s), 'ASSIGN_NPC', { npcId, tileId: 'field-1' }), week = posted.city.world.week, bonus = (now: S) => core.buildItemWeekContext(now).posts['field-1'].members[0].skills?.management;
+  const posted = ok(reload(s), 'ASSIGN_NPC', { npcId, tileId: 'field-1' }), week = posted.city.world.week, bonus = (now: S) => core.buildItemWeekContext(now).posts['field-1']?.members[0].skills.management;
   const patient = ok(posted, 'SURGERY', { tileId: 'service-1', npcId, part: 'hand' });
   expect([bonus(posted), bonus(patient)]).toStrictEqual([80, undefined]);
   const harassed = (now: S) => { rolled.length = 0; const r = endWeek(now); return { ...r, count: rolled.filter(salt => salt === `harass:${now.city.world.week}:${npcId}`).length }; };
@@ -189,7 +189,7 @@ it.each(['harassment', 'encounter'] as const)('D4_S06 surgery keeps and resolves
   const now = reload(s), planned = structuredClone(now.npcs[0].ntr.planned);
   const patient = ok(now, 'SURGERY', { tileId: 'service-1', npcId, part: 'hand' });
   expect(patient.npcs[0].ntr.planned).toStrictEqual(planned);
-  expect(core.buildItemWeekContext(patient).posts['field-1'].members[0].skills).toBeUndefined();
+  expect(core.buildItemWeekContext(patient).posts['field-1']).toBeUndefined();
   const rolled: string[] = [];
   vi.mocked(core.npcLifeRandom).mockImplementation((seed, salt) => { rolled.push(salt); return salt.startsWith('ntr-plan:') || salt.startsWith('ntr-extra:') ? () => 0.999999 : original.random!(seed, salt); });
   const after = endWeek(patient).next.npcs[0], act = kind === 'harassment' ? core.NPC_NTR.body.harassmentParts.mouth : core.NPC_NTR.body.intimacyAct.mouth;

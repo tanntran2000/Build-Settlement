@@ -1,4 +1,4 @@
-import { CRAFT_TRIAL, ITEM_CATALOG, ITEM_TRIAL, RECIPES, buildingWorkerCap,
+import { teamBonus, CRAFT_TRIAL, ITEM_CATALOG, ITEM_TRIAL, RECIPES, buildingWorkerCap,
   type ItemsState, type Workshop, type ItemWeekContext, type ItemWeekReport, type TileTrialState } from '@haven/core';
 
 export interface CraftWeekInput {
@@ -45,8 +45,7 @@ export function completeCraftOrders(items:ItemsState,input:CraftWeekInput):Craft
       const type=building.typeId;
       const staffed=type==='drug-store'||building.workers>0&&(type!=='hospital'||building.workers===buildingWorkerCap(type,building.level));
       if(staffed&&['smithy','hospital','drug-store'].includes(type)){
-        const skill=input.ctx?.postSkills[tileId]?.[type==='smithy'?'technical':'medical']??0;
-        capacity=(type==='drug-store'?CRAFT_TRIAL.drugStoreBase:building.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length;
+        capacity=(type==='drug-store'?CRAFT_TRIAL.drugStoreBase:building.workers)+teamBonus(input.ctx?.posts[tileId],skills=>CRAFT_TRIAL.skillSteps.filter(step=>skills[type==='smithy'?'technical':'medical']>=step).length);
       }
     }
     if(!capacity){result.workshopsIdle.push(tileId);continue;}

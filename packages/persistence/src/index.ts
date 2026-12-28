@@ -14,3 +14,5 @@ export { V18_RULESET, upgradeV18City, upgradeV18WorldSession, upgradeV18NpcWorld
 export { V19_RULESET, upgradeV19City, upgradeV19WorldSession, upgradeV19NpcWorldSession, upgradeV19Session } from './upgrade-v19.js';
 export * from './upgrade-v20.js';
 export * from './upgrade-v21.js';
+
+export * from './upgrade-v22.js';

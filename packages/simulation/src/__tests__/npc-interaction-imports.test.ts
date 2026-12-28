@@ -158,7 +158,7 @@ it('refuses forged v15 fields and invalid current logs without repairing or refi
     { week: 1, entries: [entries[0]], pending: { seq: 0, npcId: 'npc_w1_guild_0', action: 'date', part: null } },
   ]) {
     const candidate = structuredClone(current); candidate.player.actions = log as core.PlayerActionLog;
-    const bytes = envelope(candidate, 22), before = JSON.stringify(candidate);
+    const bytes = envelope(candidate, 23), before = JSON.stringify(candidate);
     expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEqual(INVALID);
     expect(JSON.stringify(candidate)).toBe(before);
     const rows = persistence.sessionToRecords('invalid-log', candidate), rowBytes = JSON.stringify(rows);

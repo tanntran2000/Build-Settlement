@@ -152,6 +152,12 @@ export function withoutV21<T extends { npcs?: unknown[]; player?: object }>(stat
 // Explicit ruleset-23 adapters for detached test copies; historical archives stay frozen.
 export function withV23City<T extends { society?: unknown }>(city: T): T { Reflect.set(city.society as object, 'garrison', {}); return city; }
 export function withV23<T extends { city: { society?: unknown }; npcs?: unknown[] }>(state: T): T { withV23City(state.city); for (const npc of state.npcs ?? []) Reflect.set(npc as object, 'postLead', Reflect.get(npc as object, 'postTileId') !== null); return state; }
-export function withoutV23<T extends { city?: { society?: unknown }; npcs?: unknown[] }>(state: T): T { if (state.city?.society) Reflect.deleteProperty(state.city.society as object, 'garrison'); for (const npc of state.npcs ?? []) Reflect.deleteProperty(npc as object, 'postLead'); return state; }
-
+type V23Projection = { city?: { society?: unknown }; society?: unknown; npcs?: unknown[] };
+export function withoutV23<T extends object>(state: T): T {
+  const owned = state as V23Projection;
+  const society = owned.city?.society ?? owned.society;
+  if (society) Reflect.deleteProperty(society as object, 'garrison');
+  for (const npc of owned.npcs ?? []) Reflect.deleteProperty(npc as object, 'postLead');
+  return state;
+}
 export function singlePost(tileId: string, skills: import('../../trial/items.js').Skills, leadTraits: string[] = []) { return { members: [{ id: 'post:' + tileId, lead: true, skills }], rivals: [] as [string,string][], leadTraits }; }

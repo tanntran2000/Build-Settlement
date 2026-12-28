@@ -99,7 +99,7 @@ it('preserves the law-free five-week gameplay pin and determinism',()=>{
  }
  expect(s).toEqual(other);
  const old=JSON.parse(readFileSync(new URL('../../../persistence/src/__tests__/fixtures/society-v5/life-5-weeks.json',import.meta.url),'utf8')).state;
- const {rulesetId:_ruleset,laws:_laws,...society}=s.city.society!;
+ const {rulesetId:_ruleset,laws:_laws,garrison:_garrison,...society}=s.city.society!;
  const {rulesetId:_oldRuleset,...oldSociety}=old.city.society;
  expect(society).toEqual({...oldSociety,mansion:{"rooms":[{"id":"room-1","typeId":"master-suite","level":1,"furniture":[]},{"id":"room-2","typeId":"throne-room","level":1,"furniture":[]}],"nextRoomSeq":3},difficulty:'normal',acquisition:{week:0,stock:[],lots:[],departures:[]},items: {
   "nextItemId": 2,

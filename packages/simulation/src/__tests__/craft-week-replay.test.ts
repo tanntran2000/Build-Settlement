@@ -37,10 +37,11 @@ it.each([0, 42, 20261028])('preserves all no-order reports and item states for s
     city.phase = 'planning';
   }
   expect(city.society!.rulesetId).toBe('tile-society-23');
+  const { garrison: _garrison, ...legacySociety } = city.society!;
   const { priorCity, ...expected } = noOrderBaseline[seed];
-  expect({ reports:hash(reports),items:hash(itemStates.map(noShelf)),city:hash({ ...city, society: { ...city.society, rulesetId: 'tile-society-15', items: noShelf(city.society!.items) } }) }).toEqual(expected);
+  expect({ reports:hash(reports),items:hash(itemStates.map(noShelf)),city:hash({ ...city, society: { ...legacySociety, rulesetId: 'tile-society-15', items: noShelf(city.society!.items) } }) }).toEqual(expected);
   expect(city.society!.acquisition).toStrictEqual({ week: 0, stock: [], lots: [], departures: [] });
-  const { acquisition, difficulty, mansion, ...v12Society } = city.society!;
+  const { acquisition, difficulty, mansion, ...v12Society } = legacySociety;
   expect(hash({ ...city, society: { ...v12Society, rulesetId: 'tile-society-12', items: noShelf(city.society!.items) } })).toBe(priorCity);
   expect(city.world.week).toBe(61);
   expect(isItemsState(city.society!.items, ['player'])).toBe(true);
