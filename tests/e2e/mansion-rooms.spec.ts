@@ -143,6 +143,7 @@ test('continues a v14 IndexedDB slot with NPCs, workshop rows and an existing mi
       const society = (row.value as typeof state.city).society! as unknown as Record<string, unknown>;
       society.rulesetId = 'tile-society-14';
       delete society.mansion;
+      delete society.garrison;
       Reflect.deleteProperty(society.items as object, 'drugShelf');
     }
     if (row.table === 'characters') {
