@@ -50,7 +50,7 @@ it('uses its own slot key', () => {
   expect(otherKeys).not.toContain(CHARACTER_LIFE_CHECKPOINT_SOCIETY_KEY);
 });
 it('save writes only its key and reads back the same session; other keys keep "protected-bytes"', async () => {
-  const s = populated(); s.npcs[2].postTileId = 'plain-1';
+  const s = populated(); (s.npcs[2].postTileId = 'plain-1', Reflect.set(s.npcs[2], 'postLead', s.npcs[2].postTileId !== null), s.npcs[2].postTileId);
   const encoded = serializeCharacterLifeSave(s); if (!encoded.success) throw Error();
   expect((await saveLocalCharacterLife(s,checkpointDeps))).toEqual({ success: true, replaced: false });
   expect(serializeCharacterLifeSave(recordsToSession((await store.read('main'))!))).toEqual(encoded);
@@ -81,7 +81,7 @@ it('contains storage failures and never saves an invalid session', async () => {
   expect(storage.getItem).not.toHaveBeenCalled();expect(store.read).not.toHaveBeenCalled(); expect(store.replaceSlot).not.toHaveBeenCalled();
 });
 it('prepare rebases revision and carries player/profiles; live unchanged', () => {
-  const live = populated(), loaded = populated(7, 'Bea'); live.city.revision = 5; loaded.city.revision = 2; loaded.npcs[1].postTileId = 'field-1';
+  const live = populated(), loaded = populated(7, 'Bea'); live.city.revision = 5; loaded.city.revision = 2; (loaded.npcs[1].postTileId = 'field-1', Reflect.set(loaded.npcs[1], 'postLead', loaded.npcs[1].postTileId !== null), loaded.npcs[1].postTileId);
   loaded.profiles[0].traits.warmth = 12;
   const before = structuredClone(live), result = prepareCharacterLifeLoad(live, loaded, 5);
   expect(result.success).toBe(true); if (!result.success) return;

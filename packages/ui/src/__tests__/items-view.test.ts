@@ -165,7 +165,7 @@ it('D5_V01 states what her clothes change each week, beside the missing pieces',
 it('previews a work set only at a post of its group', async () => { // D3_V03
   const v = await view(), s = session(), npc = s.npcs[0], id = npc.character.id;
   const gain = (defId: string) => v.itemPreview(s, id, ITEM_CATALOG[defId]).find(row => row.skill === ITEM_CATALOG[defId].mainStat)!;
-  npc.postTileId = null; expect(gain('rare-set').after).toBe(gain('rare-set').before);
-  const tile = s.city.tiles.find(row => row.id === 'field-1')!; expect(tile.building!.typeId).toBe('farm'); npc.postTileId = 'field-1';
+  (npc.postTileId = null, Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId); expect(gain('rare-set').after).toBe(gain('rare-set').before);
+  const tile = s.city.tiles.find(row => row.id === 'field-1')!; expect(tile.building!.typeId).toBe('farm'); (npc.postTileId = 'field-1', Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId);
   expect(gain('rare-set').after).toBe(Math.min(100, gain('rare-set').before + 12)); expect(gain('rare-craft-set').after).toBe(gain('rare-craft-set').before);
 });

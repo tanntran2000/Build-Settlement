@@ -22,7 +22,7 @@ function life(typeId: string,tileId: string) {
     s.city.society!.outside[id].wild = false;
   }
   for (const [i,id] of [tileId,'forest-4'].entries()) {
-    s.npcs[i].postTileId = id;
+    (s.npcs[i].postTileId = id, Reflect.set(s.npcs[i], 'postLead', s.npcs[i].postTileId !== null), s.npcs[i].postTileId);
     s.npcs[i].character.skills = {management:50,technical:50,medical:50,combat:50,negotiation:50};
   }
   return s;

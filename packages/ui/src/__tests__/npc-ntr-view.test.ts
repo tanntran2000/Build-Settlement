@@ -47,7 +47,7 @@ function fixture(count = 1): S {
     Object.assign(n.household, { home: 'estate-2', room: null, role: null, training: null, notice: null });
     n.household.contract = { weeksLeft: 100, wageMilli: 1000, unpaidWeeks: 0, stressHits: 0 };
     n.household.will = { preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 } };
-    n.postTileId = null; n.interaction = core.createNpcInteraction(); n.arc = { stage: 0, stageWeek: 1, road: null }; n.secret = null;
+    (n.postTileId = null, Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId); n.interaction = core.createNpcInteraction(); n.arc = { stage: 0, stageWeek: 1, road: null }; n.secret = null;
     n.ntr = { ...core.emptyNtr(), regulars: [{ id: 'r1', name: 'Aldric', socialClass: 'makers' }, { id: 'r2', name: 'Bram', socialClass: 'free' }],
       lanes: [{ id: 'strangers', live: 25, core: 10 }, { id: 'r1', live: 75, core: 50 }, { id: 'r2', live: 0, core: 0 }],
       sharing: { live: 50, core: 25 }, lastTier: 'corrupted',

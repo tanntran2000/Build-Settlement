@@ -284,7 +284,7 @@ it('E2B2_JEALOUSY halves final Willing gains and leaves ordinary decay and bond 
 
 it('E2B2_POST excludes due/event-free absence and floors equipped skills once, retaining working traits', () => {
   const actual = ['encounter', 'corrupted-skip', 'corrupted-work', 'letgo-skip', 'letgo-work', 'future', 'rest', 'training', 'closed'].map(mode => {
-    const s = fixture(), n = npc(s); n.postTileId = 'field-1';
+    const s = fixture(), n = npc(s); (n.postTileId = 'field-1', Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId);
     Object.assign(n.character.skills, { management: 81, technical: 79, medical: 61, combat: 41, negotiation: 21 });
     s.city.society!.items.equipped[n.character.id] = { necklace: { id: 1, defId: 'ledger-of-plenty' } };
     s.city.society!.items.nextItemId = 2;
@@ -301,7 +301,7 @@ it('E2B2_POST excludes due/event-free absence and floors equipped skills once, r
     const before = JSON.stringify(s), ctx = core.buildItemWeekContext(s);
     const again = core.buildItemWeekContext(s);
     expect(JSON.stringify(s)).toBe(before); expect(again).toStrictEqual(ctx);
-    return { skills: ctx.postSkills, traits: ctx.postTraits };
+    return { skills: Object.fromEntries(Object.entries(ctx.posts).map(([id,t])=>[id,t.members[0].skills])), traits: Object.fromEntries(Object.entries(ctx.posts).map(([id,t])=>[id,t.leadTraits])) };
   });
   const full = { 'field-1': { management: 85, technical: 91, medical: 61, combat: 41, negotiation: 21 } };
   expect(actual).toStrictEqual([
@@ -314,14 +314,13 @@ it('E2B2_POST excludes due/event-free absence and floors equipped skills once, r
 
 it('E2B2_WORKSHOP raw and prepared contexts match the hand-authored absent/distracted outputs without double scaling', () => {
   const actual = ['absent', 'distracted'].map(mode => {
-    const s = fixture(), n = npc(s); n.postTileId = 'field-1';
+    const s = fixture(), n = npc(s); (n.postTileId = 'field-1', Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId);
     Object.assign(n.character.skills, { management: 81, technical: 79, medical: 61, combat: 41, negotiation: 21 });
     for (const tile of s.city.tiles) if (tile.building?.typeId === 'farm') tile.building.workers = tile.id === 'field-1' ? 1 : 0;
     level(n, 75, 'corrupted'); n.ntr.letGo = true; if (mode === 'absent') due(s);
     s.city.society!.items.equipped[n.character.id] = { necklace: { id: 1, defId: 'ledger-of-plenty' } }; s.city.society!.items.nextItemId = 2;
     rolls(); const before = JSON.stringify(s), ctx = core.buildItemWeekContext(s);
-    const expectedContext: core.ItemWeekContext = { ...ctx, postSkills: mode === 'absent' ? {} : { 'field-1': { management: 59, technical: 63, medical: 42, combat: 28, negotiation: 14 } },
-    postTraits: mode === 'absent' ? {} : { 'field-1': ['ledger'] } };
+    const expectedContext: core.ItemWeekContext = { ...ctx, posts: mode === 'absent' ? {} : { 'field-1': { members: [{ id: n.character.id, lead: true, skills: { management: 59, technical: 63, medical: 42, combat: 28, negotiation: 14 } }], rivals: [], leadTraits: ['ledger'] } } };
     const raw = resolveWorkshopOperation(s.city, s.npcs), prepared = resolveWorkshopOperation(s.city, expectedContext);
     expect(raw).toStrictEqual(prepared); expect(resolveWorkshopOperation(s.city, ctx)).toStrictEqual(prepared);
     expect(JSON.stringify(s)).toBe(before); return raw.stocks.wheat - raw.before.wheat;

@@ -1,3 +1,4 @@
+import { withV23, withV23City } from '@haven/core/testing/npcs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
@@ -29,9 +30,9 @@ function upgrade(source: Old): Session {
   expect(result).not.toBeNull(); if (!result) throw Error('Valid v18 must upgrade'); return result;
 }
 function expected(source: Old): Session {
-  const result = structuredClone(source); result.city.society.rulesetId = 'tile-society-22';
+  const result = structuredClone(source); result.city.society.rulesetId = 'tile-society-23';
   for (const npc of result.npcs) { Object.assign(npc.ntr, { strayed: false }); Object.assign(npc, { condition: v19Condition(npc) }); }
-  return withV21(withV20(result)) as unknown as Session;
+  return withV23(withV21(withV20(result))) as unknown as Session;
 }
 // sessionToRecords also encodes historical data; this cast is only its existing input adapter.
 const records = (source: Old) => persistence.sessionToRecords('d1b', source as unknown as Session);
@@ -41,15 +42,15 @@ it('D301 upgrades all ten frozen v18 saves with exactly the version paths and th
   for (const name of names) {
     const bytes = readFileSync(new URL(name, folder), 'utf8'), input = JSON.parse(bytes), wanted = JSON.parse(bytes);
     if (name === 'new-game.json') {
-      wanted.rulesetId = 'tile-society-22'; wanted.state.society.rulesetId = 'tile-society-22'; withV20City(wanted.state);
+      wanted.rulesetId = 'tile-society-23'; wanted.state.society.rulesetId = 'tile-society-23'; withV23City(withV20City(wanted.state));
       const state = required<(raw: unknown) => unknown>('upgradeV18City')(input.state);
-      expect(JSON.stringify({ ...input, rulesetId: 'tile-society-22', state })).toBe(JSON.stringify(wanted));
+      expect(JSON.stringify({ ...input, rulesetId: 'tile-society-23', state })).toBe(JSON.stringify(wanted));
     } else {
       expect(input.state.npcs).toStrictEqual([]);
-      wanted.cityRulesetId = 'tile-society-22'; wanted.state.city.society.rulesetId = 'tile-society-22'; withV20City(wanted.state.city); withV21(wanted.state);
+      wanted.cityRulesetId = 'tile-society-23'; wanted.state.city.society.rulesetId = 'tile-society-23'; withV23City(withV20City(wanted.state.city)); withV23(withV21(wanted.state));
       const loaded = persistence.deserializeCharacterLifeSave(bytes); expect(loaded.success, name).toBe(true);
       if (!loaded.success) throw Error(loaded.error.message);
-      expect(encode(loaded.state, 22)).toBe(JSON.stringify(wanted));
+      expect(encode(loaded.state, 23)).toBe(JSON.stringify(wanted));
     }
     expect(readFileSync(new URL(name, folder), 'utf8')).toBe(bytes);
   }
@@ -82,10 +83,10 @@ it.each([14, 15, 16, 17])('D303 reaches v19 from all frozen and occupied v%i sav
     const bytes = readFileSync(new URL(name, folder), 'utf8'), input = JSON.parse(bytes);
     if (name === 'new-game.json') {
       const result = required<(raw: unknown) => core.TileTrialState | null>('upgradeV' + version + 'City')(input.state);
-      expect(result?.society?.rulesetId).toBe('tile-society-22');
+      expect(result?.society?.rulesetId).toBe('tile-society-23');
     } else {
       const result = persistence.deserializeCharacterLifeSave(bytes); expect(result.success).toBe(true);
-      if (!result.success) throw Error(result.error.message); expect(result.state.city.society!.rulesetId).toBe('tile-society-22');
+      if (!result.success) throw Error(result.error.message); expect(result.state.city.society!.rulesetId).toBe('tile-society-23');
     }
     expect(readFileSync(new URL(name, folder), 'utf8')).toBe(bytes);
   }
@@ -99,7 +100,7 @@ it.each([14, 15, 16, 17])('D303 reaches v19 from all frozen and occupied v%i sav
   if (version === 14) { Reflect.deleteProperty(source.player, 'needs'); Reflect.deleteProperty(source.city.society, 'mansion'); for (const npc of source.npcs) for (const key of ['room', 'role', 'training']) Reflect.deleteProperty(npc.household, key); }
   const text = encode(source, version), result = persistence.deserializeCharacterLifeSave(text); expect(result.success).toBe(true);
   if (!result.success) throw Error(result.error.message);
-  expect(result.state.city.society!.rulesetId).toBe('tile-society-22'); expect(result.state.profiles).toStrictEqual(source.profiles);
+  expect(result.state.city.society!.rulesetId).toBe('tile-society-23'); expect(result.state.profiles).toStrictEqual(source.profiles);
   for (const npc of result.state.npcs) { expect(npc.condition).toStrictEqual(fresh(npc.life.lust)); expect(npc.ntr.strayed).toBe(false); }
   expect(encode(source, version)).toBe(text); expect(persistence.deserializeCharacterLifeSave(encode(source, 13))).toStrictEqual(OLD);
 });
@@ -119,7 +120,7 @@ it('D304 refuses corrupt portable v18 and keeps original text, descriptors and s
   let reads = 0; const source = old(); Object.defineProperty(source.npcs[0], 'body', { enumerable: true, get() { reads++; throw Error('getter'); } });
   expect(required<(raw: unknown, week: number) => unknown>('upgradeV18Session')(source, 7)).toBeNull(); expect(reads).toBe(0);
   const current = upgrade(old()); current.npcs[0].condition.parts.hand.wear = 101;
-  expect(persistence.deserializeCharacterLifeSave(encode(current, 22))).toStrictEqual(INVALID);
+  expect(persistence.deserializeCharacterLifeSave(encode(current, 23))).toStrictEqual(INVALID);
   const rows = records(old()), before = JSON.stringify(rows);
   expect(() => persistence.recordsToSession(rows.filter(r => !(r.table === 'world' && r.id === 'bonds')))).toThrow('Invalid store record: world:bonds');
   const brokenCity = structuredClone(rows), city = brokenCity.find(r => r.table === 'city')!; Reflect.set(city.value as object, 'tiles', null);

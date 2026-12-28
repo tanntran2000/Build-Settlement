@@ -112,7 +112,7 @@ it('E3A_R04 declining an imported residual let-go request only clears it', () =>
   expect(out).toStrictEqual({ success: true, next: expected }); expect(npc(s).household.notice).toBe('request');
 });
 it('E3A_ACTIONS LetGo closes romance while Talk Praise Discipline and Order rest still work', () => {
-  let s = fixture(); npc(s).postTileId = 'field-1'; const before = bytes(s), id = npc(s).character.id;
+  let s = fixture(); (npc(s).postTileId = 'field-1', Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); const before = bytes(s), id = npc(s).character.id;
   for (const action of ['date', 'intimacy'] as const) {
     expect(executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, npcId: id, action, ...(action === 'intimacy' ? { part: 'hand' } : {}) }))
       .toStrictEqual(LET_GO); expect(bytes(s)).toBe(before);

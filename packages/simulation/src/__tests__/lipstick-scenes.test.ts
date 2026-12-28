@@ -64,7 +64,7 @@ it('L2.3 Review Focus 1: a fresh colour after Encounter cannot invent a smear', 
   expect(next.player.scene).toMatchObject({ kind: 'door', colour: null, lips: null, act: null, week: s.city.world.week - 1 }); expect(npc(next).condition.smearWeek).toBeNull();
 });
 it('L2.3 door consumes only the first Talk/Gift/Order rest opportunity', () => {
-  const s = route(); npc(s).postTileId = 'field-1'; npc(s).ntr.doorstep = { week: s.city.world.week - 1, laneId: 'strangers', colour: 'peach' };
+  const s = route(); (npc(s).postTileId = 'field-1', Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); npc(s).ntr.doorstep = { week: s.city.world.week - 1, laneId: 'strangers', colour: 'peach' };
   seedFor(s, seed => core.npcLifeRandom(seed, `scene-door:${s.city.world.week}:${npc(s).character.id}`)() >= 0.5);
   const first = ok(s, 'NPC_ACTION', { npcId: npc(s).character.id, action: 'orderRest' }).next; expect(first.player.scene).toBeNull(); expect(npc(first).ntr.doorstep).toBeNull();
   const id = item(first, 'common-ring'); expect(ok(first, 'NPC_ACTION', { npcId: npc(s).character.id, action: 'gift', itemId: id }).next.player.scene).toBeNull();

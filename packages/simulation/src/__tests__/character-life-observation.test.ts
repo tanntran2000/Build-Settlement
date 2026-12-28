@@ -1,3 +1,4 @@
+import * as coreForPlaces from '@haven/core';
 import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
 import {
 createCharacterLifeSession,DEFAULT_PLAYER_DRAFT,describeLong,describeShort,emptyHouseholdReport,
@@ -248,11 +249,11 @@ describe('actionable catalogues and phase controls', () => {
     let s = life();
     s = act(s, { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_0', tileId: 'plain-1' }).next;
     const assigned = observeCharacterLife(s, null);
-    expect(assigned.freeManagerSlots).toEqual([{ tileId: 'field-1', label: 'Manager — Farm (field-1)' }]);
+    expect(assigned.freeManagerSlots).toEqual([{ tileId: 'field-1', label: 'Manager — Farm (field-1)' }, { tileId: 'plain-1', label: 'Manager — Food Processor (plain-1)' }]);
     expect(assigned.npcs[0].postLabel).toBe('Manager — Food Processor (plain-1)');
     expect(assigned.npcs[0].postTileId).toBe('plain-1');
     rendered(assigned.npcs[0], { character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: 'Food Processor', wornOutfit: 'rags' });
-    expect(assigned.freeManagerSlots.map(p => p.tileId)).toEqual(managerSlotTileIds(s.city).filter(id => !s.npcs.some(n => n.postTileId === id)));
+    expect(assigned.freeManagerSlots.map(p => p.tileId)).toEqual(managerSlotTileIds(s.city).filter(id => Reflect.get(coreForPlaces, 'freePostPlaces')(s, id) > 0));
     s = act(s, { type: 'REPLACE', tileId: 'plain-1', typeId: 'processor' }).next;
     const replaced = observeCharacterLife(s, null);
     expect(replaced.npcs.map(n => n.postTileId)).toEqual([null, null, null]);
@@ -260,7 +261,7 @@ describe('actionable catalogues and phase controls', () => {
     expect(replaced.freeManagerSlots).toEqual([
       { tileId: 'field-1', label: 'Manager — Farm (field-1)' }, { tileId: 'plain-1', label: 'Manager — Food Processor (plain-1)' },
     ]);
-    expect(replaced.freeManagerSlots.map(p => p.tileId)).toEqual(managerSlotTileIds(s.city).filter(id => !s.npcs.some(n => n.postTileId === id)));
+    expect(replaced.freeManagerSlots.map(p => p.tileId)).toEqual(managerSlotTileIds(s.city).filter(id => Reflect.get(coreForPlaces, 'freePostPlaces')(s, id) > 0));
     rendered(replaced.npcs[0], { character: s.npcs[0].character, profile: s.profiles[0], role: 'npc', postBuildingName: null, wornOutfit: 'rags' });
     contract(assigned); contract(replaced);
   });
@@ -270,14 +271,14 @@ describe('actionable catalogues and phase controls', () => {
     for (const [i, tileId] of ['field-1', 'plain-1', 'forest-1'].entries()) {
       all = act(all, { type: 'ASSIGN_NPC', npcId: all.npcs[i].character.id, tileId }).next;
     }
-    expect(observeCharacterLife(all, null).freeManagerSlots).toEqual([]);
+    expect(observeCharacterLife(all, null).freeManagerSlots.map(p => p.tileId)).toEqual(['field-1', 'plain-1', 'forest-1']);
     expect(observeCharacterLife(all, null).disabledReasons).toEqual([]);
     let one = life();
     for (const [i, tileId] of ['field-1', 'plain-1'].entries()) {
       one = act(one, { type: 'ASSIGN_NPC', npcId: one.npcs[i].character.id, tileId }).next;
     }
-    expect(observeCharacterLife(one, null).freeManagerSlots).toEqual([]);
-    expect(observeCharacterLife(one, null).disabledReasons).toEqual([noPost]);
+    expect(observeCharacterLife(one, null).freeManagerSlots.map(p => p.tileId)).toEqual(['field-1', 'plain-1']);
+    expect(observeCharacterLife(one, null).disabledReasons).toEqual([]);
     const none = life();
     none.city.tiles.forEach(t => { if (!t.id.startsWith('estate-')) t.building = null; });
     expect(isLiveCharacterLifeSessionState(none)).toBe(true);

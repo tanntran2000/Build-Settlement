@@ -1,3 +1,4 @@
+import { withoutV23 } from '@haven/core/testing/npcs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as persistence from '../index.js';
@@ -15,7 +16,7 @@ it('upgrades ten v21 saves without changing anything but ruleset and empty wande
     const next = file === 'new-game.json' ? upgradeCity(old.state) : upgrade(old.state, old.state.city.world.week);
     expect(next, file).not.toBeNull();
     if (next === null) throw Error('Upgrade failed: ' + file);
-    const copy = structuredClone(next);
+    const copy = withoutV23(structuredClone(next));
     if (!('player' in copy)) Reflect.set(copy.society!, 'rulesetId', 'tile-society-21');
     else {
       expect(copy.player.wander).toStrictEqual({ bonus: 0, meeting: null, known: [] });
@@ -35,7 +36,7 @@ it.each(limitCases)('checks %s in the core guard, Import and detached rows witho
   expect(persistence.recordsToSession(persistence.sessionToRecords('limit', state))).toStrictEqual(state);
   invalid(state); const before = JSON.stringify(state);
   expect(core.isCharacterLifeSessionState(state)).toBe(false);
-  const text = JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-22', state });
+  const text = JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-23', state });
   expect(persistence.deserializeCharacterLifeSave(text).success).toBe(false);
   expect(() => persistence.recordsToSession(persistence.sessionToRecords('limit', state))).toThrow();
   expect(JSON.stringify(state)).toBe(before);
@@ -111,7 +112,7 @@ function clockState(kind: 'known' | 'meeting' | 'goOut' | 'visit' | 'persuade' |
 }
 function clockText(s: core.CharacterLifeSessionState, v21 = false) {
   return JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1,
-    cityRulesetId: v21 ? 'tile-society-21' : 'tile-society-22', state: s });
+    cityRulesetId: v21 ? 'tile-society-21' : 'tile-society-23', state: v21 ? withoutV23(structuredClone(s)) : s });
 }
 function expectClockRefused(s: core.CharacterLifeSessionState) {
   const before = JSON.stringify(s);

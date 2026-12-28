@@ -62,7 +62,7 @@ describe('executeWorldNpcCommand', () => {
     rejects(session(), { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_0', tileId }, 'LOCKED_POST');
   });
   it('POST_OCCUPIED when another NPC holds the slot', () => {
-    rejects(assign(session(), 'npc_w1_guild_0', 'field-1'), { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_1', tileId: 'field-1' }, 'POST_OCCUPIED');
+    rejects(assign(assign(session(), 'npc_w1_guild_0', 'field-1'), 'npc_w1_guild_1', 'field-1'), { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_2', tileId: 'field-1' }, 'POST_OCCUPIED');
   });
   it('ALREADY_ASSIGNED when moving without unassign; same-target assign is a no-op', () => {
     const s = assign(session(), 'npc_w1_guild_0', 'field-1');
@@ -86,7 +86,7 @@ describe('executeWorldNpcCommand', () => {
     rejects(session(), { type: 'BUILD', tileId: 'plain-2', typeId: 'processor' }, 'INVALID_COMMAND');
     const getter = { type: 'UNASSIGN_NPC', expectedRevision: 0 }; Object.defineProperty(getter, 'npcId', { enumerable: true, get: () => 'npc_w1_guild_0' });
     expect(executeWorldNpcCommand(session(), getter)).toMatchObject({ success: false, error: { code: 'INVALID_COMMAND' } });
-    const bad = session(); bad.npcs[0].postTileId = 'plain-2';
+    const bad = session(); (bad.npcs[0].postTileId = 'plain-2', Reflect.set(bad.npcs[0], 'postLead', bad.npcs[0].postTileId !== null), bad.npcs[0].postTileId);
     rejects(bad, { type: 'UNASSIGN_NPC', npcId: 'npc_w1_guild_1' }, 'INVALID_STATE');
     expect(executeWorldNpcCommand(null, { type: 'UNASSIGN_NPC', expectedRevision: 0, npcId: 'npc_w1_guild_0' })).toMatchObject({ success: false, error: { code: 'INVALID_STATE' } });
   });
@@ -143,7 +143,7 @@ describe('executeWorldNpcCityCommand', () => {
     const s = held();
     expect(executeWorldNpcCityCommand(s, { type: 'LOAD_TRIAL', expectedRevision: s.city.revision, snapshot: session().city }))
       .toMatchObject({ success: false, error: { code: 'INVALID_COMMAND' } });
-    const bad = held(); bad.npcs[2].postTileId = 'field-1';
+    const bad = held(); (bad.npcs[2].postTileId = 'field-1', Reflect.set(bad.npcs[2], 'postLead', bad.npcs[2].postTileId !== null), bad.npcs[2].postTileId);
     expect(executeWorldNpcCityCommand(bad, { type: 'NEXT_WEEK', expectedRevision: bad.city.revision }))
       .toMatchObject({ success: false, error: { code: 'INVALID_STATE' } });
   });

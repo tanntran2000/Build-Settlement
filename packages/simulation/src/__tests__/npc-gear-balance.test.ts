@@ -14,7 +14,7 @@ const outfits = [['common-set-npc'], ['common-top-npc', 'common-bottom-npc', 'co
 function share(seed: number, boredom: boolean, mind?: number): number {
   trial.boredom = boredom; const s = town(seed); populate(s, Array<string>(20).fill('estate-2')); const first = s.city.world.week, items = s.city.society!.items; let off = 0;
   for (const [index, n] of s.npcs.entries()) {
-    n.condition = core.freshCondition(n.life.lust); n.ntr = core.emptyNtr(); n.postTileId = 'field-1'; if (mind !== undefined) n.life.mind = mind;
+    n.condition = core.freshCondition(n.life.lust); n.ntr = core.emptyNtr(); (n.postTileId = 'field-1', Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId); if (mind !== undefined) n.life.mind = mind;
     const ids = outfits[index % outfits.length]; if (ids.length) items.equipped[n.character.id] = Object.fromEntries(ids.map(defId => [core.ITEM_CATALOG[defId].slot!, { id: items.nextItemId++, defId }]));
   }
   for (let week = first; week < first + 60; week++) {

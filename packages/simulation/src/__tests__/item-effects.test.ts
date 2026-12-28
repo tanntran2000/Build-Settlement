@@ -1,3 +1,4 @@
+import { singlePost } from '@haven/core/testing/npcs';
 import { expect, it } from 'vitest';
 import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
 import { buildingWorkerCap, createCharacterLifeSession, createSocietyState, DEFAULT_PLAYER_DRAFT, ITEM_TRIAL, lawTerms, type CharacterLifeSessionState, type ItemWeekContext, type TileTrialState } from '@haven/core';
@@ -8,7 +9,7 @@ import { executeCharacterLifeCommand } from '../character-life-command.js';
 
 const skills = { management: 50, technical: 50, medical: 50, combat: 50, negotiation: 50 };
 function context(tileId?: string, skill = 50): ItemWeekContext {
-  return { postSkills: tileId ? { [tileId]: { management: skill, technical: skill, medical: skill, combat: skill, negotiation: skill } } : {}, postTraits: {}, playerSkills: { ...skills }, playerTraits: [], playerRegen: 0 };
+  return { posts: tileId ? { [tileId]: singlePost(tileId, { management: skill, technical: skill, medical: skill, combat: skill, negotiation: skill }) } : {}, playerSkills: { ...skills }, playerTraits: [], playerRegen: 0 };
 }
 function fundedCity() {
   const s = createSocietyState(), stocks = s.world.settlements[s.world.activeSettlementId!].inventory;
@@ -35,7 +36,7 @@ function output(typeId: string, tileId: string, good: string, ctx?: ItemWeekCont
 }
 for (const [typeId,tileId,skillName,good] of production) {
   it.each([[50,0],[55,1],[100,10]])(`${typeId} uses ${skillName} %i for exactly +%i percent output`, (skill,percent) => {
-    const ctx = context(tileId); ctx.postSkills[tileId][skillName] = skill;
+    const ctx = context(tileId); ctx.posts[tileId].members[0].skills[skillName] = skill;
     const base = output(typeId,tileId,good);
     expect(base).toBeGreaterThan(0);
     expect(output(typeId,tileId,good,ctx)).toBe(Math.floor(base*(100+percent)/100));
@@ -68,7 +69,7 @@ it.each([[50,0],[55,1],[100,10]])('Market negotiation %i discounts the shared ne
 });
 it('uses one shared list and the strongest active Market negotiation rather than stacking posts', () => {
   const s = fundedCity(); s.tiles.find(t => t.id === 'spec-2')!.building = { typeId: 'town-market', level: 1, workers: 0, enabled: true };
-  const ctx = context('spec-1',100); ctx.postSkills['spec-2'] = { ...ctx.postSkills['spec-1'] };
+  const ctx = context('spec-1',100); ctx.posts['spec-2'] = structuredClone(ctx.posts['spec-1']); ctx.posts['spec-2'].members[0].id = 'post:spec-2';
   const control = structuredClone(s); runTileTrialWeek(control); runTileTrialWeek(s,ctx);
   expect(s.society!.items.market.map(o => o.priceMilli)).toEqual(control.society!.items.market.map(o => o.priceMilli*9/10));
 });
@@ -90,7 +91,7 @@ it.each([[50,20],[60,19],[100,15]])('Player medical %i gives wound damage %i', (
 it('Warden adds Security 3 only at her operating Watch House', () => {
   for (const typeId of ['watch-house','military-barracks']) {
     const s = fundedCity(); s.tiles.find(t => t.id === 'service-1')!.building = { typeId, level: 1, workers: 2, enabled: true };
-    const ctx = context('service-1'); ctx.postTraits['service-1'] = ['warden'];
+    const ctx = context('service-1'); ctx.posts['service-1'].leadTraits = ['warden'];
     const base = order(structuredClone(s),['service-1']);
     expect(order(s,['service-1'],ctx).targets.security).toBe(base.targets.security+(typeId==='watch-house'?3:0));
   }
@@ -105,7 +106,7 @@ it('Ironhide removes 5 wound damage and combined medical never lowers damage bel
   ctx.playerSkills.medical = 100; expect(assassination(ctx,0.99,80).lordHealthLoss).toBe(10);
 });
 it('Ledger adds 5 percent at her own production post', () => {
-  const ctx = context('field-1'); ctx.postTraits['field-1'] = ['ledger'];
+  const ctx = context('field-1'); ctx.posts['field-1'].leadTraits = ['ledger'];
   expect(output('farm','field-1','wheat',ctx)).toBe(output('farm','field-1','wheat')*105/100);
   expect(output('processor','plain-1','food',ctx)).toBe(output('processor','plain-1','food'));
 });

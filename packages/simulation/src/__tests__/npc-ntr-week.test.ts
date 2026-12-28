@@ -151,7 +151,7 @@ it('E2A_PLAN preserves a future event and choice without early resolution or dup
   const r = step(s); expect(npc(r.session).ntr).toStrictEqual(npc(s).ntr); expect(npc(r.session).body).toStrictEqual({}); expect(r.lines).toStrictEqual([]);
 });
 it('E2A_WARNING uses the actual post name, never a selected regular name', () => {
-  const s = fixture(); npc(s).postTileId = 'field-1'; regulars(npc(s), [[50, 50]]); rolls({ plan: [0, 0.999999, 0.999999, 0, 0] });
+  const s = fixture(); (npc(s).postTileId = 'field-1', Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); regulars(npc(s), [[50, 50]]); rolls({ plan: [0, 0.999999, 0.999999, 0, 0] });
   const r = step(s); expect(r.lines).toStrictEqual([
     { npcId: npc(s).character.id, line: 'tierUp', text: npc(s).character.name + ': "I don\'t need you to wait up for me."' },
     { npcId: npc(s).character.id, line: 'warning', text: `Someone keeps lingering near ${npc(s).character.name} at the Farm.` },
@@ -314,7 +314,7 @@ const contactChances = [
 it.each(contactChances)('C16_CONTACT %s reads Live before gain with paired exact edges', (_name, post, venue, live, below, edge, socialClass, settled, gained) => {
   const actual = [below, edge].map(face => {
     const s = fixture(); contactPopulation(s, [100, 100, 100, 100, 100]);
-    npc(s).postTileId = post; npc(s).ntr.lanes[0].live = live; due(s);
+    (npc(s).postTileId = post, Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); npc(s).ntr.lanes[0].live = live; due(s);
     npc(s).ntr.planned!.venue = venue;
     if (venue === 'tavern') s.city.tiles.find(tile => tile.id === 'service-1')!.building = { typeId: 'tavern', level: 1, workers: 0, enabled: true };
     rolls({ regular: [face, 0, 0] }); const n = npc(step(s).session);
@@ -331,7 +331,7 @@ it.each(contactChances)('C16_CONTACT %s reads Live before gain with paired exact
 it('C16_POST_CLASSES uses basic, Makers, Merchants, Luminaries and Drug Store histograms', () => {
   const actual: Record<string, Record<string, number>> = {};
   for (const [typeId, tileId] of [['farm', 'field-1'], ['workshop', 'plain-2'], ['town-hall', 'service-1'], ['hospital', 'service-1'], ['drug-store', 'slum-1']]) {
-    const s = fixture(); contactPopulation(s, [10, 20, 30, 40, 50]); npc(s).postTileId = tileId;
+    const s = fixture(); contactPopulation(s, [10, 20, 30, 40, 50]); (npc(s).postTileId = tileId, Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId);
     s.city.tiles.find(tile => tile.id === tileId)!.building = { typeId, level: 1, workers: 0, enabled: true }; due(s);
     const histogram = { free: 0, makers: 0, luminaries: 0, merchants: 0, bound: 0 };
     for (let i = 0; i < 29; i++) {

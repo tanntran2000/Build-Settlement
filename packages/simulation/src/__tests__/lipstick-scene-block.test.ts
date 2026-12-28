@@ -24,7 +24,7 @@ it.each(['EQUIP_ITEM', 'UNEQUIP_ITEM'])('L2.3 %s checks the NPC characterId, not
 });
 it('L2.3 ANSWER_NOTICE and REPLACE cannot remove or alter her while the scene is open', () => {
   const s = open(); npc(s).household.notice = 'renewal'; denied(s, 'ANSWER_NOTICE', { npcId: npc(s).character.id, choice: 'release' }, 'SCENE_OPEN');
-  npc(s).postTileId = 'field-1'; denied(s, 'REPLACE', { tileId: 'field-1', typeId: 'ranch' }, 'SCENE_OPEN');
+  (npc(s).postTileId = 'field-1', Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); denied(s, 'REPLACE', { tileId: 'field-1', typeId: 'ranch' }, 'SCENE_OPEN');
   expect(ok(s, 'NPC_ACTION', { npcId: npc(s, 1).character.id, action: 'talk' }).next.player.scene).toStrictEqual(s.player.scene);
 });
 it('L2.3 shipped switch is on and explicitly switching it off prevents new scenes', async () => {

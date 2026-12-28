@@ -48,15 +48,15 @@ it('suppresses a Hall post context for one closing week then resumes the saved p
   s=succeeded(s,'MOVE_NPC_HOME',{npcId:id,homeTileId:'estate-2'}).next;
   s=succeeded(s,'ASSIGN_NPC',{npcId:id,tileId:'field-1'}).next;
   s.npcs[0].character.skills.management=80;s.npcs[0].life.stress=50;
-  const control=buildItemWeekContext(s).postSkills['field-1'];expect(control.management).toBe(80);
+  const control=buildItemWeekContext(s).posts['field-1'].members[0].skills;expect(control.management).toBe(80);
   s=roundtrip(assign(s,id,'management'));
-  expect(s.npcs[0].postTileId).toBe('field-1');expect(buildItemWeekContext(s).postSkills['field-1']).toBeUndefined();
+  expect(s.npcs[0].postTileId).toBe('field-1');expect(buildItemWeekContext(s).posts['field-1'].members[0].skills).toBeUndefined();
   const r=end(s);
   expect(r.next.npcs[0].postTileId).toBe('field-1');expect(r.next.npcs[0].household.training).toBeNull();
   expect(r.next.npcs[0].character.skills.management).toBe(81);
   expect(r.next.npcs[0].life.stress).toBe(41);
   expect(r.report!.mansion!.training).toStrictEqual([{id,skill:'management',gain:1}]);
-  expect(buildItemWeekContext(r.next).postSkills['field-1'].management).toBe(81);
+  expect(buildItemWeekContext(r.next).posts['field-1'].members[0].skills.management).toBe(81);
   const next=end(succeeded(r.next,'NEXT_WEEK').next);
   expect(next.next.npcs[0].character.skills.management).toBe(81);
   expect(next.next.npcs[0].life.stress).toBe(41);

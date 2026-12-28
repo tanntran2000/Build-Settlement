@@ -24,17 +24,17 @@ beforeEach(() => {
 afterEach(() => { vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 it('prepares city, outside and npcs together, rebasing the revision', () => {
-  const live = session(), loaded = session(7); live.city.revision = 5; loaded.city.revision = 2; loaded.npcs[1].postTileId = 'field-1';
+  const live = session(), loaded = session(7); live.city.revision = 5; loaded.city.revision = 2; (loaded.npcs[1].postTileId = 'field-1', Reflect.set(loaded.npcs[1], 'postLead', loaded.npcs[1].postTileId !== null), loaded.npcs[1].postTileId);
   const before = structuredClone(live), result = prepareNpcWorldSessionLoad(live, loaded, 5);
   expect(result.success).toBe(true); if (!result.success) return;
   expect(result.next.city).toEqual({ ...loaded.city, revision: 6 });
   expect(result.next.outside).toEqual(loaded.outside); expect(result.next.npcs).toEqual(loaded.npcs);
-  result.next.npcs[1].postTileId = null; expect(loaded.npcs[1].postTileId).toBe('field-1'); expect(live).toEqual(before);
+  (result.next.npcs[1].postTileId = null, Reflect.set(result.next.npcs[1], 'postLead', result.next.npcs[1].postTileId !== null), result.next.npcs[1].postTileId); expect(loaded.npcs[1].postTileId).toBe('field-1'); expect(live).toEqual(before);
 });
 it.each(['stale', 'invalid npcs', 'invalid city', 'world v1 session', 'original get'])('prepares nothing for %s', kind => {
   const live = session(), loaded = session(3); let expected = live.city.revision;
   if (kind === 'stale') expected--;
-  if (kind === 'invalid npcs') { loaded.npcs[0].postTileId = 'field-1'; loaded.npcs[1].postTileId = 'field-1'; }
+  if (kind === 'invalid npcs') { (loaded.npcs[0].postTileId = 'field-1', Reflect.set(loaded.npcs[0], 'postLead', loaded.npcs[0].postTileId !== null), loaded.npcs[0].postTileId); (loaded.npcs[1].postTileId = 'field-1', Reflect.set(loaded.npcs[1], 'postLead', loaded.npcs[1].postTileId !== null), loaded.npcs[1].postTileId); }
   if (kind === 'invalid city') loaded.city.world.settlements.settlement_haven_01.inventory.gold = -1;
   const before = structuredClone(live), saved = structuredClone(loaded);
   const input = kind === 'world v1 session' ? { city: loaded.city, outside: loaded.outside }

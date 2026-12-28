@@ -69,7 +69,7 @@ it('upgrades a Bedroom, charges level costs, and refuses level 4', () => {
 
 it('requires a room on Mansion entry, clears the post, and clears the household fields on exit', () => {
   const state = household(), npcId = state.npcs[0].character.id;
-  state.npcs[0].postTileId = 'field-1';
+  (state.npcs[0].postTileId = 'field-1', Reflect.set(state.npcs[0], 'postLead', state.npcs[0].postTileId !== null), state.npcs[0].postTileId);
   const fields = { npcId, homeTileId: 'estate-1' };
   refuses(state, 'MOVE_NPC_HOME', fields, 'INVALID_COMMAND');
   refuses(state, 'MOVE_NPC_HOME', { ...fields, roomId: 'room-1' }, 'SUITE_ROLE_ONLY');
@@ -169,7 +169,7 @@ it('E2A_MANSION a failed entry is atomic and a successful entry clears the pendi
   expect(result.success, 'E2A target: Mansion entry must clear the plan before validation').toBe(true);
   if (!result.success) throw Error(result.error.message);
   const expected = structuredClone(before); expected.city.revision++;
-  Object.assign(expected.npcs[0].household, { home: 'estate-1', room: 'room-3' }); expected.npcs[0].postTileId = null;
+  Object.assign(expected.npcs[0].household, { home: 'estate-1', room: 'room-3' }); (expected.npcs[0].postTileId = null, Reflect.set(expected.npcs[0], 'postLead', expected.npcs[0].postTileId !== null), expected.npcs[0].postTileId);
   expected.npcs[0].ntr.planned = null; expected.npcs[0].ntr.choice = null;
   expect(result.next).toStrictEqual(expected); expect(state).toStrictEqual(before);
   expect(isLiveCharacterLifeSessionState(result.next)).toBe(true);

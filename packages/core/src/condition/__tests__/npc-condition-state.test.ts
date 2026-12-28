@@ -1,3 +1,4 @@
+import { withoutV23, withV23 } from '@haven/core/testing/npcs';
 import { withV21, withoutV21 } from '@haven/core/testing/npcs';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
@@ -110,7 +111,7 @@ it('D206 preserves main fields, wages, values and rivals for all 700 acquisition
   expect(snapshot.rows).toHaveLength(700);
   for (const row of snapshot.rows) {
     const next = core.generateNpc(row.seed, row.week, row.source, row.slot, row.nameSalt), projected = structuredClone(next);
-    expect(Object.keys(next.npc)).toStrictEqual([...Object.keys(row.result.npc), 'condition']);
+    expect(Object.keys(next.npc)).toStrictEqual([...Object.keys(row.result.npc), 'condition', 'postLead']);
     expect(Object.keys(next.npc.ntr)).toStrictEqual([...Object.keys(row.result.npc.ntr), 'strayed', 'lastSceneWeek', 'doorstep']);
     expect(Reflect.get(next.npc.ntr, 'strayed')).toBe(false);
     const expected = fresh(row.result.npc.life.lust);
@@ -119,7 +120,7 @@ it('D206 preserves main fields, wages, values and rivals for all 700 acquisition
       expected.parts[part].wear = how ? Math.min(60, 4 * (how.together + how.cheating + how.shared)) : 0;
     }
     expect(Reflect.get(next.npc, 'condition')).toStrictEqual(expected);
-    withoutV21({ npcs: [projected.npc] }); Reflect.deleteProperty(projected.npc, 'condition'); Reflect.deleteProperty(projected.npc.ntr, 'strayed');
+    withoutV23(withoutV21({ npcs: [projected.npc] })); Reflect.deleteProperty(projected.npc, 'postLead'); Reflect.deleteProperty(projected.npc, 'condition'); Reflect.deleteProperty(projected.npc.ntr, 'strayed');
     projected.profile.appearance = row.result.profile.appearance;
     expect(JSON.stringify(projected)).toBe(JSON.stringify(row.result)); expect(core.npcValueMilli(next.npc, row.source, row.slot === 'lot')).toBe(row.value);
     if (row.auction && row.source !== 'guild') {
@@ -142,10 +143,10 @@ it('D207 reaches every catalog skin hair and build while keeping the default out
 });
 it('D208 requires condition and strayed through complete sessions and record rebuilds', () => {
   const state = structuredClone(snapshot.occupiedV18.owned) as core.CharacterLifeSessionState;
-  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-22');
+  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-23');
   for (const npc of state.npcs) Object.assign(npc, { ntr: { ...npc.ntr, strayed: false }, condition: fresh() });
   Object.assign(state.city.society!.items, { drugShelf: core.drawDrugShelf(state.city.world.worldMetadata.worldSeed, state.city.world.week) });
-  withV21(state); expect(core.isCharacterLifeSessionState(state)).toBe(true);
+  withV23(withV21(state)); expect(core.isCharacterLifeSessionState(state)).toBe(true);
   for (const key of ['condition', 'strayed', 'corrupt condition', 'extra condition']) {
     const bad = structuredClone(state);
     if (key === 'condition') Reflect.deleteProperty(bad.npcs[0], 'condition');

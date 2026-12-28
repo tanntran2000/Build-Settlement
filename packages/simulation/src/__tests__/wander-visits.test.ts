@@ -1,3 +1,4 @@
+import { withoutV23 } from '@haven/core/testing/npcs';
 import { describe, expect, it } from 'vitest';
 import * as core from '@haven/core';
 import { command, succeeded, town } from './acquisition-fixture.js';
@@ -143,9 +144,9 @@ const staleWander = { success: false, error: { code: 'STALE_COMMAND', message: A
 function legacyClock(seed: number, offset: number, talk = false, v21 = false) {
   const s = town(seed); s.city.world.week = 3; s.player.actions = core.createPlayerActionLog(3 + offset);
   if (talk) s.player.actions.entries.push({ seq: 0, action: 'talk', npcId: 'departed-person', outcome: 'done' });
-  if (v21) { Reflect.deleteProperty(s.player, 'wander'); Reflect.set(s.city.society!, 'rulesetId', 'tile-society-21'); }
+  if (v21) { withoutV23(s); Reflect.deleteProperty(s.player, 'wander'); Reflect.set(s.city.society!, 'rulesetId', 'tile-society-21'); }
   const text = JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1,
-    cityRulesetId: v21 ? 'tile-society-21' : 'tile-society-22', state: s });
+    cityRulesetId: v21 ? 'tile-society-21' : 'tile-society-23', state: s });
   const loaded = persistence.deserializeCharacterLifeSave(text); expect(loaded.success).toBe(true);
   if (!loaded.success) throw Error(loaded.error.message);
   return loaded.state;

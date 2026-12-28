@@ -1,3 +1,4 @@
+import { singlePost } from '@haven/core/testing/npcs';
 import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import * as core from '@haven/core';
@@ -17,7 +18,7 @@ vi.mock('../../../core/src/data/buildings.json', async load => {
 });
 
 const skills=(value=0)=>({management:value,technical:value,medical:value,combat:value,negotiation:value});
-function context(tileId:string,value:number):ItemWeekContext{return {postSkills:{[tileId]:skills(value)},postTraits:{},playerSkills:skills(),playerTraits:[],playerRegen:0};}
+function context(tileId:string,value:number):ItemWeekContext{return {posts:{[tileId]:singlePost(tileId,skills(value))},playerSkills:skills(),playerTraits:[],playerRegen:0};}
 function tiles():TileTrialState['tiles'] {return [
   {id:'spec-2',terrain:'town',building:{typeId:'smithy',level:2,workers:2,enabled:true}},
   {id:'service-1',terrain:'town',building:{typeId:'hospital',level:1,workers:2,enabled:true}},
@@ -49,9 +50,9 @@ describe('capacity and workshop operation',()=>{
     expect(result.crafted).toHaveLength(want);expect(items.consumables).toHaveLength(want);
   });
   it('uses technical for Smithy and medical for Hospital/Drug Store',async()=>{
-    const items=queued(Array(6).fill('refine-silver')),ctx=context('spec-2',0);ctx.postSkills['spec-2'].medical=100;
+    const items=queued(Array(6).fill('refine-silver')),ctx=context('spec-2',0);ctx.posts['spec-2'].members[0].skills.medical=100;
     expect((await complete(items,input(tiles(),5,ctx))).crafted).toHaveLength(2);
-    const herbs=queued(Array(6).fill('brew-heal-potion-1'),'service-1'),medical=context('service-1',0);medical.postSkills['service-1'].technical=100;
+    const herbs=queued(Array(6).fill('brew-heal-potion-1'),'service-1'),medical=context('service-1',0);medical.posts['service-1'].members[0].skills.technical=100;
     expect((await complete(herbs,input(tiles(),5,medical))).crafted).toHaveLength(2);
   });
   it.each(['unpaid','disabled','unbuilt','zero workers','partial Hospital','idle Hospital'])('keeps every held input and reports %s as idle',async(kind)=>{
@@ -149,10 +150,10 @@ function session(){
 }
 it('End Week integrates crafted rows after the old item steps using effective posted skill',()=>{
   const s=withNpcs(session(),NPC_TEST_KEYS.slice(0,1)),items=s.city.society!.items;
-  s.npcs[0].postTileId='spec-2';s.npcs[0].character.skills.technical=59;
+  (s.npcs[0].postTileId='spec-2', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId);s.npcs[0].character.skills.technical=59;
   const gear=add(items,'rare-hand');items.inventory=[];items.equipped.npc_w1_guild_0={hand:gear};
   items.workshops={'spec-2':{orders:Array.from({length:6},()=>order(items,'refine-silver')),ready:[]}};
-  const effective=buildItemWeekContext(s).postSkills['spec-2'].technical;expect(effective).toBeGreaterThanOrEqual(60);expect(effective).toBeLessThan(80);
+  const effective=buildItemWeekContext(s).posts['spec-2'].members[0].skills.technical;expect(effective).toBeGreaterThanOrEqual(60);expect(effective).toBeLessThan(80);
   const r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:0,expectedWeek:1});expect(r.success).toBe(true);if(!r.success)throw Error(r.error.code);
   expect(r.report!.items.crafted).toHaveLength(3);expect(r.next.city.society!.items.workshops!['spec-2'].orders).toHaveLength(3);
   expect(Object.hasOwn(r.report!.items,'workshopsIdle')).toBe(false);

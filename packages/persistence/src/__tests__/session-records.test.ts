@@ -14,7 +14,7 @@ for (const version of readdirSync(root)) {
       const before = serializeCharacterLifeSave(s);
       const decoded = recordsToSession(sessionToRecords('main', s));
       const after = serializeCharacterLifeSave(decoded);
-      if (version === 'society-v14' || version === 'society-v15' || version === 'society-v16' || version === 'society-v17' || version === 'society-v18' || version === 'society-v19' || version === 'society-v20' || version === 'society-v21') {
+      if (version === 'society-v14' || version === 'society-v15' || version === 'society-v16' || version === 'society-v17' || version === 'society-v18' || version === 'society-v19' || version === 'society-v20' || version === 'society-v21' || version === 'society-v22') {
         const upgraded = deserializeCharacterLifeSave(readFileSync(new URL(version + '/' + file, root), 'utf8'));
         expect(before.success).toBe(false);
         expect(upgraded.success).toBe(true);
@@ -24,7 +24,7 @@ for (const version of readdirSync(root)) {
         expect(serializeCharacterLifeSave(recordsToSession(sessionToRecords('main', decoded)))).toEqual(after);
         return;
       }
-      if (version === 'society-v22') {
+      if (version === 'society-v23') {
         expect(before.success).toBe(true); expect(after.success).toBe(true);
         if (!before.success || !after.success) throw Error('Current fixture must serialize successfully');
         expect(after.text).toBe(before.text);

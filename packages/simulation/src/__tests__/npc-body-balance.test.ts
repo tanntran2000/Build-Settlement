@@ -16,7 +16,7 @@ it.each([[10, 'D2_B01'], [50, 'D2_B02']] as const)('%s percent harassment wear o
     s.player.actions = core.createPlayerActionLog(s.city.world.week, false); s.city.society!.corruption = 0;
     // A work set has exposure 0, so the rate under test is the whole rate.
     s.city.society!.items.equipped[n.character.id] = { set: { id: s.city.society!.items.nextItemId++, defId: 'common-set-npc' } };
-    n.condition = core.freshCondition(); n.ntr = core.emptyNtr(); n.life.arousal = 0; n.life.stress = 0; n.postTileId = 'field-1';
+    n.condition = core.freshCondition(); n.ntr = core.emptyNtr(); n.life.arousal = 0; n.life.stress = 0; (n.postTileId = 'field-1', Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId);
     expect(core.isLiveCharacterLifeSessionState(s)).toBe(true); const worked = new Set([n.character.id]);
     for (let week = 1; week <= 104; week++) {
       s.city.world.week = week; s.player.actions.week = week;
@@ -35,7 +35,7 @@ it('20 posted NPCs in rags are at most 5 points more often exhausted than withou
     const s = town(seed); populate(s, Array<string>(20).fill('estate-2')); let off = 0; const first = s.city.world.week;
     // Default play: the city keeps the Corruption of a new game.
     expect(s.city.society!.corruption).toBe(50);
-    for (const n of s.npcs) { n.condition = core.freshCondition(); n.ntr = core.emptyNtr(); n.postTileId = 'field-1'; expect(core.npcOutfit(s, n).exposure).toBe(2); }
+    for (const n of s.npcs) { n.condition = core.freshCondition(); n.ntr = core.emptyNtr(); (n.postTileId = 'field-1', Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId); expect(core.npcOutfit(s, n).exposure).toBe(2); }
     for (let week = first; week < first + 60; week++) {
       s.city.world.week = week; const worked = new Set(s.npcs.filter(n => n.life.working).map(n => n.character.id));
       s.npcs = runNpcLifeWeek(s.npcs, { week: week + 1, authority: 50 }).npcs;

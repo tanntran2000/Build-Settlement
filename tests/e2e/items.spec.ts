@@ -211,7 +211,7 @@ test('C1 card preview and keyboard equip on a posted NPC change the next report'
   await expect(card.getByText(/Before → After/)).toBeVisible();
   const equip=card.getByRole('button',{name:'Equip',exact:true});await equip.focus();await page.keyboard.press('Enter');
   const after=await exportLife(page);expect(after.city.society!.items.equipped[npc.character.id][def.slot!]!.id).toBe(item.id);
-  const effective=buildItemWeekContext(after).postSkills['field-1'].management;
+  const effective=buildItemWeekContext(after).posts['field-1'].members[0].skills.management;
   const percent=Math.min(ITEM_TRIAL.effects.outputCapPercent,Math.floor(Math.max(0,effective-ITEM_TRIAL.effects.threshold)/ITEM_TRIAL.effects.outputStep)*ITEM_TRIAL.effects.outputPercent);
   expect(percent).toBeGreaterThanOrEqual(1);
   const expected=executeCharacterLifeCommand(after,{type:'END_WEEK',expectedRevision:after.city.revision,expectedWeek:1});if(!expected.success||!expected.report)throw Error('expected');

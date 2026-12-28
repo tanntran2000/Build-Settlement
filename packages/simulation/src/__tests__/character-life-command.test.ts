@@ -201,7 +201,7 @@ describe('supported rejection parity and first-match taxonomy', () => {
       [life(), { type: 'ASSIGN_NPC', npcId: 'missing', tileId: 'field-1' }, 'UNKNOWN_NPC'],
       [life(), { type: 'UNASSIGN_NPC', npcId: 'missing' }, 'UNKNOWN_NPC'],
       [life(), { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_0', tileId: 'plain-2' }, 'LOCKED_POST'],
-      [assigned, { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_1', tileId: 'field-1' }, 'POST_OCCUPIED'],
+      [oldAction(assigned, { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_1', tileId: 'field-1' }), { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_2', tileId: 'field-1' }, 'POST_OCCUPIED'],
       [assigned, { type: 'ASSIGN_NPC', npcId: 'npc_w1_guild_0', tileId: 'plain-1' }, 'ALREADY_ASSIGNED'],
     ];
     for (const [s, raw, code] of cases) rejection(s, raw, code);
