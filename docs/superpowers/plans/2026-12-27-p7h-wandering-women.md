@@ -189,6 +189,7 @@ Packet: `carry-over/p7h-h2-local/step-0/` on `docs/codex-handoff` at `3c059e32`;
 32. **Line beside End Week:** one sentence for each open matter and none for a zero, in this order: "A woman in the city waits for your answer. End Week counts as walking on." / "A husband is at your gate. End Week counts as backing off." or "{count} husbands are at your gate. End Week counts as backing off." / the existing sentence of a household scene, unchanged.
 33. **Report:** equal lines of the log stand once with " · {count} times"; an outing shows no outcome ("Go out", "Go out · 4 times").
 34. **After a gift** the item choice returns to "Choose an item".
+35. **What the screens remember** (after TASK-64 and TASK-65; Tân, 2026-12-28, verbatim: "Duyệt sửa H2 lượt 3", AGENTS §4). A closed "Go out" panel and a closed card are not in the page. The open women, the chosen home and the chosen part are kept outside them and last until another save is loaded; result lines and the chosen gift do not outlast a closing, a new week or a save.
 
 ## File allowlist
 
