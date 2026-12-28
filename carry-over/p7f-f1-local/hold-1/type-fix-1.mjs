@@ -1,0 +1,6 @@
+import fs from 'node:fs';
+function edit(p,fn){fs.writeFileSync(p,fn(fs.readFileSync(p,'utf8').replaceAll('\r\n','\n')));}
+edit('packages/core/src/posts/__tests__/catalog.test.ts',s=>s.replace("if (field) data[parent][field] = -1; else data[parent] = -1;","if (field) Reflect.set(Reflect.get(data,parent),field,-1); else Reflect.set(data,parent,-1);"));
+edit('packages/persistence/src/session-records.ts',s=>s.replace('raw.every(npc => isWorldNpcRecord(npc, city))','Array.isArray(raw) && raw.every(npc => isWorldNpcRecord(npc, city))').replace("  if (current && !isWorldNpcList(roster, city)) throw new StoreRecordError('characters:' + (roster[0]?.character.id ?? 'npc'));","  const firstNpcId = roster[0]?.character.id ?? 'npc';\n  if (current && !isWorldNpcList(roster, city)) throw new StoreRecordError('characters:' + firstNpcId);"));
+for(const [p,name] of [['world-session','WorldSession'],['world-npc-session','NpcWorldSession']])edit(`packages/ui/src/${p}.ts`,s=>s.replace(`upgradeV21${name}(snapshot) : snapshot`,`upgradeV21${name}(snapshot) : version === V22_RULESET ? upgradeV22${name}(snapshot) : snapshot`));
+console.log('Resolved first typecheck diagnostics and completed two load ternaries.');
