@@ -1,0 +1,75 @@
+P7-F F1 Step 0 — detached audit measurements
+UTC 2026-12-28T10:54:45.640Z
+Base 73ec00aa3d04655fdc469fd3f9075d0fc82344fc
+Base tree 8c4a7afd6ff6fa441f2a1bf0fc0b5d1e356ebc87
+Assigned execution environment: p6c-c1; retained unchanged; no new environment.
+HEAD 40861c3d0565299fe75cfef54be2fd712291b49e
+HEAD tree 8c4a7afd6ff6fa441f2a1bf0fc0b5d1e356ebc87
+Tool runtime v24.22.1
+
+Command: node <local-audit-script> measure (spawnSync argument array, shell:false).
+Exit code: 0
+These are JSON byte/gzip and arithmetic-model measurements, not product tests.
+{"catalog":{"compactBytes":631,"compactGzip":342,"prettyBytes":846,"prettyGzip":380}}
+{"decision8Model":[{"capacity":4,"fast":false,"full":false,"startWorkers":0,"weeks":8,"workers":4,"soldiers":4},{"capacity":4,"fast":false,"full":true,"startWorkers":4,"weeks":8,"workers":4,"soldiers":4},{"capacity":4,"fast":true,"full":false,"startWorkers":0,"weeks":5,"workers":4,"soldiers":4},{"capacity":4,"fast":true,"full":true,"startWorkers":4,"weeks":5,"workers":4,"soldiers":4},{"capacity":8,"fast":false,"full":false,"startWorkers":0,"weeks":12,"workers":8,"soldiers":8},{"capacity":8,"fast":false,"full":true,"startWorkers":8,"weeks":12,"workers":8,"soldiers":8},{"capacity":8,"fast":true,"full":false,"startWorkers":0,"weeks":7,"workers":8,"soldiers":8},{"capacity":8,"fast":true,"full":true,"startWorkers":8,"weeks":7,"workers":8,"soldiers":8}]}
+{"saveAddedBytes":{"perUnpostedNpc":17,"perPostedLead":16,"emptyGarrison":14,"hundredAllLead":1748,"hundredAllHelper":1848,"garrisonThreeTiles":148}}
+{"societyTrialHashBefore":"58bec7d58739850ea5151634bcb91e5c45117792f0d20a783a0a7a62eaaafe65"}
+{"societyTrialHashRuleset23Only":"d3bd47649966e75c13ce4f8625c8f8ca8dc1cc807e0501db212d4931d6df8618"}
+
+Measurement algorithms:
+Catalog = exact Decision 1 object; Buffer.byteLength(JSON.stringify(config)); gzipSync defaults.
+Pace: each week shift all existing recruit buckets by one; graduate at threshold 4 or 3; then up to 1 or 2 volunteers, taking free seat before a guard. Stop when soldiers equals capacity. Run capacities 4/8, normal/fast, empty/full.
+Save overhead: Buffer.byteLength(",\"postLead\":false") and true; garrison contains slum-1/2/3 with soldiers:8,recruits:[0,0,0,0]. No complete save generated.
+Catalog pin: SHA-256 of JSON.stringify(tuning.SOCIETY_TRIAL), then change rulesetId only to tile-society-23 and repeat.
+
+Source commands: git worktree list --porcelain; git status --porcelain=v1; git rev-parse HEAD; git rev-parse HEAD^{tree}; git rev-parse 73ec00aa^{tree}; git show 27d86836:<binding-plan/spec>; git show 73ec00aa:<cited-file>; git grep -n -E <named-fields/mutations> 73ec00aa -- packages tests scripts.
+All source commands used for evidence exited 0. One exploratory read of a nonexistent npc-world-save.ts exited 128; file was not treated as evidence (the removed tile save module is only a shared byte cap). No fix trial/product edit occurred.
+Graph consulted: end-week-speed; index timestamp 2026-12-25T13:14:15Z; not watched; 4,447 nodes. Search 48 results, no more pages. Both-direction depth-1 traces: buildItemWeekContext 5 callers/7 callees; resolveSocietyWeek 1 caller/20 callees. get_code_snippet releaseSocietyWorkers confirmed. All claims checked with exact-base source fallback.
+
+Current ruleset literal inventory: 43 test/helper files, 85 source lines.
+Product gates/tests/build: NOT RUN (Step 0 read-only audit; no product PASS).
+First-download compiled delta: ESTIMATE ONLY; no build or asset validation.
+Absolute 100-NPC final save size / End Week time: NOT MEASURED.
+Storage reclaimed: 0 bytes. Existing worktrees retained; no cleanup authorized or performed.
+
+Coverage verification: 126 cited existing paths, all returned, no path pagination. Six scopes checked, 20 excluded entries returned, no scope truncation.
+Additional cited path checked: packages/core/src/data/npc-bonds.json, metadata_match, no recorded issue, no pagination. Total explicit cited paths checked: 127.
+Freshness counts: not_tracked=101, metadata_changed=13, metadata_match=12. Tests/scripts are excluded; exact-base text inventory/read fallback used. No index refresh/writes requested.
+Final UTC 2026-12-28T10:58:34.497Z
+git status --porcelain=v1 --untracked-files=all: exit 0; stdout empty.
+git diff --exit-code 73ec00aa3d04655fdc469fd3f9075d0fc82344fc --: exit 0; stdout empty.
+Packet checks: all explicit file:line anchors within base file lengths; no unfilled markers, replacement Unicode characters, or absolute machine paths.
+Extra source fact: npc-bonds.json:21 maxPerNpc=5 => 100*5/2=250 bond edges; legacy candidate pairs=100*99/2=4950.
+No test, timeout, threshold, expected product value, source fixture or product file was changed.
+
+Reproduction fragment (pure measurement, config transcribed byte-for-byte from approved Decision 1):
+import zlib from 'node:zlib'; import {createHash} from 'node:crypto';
+// Run at the exact base; git(args) means spawnSync("git",args,{shell:false,encoding:"utf8"}).stdout with nonzero status rejected.
+const config = {marker:'TRIAL',places:{byLevel:[2,3,3],'watch-house':1},skills:{farm:'management',processor:'management','sheep-pasture':'management','herb-garden':'management',logging:'technical',mine:'technical',quarry:'technical',workshop:'technical',weaver:'technical',smithy:'technical','town-market':'negotiation','town-hall':'negotiation','watch-house':'combat','military-barracks':'combat',hospital:'medical','drug-store':'medical'},helperDivisor:2,rivalMin:60,friendMin:60,training:{weeks:4,volunteers:1,goodCombat:70,goodWeeks:3,goodVolunteers:2,soldierSecurity:1,soldiersPerLifeSaved:4}};
+  const compact=Buffer.from(JSON.stringify(config)),pretty=Buffer.from(JSON.stringify(config,null,2)+'\n');
+  console.log(JSON.stringify({catalog:{compactBytes:compact.length,compactGzip:zlib.gzipSync(compact).length,prettyBytes:pretty.length,prettyGzip:zlib.gzipSync(pretty).length}}));
+  const result=[];
+  for(const capacity of [4,8])for(const fast of [false,true])for(const full of [false,true]){
+    let workers=full?capacity:0,soldiers=0,recruits=[0,0,0,0],week=0;
+    while(soldiers<capacity && week<30){
+      week++;const shifted=[0,0,0,0];
+      recruits.forEach((n,i)=>{if(i+1>=(fast?3:4))soldiers+=n;else shifted[i+1]+=n;});recruits=shifted;
+      for(let i=0;i<(fast?2:1);i++){
+        if(workers<capacity){workers++;recruits[0]++;}
+        else if(workers-soldiers-recruits.reduce((a,b)=>a+b,0)>0)recruits[0]++;
+      }
+    }
+    result.push({capacity,fast,full,startWorkers:full?capacity:0,weeks:week,workers,soldiers});
+  }
+  console.log(JSON.stringify({decision8Model:result}));
+  const falseBytes=Buffer.byteLength(',"postLead":false'),trueBytes=Buffer.byteLength(',"postLead":true');
+  const garrison=Buffer.byteLength(',"garrison":'+JSON.stringify(Object.fromEntries(['slum-1','slum-2','slum-3'].map(id=>[id,{soldiers:8,recruits:[0,0,0,0]}]))));
+  console.log(JSON.stringify({saveAddedBytes:{perUnpostedNpc:falseBytes,perPostedLead:trueBytes,emptyGarrison:Buffer.byteLength(',"garrison":{}'),hundredAllLead:100*trueBytes+garrison,hundredAllHelper:100*falseBytes+garrison,garrisonThreeTiles:garrison}}));
+  const tuning=JSON.parse(git(['show',`${base}:packages/core/src/data/tuning.json`]));
+  const society=tuning.SOCIETY_TRIAL;
+  console.log(JSON.stringify({societyTrialHashBefore:createHash('sha256').update(JSON.stringify(society)).digest('hex')}));
+  society.rulesetId='tile-society-23';
+  console.log(JSON.stringify({societyTrialHashRuleset23Only:createHash('sha256').update(JSON.stringify(society)).digest('hex')}));
+
+Packet artifacts: packet.md, measurements.txt, SHA256SUMS.txt. Temporary audit helper removed after hashing.
+All files below 5 MB; packet and evidence contain no absolute machine path or secret.
