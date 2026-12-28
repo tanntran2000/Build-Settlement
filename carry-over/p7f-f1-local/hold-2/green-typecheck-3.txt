@@ -1,0 +1,15 @@
+UTC 2026-12-28T12:05:27.251Z
+HEAD a73f50829f443008d2bfd36ee5116ae16c8e2a25
+Command npm run typecheck
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+packages/core/src/__tests__/helpers/npcs.ts(159,23): error TS2488: Type 'never[] | NonNullable<"npcs" extends keyof T ? (T & object)[keyof T & "npcs"] : any>' must have a '[Symbol.iterator]()' method that returns an iterator.
+
+EXIT 2
+END UTC 2026-12-28T12:05:30.590Z

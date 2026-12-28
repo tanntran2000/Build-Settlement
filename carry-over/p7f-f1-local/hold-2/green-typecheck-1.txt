@@ -1,0 +1,21 @@
+UTC 2026-12-28T12:01:16.460Z
+HEAD a73f50829f443008d2bfd36ee5116ae16c8e2a25
+Command npm run typecheck
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+packages/core/src/posts/__tests__/catalog.test.ts(18,54): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'NpcPostsCatalog'.
+  No index signature with a parameter of type 'string' was found on type 'NpcPostsCatalog'.
+packages/core/src/posts/__tests__/catalog.test.ts(18,85): error TS7053: Element implicitly has an 'any' type because expression of type 'string' can't be used to index type 'NpcPostsCatalog'.
+  No index signature with a parameter of type 'string' was found on type 'NpcPostsCatalog'.
+packages/persistence/src/session-records.ts(232,96): error TS18046: 'raw' is of type 'unknown'.
+packages/persistence/src/session-records.ts(232,106): error TS7006: Parameter 'npc' implicitly has an 'any' type.
+packages/persistence/src/session-records.ts(257,104): error TS2339: Property 'character' does not exist on type 'never'.
+
+EXIT 2
+END UTC 2026-12-28T12:01:19.926Z

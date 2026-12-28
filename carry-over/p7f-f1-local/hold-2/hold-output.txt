@@ -1,0 +1,23 @@
+ FAIL  packages/simulation/src/__tests__/law-week.test.ts > preserves the law-free five-week gameplay pin and determinism
+AssertionError: expected { Object (standing, order, ...) } to deeply equal { Object (standing, order, ...) }
+
+- Expected
++ Received
+
+@@ -42,10 +42,11 @@
+      "makers": 0,
+      "merchants": 100,
+    },
+    "desperation": 0,
+    "difficulty": "normal",
++   "garrison": {},
+    "items": {
+      "consumables": [],
+      "drugShelf": [
+        {
+          "defId": "nipple-ring",
+
+ ❯ packages/simulation/src/__tests__/law-week.test.ts:104:18
+
+
+

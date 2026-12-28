@@ -1,0 +1,22 @@
+ FAIL  packages/simulation/src/__tests__/craft-week-replay.test.ts > preserves all no-order reports and item states for sixty weeks at seed 0
+ FAIL  packages/simulation/src/__tests__/craft-week-replay.test.ts > preserves all no-order reports and item states for sixty weeks at seed 42
+ FAIL  packages/simulation/src/__tests__/craft-week-replay.test.ts > preserves all no-order reports and item states for sixty weeks at seed 20261028
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > real executor seed 1 normal survives four weeks and replays exactly
+ FAIL  packages/simulation/src/__tests__/law-week.test.ts > preserves the law-free five-week gameplay pin and determinism
+ FAIL  packages/simulation/src/__tests__/mansion-training.test.ts > suppresses a Hall post context for one closing week then resumes the saved post
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S02 the patient misses her post for that week only: no bonus, no everyday harassment
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S06 surgery keeps and resolves an already planned harassment that week (Correction 4.7)
+ FAIL  packages/simulation/src/__tests__/npc-care-command.test.ts > D4_S06 surgery keeps and resolves an already planned encounter that week (Correction 4.7)
+ FAIL  packages/simulation/src/__tests__/npc-interaction-imports.test.ts > refuses forged v15 fields and invalid current logs without repairing or refilling
+ FAIL  packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts > E2B2_CHECKPOINT exercises 100 eligible NPCs with bounded cards/Peek/letGo and unique valid posts
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE zero gives complete main result bytes
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE mansion gives complete main result bytes
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE hall-39 gives complete main result bytes
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE mixed gives complete main result bytes
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > rebuilds v12 detached rows with household NPCs and refuses the checkpoint without altering rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P01 upgrades all ten frozen v19 saves to the frozen v20 saves, adding only the shelf
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset -1, talk=false, v21=true without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset -1, talk=true, v21=true without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset 1, talk=false, v21=true without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset 1, talk=true, v21=true without rewriting its source
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D310 revision conflict and corrupt current condition preserve live state and stored bytes

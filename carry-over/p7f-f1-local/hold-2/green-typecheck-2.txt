@@ -1,0 +1,48 @@
+UTC 2026-12-28T12:04:40.453Z
+HEAD a73f50829f443008d2bfd36ee5116ae16c8e2a25
+Command npm run typecheck
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+packages/persistence/src/__tests__/upgrade-v21.test.ts(19,29): error TS2345: Argument of type 'TileTrialState | CharacterLifeSessionState' is not assignable to parameter of type '{ city?: { society?: unknown; } | undefined; npcs?: unknown[] | undefined; }'.
+  Type 'TileTrialState' has no properties in common with type '{ city?: { society?: unknown; } | undefined; npcs?: unknown[] | undefined; }'.
+packages/persistence/src/__tests__/upgrade-v21.test.ts(20,47): error TS2339: Property 'society' does not exist on type '{ city?: { society?: unknown; } | undefined; npcs?: unknown[] | undefined; }'.
+packages/persistence/src/__tests__/upgrade-v21.test.ts(22,14): error TS18046: 'copy.player' is of type 'unknown'.
+packages/persistence/src/__tests__/upgrade-v21.test.ts(23,30): error TS2345: Argument of type 'unknown' is not assignable to parameter of type 'object'.
+packages/persistence/src/__tests__/upgrade-v21.test.ts(24,19): error TS18048: 'copy.city' is possibly 'undefined'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(10,249): error TS18047: 'next' is possibly 'null'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(10,249): error TS18048: 'next.city.society' is possibly 'undefined'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(10,309): error TS18047: 'next' is possibly 'null'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(10,309): error TS18048: 'next.city.society' is possibly 'undefined'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(10,394): error TS18047: 'projected' is possibly 'null'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(10,394): error TS18048: 'projected.city.society' is possibly 'undefined'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(10,394): error TS2790: The operand of a 'delete' operator must be optional.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(10,426): error TS18047: 'projected' is possibly 'null'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(10,426): error TS18048: 'projected.city.society' is possibly 'undefined'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(10,426): error TS2322: Type '"tile-society-22"' is not assignable to type '"tile-society-23"'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(13,182): error TS18047: 'next' is possibly 'null'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(13,281): error TS18047: 'next' is possibly 'null'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(13,339): error TS18047: 'next' is possibly 'null'.
+packages/persistence/src/__tests__/upgrade-v22.test.ts(13,339): error TS2769: No overload matches this call.
+  Overload 1 of 2, '(o: {}): string[]', gave the following error.
+    Argument of type 'SocietyState | undefined' is not assignable to parameter of type '{}'.
+      Type 'undefined' is not assignable to type '{}'.
+  Overload 2 of 2, '(o: object): string[]', gave the following error.
+    Argument of type 'SocietyState | undefined' is not assignable to parameter of type 'object'.
+      Type 'undefined' is not assignable to type 'object'.
+
+EXIT 2
+END UTC 2026-12-28T12:04:52.330Z

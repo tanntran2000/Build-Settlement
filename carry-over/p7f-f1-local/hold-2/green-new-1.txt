@@ -1,0 +1,55 @@
+UTC 2026-12-28T12:04:57.645Z
+HEAD a73f50829f443008d2bfd36ee5116ae16c8e2a25
+Command npm test -- packages/core/src/posts/__tests__ packages/persistence/src/__tests__/upgrade-v22.test.ts packages/simulation/src/__tests__/post-leads.test.ts packages/simulation/src/__tests__/post-teams.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/posts/__tests__ packages/persistence/src/__tests__/upgrade-v22.test.ts packages/simulation/src/__tests__/post-leads.test.ts packages/simulation/src/__tests__/post-teams.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts (10 tests | 2 failed) 315ms
+   × settles a replacement lead after MOVE_TO_ROOM and round-trips 22ms
+   × preserves imported garrison labels through worker, close, replace, upgrade, release and raid 19ms
+
+ Test Files  1 failed | 4 passed (5)
+      Tests  2 failed | 61 passed (63)
+   Start at  19:04:58
+   Duration  1.76s (transform 3.37s, setup 0ms, import 4.79s, tests 603ms, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > settles a replacement lead after MOVE_TO_ROOM and round-trips
+AssertionError: NOT_A_HOME: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/post-leads.test.ts:11:220
+
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts:35:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > preserves imported garrison labels through worker, close, replace, upgrade, release and raid
+AssertionError: INSUFFICIENT_RESOURCES: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/post-leads.test.ts:11:220
+
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts:66:22
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+EXIT 1
+END UTC 2026-12-28T12:05:00.117Z
