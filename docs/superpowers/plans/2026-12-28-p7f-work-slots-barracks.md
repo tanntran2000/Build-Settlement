@@ -132,7 +132,7 @@ F2  ui: posts-view.ts, PostTeam.svelte, BarracksCard.svelte (new), lazy-panel.ts
   - Pace of spec §8: from an empty level 1 Barracks all 4 are soldiers after 8 weeks, after 5 with combat 70; level 2 after 12 and 7. From a full Barracks of guards the same, and its workers never change.
   - No idle Free worker and no guard: nobody volunteers. The city's population is equal before and after training.
   - No lead, an exhausted lead, unpaid upkeep: nothing moves, nothing is lost; the report says paused.
-  - Combat falls below 70 with recruits at 3 weeks: they need the fourth.
+  - Combat falls below 70 with recruits at 2 weeks: they need two more. It rises to 70 with recruits at 3 weeks: they finish at the next End Week.
   - Review Focus 2 and 3. `SET_WORKERS` 8 → 3 with 2 guards, 3 recruits, 3 soldiers leaves the 3 soldiers.
   - Security: 4 soldiers 15, with Drill 19, together with the garrison steps.
   - Raid: 3 soldiers save nobody, 4 save one, 12 save three; the order of the dead; a raid with 0 dead changes no count. The draws of a year equal `main`.
