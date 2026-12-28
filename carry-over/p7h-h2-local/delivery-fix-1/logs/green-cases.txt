@@ -1,0 +1,21 @@
+HEAD 3b7fb36447b2ac5b55847f6a75074b39b66f5908
+TREE 86f521606b7c52d2152c3ea2a426153631a1648b
+UTC 2026-12-28T01:58:56.288Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --grep fix-1 --trace off --output test-results/h2-fix1-green-start-state-corrected
+
+Running 4 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: false (1.8s)
+  ok 2 [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: true (1.3s)
+  ok 3 [chromium] › tests\e2e\outing.spec.ts:339:1 › fix-1 failed reminder text is caught and retries on the next session change (591ms)
+  ok 4 [chromium] › tests\e2e\outing.spec.ts:362:1 › fix-1 failed city-letter text is caught and retries after planning the next week (612ms)
+
+  4 passed (10.0s)
+[WebServer] (node:8180) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:10412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:16500) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 0

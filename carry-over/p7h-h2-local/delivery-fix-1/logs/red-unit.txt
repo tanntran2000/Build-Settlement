@@ -1,0 +1,36 @@
+HEAD 0e803b4bf4689addf07eb7630ad0877834f38835
+TREE 1c0a87c270b50c7fa1ba36839e99352ca4282186
+UTC 2026-12-28T01:49:25.509Z
+npm test -- packages/ui/src/__tests__/outing-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/outing-view.test.ts
+
+
+ RUN  v4.1.12 [local runtime path omitted]
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts (30 tests | 1 failed) 287ms
+     × fix-1 catches one shared text-load failure, records it once and retries successfully 86ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 29 passed (30)
+   Start at  08:49:23
+   Duration  1.61s (transform 1.02s, setup 0ms, import 1.17s, tests 287ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > outing screens > fix-1 catches one shared text-load failure, records it once and retries successfully
+TypeError: lazyText is not a function
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:18:20
+     16|     const copy = { report: 'From the city' };
+     17|     try {
+     18|       const load = lazyText(async () => {
+       |                    ^
+     19|         if (++attempts === 1) throw Error('network unavailable');
+     20|         return copy;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1

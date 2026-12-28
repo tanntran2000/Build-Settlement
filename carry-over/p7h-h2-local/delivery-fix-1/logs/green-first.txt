@@ -1,0 +1,92 @@
+HEAD 3b7fb36447b2ac5b55847f6a75074b39b66f5908
+TREE 86f521606b7c52d2152c3ea2a426153631a1648b
+UTC 2026-12-28T01:56:05.268Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --grep fix-1 --trace off --output test-results/h2-fix1-green
+
+Running 4 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: false (1.0m)
+  ok 2 [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: true (1.7s)
+  ok 3 [chromium] › tests\e2e\outing.spec.ts:337:1 › fix-1 failed reminder text is caught and retries on the next session change (652ms)
+  x  4 [chromium] › tests\e2e\outing.spec.ts:360:1 › fix-1 failed city-letter text is caught and retries after planning the next week (5.6s)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: false 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Browser logs:
+
+    <launching> [local runtime path omitted]
+    <launched> pid=27868
+    [pid=27868] <gracefully close start>
+    Call log:
+      - waiting for getByTestId('acquaintance-card').first().getByRole('button', { name: /^Persuade/ })
+        - locator resolved to <button type="button" aria-disabled="true" class="svelte-1tndvz0" aria-describedby="c4persuade">Persuade · 30% · 1 action point</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        95 × waiting for element to be visible, enabled and stable
+           - element is not enabled
+         - retrying click action
+           - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      320 |     if (full) {
+      321 |       await expect(card.getByText('That home has no free bed.', { exact: true })).toBeVisible();
+    > 322 |       await persuade.click();
+          |                      ^
+      323 |       expect(await exportLife(page)).toEqual(s);
+      324 |     } else {
+      325 |       await expect(card.getByText('That home has no free bed.', { exact: true })).toHaveCount(0);
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix1-green\outing-fix-1-every-home-op-e83bf-hed-home-mansion-free-false-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\outing.spec.ts:360:1 › fix-1 failed city-letter text is caught and retries after planning the next week 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'From the city', exact: true }).getByText('Go out', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'From the city', exact: true }).getByText('Go out', { exact: true }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'From the city', exact: true }).getByText('Go out', { exact: true })
+
+
+      372 |   const failedRequests = requests; blocked = false;
+      373 |   await next.click();
+    > 374 |   await expect(page.getByRole('region', { name: 'From the city', exact: true }).getByText('Go out', { exact: true })).toBeVisible();
+          |                                                                                                                       ^
+      375 |   expect(requests).toBeGreaterThan(failedRequests);
+      376 |   expect(errors).toEqual([]);
+      377 |   expect(await runtimeCodes(page)).toContain('PANEL_LOAD_FAILED');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix1-green\outing-fix-1-failed-city-l-9aa1b-fter-planning-the-next-week-chromium\error-context.md
+
+  2 failed
+    [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: false 
+    [chromium] › tests\e2e\outing.spec.ts:360:1 › fix-1 failed city-letter text is caught and retries after planning the next week 
+  2 passed (1.2m)
+[WebServer] (node:4960) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:15664) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:1208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2228) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1
