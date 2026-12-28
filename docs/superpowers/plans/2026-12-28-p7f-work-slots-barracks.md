@@ -12,6 +12,8 @@
 
 **Plan approval:** the owner (Tân) approved this plan on 2026-12-28, verbatim: "Duyệt kế hoạch P7-F". Existing tests to change and files outside the allowlist need one owner answer per PR (Step 0).
 
+**F1 approval:** the owner (Tân) approved on 2026-12-28, after Step 0 (packet `carry-over/p7f-f1-local/step-0/` at `9811402b` on `docs/codex-handoff`), verbatim: "Duyệt file và test F1". It covers the new cut of the two PRs, the three added product files of F1, the changes to existing tests in §2 of the packet as far as they belong to F1, and the clarifications below.
+
 **Branches:** `feat/work-slots-rules` (F1), then `feat/work-slots-screens` (F2), each from the latest `main` (`73ec00aa` today).
 
 **Execution:** the T3 Builder on TUF writes the code from this plan, test first. Claude in the cloud writes the briefs, runs the Tester pass and reads every text. Codex Cloud reviews at G4. Tân or dot merges.
@@ -20,22 +22,23 @@
 
 - UI, commits, PRs and in-game text are in English. No other game is named. NPCs are adult women; nothing here touches 18+ content.
 - LAW-02: core and simulation are pure TypeScript; the UI only dispatches commands.
-- LAW-03: no new random draw. With one NPC in each building and none in a Barracks or a Watch House, every week equals `main`, new fields aside.
+- LAW-03: no new random draw. With one NPC in each building and none in a Barracks or a Watch House, every week equals `main`, new fields aside. In F1 this holds for every city with at most one NPC in each building.
 - LAW-04: a refused command leaves the session byte-identical. People are counted once: guards + recruits + soldiers = workers of the Barracks, always.
 - LAW-06: ruleset `tile-society-23`. A failed upgrade leaves the source text unchanged.
 - Every number is TRIAL and lives in data. Validator errors read `<file>#<path>: <rule>`.
 - Budgets: a 100-NPC save ≤ 1,048,576 B; End Week median < 50 ms on TUF ("Lấy TUF làm chuẩn"), measured with 100 posted NPCs in full teams, and in the cloud not slower than `main`; first download < 250,000 B gzip (235,431 B on TUF today).
 - RED before product edits; RED totals are measured. No assertion, expected value, timeout or threshold is loosened.
 - Every measurement this plan asks for is taken at the exact final head. Every PR runs AGENTS §6 gates 1–7 and the full `CI=1` smoke there, with evidence in `docs/verification/p7f-f<N>-pr<M>/`.
-- Size: F1 about 1,300 changed lines without fixtures, F2 about 700. If Step 0 shows more than 2,000 for either, it goes back to the owner with a proposed split.
+- Size, after Step 0: F1 1,500 to 1,950 changed lines without fixtures, F2 the same. If the Step 0 of F2 shows more than 2,000, it goes back to the owner with a proposed split.
+- First download: F1 stays below 240,000 B; more is reported with its cause before the PR.
 
 ## Review Focus
 
 1. **The lead leaves in a way nobody pressed** (contract over, sold, saved the Lord, moved to the Mansion, building replaced): the best helper leads, exactly one lead remains, the save loads (F1.1).
-2. **People leave the city while the Barracks is full of soldiers:** guards go first, the counts still add up, and no soldier is left without a worker (F1.3).
-3. **A Barracks is closed, replaced, upgraded, or its upkeep is not paid:** closed and replaced lose the training; upgraded and unpaid keep it (F1.3).
+2. **People leave the city while the Barracks is full of soldiers:** guards go first, the counts still add up, and no soldier is left without a worker (F2.0; the counts already in F1.1).
+3. **A Barracks is closed, replaced, upgraded, or its upkeep is not paid:** closed and replaced lose the training; upgraded and unpaid keep it (F2.0; the counts already in F1.1).
 4. **Rivals who are both helpers, or two rival pairs in a team of three:** no part is taken away twice, and the bonus never falls below the lead's (F1.2).
-5. **An old save with three buildings, posts and a full Barracks:** each posted NPC leads, all workers are guards, and the next week equals the week on `main` (F1.1, F1.4).
+5. **An old save with three buildings, posts and a full Barracks:** each posted NPC leads and all workers are guards. With F1 the next week equals the week on `main`; from F2 on, a Barracks with an NPC starts training in that week (F1.1, F1.3).
 
 ## Decisions
 
@@ -78,20 +81,48 @@
 14. **Report.** `report.garrison?: { tileId; volunteers; guardsSigned; soldiers; paused: boolean }[]` for Barracks where something happened or recruits wait without a lead, and `report.newLeads?: { tileId; npcId }[]`. Both are absent when empty, so an unchanged week has an unchanged report.
 15. **Upgrade 22 → 23.** Each NPC gets `postLead` = she has a post; `garrison` = `{}`. A v22 save that already carries either field is refused and its text stays.
 
+## Clarifications after F1 Step 0 (2026-12-28)
+
+**For F1**
+
+1. **The cut.** F1 holds the whole state, `garrison` with its checks and `trimGarrison` included, so F2 needs no new ruleset. Nothing in F1 creates a recruit or a soldier, and nothing gives them an effect. A valid save that already has some stays valid through workers, closing, replacing, upgrading, release and raid.
+2. **Who was at work** is an opening fact. End Week keeps `workedAt`, a map from each NPC who works by the tests of today to her building at the opening. Friend and rival at the post (Stress), and "they met" for the bonds, read this map; a lead who recovers, leaves or loses her Mine later in the same End Week changes nothing in it. The home rules and the hobby rule stay as they are. `npc-interaction-week.ts` passes the map on.
+3. **A lead who does not work** keeps her title. The team then has no lead's part and no lead's traits; helpers stay at half. Exhausted, resting, in training, away or in surgery all count the same.
+4. **Promotion** compares `character.skills` without items, potions or love, then the lower id. An exhausted helper can be promoted. `settlePostLeads` runs once after each complete batch of changes. A replaced building has nobody left, so nobody is promoted.
+5. **`report.newLeads`** holds only promotions that End Week itself caused. A promotion after an action in Planning is visible at once and is not stored for a letter.
+6. **The source of departures** includes the woman whose husband takes her back; the command that owns the roster settles the leads after every departure of the week.
+7. **Parts are never negative:** a skill below 50 gives 0, for a helper as for a lead. With the divisor `d` from data, `teamBonus` = ⌊(d × lead + helpers) / d⌋.
+8. **Saves.** Each stored NPC row is checked by itself first, with today's error for that row; places, leads, beds and Mansion rules are checked once on the complete roster. v21 upgrades to a fixed 22 and then runs the new step; all older chains follow. An own `garrison` or `postLead` in a v22 save is refused, never overwritten. A v22 save may hold `city` NPCs and known women.
+9. **New keys come last:** `postLead` in an NPC, `garrison` in the society.
+10. **Speed.** One pass over the NPCs and one over the bonds build teams, rivals and neighbours. No search through all bonds or tiles for each NPC.
+11. **Existing tests** change exactly as in §2 of the packet. An expected value that is not in its list (c) is a HOLD. Tests that belong to raid, training, Watch House staffing or the crime preview wait for F2.
+12. **UI in F1:** an NPC can be posted wherever a place is free, with the labels of today; the craft forecast uses the team. No other change can be seen, and `SET_POST_LEAD` has no button yet.
+
+**For F2**
+
+13. **Raid.** Deaths = max(0, min(all workers of enabled Watch Houses and Barracks, 1 / 2 / 3) − ⌊soldiers in enabled Barracks / 4⌋). The dead are chosen by kind over the whole city: Watch House guards, Barracks guards, recruits with the fewest weeks, soldiers; within a kind in today's order of `city.tiles`. A raid still needs at least one worker there to happen.
+14. **Unpaid upkeep:** soldiers of an enabled Barracks save lives, but give no Security and do not train.
+15. **Report row:** `volunteers` = all new recruits, `guardsSigned` = those of them who were guards, `soldiers` = finished this week, `paused` = there are recruits and training stands still for any reason.
+16. **Draws.** Training, leads and saved lives use no random draw. Another Security or idle Watch House can lead to another event, as today, with the same draws of the same stream.
+17. The crime chance on screen uses the same NPC guards and upkeep as End Week.
+
 ## File allowlist
 
 ```
 F1  core: data/npc-posts.json (new), data/{validate,check}.ts, data/tuning.json (ruleset id), posts/{catalog,rules,invariants}.ts (new),
-    trial/{items,order,crime,society,state,types}.ts, world/{npc,npc-generator}.ts, index.ts
-    persistence: upgrade-v22.ts (new), upgrade-v21.ts, session-records.ts, character-life-save.ts, world-session-save.ts, index.ts;
-    upgrade-v15.ts to -v20.ts only where the chain needs the new step
-    simulation: garrison-week.ts (new), world-npc.ts, world-npc-apply.ts, character-life-command.ts, character-life-observation.ts, mansion-command.ts,
-    npc-acquisition.ts, household-week.ts, npc-life-week.ts, npc-bonds-week.ts, tile-trial-week.ts, tile-trial-apply.ts, workshop-operation.ts,
-    order-week.ts, crime-week.ts, craft-week.ts, society-facilities.ts, society-week.ts
-    ui: character-life-session.ts, world-npc-session.ts, world-session.ts (upgrade wiring only)
+    trial/{items,society,state,types}.ts, world/{npc,npc-generator}.ts, index.ts
+    persistence: upgrade-v22.ts (new), upgrade-v21.ts, session-records.ts, character-life-save.ts, world-session-save.ts, index.ts
+    simulation: world-npc.ts, world-npc-apply.ts, character-life-command.ts, character-life-observation.ts, mansion-command.ts, npc-acquisition.ts,
+    npc-interaction-week.ts, npc-life-week.ts, npc-bonds-week.ts, tile-trial-week.ts, tile-trial-apply.ts, workshop-operation.ts, order-week.ts,
+    crime-week.ts (counts after a raid only), craft-week.ts, society-facilities.ts
+    ui: character-life-session.ts, world-npc-session.ts, world-session.ts (upgrade wiring only); items-view.ts (craft forecast);
+    CharacterLifeCharacters.svelte (free places only)
     tests: guard-bot/{commands,properties}.ts, helpers/npcs.ts
-F2  ui: posts-view.ts, PostTeam.svelte, BarracksCard.svelte (new), lazy-panel.ts, CharacterLifeCharacters.svelte, CharacterLifeCity.svelte,
-    TileManagement.svelte, InsideCity.svelte, report-letters.ts, SoloWeekReport.svelte, society-view.ts
+F2  core: posts/rules.ts, trial/{order,crime,types}.ts, index.ts
+    simulation: garrison-week.ts (new), tile-trial-week.ts, character-life-command.ts, order-week.ts, crime-week.ts, tile-trial-apply.ts, society-facilities.ts
+    ui: posts-view.ts, PostTeam.svelte, BarracksCard.svelte (new), lazy-panel.ts, CharacterLifeCharacters.svelte, CharacterLifeCity.svelte,
+    CharacterLifeShell.svelte (crime preview), TileManagement.svelte, InsideCity.svelte, OutsideCity.svelte (names the lead),
+    report-letters.ts, SoloWeekReport.svelte, society-view.ts
     tests/e2e: work-slots.spec.ts (new)
 ```
 
@@ -110,7 +141,8 @@ F2  ui: posts-view.ts, PostTeam.svelte, BarracksCard.svelte (new), lazy-panel.ts
   - The first NPC leads; `SET_POST_LEAD` moves the flag to one other; each refusal of Decision 13 leaves the session byte-identical.
   - Review Focus 1: unassign, Mansion, sale, release, contract end, death for the Lord, replaced building. A helper with combat 60 leads before one with 55; with equal skill the lower id leads.
   - The roster refuses two leads, no lead, a lead without a post, four NPCs in a building; the garrison refuses an entry on another building, on a closed Barracks, an empty entry, 3 or 5 recruit groups, −1, 1.5, one more than the workers.
-  - The v22 saves upgrade as in Decision 15 with nothing else changed; a broken one keeps its text.
+  - The v22 saves upgrade as in Decision 15 with nothing else changed; a broken one keeps its text. Rows stored with a helper before her lead load.
+  - A garrison with 3 soldiers, 3 recruits and 2 guards: `SET_WORKERS` 3 leaves the soldiers; closing and replacing delete it; an upgrade keeps it; after a raid and a release the counts add up.
 - [ ] **GREEN**, then commit `feat(core): places and leads at work, ruleset 23`.
 
 ### Task F1.2: What a team gives
@@ -125,7 +157,19 @@ F2  ui: posts-view.ts, PostTeam.svelte, BarracksCard.svelte (new), lazy-panel.ts
   - Stress: work 4, friend 2, rival 5, friend and rival 3; the same pair at home and at work counts once. Closeness grows by 2 a week for two at one post in different homes; it falls while one of them rests by order.
 - [ ] **GREEN**, then commit `feat(simulation): teams at work`.
 
-### Task F1.3: The Barracks
+### Task F1.3: Guard bot, sameness and speed
+- [ ] The bot fills places and changes leads. Properties: one lead for each building with NPCs; places respected; recruits + soldiers never above the workers of a Barracks; population changes only by arrivals and deaths; a refusal changes nothing. A prepared start shows each new command accepted.
+- [ ] Sameness: 40 seeds × 30 weeks with at most one NPC in a building, Barracks and Watch Houses included, equal `main`, new fields removed.
+- [ ] 500 seeds × 2 difficulties × 104 weeks at the exact final head, 0 violations.
+- [ ] End Week by the owner's rule on TUF, at the exact final head: the two towns of P7-H and a town with 100 NPCs in full teams, as many posted as the map allows, three Barracks among them.
+- [ ] Balance, for the owner to read, not pinned: a city of 30 NPCs over 52 weeks with one NPC in each building against full teams: Gold, goods, item prices, Security. Market prices stand first.
+- [ ] Commit `test(simulation): guard bot forms teams`.
+
+---
+
+## PR F2: the Barracks and all screens
+
+### Task F2.0: The Barracks, rules
 **Files:** `garrison-week.ts`, `tile-trial-week.ts`, `tile-trial-apply.ts`, `society-facilities.ts`, `crime-week.ts`, `trial/{order,crime}.ts`. Test `simulation/src/__tests__/garrison-training.test.ts`.
 **Produces:** `runGarrisonWeek(city, posts, operatingIds)`, `trimGarrison`.
 - [ ] **RED:**
@@ -139,17 +183,7 @@ F2  ui: posts-view.ts, PostTeam.svelte, BarracksCard.svelte (new), lazy-panel.ts
   - A Watch House with an NPC guard and no worker is not idle; exhausted, unpaid or closed it is.
 - [ ] **GREEN**, then commit `feat(simulation): volunteers become soldiers`.
 
-### Task F1.4: Guard bot, sameness and speed
-- [ ] The bot fills places, changes leads and staffs Barracks. Properties: one lead for each building with NPCs; places respected; guards + recruits + soldiers = workers; population changes only by arrivals and deaths; a refusal changes nothing. A prepared start shows each new command accepted.
-- [ ] Sameness: 40 seeds × 30 weeks with at most one NPC in a building and none in a Barracks or Watch House equal `main`, new fields removed.
-- [ ] 500 seeds × 2 difficulties × 104 weeks at the exact final head, 0 violations.
-- [ ] End Week by the owner's rule on TUF, at the exact final head: the two towns of P7-H and a town with 100 posted NPCs in full teams and three Barracks.
-- [ ] Balance, for the owner to read, not pinned: a city of 30 NPCs over 52 weeks with one NPC in each building against full teams: Gold, goods, item prices, Security. Market prices stand first.
-- [ ] Commit `test(simulation): guard bot forms teams`.
-
----
-
-## PR F2: screens
+- [ ] The checks of F1.3 again at the final head of F2, with Barracks in training: bot with 500 seeds, sameness without an NPC in a Barracks or Watch House, End Week with three full Barracks.
 
 ### Task F2.1: The Work tab and the team of a building
 **Files:** `posts-view.ts`, `PostTeam.svelte`, `CharacterLifeCharacters.svelte`, `TileManagement.svelte`, `InsideCity.svelte`, `lazy-panel.ts`.

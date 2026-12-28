@@ -115,7 +115,7 @@ At Crime 20 a raid comes in about 3 % of weeks, at Crime 60 in about 8 %, so sol
 
 ## 11. Delivery
 
-Two PRs: **F1** state, ruleset 23, rules and saves, with no new button; **F2** the screens. Before F1 is merged, at its exact final head: guard bot with 500 seeds and the new commands, sameness against `main`, and End Week with 100 posted NPCs in full teams below 50 ms on TUF. F2: first download below 250,000 B.
+Two PRs, cut anew after Step 0 (owner, 2026-12-28, verbatim: "Duyệt file và test F1"): **F1** state, ruleset 23, places, leads and teams, with no new button; **F2** the Barracks, the Watch House and all screens. Before F1 is merged, at its exact final head: guard bot with 500 seeds and the new commands, sameness against `main`, and End Week with 100 posted NPCs in full teams below 50 ms on TUF. F2: first download below 250,000 B.
 
 ## 12. My calls, for the owner to check
 
