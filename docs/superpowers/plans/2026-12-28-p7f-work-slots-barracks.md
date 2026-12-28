@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-28-p7f-work-slots-barracks-design.md` v0.1 on `docs/p7-npc-design`, approved by the owner (Tân) on 2026-12-28, verbatim: "Duyệt spec P7-F".
 
-**Plan approval:** waiting for the owner. Existing tests to change and files outside the allowlist need one owner answer per PR (Step 0).
+**Plan approval:** the owner (Tân) approved this plan on 2026-12-28, verbatim: "Duyệt kế hoạch P7-F". Existing tests to change and files outside the allowlist need one owner answer per PR (Step 0).
 
 **Branches:** `feat/work-slots-rules` (F1), then `feat/work-slots-screens` (F2), each from the latest `main` (`73ec00aa` today).
 
