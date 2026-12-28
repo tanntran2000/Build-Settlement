@@ -85,6 +85,7 @@ New: `shipped-data.test.ts`, `outing-view.test.ts`, `outing.spec.ts` (58 cases).
 - "Duyệt gộp vào H2" (check the shipped data at build and in tests)
 - "Duyệt file và test H2" (three more product files, the one existing test, the display copy, points 25 to 34)
 - "Duyệt sửa H2 lượt 3" (AGENTS §4: fix-3, point 35)
+- "Để dot merge" (2026-12-28, G5 for head `40861c3d`)
 - Standing approval: "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy" and "Ưu tiên tự động vận hành có lỗi hoặc cần brainstorming quan trọng để tạo tính năng mới thì kêu tôi / Hoặc những lỗi nghiêm trọng cần tôi quyết định"
 
 The Builder copies leave out pictures, patches and large raw files that its `SHA256SUMS.txt` files also list; those stay in the mailbox under `carry-over/p7h-h2-local/`.
