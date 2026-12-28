@@ -33,6 +33,8 @@ The cloud smoke differs from the repo config in a Chromium override (`tester/pw-
 
 | Run | Head | Result |
 |---|---|---|
+| **Guard bot, cloud: 500 seeds × 2 difficulties × 104 weeks (plan H1.5)** | `c6873f5f` | 1,000 games, 1,172,450 steps, 92,107 closed weeks, 280 falls, **0 violations** (`tester/h1-5-exact-head/guard-500.json`) |
+| **Sameness, cloud: 40 games × 30 weeks without the feature, against `main` (plan H1.5)** | `c6873f5f` | equal after removing `wander` and mapping the ruleset (`tester/h1-5-exact-head/digest.json`); the three markets are byte-identical (`market.json`) |
 | Guard bot, cloud: 10 seeds × 2 difficulties × 104 weeks | `c6873f5f` | 20 games, 19,455 steps, 0 violations (`tester/guard-bot-c6873f5f/`) |
 | Courting bot, cloud: 12 games of up to 40 weeks, careful play | `c6873f5f` | no violation, no `EXECUTION_ERROR` (`tester/court/courting-c6873f5f.json`) |
 | Three kinds of fuzz with edited saves, cloud | `c6873f5f` | 52,030 commands on 1,900 accepted saves: no `EXECUTION_ERROR` (`tester/court/c6873f5f-*.json`; `h` = weeks near the largest safe integer, `m` = edited played saves, `f` = built saves) |
@@ -40,25 +42,29 @@ The cloud smoke differs from the repo config in a Chromium override (`tester/pw-
 | Guard bot, TUF: 500 seeds, 44,888 weeks, 160 falls | `6db86a58` | 0 violations (`builder/guard.json`) |
 | Sameness, TUF: 40 games × 30 weeks without the feature, against `main` | `6db86a58` | equal after removing `wander` and mapping the ruleset (`builder/digest.json`); the three markets are byte-identical (`builder/market.json`) |
 
-The runs at `6db86a58` were not repeated: the three fixes change guards, refusals and caps for edited saves, and no number, roll or duration of ordinary play. TASK-63 compared fix-3 with the head before it in 138 results: equal.
+**Update 2026-12-28.** Plan H1.5 asks for its measurements at the exact final head. The first version of this folder used the runs at `6db86a58` and `3ffe95ff` in their place, which the audit before the merge rightly refused. All of H1.5 was then repeated at `c6873f5f`: the 500 seeds, the sameness, the pace (cloud) and End Week (TUF). The older rows stay for the record.
 
 ## End Week on TUF (limit 50 ms)
 
 | Town | `main` median | PR median | Head | Source |
 |---|---|---|---|---|
+| **100 NPCs, 3 known women** | 23.070 ms | **23.462 ms** | `c6873f5f` | `builder/exact-head-timing/timing.json` |
+| **100 NPCs who came from the city** | 25.879 ms | **26.125 ms** | `c6873f5f` | `builder/exact-head-timing/timing-city.json` |
 | 100 NPCs, 3 known women | 25.336 ms | 25.161 ms | `3ffe95ff` | `builder/fix-1/timing.json` |
 | 100 NPCs who came from the city | 27.718 ms | 27.673 ms | `6db86a58` | `builder/timing-city.json` |
 
-200 alternating pairs after 32 warm-ups each. Fix-2 and fix-3 leave End Week's work unchanged, one `Math.min` excepted, and were not timed again.
+200 alternating pairs after 32 warm-ups each. At the final head p95 is 27.408 ms and 30.327 ms. The last two rows are the earlier runs.
 
 ## Pace against the spec's model
 
-200 games for each policy until she joins, TUF at `6db86a58` (`builder/pace-rush.json`, `builder/pace-careful.json`).
+200 courtships for each policy until she joins. Final head `c6873f5f`, cloud (`tester/h1-5-exact-head/pace-rush.json`, `pace-careful.json`):
 
 | Policy | Weeks, spec → real | Action points, spec → real | Husband's visits, spec → real |
 |---|---|---|---|
-| Rush | 14 → 15 | 24 → 29 | 1.9 → 2.83 |
-| Careful | 23 → 14 | 28 → 19 | 0 → 0 |
+| Rush | 14 → 15 | 24 → 29 | 1.9 → 2.82 |
+| Careful | 23 → 13 | 28 → 18 | 0 → 0 |
+
+The earlier run at `6db86a58` gave 15 / 29 / 2.83 and 14 / 19 / 0. Its script wiped the week's log after the first meeting; since fix-1 the engine refuses such a state, so the script stopped at the final head. `pace-exact-head.cjs` keeps the log and counts from the first week with two action points left. Nothing else in it changed.
 
 Careful play is faster than the model said. Nothing was tuned; the owner was told and decides after playing H2.
 
