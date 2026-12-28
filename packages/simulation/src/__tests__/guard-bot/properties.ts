@@ -1,5 +1,5 @@
 import { createHash } from 'node:crypto';
-import { isNpcCondition, NPC_NTR, isLiveCharacterLifeSessionState, type CharacterLifeSessionState } from '@haven/core';
+import { NPC_POSTS, isNpcCondition, NPC_NTR, isLiveCharacterLifeSessionState, type CharacterLifeSessionState } from '@haven/core';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
 import type { CharacterLifeCommandResult } from '../../character-life-command.js';
 import * as observation from '../../character-life-observation.js';
@@ -82,6 +82,8 @@ export function checkStep(before: CharacterLifeSessionState, beforeText: string,
   if (!('thrown' in result) && result.success) {
     if (!isLiveCharacterLifeSessionState(result.next))
       return failure('P1', 'Successful command returned an invalid live session.');
+    const postFailure = checkPostTeams(result.next);
+    if (postFailure) return postFailure;
     const ntrFailure = checkNtrInvariants(result.next);
     if (ntrFailure) return ntrFailure;
     const wanderFailure = checkWander(result.next);
@@ -251,4 +253,35 @@ export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailu
     }
     return null;
   } catch { return invalid(); }
+}
+
+// Count independently of roster validation and lead repair.
+export function checkPostTeams(state: CharacterLifeSessionState): GuardFailure | null {
+  const buildings = new Map(state.city.tiles.map(tile => [tile.id, tile.building]));
+  const teams = new Map<string, { count: number; leads: number }>();
+  for (const npc of state.npcs) {
+    if (npc.postTileId === null) {
+      if (npc.postLead) return failure('P1', 'A postless NPC leads a team.');
+      continue;
+    }
+    const team = teams.get(npc.postTileId) ?? { count: 0, leads: 0 };
+    team.count++;
+    team.leads += Number(npc.postLead);
+    teams.set(npc.postTileId, team);
+  }
+  for (const [id, team] of teams) {
+    const building = buildings.get(id);
+    const places = building && Object.hasOwn(NPC_POSTS.skills, building.typeId)
+      ? building.typeId === 'watch-house' ? NPC_POSTS.places['watch-house'] : NPC_POSTS.places.byLevel[building.level - 1]
+      : 0;
+    if (!places || team.count > places || team.leads !== 1)
+      return failure('P1', 'Post places or the single-lead rule failed.');
+  }
+  for (const [id, row] of Object.entries(state.city.society!.garrison)) {
+    const building = buildings.get(id);
+    const count = row.soldiers + row.recruits.reduce((sum, n) => sum + n, 0);
+    if (!building?.enabled || building.typeId !== 'military-barracks' || count <= 0 || count > building.workers)
+      return failure('P1', 'Garrison labels exceed the workers of an enabled Barracks.');
+  }
+  return null;
 }

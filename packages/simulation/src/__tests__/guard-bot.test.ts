@@ -4,7 +4,8 @@ import { isAbsolute, relative, resolve, sep, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
 import { afterAll, describe, expect, it } from 'vitest';
-import { createSeededRandom, type CharacterLifeSessionState, type DifficultyId } from '@haven/core';
+import { createSeededRandom, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type CharacterLifeSessionState, type DifficultyId } from '@haven/core';
+import { withNpcs, NPC_TEST_KEYS } from '@haven/core/testing/npcs';
 import { executeCharacterLifeCommand } from '../character-life-command.js';
 import { ALL_COMMAND_TYPES } from './guard-bot/commands.js';
 import { runGuard, compareRuns, compareReload, runReplay, toReplay } from './guard-bot/run.js';
@@ -226,9 +227,27 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
         expect(difference).toBeNull();
       });
     }, FIXED_TIMEOUTS[`determinism-${seed}`]);
-    it('tries all 67 command types across the six fixed baselines', () => {
+    it('accepts a lead change from a prepared team', () => {
+      const made = createCharacterLifeSession(42, { ...DEFAULT_PLAYER_DRAFT, currentName: 'Guard Keeper' });
+      expect(made.success).toBe(true);
+      if (!made.success) throw Error(made.error.message);
+      let state = withNpcs(made.value, NPC_TEST_KEYS);
+      for (const npc of state.npcs.slice(0, 2)) {
+        const assigned = executeCharacterLifeCommand(state, { type: 'ASSIGN_NPC',
+          npcId: npc.character.id, tileId: 'field-1', expectedRevision: state.city.revision });
+        expect(assigned.success).toBe(true);
+        if (!assigned.success) throw Error(assigned.error.message);
+        state = assigned.next;
+      }
+      const result = executeCharacterLifeCommand(state, { type: 'SET_POST_LEAD',
+        npcId: state.npcs[1].character.id, expectedRevision: state.city.revision });
+      coverage.SET_POST_LEAD.tried++;
+      expect(result.success).toBe(true);
+      if (result.success) coverage.SET_POST_LEAD.accepted++;
+    });
+    it('tries all 68 command types across the six fixed baselines and the prepared team', () => {
       measure('coverage', () => {
-        expect(ALL_COMMAND_TYPES).toHaveLength(67);
+        expect(ALL_COMMAND_TYPES).toHaveLength(68);
         expect(cache.size).toBe(6);
         expect(Object.keys(coverage).sort()).toEqual([...ALL_COMMAND_TYPES, 'MALFORMED'].sort());
         for (const type of ALL_COMMAND_TYPES) expect(coverage[type].tried, type).toBeGreaterThanOrEqual(1);

@@ -5,6 +5,8 @@ import { deserializeCharacterLifeSave, serializeCharacterLifeSave, recordsToSess
 import { executeCharacterLifeCommand } from '../character-life-command.js';
 import { releaseSocietyWorkers } from '../society-facilities.js';
 import { resolveCrimeWeek } from '../crime-week.js';
+import { drawCommand } from './guard-bot/commands.js';
+import { checkPostTeams } from './guard-bot/properties.js';
 type S = core.CharacterLifeSessionState;
 function start() {
   const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Team Keeper' });
@@ -141,3 +143,33 @@ it('preserves imported garrison labels through worker, close, replace, upgrade, 
   expect(core.isTileTrialState(reduced)).toBe(true);
 });
 
+it('the guard bot accepts assignment into a free place and a new lead from a prepared team', () => {
+  const s = posted(), random = core.createSeededRandom(42), accepted = new Set<string>();
+  for (let i = 0; i < 1000; i++) {
+    const raw = drawCommand(s, random) as Record<string, unknown>;
+    if (raw?.type !== 'ASSIGN_NPC' && raw?.type !== 'SET_POST_LEAD') continue;
+    const result = executeCharacterLifeCommand(s, raw);
+    if (result.success) {
+      accepted.add(raw.type);
+      expect(checkPostTeams(result.next)).toBeNull();
+    }
+  }
+  expect([...accepted].sort()).toEqual(['ASSIGN_NPC', 'SET_POST_LEAD']);
+  const bad = structuredClone(s);
+  bad.npcs[1].postLead = true;
+  expect(checkPostTeams(bad)?.property).toBe('P1');
+});
+
+it.each(['target', 'other'] as const)('a lead change checks only the %s pending-refusal NPC', pending => {
+  const s = posted();
+  const target = s.npcs[1].character.id;
+  const npcId = pending === 'target' ? target : s.npcs[0].character.id;
+  s.player.actions = {
+    ...core.createPlayerActionLog(s.city.world.week, false),
+    entries: [{ seq: 0, action: 'date', npcId, outcome: 'refused' }],
+    pending: { seq: 0, npcId, action: 'date', part: null },
+  };
+  expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
+  if (pending === 'target') denied(s, 'SET_POST_LEAD', { npcId: target }, 'REFUSAL_OPEN');
+  else expect(flags(ok(s, 'SET_POST_LEAD', { npcId: target }).next)).toEqual([false, true, false]);
+});
