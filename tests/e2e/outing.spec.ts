@@ -1,10 +1,10 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
 import { join } from 'node:path';
-import { homeBeds, wanderNpc } from '../../packages/core/src/index.ts';
+import { homeBeds, ITEM_CATALOG, wanderNpc } from '../../packages/core/src/index.ts';
 import { seedFixtureMansionBeds, withNpcs } from '../../packages/core/src/__tests__/helpers/npcs.ts';
 import { executeCharacterLifeCommand } from '../../packages/simulation/src/character-life-command.ts';
 import { recruitmentSpace } from '../../packages/simulation/src/npc-acquisition.ts';
-import { exportLife, go, importLife, keyActivate, makeLife, withBrowserNpcs } from './character-life-navigation.helpers.ts';
+import { exportLife, go, importLife, keyActivate, makeLife, selectArea, selectPerson, withBrowserNpcs } from './character-life-navigation.helpers.ts';
 import { woman } from '../../packages/simulation/src/__tests__/wander-fixture.ts';
 
 function acquaintances(cards = 0, seed = 42) {
@@ -379,4 +379,166 @@ test('fix-1 failed city-letter text is caught and retries after planning the nex
   expect(await runtimeCodes(page)).toContain('PANEL_LOAD_FAILED');
   expect(await runtimeCodes(page)).not.toContain('UNHANDLED_REJECTION');
   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
+});
+
+const outingDetails = (page: Page) => page.locator('[data-life-view="city"] > details').first();
+const acquaintanceDetails = (page: Page, index: number) => page.locator('[data-acquaintance-summary]').nth(index).locator('..');
+const acquaintanceCard = (page: Page, index: number) => acquaintanceDetails(page, index).getByTestId('acquaintance-card');
+async function openFix2Women(page: Page, count = 2) {
+  await go(page, 'city');
+  if (!await outingDetails(page).evaluate(node => (node as HTMLDetailsElement).open)) await outingDetails(page).locator(':scope > summary').click();
+  await expect(page.getByRole('region', { name: 'Go out', exact: true })).toBeVisible();
+  for (let index = 0; index < count; index++) {
+    if (!await acquaintanceDetails(page, index).evaluate(node => (node as HTMLDetailsElement).open)) await page.locator('[data-acquaintance-summary]').nth(index).click();
+    await expect(acquaintanceCard(page, index)).toBeVisible();
+  }
+}
+async function increaseFix2Levy(page: Page) {
+  await page.locator('#life-nav-player').click();
+  await page.getByRole('button', { name: 'Increase weekly levy', exact: true }).click();
+  await page.getByRole('dialog', { name: 'Player', exact: true }).getByRole('button', { name: 'Close', exact: true }).click();
+}
+async function nextFix2Week(page: Page) {
+  await page.getByTestId('life-end-week').click();
+  await expect(page.getByRole('button', { name: 'Plan next week', exact: true })).toHaveAttribute('aria-disabled', 'false');
+  await page.getByRole('button', { name: 'Plan next week', exact: true }).click();
+  await go(page, 'city');
+}
+async function expectFix2GiftReset(card: Locator, reason = 'Select an item in storage.') {
+  await expect(card.getByLabel(/^Gift for/).locator('option:checked')).toHaveText('Choose an item');
+  const gift = card.getByRole('button', { name: /^Gift/ });
+  await expect(gift).toHaveAttribute('aria-disabled', 'true');
+  await expect(card.locator(`[id="${await gift.getAttribute('aria-describedby')}"]`)).toContainText(reason);
+}
+
+for (const count of [2, 3]) for (const opened of [true, false]) test(`fix-2 P1 opens all ${count} new husbands; panel open before End Week: ${opened}`, async ({ page }) => {
+  const s = acquaintances();
+  s.player.wander.known.slice(0, count).forEach(row => { row.suspicion = 100; });
+  s.player.actions.entries = s.player.wander.known.slice(0, count).map((row, seq) => ({ seq, npcId: row.id, action: 'visit', outcome: 'done' }));
+  await page.goto('/'); await importLife(page, s); await openFix2Women(page, 0);
+  if (!opened) await outingDetails(page).locator(':scope > summary').click();
+  await nextFix2Week(page);
+  const shown = page.locator('[data-testid="husband-card"]:visible');
+  await expect(shown).toHaveCount(count);
+  await expect(shown.first().getByRole('heading')).toBeFocused();
+  for (let left = count; left > 0; left--) {
+    await expect(page.locator('#life-wander-reminder')).toHaveText(left === 1
+      ? 'A husband is at your gate. End Week counts as backing off.' : `${left} husbands are at your gate. End Week counts as backing off.`);
+    await shown.first().getByRole('button', { name: /^Threaten him/ }).click();
+    await expect(shown).toHaveCount(left - 1);
+  }
+  await expect(page.locator('#life-wander-reminder')).toHaveCount(0);
+});
+
+for (const action of ['threaten', 'talk', 'empty', 'persuade'] as const) test('fix-2 P2 clears the previous week’s ' + action + ' result and keeps disclosure/home/part', async ({ page }) => {
+  const s = acquaintances(action === 'threaten' ? 1 : 0); seedFixtureMansionBeds(s.city);
+  if (action === 'persuade') {
+    const probe = executeCharacterLifeCommand(s, { type: 'PERSUADE', id: s.player.wander.known[0].id, homeTileId: 'estate-2', expectedRevision: s.city.revision });
+    expect(probe.success && probe.next.player.actions.entries.at(-1)?.outcome).toBe('refused');
+  }
+  await page.goto('/'); await importLife(page, s); await openFix2Women(page);
+  const card = acquaintanceCard(page, 0);
+  await card.getByLabel(/^Home for/).selectOption('estate-2'); await card.getByLabel(/^Intimacy with/).selectOption('mouth');
+  if (action === 'empty') await page.getByRole('region', { name: 'Go out', exact: true }).getByRole('button', { name: /^The streets/ }).click();
+  else await card.getByRole('button', { name: action === 'threaten' ? /^Threaten him/ : action === 'talk' ? /^Talk/ : /^Persuade/ }).click();
+  await expect(page.locator(action === 'threaten' || action === 'talk' ? '[data-visit-result]' : '[data-outing-result]')).toBeVisible();
+  await page.getByTestId('life-end-week').click();
+  const letter = page.getByRole('region', { name: 'From the city', exact: true });
+  let lines: string[] = [];
+  if (action !== 'threaten') { await expect(letter).toBeVisible(); lines = await letter.locator('p').allTextContents(); expect(lines.length).toBeGreaterThan(0); }
+  await page.getByRole('button', { name: 'Plan next week', exact: true }).click(); await go(page, 'city');
+  await expect(page.locator('[data-outing-result],[data-visit-result]')).toHaveCount(0);
+  await expect(acquaintanceDetails(page, 0)).toHaveJSProperty('open', true); await expect(acquaintanceDetails(page, 1)).toHaveJSProperty('open', true);
+  await expect(acquaintanceDetails(page, 2)).toHaveJSProperty('open', false);
+  await expect(acquaintanceCard(page, 0).getByLabel(/^Home for/)).toHaveValue('estate-2');
+  await expect(acquaintanceCard(page, 0).getByLabel(/^Intimacy with/)).toHaveValue('mouth');
+  if (lines.length) { await go(page, 'reports'); await expect(letter.locator('p')).toHaveText(lines); }
+});
+
+for (const matter of ['husband', 'meeting'] as const) test('fix-2 P3 manual closures survive levy with an older ' + matter, async ({ page }) => {
+  const s = matter === 'husband' ? acquaintances(2) : reminderState('meeting').s;
+  if (matter === 'husband') seedFixtureMansionBeds(s.city);
+  await page.goto('/'); await importLife(page, s); await go(page, 'city');
+  if (matter === 'husband') {
+    const card = acquaintanceCard(page, 0);
+    await card.getByLabel(/^Home for/).selectOption('estate-2'); await card.getByLabel(/^Intimacy with/).selectOption('mouth');
+    await page.locator('[data-acquaintance-summary]').first().click();
+  }
+  await outingDetails(page).locator(':scope > summary').click(); await increaseFix2Levy(page);
+  await expect(outingDetails(page)).toHaveJSProperty('open', false);
+  await outingDetails(page).locator(':scope > summary').click();
+  if (matter === 'husband') {
+    await expect(acquaintanceDetails(page, 0)).toHaveJSProperty('open', false);
+    await expect(acquaintanceDetails(page, 1)).toHaveJSProperty('open', true);
+    await page.locator('[data-acquaintance-summary]').first().click();
+    await expect(acquaintanceCard(page, 0).getByLabel(/^Home for/)).toHaveValue('estate-2');
+    await expect(acquaintanceCard(page, 0).getByLabel(/^Intimacy with/)).toHaveValue('mouth');
+  } else await expect(page.getByTestId('outing-meeting-heading')).not.toBeFocused();
+});
+
+for (const transition of ['matter-quiet', 'quiet-matter', 'matter-matter'] as const) test('fix-2 P3 Import resets the old save’s disclosure/focus/result: ' + transition, async ({ page }) => {
+  const old = acquaintances(transition === 'quiet-matter' ? 0 : 2);
+  const oldItem = old.city.society!.items.nextItemId++;
+  old.city.society!.items.consumables.push({ id: oldItem, defId: 'cherry-lipstick' });
+  await page.goto('/'); await importLife(page, old); await openFix2Women(page);
+  const name = wanderNpc(old.city.world.worldMetadata.worldSeed, old.player.wander.known[0]).npc.character.name;
+  const card = page.getByTestId('acquaintance-card').filter({ has: page.getByRole('heading', { level: 3, name: new RegExp('^' + name + ' · ') }) });
+  if (transition !== 'quiet-matter') await card.getByRole('button', { name: /^Threaten him/ }).click();
+  await card.getByRole('button', { name: /^Talk/ }).click();
+  await card.getByLabel(/^Gift for/).selectOption(String(oldItem));
+  const incoming = transition === 'matter-quiet' ? makeLife(42) : acquaintances(1, 123456);
+  if (transition !== 'matter-quiet') incoming.city.society!.items.consumables.push({ id: incoming.city.society!.items.nextItemId++, defId: 'cherry-lipstick' });
+  await importLife(page, incoming);
+  await expect(outingDetails(page)).toHaveJSProperty('open', transition !== 'matter-quiet');
+  await expect(page.locator('[data-outing-result],[data-visit-result]')).toHaveCount(0);
+  if (transition !== 'matter-quiet') {
+    await expect(page.locator('[data-testid="husband-card"]:visible')).toHaveCount(1);
+    await expect(page.getByTestId('husband-card').getByRole('heading')).not.toBeFocused();
+    await expectFix2GiftReset(acquaintanceCard(page, 0), 'Answer her husband first.');
+    await outingDetails(page).locator(':scope > summary').click(); await increaseFix2Levy(page);
+    await expect(outingDetails(page)).toHaveJSProperty('open', false);
+  }
+});
+
+test('fix-2 P3 Import discards an arrival focus request made while Report was open', async ({ page }) => {
+  const s = acquaintances(); s.player.wander.known[0].suspicion = 100;
+  s.player.actions.entries = [{ seq: 0, action: 'visit', npcId: s.player.wander.known[0].id, outcome: 'done' }];
+  await page.goto('/'); await importLife(page, s); await openFix2Women(page, 0);
+  await page.getByTestId('life-end-week').click(); await page.getByRole('button', { name: 'Plan next week', exact: true }).click();
+  await importLife(page, acquaintances(1, 123456));
+  await expect(page.getByTestId('husband-card')).toBeVisible();
+  await expect(page.getByTestId('husband-card').getByRole('heading')).not.toBeFocused();
+  await expect(page.locator('[data-outing-result],[data-visit-result]')).toHaveCount(0);
+});
+
+test('fix-2 P4 spending a shared chosen gift resets both cards', async ({ page }) => {
+  const s = acquaintances(), items = s.city.society!.items, id = items.nextItemId++;
+  items.consumables.push({ id, defId: 'cherry-lipstick' }, { id: items.nextItemId++, defId: 'peach-lipstick' });
+  await page.goto('/'); await importLife(page, s); await openFix2Women(page);
+  for (let index = 0; index < 2; index++) await acquaintanceCard(page, index).getByLabel(/^Gift for/).selectOption(String(id));
+  await acquaintanceCard(page, 0).getByRole('button', { name: /^Gift/ }).click();
+  for (let index = 0; index < 2; index++) await expectFix2GiftReset(acquaintanceCard(page, index));
+});
+
+test('fix-2 P4 a stored gift that is equipped and returned stays unselected', async ({ page }) => {
+  const s = acquaintances(), items = s.city.society!.items, id = items.nextItemId++;
+  const [defId, definition] = Object.entries(ITEM_CATALOG).find(([, item]) => item.kind === 'player' && item.slot === 'weapon' && item.rarity === 'common')!;
+  items.storage.push({ item: { id, defId }, expiresWeek: 4 });
+  await page.goto('/'); await importLife(page, s); await openFix2Women(page);
+  for (let index = 0; index < 2; index++) await acquaintanceCard(page, index).getByLabel(/^Gift for/).selectOption(String(id));
+  await selectPerson(page, 'player');
+  const equipment = (await selectArea(page, 'Inventory')).getByRole('region', { name: 'Equipment', exact: true });
+  await equipment.getByRole('button', { name: 'Temporary storage', exact: true }).click();
+  await equipment.getByRole('article', { name: definition.name, exact: true }).getByRole('button', { name: 'Claim', exact: true }).click();
+  await equipment.getByRole('group', { name: 'Item sections', exact: true }).getByRole('button', { name: 'Inventory', exact: true }).click();
+  await equipment.getByRole('article', { name: definition.name, exact: true }).getByRole('button', { name: 'Equip', exact: true }).click();
+  await go(page, 'city');
+  for (let index = 0; index < 2; index++) await expectFix2GiftReset(acquaintanceCard(page, index));
+  await selectPerson(page, 'player'); await selectArea(page, 'Inventory');
+  await equipment.getByRole('button', { name: /^Unequip / }).click();
+  await go(page, 'city');
+  for (let index = 0; index < 2; index++) {
+    await expect(acquaintanceCard(page, index).getByLabel(/^Gift for/).locator(`option[value="${id}"]`)).toHaveCount(1);
+    await expectFix2GiftReset(acquaintanceCard(page, index));
+  }
 });
