@@ -83,3 +83,8 @@ export { validateNpcCondition } from './data/validate.js';
 export * from './condition/invariants.js';
 export * from './condition/rules.js';
 export * from './lipstick/rules.js';
+export * from './wander/types.js';
+export * from './wander/catalog.js';
+export * from './wander/invariants.js';
+export * from './wander/rules.js';
+export { validateNpcWander } from './data/validate.js';

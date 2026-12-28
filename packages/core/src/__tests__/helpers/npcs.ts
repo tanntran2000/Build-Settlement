@@ -5,6 +5,7 @@ import type { CharacterLifeSessionState } from '../../character/types.js';
 import { acquisitionNpc } from '../../trial/acquisition.js';
 import { generateNpc, marketNpcName, P7B_TRIAL, type AcquisitionSource } from '../../world/npc-generator.js';
 import { isNpcWorldSessionState, type NpcWorldSessionState } from '../../world/npc.js';
+export { limitCases, limitSession } from '../../wander/__tests__/limits.js';
 
 export interface NpcTestKey {
   week: number;
@@ -134,7 +135,8 @@ export function withV21<T extends LipstickState>(state: T): T {
     if (npc.interaction) Object.assign(npc.interaction, { tsundere: drawTsundere(state.city.world.worldMetadata.worldSeed, npc.character.id), noticed: null });
     if (npc.ntr) Object.assign(npc.ntr, { lastSceneWeek: null, doorstep: null });
   }
-  if (state.player) Object.assign(state.player, { prints: [], scene: null });
+  if (state.player) Object.assign(state.player, { prints: [], scene: null,
+    ...((state.city.society as {rulesetId?: string})?.rulesetId === 'tile-society-22' ? {wander: {bonus: 0, meeting: null, known: []}} : {}) });
   return state;
 }
 export function withoutV21<T extends { npcs?: unknown[]; player?: object }>(state: T): T {
@@ -143,6 +145,6 @@ export function withoutV21<T extends { npcs?: unknown[]; player?: object }>(stat
     if (npc.interaction) for (const key of ['tsundere', 'noticed']) Reflect.deleteProperty(npc.interaction, key);
     if (npc.ntr) for (const key of ['lastSceneWeek', 'doorstep']) Reflect.deleteProperty(npc.ntr, key);
   }
-  if (state.player) for (const key of ['prints', 'scene']) Reflect.deleteProperty(state.player, key);
+  if (state.player) for (const key of ['prints', 'scene', 'wander']) Reflect.deleteProperty(state.player, key);
   return state;
 }

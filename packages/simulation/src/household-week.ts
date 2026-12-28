@@ -2,6 +2,7 @@ import {
   actionPointsLeft, clearNtrPlanOutsideRoute, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isGagged, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
   type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
   SCENE_OPEN, sceneOpen,
+  npcLevel, WANDER_TEXT, type InteractionReport,
 } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { ACQUISITION_MESSAGES, executeAcquisitionCommand } from './npc-acquisition.js';
@@ -60,6 +61,7 @@ export function settleLove(session: CharacterLifeSessionState): CharacterLifeSes
 export function runHouseholdWeek(npcs: WorldNpc[], input: { week: number; opening: readonly WorldNpc[] }) {
   const report: Pick<HouseholdReport, 'notices' | 'left'> = { notices: [], left: [] };
   const leftIds = new Set<string>();
+  const returned: NonNullable<InteractionReport['wander']> = [];
   for (const [index, npc] of npcs.entries()) {
     const { household, character, life } = npc, { contract } = household;
     if (household.notice === 'renewal') {
@@ -87,6 +89,12 @@ export function runHouseholdWeek(npcs: WorldNpc[], input: { week: number; openin
         report.left.push(character.name);
         continue;
       }
+      const level = npcLevel(npc.ntr);
+      if (household.source === 'city' && household.home !== 'estate-1' && level.laneId === 'r1' && (level.tier === 'willing' || level.tier === 'corrupted')) {
+        leftIds.add(character.id); report.left.push(character.name);
+        returned.push({line: 'returned', text: WANDER_TEXT.returned.replaceAll('{name}', character.name)
+          .replaceAll('{husband}', npc.ntr.regulars.find(row => row.id === 'r1')!.name)}); continue;
+      }
       household.notice = 'renewal';
     } else if (character.relationshipToPlayer.affection >= rules.lifelongAffectionMin &&
         household.obedience >= rules.lifelongObedienceMin &&
@@ -95,7 +103,7 @@ export function runHouseholdWeek(npcs: WorldNpc[], input: { week: number; openin
     }
     if (household.notice !== null && household.notice !== 'request') report.notices.push(character.name);
   }
-  return { npcs: leftIds.size ? npcs.filter(npc => !leftIds.has(npc.character.id)) : npcs, report, leftIds };
+  return { npcs: leftIds.size ? npcs.filter(npc => !leftIds.has(npc.character.id)) : npcs, report, leftIds, returned };
 }
 
 // Voluntary release retains the B3 storage refusal. Automatic departures must complete the week.

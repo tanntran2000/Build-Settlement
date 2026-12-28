@@ -12,10 +12,26 @@ import { WORLD_TRAITS } from './npc-content.js';
 import { createNpcLifeFromDraws, NPC_HOBBIES, NPC_ORIGINS, npcLifeRandom, P7A_TRIAL, type SexPart } from './npc-life.js';
 import type { NpcHousehold } from './npc-household.js';
 import type { WorldNpc } from './npc.js';
+import { NPC_WANDER } from '../wander/catalog.js';
+import { NPC_INTERACTION } from '../interaction/catalog.js';
 
 export type AcquisitionSource = 'guild' | 'auction-house' | 'slave-market';
+export type NpcSource = AcquisitionSource | 'city';
 export const NPC_GENERATOR_CATALOG = deepFreeze(validateNpcGenerator(generatorJson));
 export const P7B_TRIAL = NPC_GENERATOR_CATALOG.P7B_TRIAL;
+
+export function cityKey(id: string): {week: number; slot: number} | undefined {
+  const match = /^npc_w([1-9][0-9]*)_city_(0|[1-9][0-9]*)$/.exec(id);
+  if (match && Number.isSafeInteger(+match[1]) && +match[2] < NPC_INTERACTION.actionPointsMax) return {week: +match[1], slot: +match[2]};
+}
+export function cityNpcName(seed: number, week: number, slot: number, nameSalt: number): string {
+  const id = `npc_w${week}_city_${slot}`, random = npcLifeRandom(seed, id), catalog = NPC_GENERATOR_CATALOG;
+  const origin = drawOne(random, Object.keys(NPC_ORIGINS)), culture = catalog.cultures[catalog.originCulture[origin]];
+  const given = drawOne(random, culture.given), families = [...NPC_WANDER.families], index = nameSalt % families.length;
+  let family = '';
+  for (let salt = 0; salt <= index; salt++) family = families.splice(Math.floor(npcLifeRandom(seed, `${id}:family:${salt}`)() * families.length), 1)[0];
+  return given + ' ' + family + (nameSalt < NPC_WANDER.families.length ? '' : '-' + nameSalt.toString(36));
+}
 
 type Random = () => number;
 const drawOne = <T>(random: Random, values: readonly T[]): T => values[Math.floor(random() * values.length)];
@@ -93,24 +109,27 @@ function rollPast(life: WorldNpc['life'], random: Random, range: readonly [numbe
   for (const key of ['brothel.customers', 'act.threesome', 'act.withNpc']) counters[key] = drawRange(random, range);
 }
 
-export function generateNpc(seed: number, week: number, source: AcquisitionSource, slot: number | 'lot', nameSalt = 0):
+export function generateNpc(seed: number, week: number, source: NpcSource, slot: number | 'lot', nameSalt = 0):
   { npc: WorldNpc; profile: CharacterProfile } {
   if (!Number.isSafeInteger(seed) || seed < 0 || seed > 4294967295 ||
       !Number.isSafeInteger(week) || week <= 0 || !Number.isSafeInteger(nameSalt) || nameSalt < 0 ||
-      (source !== 'guild' && source !== 'auction-house' && source !== 'slave-market') ||
-      (slot === 'lot' ? source === 'guild' : !Number.isSafeInteger(slot) || slot < 0 || slot >= P7B_TRIAL.stockSize))
+      (source !== 'guild' && source !== 'auction-house' && source !== 'slave-market' && source !== 'city') ||
+      (slot === 'lot' ? source === 'guild' || source === 'city' : !Number.isSafeInteger(slot) || slot < 0 || slot >=
+        (source === 'city' ? NPC_INTERACTION.actionPointsMax : P7B_TRIAL.stockSize)))
     throw new RangeError('Invalid NPC generator key.');
   const id = `npc_w${week}_${source}_${slot}`;
   const random = npcLifeRandom(seed, id);
   const catalog = NPC_GENERATOR_CATALOG;
-  const sourceId: keyof typeof catalog.sources = slot === 'lot' && source !== 'guild' ? `${source}-lot` : source;
+  const sourceId: keyof typeof catalog.sources = slot === 'lot' && source !== 'guild' && source !== 'city' ? `${source}-lot` : source;
   const row = catalog.sources[sourceId];
   const origin = drawOne(random, Object.keys(NPC_ORIGINS));
   const culture = catalog.cultures[catalog.originCulture[origin]];
   const given = drawOne(random, culture.given), first = drawOne(random, culture.epithets);
-  if (nameSalt >= culture.epithets.length) throw new RangeError('No more epithets are available for this NPC key.');
-  const name = given + ' ' + drawEpithet(seed, id, culture.epithets, first, nameSalt);
-  const age = drawRange(random, random() < P7B_TRIAL.ageWeightYoung ? P7B_TRIAL.youngAge : P7B_TRIAL.olderAge);
+  if (source !== 'city' && nameSalt >= culture.epithets.length) throw new RangeError('No more epithets are available for this NPC key.');
+  const name = source === 'city' ? cityNpcName(seed, week, slot as number, nameSalt)
+    : given + ' ' + drawEpithet(seed, id, culture.epithets, first, nameSalt);
+  const age = source === 'city' ? drawRange(random, row.age!)
+    : drawRange(random, random() < P7B_TRIAL.ageWeightYoung ? P7B_TRIAL.youngAge : P7B_TRIAL.olderAge);
   const skills = {
     management: drawRange(random, row.skills), technical: drawRange(random, row.skills), medical: drawRange(random, row.skills),
     combat: drawRange(random, row.skills), negotiation: drawRange(random, row.skills),

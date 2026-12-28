@@ -55,7 +55,7 @@ export interface InteractionChance {
   percent: number; band: 'Likely' | 'Uncertain' | 'Unlikely'; factors: string[];
 }
 type ChanceTerm = readonly [label: string, value: number];
-function chance(terms: readonly ChanceTerm[], range: readonly [number, number]): InteractionChance {
+export function chance(terms: readonly ChanceTerm[], range: readonly [number, number]): InteractionChance {
   const percent = Math.min(range[1], Math.max(range[0], Math.trunc(terms.reduce((sum, [, value]) => sum + value, 0))));
   const { likely, uncertain } = NPC_INTERACTION.consent.bands;
   return { percent, band: percent >= likely ? 'Likely' : percent >= uncertain ? 'Uncertain' : 'Unlikely',

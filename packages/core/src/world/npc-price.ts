@@ -1,14 +1,14 @@
 import { NPC_CONDITION } from '../condition/catalog.js';
 import { meanWear, npcScent, wearLevel } from '../condition/rules.js';
 import { SOCIAL_RESOURCE_SCALE } from '../social/profile.js';
-import { NPC_GENERATOR_CATALOG, type AcquisitionSource } from './npc-generator.js';
+import { NPC_GENERATOR_CATALOG, type NpcSource } from './npc-generator.js';
 import type { WorldNpc } from './npc.js';
 
 const { price } = NPC_GENERATOR_CATALOG;
 const BASIS_POINTS = 10_000;
 
-export function npcValueMilli(npc: WorldNpc, source: AcquisitionSource, lot: boolean): number {
-  const baseMilli = price.baseMilli[lot ? 'lot' : source];
+export function npcValueMilli(npc: WorldNpc, source: NpcSource, lot: boolean): number {
+  const baseMilli = price.baseMilli[source === 'city' ? 'guild' : lot ? 'lot' : source];
   const skills = Object.values(npc.character.skills).reduce((total, value) => total + value, 0);
   const levels = Object.values(npc.life.sexExp).reduce((total, value) => total + price.levelValue[value.level], 0);
   const factorBps = BASIS_POINTS + skills * price.skillPointBps + npc.life.beauty * price.beautyPointBps + levels * price.sexExpLevelBps;

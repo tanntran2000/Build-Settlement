@@ -8,12 +8,14 @@ import { runBondStep, runIntentStep, runNpcDrives } from './npc-bonds-week.js';
 import { runArcStep, runSecretStep } from './npc-arcs-week.js';
 import { runBodyStep } from './npc-body-week.js';
 import { runNtrStep, type NtrWeekTally } from './npc-ntr-week.js';
+import { runWanderWeek } from './npc-wander-week.js';
 
 // The dispatcher owns this detached closing session, just as runMansionWeek
 // owns its Player/NPC inputs. No extra full-session clone is needed here.
 export function runInteractionWeek(session: CharacterLifeSessionState, input: { week: number; seed: number; worked?: ReadonlySet<string> }): {
   session: CharacterLifeSessionState; report: InteractionReport | undefined; recovered: string[];
 } {
+  const wander = runWanderWeek(session, input);
   const darkTier = lordTraitTier(session, 'dark'), lightTier = lordTraitTier(session, 'light');
   acceptPendingRefusal(session);
   const actions: InteractionReport['actions'] = [];
@@ -26,7 +28,7 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
       attention.set(npcId, (attention.get(npcId) ?? 0) + 1);
   }
   for (const { npcId, action, outcome } of session.player.actions.entries) {
-    if (npcId !== null && action !== 'training' && action !== 'ntrChoose' && action !== 'bathe' && action !== 'sceneFollow') actions.push({ npcId, action, outcome });
+    if (npcId !== null && !['training', 'ntrChoose', 'bathe', 'sceneFollow', 'goOut', 'visit', 'persuade'].includes(action)) actions.push({ npcId, action, outcome });
   }
   if (darkTier > 0) for (const npc of ordered) {
     if (npc.household.status === 'slave') npc.household.obedience = Math.min(100, Math.max(0,
@@ -104,11 +106,12 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   const ntr = ntrLines?.filter(row => row.line !== 'warning' || !cancelled.has(row.npcId));
   for (const npc of ordered) npc.interaction.consentLocked = false;
   session.player.actions = createPlayerActionLog(input.week, session.player.needs.trainingSkill !== null);
-  if (!actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length && !arcs.length && !trait && !secrets.length && !ntr?.length && !body.length) return { session, report: undefined, recovered };
-  const report: InteractionReport = { actions, requests, expired, ...(unasked.length ? { unasked } : {}), ...(bonds.length ? { bonds } : {}),
+  if (!wander.length && !actions.length && !requests.length && !expired.length && !unasked.length && !bonds.length && !arcs.length && !trait && !secrets.length && !ntr?.length && !body.length) return { session, report: undefined, recovered };
+  const report: InteractionReport = { actions, requests, expired, ...(wander.length ? {wander} : {}), ...(unasked.length ? { unasked } : {}), ...(bonds.length ? { bonds } : {}),
     ...(arcs.length ? { arcs } : {}), ...(trait ? { trait } : {}), ...(secrets.length ? { secrets } : {}), ...(ntr?.length ? { ntr } : {}), ...(body.length ? { body } : {}) };
   for (const row of actions) Object.freeze(row);
   Object.freeze(actions); Object.freeze(report.requests); Object.freeze(report.expired);
+  if (report.wander) { for (const row of report.wander) Object.freeze(row); Object.freeze(report.wander); }
   if (report.unasked) Object.freeze(report.unasked);
   if (report.bonds) { for (const row of report.bonds) Object.freeze(row); Object.freeze(report.bonds); }
   if (report.arcs) { for (const row of report.arcs) Object.freeze(row); Object.freeze(report.arcs); }

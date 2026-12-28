@@ -149,7 +149,7 @@ it('mutation probe catches a wrong diagnostic path and a changed shipped numeric
 it('new game appends the Player road and generated NPC intent arc and secret', () => {
   const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Synthetic Keeper' });
   expect(made.success).toBe(true); if (!made.success) throw Error(made.error.message);
-  expect(Object.keys(made.value.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene']);
+  expect(Object.keys(made.value.player)).toStrictEqual(['character', 'profile', 'purse', 'needs', 'actions', 'road', 'prints', 'scene', 'wander']);
   expect(Reflect.get(made.value.player, 'actions')).toStrictEqual({ week: 1, entries: [], pending: null });
   for (const source of ['guild', 'auction-house', 'slave-market'] as const) {
     const first = core.generateNpc(42, 1, source, 0).npc, second = core.generateNpc(42, 1, source, 0).npc;

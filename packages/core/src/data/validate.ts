@@ -12,6 +12,10 @@ import type { CraftTrial, RecipeDefinition } from '../trial/recipes.js';
 import itemJson from './items.json' with { type: 'json' };
 import npcLifeJson from './npc-life.json' with { type: 'json' };
 import tuningJson from './tuning.json' with { type: 'json' };
+import generatorNames from './npc-generator.json' with { type: 'json' };
+import acquisitionNames from './npc-acquisition.json' with { type: 'json' };
+import regularNames from './npc-ntr.json' with { type: 'json' };
+import wanderJson from './npc-wander.json' with { type: 'json' };
 import {
     BUILDS, CHARACTER_LIMITS, EYE_COLORS, FACE_FEATURES, FACE_SHAPES, HAIR_COLORS, HAIR_LENGTHS, HAIR_STYLES, HAIR_TEXTURES,
     OUTFITS, PLACES, PLAYER_PROFESSIONS, REGIONS, SKIN_TONES, UPBRINGINGS,
@@ -323,7 +327,7 @@ type GOODS_STOCK_TRIALData = Readonly<{
     goldPerGoodsMilli: number;
 }>;
 type SOCIETY_TRIALData = Readonly<{
-    readonly rulesetId: "tile-society-21";
+    readonly rulesetId: "tile-society-22";
     readonly standing: 50;
     readonly laws: Readonly<{
         active: never[];
@@ -467,6 +471,55 @@ export class CatalogError extends Error {
         super(`${ref}.${field}: ${rule}`);
         this.name = 'CatalogError';
     }
+}
+export type NpcWanderCatalog = typeof wanderJson;
+export function validateNpcWander(raw: unknown): NpcWanderCatalog {
+    const bad = (path: string, rule: string): never => {
+        const error = new CatalogError('npc-wander.json#', path, rule);
+        error.message = `npc-wander.json#${path}: ${rule}`;
+        throw error;
+    };
+    type Schema = ((value: unknown, path: string) => void) | { [key: string]: Schema };
+    const integer = (min: number, max: number) => (value: unknown, path: string) => {
+        if (!Number.isSafeInteger(value) || (value as number) < min || (value as number) > max) bad(path, `expected integer in [${min}, ${max}]`);
+    };
+    const percent = integer(0, 100), positive = integer(1, Number.MAX_SAFE_INTEGER), loss = integer(-100, 0);
+    const literal = (expected: unknown) => (value: unknown, path: string) => { if (value !== expected) bad(path, `expected ${expected}`); };
+    const weights = { merchants: percent, makers: percent, free: percent, luminaries: percent, bound: percent };
+    const place = (building: string | null) => ({ building: literal(building), percent, giftsPercent: percent, classWeights: weights });
+    const schema: Schema = {
+        places: { market: place('town-market'), tavern: place('tavern'), streets: place(null) },
+        emptyBonus: positive, bonusCap: percent, meetCap: percent, emptyStress: loss, knownMax: positive, actionsPerWeek: positive,
+        start: { affection: (value, path) => {
+            const list = readDenseArray(value);
+            if (!list || list.length !== 2) bad(path, 'expected two integer bounds');
+            list!.forEach((n, index) => percent(n, path + '.' + index));
+            if ((list![0] as number) > (list![1] as number)) bad(path, 'expected ascending bounds');
+        }, trust: percent }, consentBase: percent, likeBonus: percent, talk: { affection: percent, trust: percent }, intimacyAbove: percent,
+        suspicion: { talk: percent, gift: percent, date: percent, intimacy: percent, print: percent, quietWeek: loss, warnAt: percent, cardAt: percent },
+        leaveAfterWeeks: positive,
+        husband: { pay: { goldByClass: { free: positive, bound: positive, makers: positive, merchants: positive, luminaries: positive }, stepPercent: percent, suspicion: percent },
+            threaten: { standing: loss, trust: loss, affection: loss, suspicion: percent }, backOff: { affection: loss, weeks: positive } },
+        persuade: { above: percent, percent, affection: loss, suspicion: percent, waitWeeks: positive }, rival: { live: percent, core: percent },
+        families: (value, path) => {
+            const list = readDenseArray(value);
+            if (!list || list.length !== 40 || new Set(list).size !== 40) bad(path, 'expected 40 unique family names');
+            const used = new Set([...Object.values(generatorNames.cultures).flatMap(c => [...c.given, ...c.epithets]),
+                ...acquisitionNames.rivalNames.flatMap(name => name.split(' ')), ...regularNames.regulars.names]);
+            for (const [i, name] of list!.entries()) if (typeof name !== 'string' || !/^[A-Z][a-z]+$/.test(name) || used.has(name))
+                bad(path + '.' + i, 'expected distinct family word outside other name catalogs');
+        },
+    };
+    const check = (value: unknown, shape: Schema, path = ''): void => {
+        if (typeof shape === 'function') return shape(value, path);
+        if (!hasWeeklyKeys(value, Object.keys(shape))) bad(path, 'expected exact plain data keys');
+        for (const [key, rule] of Object.entries(shape)) check((value as Record<string, unknown>)[key], rule, path ? path + '.' + key : key);
+    };
+    check(raw, schema);
+    const data = raw as NpcWanderCatalog;
+    if (data.suspicion.warnAt >= data.suspicion.cardAt) bad('suspicion.warnAt', 'expected below cardAt');
+    if (data.rival.core > data.rival.live) bad('rival.core', 'expected at most live');
+    return data;
 }
 type Rule = (value: unknown, ref: string, field: string) => void;
 const fail = (ref: string, field: string, rule: string): never => { throw new CatalogError(ref, field, rule); };
@@ -698,7 +751,7 @@ const tuningSchemas: Record<string, Rule> = {
             "tension": nonnegative
         })
     }), "SOCIETY_TRIAL": object({
-        "rulesetId": literal("tile-society-21"), "standing": nonnegative, "laws": object({
+        "rulesetId": literal("tile-society-22"), "standing": nonnegative, "laws": object({
             "active": tuple([]), "votedWeek": literal(null), "repealedUntil": object({}), "promise": literal(null)
         }), "order": object({
             "security": nonnegative, "crime": nonnegative, "authority": nonnegative
@@ -1098,8 +1151,9 @@ export function validateNpcLife(json: unknown): NpcLifeCatalog {
 }
 
 type NpcRange = readonly [number, number];
-type NpcSourceId = 'guild' | 'auction-house' | 'slave-market' | 'auction-house-lot' | 'slave-market-lot';
+type NpcSourceId = 'guild' | 'auction-house' | 'slave-market' | 'auction-house-lot' | 'slave-market-lot' | 'city';
 type NpcSourceProfile = Readonly<{
+    age?: NpcRange;
     status: 'slave' | 'servant';
     mind: NpcRange;
     skills: NpcRange;
@@ -1148,7 +1202,7 @@ export interface NpcGeneratorCatalog {
         professionalAtCount: number; expertAtCount: number;
     }>;
 }
-const npcSourceIds: readonly NpcSourceId[] = ['guild', 'auction-house', 'slave-market', 'auction-house-lot', 'slave-market-lot'];
+const npcSourceIds: readonly NpcSourceId[] = ['guild', 'auction-house', 'slave-market', 'auction-house-lot', 'slave-market-lot', 'city'];
 const npcGeneratorFile = 'npc-generator.json';
 const npcDataKey: Rule = (value, ref, field) => {
     if (typeof value !== 'string' || !/^[a-z][a-z0-9_]*$/.test(value)) fail(ref, field, 'expected stable lowercase id');
@@ -1264,9 +1318,10 @@ export function validateNpcGenerator(json: unknown): NpcGeneratorCatalog {
         if (!npcSourceIds.includes(id as NpcSourceId)) fail(`${npcGeneratorFile}#${id}`, 'id', 'unknown id');
     }
     for (const id of npcSourceIds) {
-        const guild = id === 'guild';
+        const guild = id === 'guild' || id === 'city';
         record(sources[id], `${npcGeneratorFile}#sources`, id);
         object({
+            ...(id === 'city' ? { age } : {}),
             status: literal(guild ? 'servant' : 'slave'), mind: sourceRange, skills: sourceRange, beauty: sourceRange,
             obedience: sourceRange, affection: sourceRange, past: ascending(nonnegative),
             socialClass: denseChoices(guild ? oneOf('common', 'skilled') : literal('lower')),

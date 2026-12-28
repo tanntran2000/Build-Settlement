@@ -2,6 +2,7 @@ import {
   acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, CARD_TRIAL, homeBeds, homeResidents, hasRoomFor, mansionRecruitment, MANSION_TILE_ID,
   SCENE_OPEN, sceneOpen, npcAgeTitle, npcScent, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, wearLevel,
   type CharacterLifeSessionState, type AcquisitionSource, type AuctionLot, type TileTrialState, type WorldNpc,
+  WANDER_TEXT, type NpcSource,
 } from '@haven/core';
 import { ACQUISITION_MESSAGES, auctionTranscript } from '@haven/simulation';
 import { formatMilli } from './milli-format.js';
@@ -10,7 +11,7 @@ import { formatMilli } from './milli-format.js';
 export const CONDITION_LEVELS = ['Fresh', 'Normal', 'Faded', 'Worn'] as const;
 const titleCase = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
 export const goldLabel = (amount: number) => `${formatMilli(amount)} Gold`;
-export const sourceLabel = (source: AcquisitionSource) => TRIAL_BUILDINGS[source].name;
+export const sourceLabel = (source: NpcSource) => source === 'city' ? WANDER_TEXT.source : TRIAL_BUILDINGS[source].name;
 
 export function cardFor(npc: WorldNpc, priceMilli: number) {
   const { character, life, household } = npc;
