@@ -1,6 +1,6 @@
-# P7-F: work slots and Barracks (design spec v0.1, for approval)
+# P7-F: work slots and Barracks (design spec v0.1, approved)
 
-**Status:** v0.1, waiting for the owner. The frame is approved, 2026-12-28, verbatim: "Duyệt khung P7-F". This spec authorises no code. Every number is TRIAL, lives in data and can change without a code change. Base: `main` `73ec00aa`, ruleset 22.
+**Status:** v0.1, **G1 approved** by the owner on 2026-12-28, verbatim: "Duyệt spec P7-F". The frame is approved, 2026-12-28, verbatim: "Duyệt khung P7-F". A plan follows; this spec authorises no code. Every number is TRIAL, lives in data and can change without a code change. Base: `main` `73ec00aa`, ruleset 22.
 
 ## 1. Intent
 
