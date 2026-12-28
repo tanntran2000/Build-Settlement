@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { tick } from 'svelte';
+  import { tick, untrack } from 'svelte';
   import { WANDER_TEXT, type Acquaintance, type CharacterLifeSessionState, type SexPart } from '@haven/core';
   import { acquaintanceView, husbandView, outingCopy as text, outingText, type VisitDraft } from './outing-view.js';
   let { session, row, oncommand, onresult, focusOnOpen = false, onfocused = () => {} }: {
@@ -8,26 +8,34 @@
   } = $props();
   const id = $props.id();
   let item = $state(''), part = $state<SexPart>('hand'), home = $state(''), result = $state('');
+  let resultWeek = $state(untrack(() => session.city.world.week));
   const draft: VisitDraft = $derived({ itemId: item ? Number(item) : undefined, part, home });
   const view = $derived(acquaintanceView(session, row, draft)), husband = $derived(row.card ? husbandView(session, row) : null);
   let heading: HTMLElement | undefined = $state(), husbandHeading: HTMLElement | undefined = $state(), resultNode: HTMLElement | undefined = $state();
+  $effect.pre(() => {
+    if (session.city.world.week !== resultWeek) { resultWeek = session.city.world.week; result = ''; }
+    if (item && !view.gifts.some(gift => String(gift.id) === item)) item = '';
+  });
   $effect(() => { if (focusOnOpen && heading) { (husbandHeading ?? heading).focus(); onfocused(); } });
   async function visit(action: typeof view.actions[number]) {
     if (action.reason) return;
+    const week = session.city.world.week;
     const fields = { id: row.id, action: action.action,
       ...(action.action === 'gift' ? { itemId: draft.itemId } : {}), ...(action.action === 'intimacy' ? { part } : {}) };
     if (!oncommand('VISIT', fields)) return;
     if (action.action === 'gift') item = '';
     await tick();
+    if (session.city.world.week !== week) return;
     const agreed = session.player.actions.entries.at(-1)?.outcome === 'done';
     const copy = action.action === 'talk' || action.action === 'gift' ? text[action.action] : text[action.action][agreed ? 'yes' : 'no'];
     result = outingText(copy, { name: view.name });
-    await tick(); resultNode?.focus();
+    await tick(); if (session.city.world.week === week) resultNode?.focus();
   }
   async function answer(button: NonNullable<typeof husband>['buttons'][number]) {
+    const week = session.city.world.week;
     if (button.reason || !oncommand('ANSWER_HUSBAND', { id: row.id, choice: button.choice })) return;
     result = outingText(text[button.choice], { name: view.name });
-    await tick(); resultNode?.focus();
+    await tick(); if (session.city.world.week === week) resultNode?.focus();
   }
   async function persuade() {
     if (view.persuade.reason) return;

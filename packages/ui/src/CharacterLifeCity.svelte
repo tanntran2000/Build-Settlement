@@ -36,17 +36,21 @@
   export let onopenreports: () => void;
   $: upkeepBps = difficultyProfile(state.society!.difficulty).upkeepBps;
   let managementHeading: HTMLHeadingElement | undefined;
-  let outingOpen = false;
+  // Once opened, keep lazy drafts mounted while the player closes the panel.
+  let outingOpen: boolean | undefined;
   let wanderFocusId: string | null = null;
-  let wanderEpoch = uiEpoch;
-  let seenWanderCards = new Set(session.player.wander.known.filter(row => row.card).map(row => row.id));
+  let wanderEpoch = -1;
+  let seenWanderCards: string[] = [];
   $: {
-    const cards = new Set(session.player.wander.known.filter(row => row.card).map(row => row.id));
-    if (wanderEpoch !== uiEpoch) { wanderEpoch = uiEpoch; wanderFocusId = null; }
-    else wanderFocusId = [...cards].find(id => !seenWanderCards.has(id)) ?? (wanderFocusId && cards.has(wanderFocusId) ? wanderFocusId : null);
-    seenWanderCards = cards;
+    const cards = session.player.wander.known.filter(row => row.card).map(row => row.id).sort();
+    const matters = [...cards, ...(session.player.wander.meeting ? [session.player.wander.meeting.id] : [])];
+    if (wanderEpoch !== uiEpoch) { wanderEpoch = uiEpoch; outingOpen = matters.length ? true : undefined; wanderFocusId = null; }
+    else {
+      if (matters.some(id => !seenWanderCards.includes(id))) outingOpen = true;
+      wanderFocusId = cards.find(id => !seenWanderCards.includes(id)) ?? (wanderFocusId && cards.includes(wanderFocusId) ? wanderFocusId : null);
+    }
+    seenWanderCards = matters;
   }
-  $: if (session.player.wander.meeting || session.player.wander.known.some(row => row.card)) outingOpen = true;
   let moveDrafts: Record<string, string> = {};
   let roomDrafts: Record<string, string> = {};
   let moveContext = '';
@@ -118,9 +122,9 @@
   }
 </script>
 
-  {#key uiEpoch}<details open={outingOpen} ontoggle={event => { outingOpen = event.currentTarget.open; }}>
+  {#key uiEpoch}<details open={outingOpen} ontoggle={event => { outingOpen = event.currentTarget.open; if (!outingOpen) wanderFocusId = null; }}>
     <summary>{WANDER_TEXT.labels.goOut}</summary>
-    {#if outingOpen}<LazyPanel panel={OutingPanel} {session} {oncommand} {visible} focusOnCard={wanderFocusId} oncardfocused={() => { wanderFocusId = null; }} />{/if}
+    {#if outingOpen !== undefined}<LazyPanel panel={OutingPanel} {session} {oncommand} visible={visible && !!outingOpen} focusOnCard={wanderFocusId} oncardfocused={() => { wanderFocusId = null; }} />{/if}
   </details>{/key}
   {@render requirements?.()}
   <InsideCity {session} {state} {npcs} {purse} {selectedId} {uiEpoch} {locked} {managementError} {onselect} {oncommand} />

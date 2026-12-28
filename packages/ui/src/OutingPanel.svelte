@@ -13,34 +13,51 @@
   let heading: HTMLElement | undefined = $state(), resultNode: HTMLElement | undefined = $state();
   let opener: HTMLButtonElement | undefined;
   let result = $state('');
-  let expanded = $state<Record<string, boolean>>(untrack(() => Object.fromEntries(session.player.wander.known.map(row => [row.id, row.card]))));
+  let expanded = $state<Record<string, boolean | undefined>>(untrack(() => Object.fromEntries(session.player.wander.known.filter(row => row.card).map(row => [row.id, true]))));
+  let seenCards = $state(untrack(() => session.player.wander.known.filter(row => row.card).map(row => row.id)));
+  let resultWeek = $state(untrack(() => session.city.world.week));
   let focusCard = $state<string | null>(null);
   const known = $derived([...session.player.wander.known].sort((a, b) => Number(b.card) - Number(a.card) || a.id.localeCompare(b.id)));
   function womanName(key: string) { return womanView(session, session.player.wander.known.find(row => row.id === key)!).name; }
+  $effect.pre(() => {
+    // New arrivals open together; unchanged cards retain the player's choice.
+    const previous = untrack(() => seenCards), open = untrack(() => expanded);
+    expanded = Object.fromEntries(known.map(row => [row.id, row.card && !previous.includes(row.id) ? true : open[row.id]]));
+    seenCards = known.filter(row => row.card).map(row => row.id);
+    if (session.city.world.week !== untrack(() => resultWeek)) {
+      resultWeek = session.city.world.week; result = ''; opener = undefined; focusCard = null;
+    } else if (!known.some(row => row.id === untrack(() => focusCard))) focusCard = null;
+  });
   $effect(() => {
-    if (visible && focusOnCard) {
+    if (!visible) focusCard = null;
+    else if (focusOnCard) {
       expanded = { ...untrack(() => expanded), [focusOnCard]: true };
       focusCard = focusOnCard;
     }
   });
   async function showPersuadeResult(name: string) {
+    const week = session.city.world.week;
     await tick();
+    if (session.city.world.week !== week) return;
     result = outingText(text.persuade[session.player.actions.entries.at(-1)?.outcome === 'done' ? 'yes' : 'no'], { name });
-    await tick(); resultNode?.focus();
+    await tick(); if (visible && session.city.world.week === week) resultNode?.focus();
   }
   async function go(place: OutingPlace, button: HTMLButtonElement) {
     if (places.find(row => row.place === place)?.reason) return;
+    const week = session.city.world.week;
     opener = button;
     if (!oncommand('GO_OUT', { place })) return;
     await tick();
+    if (session.city.world.week !== week) return;
     result = session.player.wander.meeting ? '' : text.empty[place];
     await tick();
+    if (!visible || session.city.world.week !== week) return;
     if (session.player.wander.meeting) heading?.focus(); else resultNode?.focus();
   }
   async function answer(choice: 'introduce' | 'walk') {
-    const place = meeting?.place;
+    const place = meeting?.place, week = session.city.world.week;
     if (meeting?.reason || !oncommand('ANSWER_MEETING', { choice })) return;
-    await tick(); (opener ?? document.getElementById(id + place + 'button'))?.focus();
+    await tick(); if (visible && session.city.world.week === week) (opener ?? document.getElementById(id + place + 'button'))?.focus();
   }
 </script>
 
@@ -65,9 +82,12 @@
   {/if}
   {#if known.length}<h3>{text.ui.acquaintances}</h3>{/if}
   {#each known as row (row.id)}
-    <details open={expanded[row.id] ?? false} ontoggle={event => { expanded = { ...expanded, [row.id]: event.currentTarget.open }; }}>
+    <details open={expanded[row.id] ?? false} ontoggle={event => {
+      expanded = { ...expanded, [row.id]: event.currentTarget.open };
+      if (!event.currentTarget.open && focusCard === row.id) { focusCard = null; if (focusOnCard === row.id) oncardfocused(); }
+    }}>
       <summary data-acquaintance-summary onclick={() => { if (!expanded[row.id]) focusCard = row.id; }}>{womanName(row.id)}</summary>
-      {#if expanded[row.id]}<LazyPanel panel={AcquaintanceCard} {session} {row} {oncommand} onresult={showPersuadeResult} focusOnOpen={focusCard === row.id} onfocused={() => { focusCard = null; if (focusOnCard === row.id) oncardfocused(); }} />{/if}
+      {#if expanded[row.id] !== undefined}<LazyPanel panel={AcquaintanceCard} {session} {row} {oncommand} onresult={showPersuadeResult} focusOnOpen={visible && expanded[row.id] === true && focusCard === row.id} onfocused={() => { focusCard = null; if (focusOnCard === row.id) oncardfocused(); }} />{/if}
     </details>
   {/each}
 </section>
