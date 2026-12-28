@@ -1,0 +1,446 @@
+HEAD 5d830c68c0a3458fa712b2cbf7b7e92f8d454e8d
+TREE 4c48f25756d1cc6240025bee9b9efbdd5841469f
+UTC 2026-12-28T04:23:00.083Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --grep fix-2 --trace off --output test-results/h2-fix2-red
+
+Running 16 tests using 1 worker
+
+  x   1 [chromium] › tests\e2e\outing.spec.ts:413:65 › fix-2 P1 opens all 2 new husbands; panel open before End Week: true (20.2s)
+  ok  2 [chromium] › tests\e2e\outing.spec.ts:413:65 › fix-2 P1 opens all 2 new husbands; panel open before End Week: false (6.8s)
+  x   3 [chromium] › tests\e2e\outing.spec.ts:413:65 › fix-2 P1 opens all 3 new husbands; panel open before End Week: true (10.9s)
+  ok  4 [chromium] › tests\e2e\outing.spec.ts:413:65 › fix-2 P1 opens all 3 new husbands; panel open before End Week: false (5.1s)
+  x   5 [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s threaten result and keeps disclosure/home/part (10.1s)
+  x   6 [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s talk result and keeps disclosure/home/part (9.8s)
+  x   7 [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s empty result and keeps disclosure/home/part (7.6s)
+  x   8 [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s persuade result and keeps disclosure/home/part (6.2s)
+  x   9 [chromium] › tests\e2e\outing.spec.ts:457:55 › fix-2 P3 manual closures survive levy with an older husband (5.9s)
+  x  10 [chromium] › tests\e2e\outing.spec.ts:457:55 › fix-2 P3 manual closures survive levy with an older meeting (5.8s)
+  x  11 [chromium] › tests\e2e\outing.spec.ts:478:86 › fix-2 P3 Import resets the old save’s disclosure/focus/result: matter-quiet (1.0m)
+  x  12 [chromium] › tests\e2e\outing.spec.ts:478:86 › fix-2 P3 Import resets the old save’s disclosure/focus/result: quiet-matter (6.1s)
+  x  13 [chromium] › tests\e2e\outing.spec.ts:478:86 › fix-2 P3 Import resets the old save’s disclosure/focus/result: matter-matter (1.0m)
+  ok 14 [chromium] › tests\e2e\outing.spec.ts:501:1 › fix-2 P3 Import discards an arrival focus request made while Report was open (7.6s)
+  x  15 [chromium] › tests\e2e\outing.spec.ts:512:1 › fix-2 P4 spending a shared chosen gift resets both cards (14.0s)
+  x  16 [chromium] › tests\e2e\outing.spec.ts:521:1 › fix-2 P4 a stored gift that is equipped and returned stays unselected (16.1s)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:413:65 › fix-2 P1 opens all 2 new husbands; panel open before End Week: true 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="husband-card"]:visible')
+    Expected: 2
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="husband-card"]:visible') with timeout 5000ms
+      - waiting for locator('[data-testid="husband-card"]:visible')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      419 |   await nextFix2Week(page);
+      420 |   const shown = page.locator('[data-testid="husband-card"]:visible');
+    > 421 |   await expect(shown).toHaveCount(count);
+          |                       ^
+      422 |   await expect(shown.first().getByRole('heading')).toBeFocused();
+      423 |   for (let left = count; left > 0; left--) {
+      424 |     await expect(page.locator('#life-wander-reminder')).toHaveText(left === 1
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P1-opens-all--aa7ac-l-open-before-End-Week-true-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\outing.spec.ts:413:65 › fix-2 P1 opens all 3 new husbands; panel open before End Week: true 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-testid="husband-card"]:visible')
+    Expected: 3
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-testid="husband-card"]:visible') with timeout 5000ms
+      - waiting for locator('[data-testid="husband-card"]:visible')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      419 |   await nextFix2Week(page);
+      420 |   const shown = page.locator('[data-testid="husband-card"]:visible');
+    > 421 |   await expect(shown).toHaveCount(count);
+          |                       ^
+      422 |   await expect(shown.first().getByRole('heading')).toBeFocused();
+      423 |   for (let left = count; left > 0; left--) {
+      424 |     await expect(page.locator('#life-wander-reminder')).toHaveText(left === 1
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P1-opens-all--d880f-l-open-before-End-Week-true-chromium\error-context.md
+
+  3) [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s threaten result and keeps disclosure/home/part 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-outing-result],[data-visit-result]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-outing-result],[data-visit-result]') with timeout 5000ms
+      - waiting for locator('[data-outing-result],[data-visit-result]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      447 |   if (action !== 'threaten') { await expect(letter).toBeVisible(); lines = await letter.locator('p').allTextContents(); expect(lines.length).toBeGreaterThan(0); }
+      448 |   await page.getByRole('button', { name: 'Plan next week', exact: true }).click(); await go(page, 'city');
+    > 449 |   await expect(page.locator('[data-outing-result],[data-visit-result]')).toHaveCount(0);
+          |                                                                          ^
+      450 |   await expect(acquaintanceDetails(page, 0)).toHaveJSProperty('open', true); await expect(acquaintanceDetails(page, 1)).toHaveJSProperty('open', true);
+      451 |   await expect(acquaintanceDetails(page, 2)).toHaveJSProperty('open', false);
+      452 |   await expect(acquaintanceCard(page, 0).getByLabel(/^Home for/)).toHaveValue('estate-2');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P2-clears-the-6ffac--keeps-disclosure-home-part-chromium\error-context.md
+
+  4) [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s talk result and keeps disclosure/home/part 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-outing-result],[data-visit-result]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-outing-result],[data-visit-result]') with timeout 5000ms
+      - waiting for locator('[data-outing-result],[data-visit-result]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      447 |   if (action !== 'threaten') { await expect(letter).toBeVisible(); lines = await letter.locator('p').allTextContents(); expect(lines.length).toBeGreaterThan(0); }
+      448 |   await page.getByRole('button', { name: 'Plan next week', exact: true }).click(); await go(page, 'city');
+    > 449 |   await expect(page.locator('[data-outing-result],[data-visit-result]')).toHaveCount(0);
+          |                                                                          ^
+      450 |   await expect(acquaintanceDetails(page, 0)).toHaveJSProperty('open', true); await expect(acquaintanceDetails(page, 1)).toHaveJSProperty('open', true);
+      451 |   await expect(acquaintanceDetails(page, 2)).toHaveJSProperty('open', false);
+      452 |   await expect(acquaintanceCard(page, 0).getByLabel(/^Home for/)).toHaveValue('estate-2');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P2-clears-the-6d798--keeps-disclosure-home-part-chromium\error-context.md
+
+  5) [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s empty result and keeps disclosure/home/part 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-outing-result],[data-visit-result]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-outing-result],[data-visit-result]') with timeout 5000ms
+      - waiting for locator('[data-outing-result],[data-visit-result]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      447 |   if (action !== 'threaten') { await expect(letter).toBeVisible(); lines = await letter.locator('p').allTextContents(); expect(lines.length).toBeGreaterThan(0); }
+      448 |   await page.getByRole('button', { name: 'Plan next week', exact: true }).click(); await go(page, 'city');
+    > 449 |   await expect(page.locator('[data-outing-result],[data-visit-result]')).toHaveCount(0);
+          |                                                                          ^
+      450 |   await expect(acquaintanceDetails(page, 0)).toHaveJSProperty('open', true); await expect(acquaintanceDetails(page, 1)).toHaveJSProperty('open', true);
+      451 |   await expect(acquaintanceDetails(page, 2)).toHaveJSProperty('open', false);
+      452 |   await expect(acquaintanceCard(page, 0).getByLabel(/^Home for/)).toHaveValue('estate-2');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P2-clears-the-22ac5--keeps-disclosure-home-part-chromium\error-context.md
+
+  6) [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s persuade result and keeps disclosure/home/part 
+
+    Error: expect(locator).toHaveCount(expected) failed
+
+    Locator:  locator('[data-outing-result],[data-visit-result]')
+    Expected: 0
+    Received: 1
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveCount" locator('[data-outing-result],[data-visit-result]') with timeout 5000ms
+      - waiting for locator('[data-outing-result],[data-visit-result]')
+        14 × locator resolved to 1 element
+           - unexpected value "1"
+
+
+      447 |   if (action !== 'threaten') { await expect(letter).toBeVisible(); lines = await letter.locator('p').allTextContents(); expect(lines.length).toBeGreaterThan(0); }
+      448 |   await page.getByRole('button', { name: 'Plan next week', exact: true }).click(); await go(page, 'city');
+    > 449 |   await expect(page.locator('[data-outing-result],[data-visit-result]')).toHaveCount(0);
+          |                                                                          ^
+      450 |   await expect(acquaintanceDetails(page, 0)).toHaveJSProperty('open', true); await expect(acquaintanceDetails(page, 1)).toHaveJSProperty('open', true);
+      451 |   await expect(acquaintanceDetails(page, 2)).toHaveJSProperty('open', false);
+      452 |   await expect(acquaintanceCard(page, 0).getByLabel(/^Home for/)).toHaveValue('estate-2');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P2-clears-the-c7023--keeps-disclosure-home-part-chromium\error-context.md
+
+  7) [chromium] › tests\e2e\outing.spec.ts:457:55 › fix-2 P3 manual closures survive levy with an older husband 
+
+    Error: expect(locator).toHaveJSProperty(expected) failed
+
+    Locator:  locator('[data-life-view="city"] > details').first()
+    Expected: false
+    Received: true
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveJSProperty" locator('[data-life-view="city"] > details').first() with timeout 5000ms
+      - waiting for locator('[data-life-view="city"] > details').first()
+        14 × locator resolved to <details open="" class="svelte-18isbut">…</details>
+           - unexpected value "true"
+
+
+      465 |   }
+      466 |   await outingDetails(page).locator(':scope > summary').click(); await increaseFix2Levy(page);
+    > 467 |   await expect(outingDetails(page)).toHaveJSProperty('open', false);
+          |                                     ^
+      468 |   await outingDetails(page).locator(':scope > summary').click();
+      469 |   if (matter === 'husband') {
+      470 |     await expect(acquaintanceDetails(page, 0)).toHaveJSProperty('open', false);
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P3-manual-clo-33a62--levy-with-an-older-husband-chromium\error-context.md
+
+  8) [chromium] › tests\e2e\outing.spec.ts:457:55 › fix-2 P3 manual closures survive levy with an older meeting 
+
+    Error: expect(locator).toHaveJSProperty(expected) failed
+
+    Locator:  locator('[data-life-view="city"] > details').first()
+    Expected: false
+    Received: true
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveJSProperty" locator('[data-life-view="city"] > details').first() with timeout 5000ms
+      - waiting for locator('[data-life-view="city"] > details').first()
+        14 × locator resolved to <details open="" class="svelte-18isbut">…</details>
+           - unexpected value "true"
+
+
+      465 |   }
+      466 |   await outingDetails(page).locator(':scope > summary').click(); await increaseFix2Levy(page);
+    > 467 |   await expect(outingDetails(page)).toHaveJSProperty('open', false);
+          |                                     ^
+      468 |   await outingDetails(page).locator(':scope > summary').click();
+      469 |   if (matter === 'husband') {
+      470 |     await expect(acquaintanceDetails(page, 0)).toHaveJSProperty('open', false);
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P3-manual-clo-c4372--levy-with-an-older-meeting-chromium\error-context.md
+
+  9) [chromium] › tests\e2e\outing.spec.ts:478:86 › fix-2 P3 Import resets the old save’s disclosure/focus/result: matter-quiet 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Browser logs:
+
+    <launching> [local runtime path omitted]
+    <launched> pid=28668
+    [pid=28668] <gracefully close start>
+    Call log:
+      - waiting for locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByRole('button', { name: /^Talk/ })
+        - locator resolved to <button type="button" aria-disabled="true" class="svelte-1tndvz0" aria-describedby="c3talk">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        114 × waiting for element to be visible, enabled and stable
+            - element is not enabled
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      483 |   const card = acquaintanceCard(page, 0);
+      484 |   if (transition !== 'quiet-matter') await card.getByRole('button', { name: /^Threaten him/ }).click();
+    > 485 |   await card.getByRole('button', { name: /^Talk/ }).click();
+          |                                                     ^
+      486 |   await card.getByLabel(/^Gift for/).selectOption(String(oldItem));
+      487 |   const incoming = transition === 'matter-quiet' ? makeLife(42) : acquaintances(1, 123456);
+      488 |   if (transition !== 'matter-quiet') incoming.city.society!.items.consumables.push({ id: incoming.city.society!.items.nextItemId++, defId: 'cherry-lipstick' });
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P3-Import-res-e8405-e-focus-result-matter-quiet-chromium\error-context.md
+
+  10) [chromium] › tests\e2e\outing.spec.ts:478:86 › fix-2 P3 Import resets the old save’s disclosure/focus/result: quiet-matter 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByText(/Select an item in storage[.]/)
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByText(/Select an item in storage[.]/) with timeout 5000ms
+      - waiting for locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByText(/Select an item in storage[.]/)
+
+
+      408 |   await expect(card.getByLabel(/^Gift for/).locator('option:checked')).toHaveText('Choose an item');
+      409 |   await expect(card.getByRole('button', { name: /^Gift/ })).toHaveAttribute('aria-disabled', 'true');
+    > 410 |   await expect(card.getByText(/Select an item in storage[.]/)).toBeVisible();
+          |                                                                ^
+      411 | }
+      412 |
+      413 | for (const count of [2, 3]) for (const opened of [true, false]) test(`fix-2 P1 opens all ${count} new husbands; panel open before End Week: ${opened}`, async ({ page }) => {
+        at expectFix2GiftReset ([local runtime path omitted]
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P3-Import-res-3d8bc-e-focus-result-quiet-matter-chromium\error-context.md
+
+  11) [chromium] › tests\e2e\outing.spec.ts:478:86 › fix-2 P3 Import resets the old save’s disclosure/focus/result: matter-matter 
+
+    Test timeout of 60000ms exceeded.
+
+    Error: locator.click: Test timeout of 60000ms exceeded.
+    Browser logs:
+
+    <launching> [local runtime path omitted]
+    <launched> pid=22812
+    [pid=22812] <gracefully close start>
+    Call log:
+      - waiting for locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByRole('button', { name: /^Talk/ })
+        - locator resolved to <button type="button" aria-disabled="true" class="svelte-1tndvz0" aria-describedby="c3talk">…</button>
+      - attempting click action
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+        - waiting 20ms
+        2 × waiting for element to be visible, enabled and stable
+          - element is not enabled
+        - retrying click action
+          - waiting 100ms
+        114 × waiting for element to be visible, enabled and stable
+            - element is not enabled
+          - retrying click action
+            - waiting 500ms
+        - waiting for element to be visible, enabled and stable
+
+
+      483 |   const card = acquaintanceCard(page, 0);
+      484 |   if (transition !== 'quiet-matter') await card.getByRole('button', { name: /^Threaten him/ }).click();
+    > 485 |   await card.getByRole('button', { name: /^Talk/ }).click();
+          |                                                     ^
+      486 |   await card.getByLabel(/^Gift for/).selectOption(String(oldItem));
+      487 |   const incoming = transition === 'matter-quiet' ? makeLife(42) : acquaintances(1, 123456);
+      488 |   if (transition !== 'matter-quiet') incoming.city.society!.items.consumables.push({ id: incoming.city.society!.items.nextItemId++, defId: 'cherry-lipstick' });
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P3-Import-res-ed9c5--focus-result-matter-matter-chromium\error-context.md
+
+  12) [chromium] › tests\e2e\outing.spec.ts:512:1 › fix-2 P4 spending a shared chosen gift resets both cards 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-acquaintance-summary]').nth(1).locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked')
+    Expected: "Choose an item"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-acquaintance-summary]').nth(1).locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked') with timeout 5000ms
+      - waiting for locator('[data-acquaintance-summary]').nth(1).locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked')
+
+
+      406 | }
+      407 | async function expectFix2GiftReset(card: Locator) {
+    > 408 |   await expect(card.getByLabel(/^Gift for/).locator('option:checked')).toHaveText('Choose an item');
+          |                                                                        ^
+      409 |   await expect(card.getByRole('button', { name: /^Gift/ })).toHaveAttribute('aria-disabled', 'true');
+      410 |   await expect(card.getByText(/Select an item in storage[.]/)).toBeVisible();
+      411 | }
+        at expectFix2GiftReset ([local runtime path omitted]
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P4-spending-a-a3eec-osen-gift-resets-both-cards-chromium\error-context.md
+
+  13) [chromium] › tests\e2e\outing.spec.ts:521:1 › fix-2 P4 a stored gift that is equipped and returned stays unselected 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked')
+    Expected: "Choose an item"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked') with timeout 5000ms
+      - waiting for locator('[data-acquaintance-summary]').first().locator('..').getByTestId('acquaintance-card').getByLabel(/^Gift for/).locator('option:checked')
+
+
+      406 | }
+      407 | async function expectFix2GiftReset(card: Locator) {
+    > 408 |   await expect(card.getByLabel(/^Gift for/).locator('option:checked')).toHaveText('Choose an item');
+          |                                                                        ^
+      409 |   await expect(card.getByRole('button', { name: /^Gift/ })).toHaveAttribute('aria-disabled', 'true');
+      410 |   await expect(card.getByText(/Select an item in storage[.]/)).toBeVisible();
+      411 | }
+        at expectFix2GiftReset ([local runtime path omitted]
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix2-red\outing-fix-2-P4-a-stored-g-2a56c-d-returned-stays-unselected-chromium\error-context.md
+
+  13 failed
+    [chromium] › tests\e2e\outing.spec.ts:413:65 › fix-2 P1 opens all 2 new husbands; panel open before End Week: true 
+    [chromium] › tests\e2e\outing.spec.ts:413:65 › fix-2 P1 opens all 3 new husbands; panel open before End Week: true 
+    [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s threaten result and keeps disclosure/home/part 
+    [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s talk result and keeps disclosure/home/part 
+    [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s empty result and keeps disclosure/home/part 
+    [chromium] › tests\e2e\outing.spec.ts:432:74 › fix-2 P2 clears the previous week’s persuade result and keeps disclosure/home/part 
+    [chromium] › tests\e2e\outing.spec.ts:457:55 › fix-2 P3 manual closures survive levy with an older husband 
+    [chromium] › tests\e2e\outing.spec.ts:457:55 › fix-2 P3 manual closures survive levy with an older meeting 
+    [chromium] › tests\e2e\outing.spec.ts:478:86 › fix-2 P3 Import resets the old save’s disclosure/focus/result: matter-quiet 
+    [chromium] › tests\e2e\outing.spec.ts:478:86 › fix-2 P3 Import resets the old save’s disclosure/focus/result: quiet-matter 
+    [chromium] › tests\e2e\outing.spec.ts:478:86 › fix-2 P3 Import resets the old save’s disclosure/focus/result: matter-matter 
+    [chromium] › tests\e2e\outing.spec.ts:512:1 › fix-2 P4 spending a shared chosen gift resets both cards 
+    [chromium] › tests\e2e\outing.spec.ts:521:1 › fix-2 P4 a stored gift that is equipped and returned stays unselected 
+  3 passed (4.6m)
+[WebServer] (node:23332) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:28108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:9832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8104) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:21196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2540) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17140) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:7368) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:14488) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:26772) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29324) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1
