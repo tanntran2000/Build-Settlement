@@ -2398,3 +2398,26 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Duyệt kế hoạch P7-H", "Duyệt file và test H1", "Cho sửa test, làm tiếp", "Ok làm đi", "Duyệt sửa H1 lượt 3", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
 - **Disclosed.** The Builder (T3) wrote all code and tests. The PR was first offered for merge with the H1.5 measurements of earlier heads; the audit before the merge stopped it, and they were repeated at the final head. The random bot never got a husband's card or a Persuade accepted in 500 seeds; those two commands are covered by the unit tests, the courting bot and the pace runs. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** PR H2, the screens: PR #169, in review.
+
+## P7-H H2 wandering women: the screens — PR #169 G6 (2026-12-28 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `73ec00a`. P7-H is complete.
+
+- **What changed.** PR H2 of `docs/superpowers/plans/2026-12-27-p7h-wandering-women.md`: "Go out" on the City page, the meeting card, the acquaintance cards, the husband at the gate, the line beside End Week and "From the city" in the week report. The game's own JSON tables are now checked at build and in the tests instead of at every start (Task H2.0). No rule, number or save format changes (ruleset stays `tile-society-22`).
+- **Merge.** PR #169 (`feat/wander-screens`) merged under G5 at 2026-12-28T06:42:09Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `73ec00aa3d04655fdc469fd3f9075d0fc82344fc`, with parents `e5a11fb` and `40861c3`.
+  - Accepted head: `40861c3d0565299fe75cfef54be2fd712291b49e`.
+- **Trees.** The merge tree `8c4a7afd6ff6fa441f2a1bf0fc0b5d1e356ebc87` is identical to the accepted head tree `8c4a7afd6ff6fa441f2a1bf0fc0b5d1e356ebc87`.
+- **Main CI.** Quality Gate run [52241569636](https://github.com/tanntran2000/Build-Settlement/actions/runs/52241569636) (push, at the merge SHA). SUCCESS:
+  - unit: 6,528 tests in 262 files;
+  - smoke: 767 passed (36.0 min);
+  - the dependency audit reported 0 vulnerabilities.
+- **Pre-merge, all at `40861c3d`.**
+  - Tester (cloud): gates 1–7 exit 0, unit 6,528; full `CI=1` smoke 767/767, no retry (9.6 min, Chromium override); a random player on the new screens, 24 games and 1,824 steps, no finding; 10,521 catalog values equal to `main`.
+  - Builder (TUF): gates 7/7, unit 6,528, four browser specs 177/177; first download 235,431 B gzip (limit 250,000 B); End Week 25.337 ms and 27.288 ms (limit 50 ms).
+  - PR CI: run 52230893509 success (unit 6,528, smoke 767); claude-review success.
+  - Review: Codex Cloud, thread `6b31de1e-7bac-83ee-b6e7-1dc63214a0a4`. TASK-64 and TASK-65 **FAIL** (all fixed), TASK-66 **PASS** at the final head (`1d177790`).
+- **Evidence.** [`docs/verification/p7h-h2-pr169/`](https://github.com/tanntran2000/Build-Settlement/tree/fc850d3b1784828c5da71e75c2593fd7d902e0dc/docs/verification/p7h-h2-pr169) on `docs/p7-npc-design` (`fc850d3`).
+- **Owner instructions** (verbatim): "Duyệt gộp vào H2", "Duyệt file và test H2", "Duyệt sửa H2 lượt 3", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** The Builder (T3) wrote all code and tests. The two findings of TASK-65 were side effects of fix-2, whose brief by Claude did not say how choices should outlive a closed panel; the owner released the third fix under AGENTS §4. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** The owner plays H2 and decides on the pace (careful play: 13 weeks against 23 in the spec). P7-F, work slots and Barracks, starts with the owner's ideas (G0).
