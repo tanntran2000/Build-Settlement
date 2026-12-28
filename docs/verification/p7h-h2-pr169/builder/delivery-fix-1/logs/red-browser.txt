@@ -1,0 +1,130 @@
+HEAD 0e803b4bf4689addf07eb7630ad0877834f38835
+TREE 1c0a87c270b50c7fa1ba36839e99352ca4282186
+UTC 2026-12-28T01:53:41.410Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --grep fix-1 --trace off --output test-results/h2-fix1-red-final
+
+Running 4 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: false (8.6s)
+  x  2 [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: true (3.9s)
+  x  3 [chromium] › tests\e2e\outing.spec.ts:337:1 › fix-1 failed reminder text is caught and retries on the next session change (7.7s)
+  x  4 [chromium] › tests\e2e\outing.spec.ts:360:1 › fix-1 failed city-letter text is caught and retries after planning the next week (5.9s)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: false 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "",
+        "estate-1",
+        "estate-2",
+      ]
+
+      307 |   await expect(home).toBeVisible();
+      308 |   const options = await home.locator('option').evaluateAll(nodes => nodes.map(node => (node as HTMLOptionElement).value));
+    > 309 |   expect(options).toEqual(['estate-1', 'estate-2']);
+          |                   ^
+      310 |   for (const selected of options) {
+      311 |     await importLife(page, s); await go(page, 'city');
+      312 |     if (!await page.getByRole('region', { name: 'Go out', exact: true }).isVisible()) await page.getByText('Go out', { exact: true }).click();
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix1-red-final\outing-fix-1-every-home-op-e83bf-hed-home-mansion-free-false-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: true 
+
+    Error: expect(received).toEqual(expected) // deep equality
+
+    - Expected  - 0
+    + Received  + 1
+
+      Array [
+    +   "",
+        "estate-1",
+        "estate-2",
+      ]
+
+      307 |   await expect(home).toBeVisible();
+      308 |   const options = await home.locator('option').evaluateAll(nodes => nodes.map(node => (node as HTMLOptionElement).value));
+    > 309 |   expect(options).toEqual(['estate-1', 'estate-2']);
+          |                   ^
+      310 |   for (const selected of options) {
+      311 |     await importLife(page, s); await go(page, 'city');
+      312 |     if (!await page.getByRole('region', { name: 'Go out', exact: true }).isVisible()) await page.getByText('Go out', { exact: true }).click();
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix1-red-final\outing-fix-1-every-home-op-01abf-ched-home-mansion-free-true-chromium\error-context.md
+
+  3) [chromium] › tests\e2e\outing.spec.ts:337:1 › fix-1 failed reminder text is caught and retries on the next session change 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('#life-wander-reminder')
+    Expected: "A husband is at your gate. End Week counts as backing off."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('#life-wander-reminder') with timeout 5000ms
+      - waiting for locator('#life-wander-reminder')
+
+
+      349 |   await page.getByRole('button', { name: 'Increase weekly levy', exact: true }).click();
+      350 |   await page.getByRole('dialog', { name: 'Player', exact: true }).getByRole('button', { name: 'Close', exact: true }).click();
+    > 351 |   await expect(page.locator('#life-wander-reminder')).toHaveText('A husband is at your gate. End Week counts as backing off.');
+          |                                                       ^
+      352 |   expect(requests).toBeGreaterThan(failedRequests);
+      353 |   expect(errors).toEqual([]);
+      354 |   expect(await runtimeCodes(page)).toContain('PANEL_LOAD_FAILED');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix1-red-final\outing-fix-1-failed-remind-a9255--on-the-next-session-change-chromium\error-context.md
+
+  4) [chromium] › tests\e2e\outing.spec.ts:360:1 › fix-1 failed city-letter text is caught and retries after planning the next week 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByRole('region', { name: 'From the city', exact: true }).getByText('Go out', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByRole('region', { name: 'From the city', exact: true }).getByText('Go out', { exact: true }) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'From the city', exact: true }).getByText('Go out', { exact: true })
+
+
+      372 |   const failedRequests = requests; blocked = false;
+      373 |   await next.click();
+    > 374 |   await expect(page.getByRole('region', { name: 'From the city', exact: true }).getByText('Go out', { exact: true })).toBeVisible();
+          |                                                                                                                       ^
+      375 |   expect(requests).toBeGreaterThan(failedRequests);
+      376 |   expect(errors).toEqual([]);
+      377 |   expect(await runtimeCodes(page)).toContain('PANEL_LOAD_FAILED');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-fix1-red-final\outing-fix-1-failed-city-l-9aa1b-fter-planning-the-next-week-chromium\error-context.md
+
+  4 failed
+    [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: false 
+    [chromium] › tests\e2e\outing.spec.ts:299:42 › fix-1 every home option agrees with its reason and the dispatched home; mansion free: true 
+    [chromium] › tests\e2e\outing.spec.ts:337:1 › fix-1 failed reminder text is caught and retries on the next session change 
+    [chromium] › tests\e2e\outing.spec.ts:360:1 › fix-1 failed city-letter text is caught and retries after planning the next week 
+[WebServer] (node:14552) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:20196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:23700) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:10412) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15188) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

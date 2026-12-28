@@ -1,0 +1,29 @@
+import { test } from '@playwright/test';
+import { appendFileSync } from 'node:fs';
+import { importLife, makeLife, go, exportLife } from './character-life-navigation.helpers.ts';
+import { woman } from '../../packages/simulation/src/__tests__/wander-fixture.ts';
+const log = (k: string, v: unknown) => appendFileSync('./play4/log4.txt', k + ': ' + JSON.stringify(v) + '\n');
+function known(arrive = 0, cards = 0) { const s = makeLife(42); s.city.world.week = 2; s.player.actions.week = 2; s.player.purse.moneyMilli = 100_000;
+  s.player.wander.known = ['Aldric', 'Beren', 'Corvin'].map((name, i) => ({ ...woman(2), id: `npc_w1_city_${i}`, husband: { name, socialClass: 'free' as const }, affection: 60, suspicion: i < arrive || i < cards ? 100 : 0, card: i < cards }));
+  s.player.actions.entries = s.player.wander.known.slice(0, arrive).map((r, seq) => ({ seq, action: 'visit', npcId: r.id, outcome: 'done' })) as any;
+  s.city.tiles.find(t => t.id === 'estate-2')!.building = { typeId: 'retainers-hall', level: 1, workers: 0, enabled: true }; return s; }
+test.setTimeout(25_000);
+const open = async (page: any) => { if (!await page.getByRole('region', { name: 'Go out', exact: true }).isVisible()) await page.getByText('Go out', { exact: true }).click(); };
+const week = async (page: any) => { await page.getByTestId('life-end-week').click(); await page.waitForTimeout(300); await page.getByRole('button', { name: 'Plan next week', exact: true }).click(); await go(page, 'city'); await page.waitForTimeout(400); };
+const look = async (page: any) => ({ cards: await page.getByTestId('husband-card').count(), visible: (await Promise.all((await page.getByTestId('husband-card').all()).map((c: any) => c.isVisible()))).filter(Boolean).length, reminder: await page.locator('#life-wander-reminder').allInnerTexts(), focus: await page.evaluate(() => document.activeElement?.textContent?.slice(0, 60)) });
+
+const outer = (page: any) => page.getByText('Go out', { exact: true }).first();
+for (const [chunk, cards] of [['OutingPanel', 1], ['AcquaintanceCard', 1], ['outing-text', 1]] as const) test('retry ' + chunk, async ({ page }) => {
+  let blocked = true, n = 0; await page.route('**/assets/' + chunk + '-*.js', (r: any) => { n++; return blocked ? r.abort() : r.continue(); });
+  await page.goto('/'); await importLife(page, known(0, cards)); await go(page, 'city'); await page.waitForTimeout(500);
+  const alert0 = await page.getByText('Could not load this panel.').count(); blocked = false;
+  if (chunk === 'AcquaintanceCard') { const sum = page.locator('[data-acquaintance-summary]').first(); await sum.click(); await page.waitForTimeout(150); await sum.click(); }
+  else { await outer(page).click(); await page.waitForTimeout(150); await outer(page).click(); }
+  await page.waitForTimeout(600); const c = page.getByTestId('husband-card'); const shown = await c.count(); let answered = false;
+  if (shown) { await page.getByRole('button', { name: /^Threaten/ }).first().click(); await page.waitForTimeout(150); answered = await c.count() === 0; }
+  log('retry ' + chunk, { alert0, requests: n, shown, answered }); });
+test('hidden', async ({ page }) => { await page.goto('/'); await importLife(page, known(0, 1)); await go(page, 'city'); await page.getByTestId('husband-card').waitFor();
+  const rev = async () => JSON.stringify((await exportLife(page)).player.wander); const a = await rev(); await go(page, 'city');
+  await outer(page).click(); await page.waitForTimeout(200); log('buttons left after closing Go out', await page.getByRole('button', { name: /^Threaten/, includeHidden: true }).count());
+  await outer(page).click(); await page.getByTestId('husband-card').waitFor(); await page.locator('[data-acquaintance-summary]').first().click(); await page.waitForTimeout(200);
+  log('buttons left after closing her card', await page.getByRole('button', { name: /^Threaten/, includeHidden: true }).count()); log('unchanged', a === await rev()); });

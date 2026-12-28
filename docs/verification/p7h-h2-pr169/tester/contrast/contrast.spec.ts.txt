@@ -1,0 +1,72 @@
+import { expect, test, type Locator, type Page } from '@playwright/test';
+import { join } from 'node:path';
+import { homeBeds, wanderNpc } from '../../packages/core/src/index.ts';
+import { seedFixtureMansionBeds, withNpcs } from '../../packages/core/src/__tests__/helpers/npcs.ts';
+import { executeCharacterLifeCommand } from '../../packages/simulation/src/character-life-command.ts';
+import { recruitmentSpace } from '../../packages/simulation/src/npc-acquisition.ts';
+import { exportLife, go, importLife, keyActivate, makeLife, withBrowserNpcs } from './character-life-navigation.helpers.ts';
+import { woman } from '../../packages/simulation/src/__tests__/wander-fixture.ts';
+
+
+import { writeFileSync } from 'node:fs';
+// Lowest contrast of each visible text node against the first opaque background behind it.
+const measure = (locator: any) => locator.evaluate((root: Element) => {
+  const cv = document.createElement('canvas'); cv.width = cv.height = 1; const c = cv.getContext('2d', { willReadFrequently: true })!;
+  const rgba = (s: string) => { c.clearRect(0, 0, 1, 1); c.fillStyle = s; c.fillRect(0, 0, 1, 1); const d = c.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const lum = (p: number[]) => p.slice(0, 3).map(v => (v /= 255) <= .04045 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4).reduce((s, v, i) => s + v * [.2126, .7152, .0722][i], 0);
+  const out: any[] = [], w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT);
+  while (w.nextNode()) { const t = w.currentNode.textContent!.trim(), e = w.currentNode.parentElement!; if (!t || !e.getClientRects().length || ['OPTION','OPTGROUP'].includes(e.tagName)) continue;
+    const st = getComputedStyle(e); let bg = [255, 255, 255, 1], image = false, op = 1; const layers: number[][] = [];
+    for (let p: Element | null = e; p; p = p.parentElement) { const s = getComputedStyle(p); op *= +s.opacity; if (s.backgroundImage !== 'none') image = true; const b = rgba(s.backgroundColor); if (b[3] > 0) { layers.push(b); if (b[3] === 1) break; } }
+    for (const l of layers.reverse()) bg = bg.map((v, i) => i < 3 ? v * (1 - l[3]) + l[i] * l[3] : 1);
+    const f = rgba(st.color), a = f[3] * op, fg = f.map((v, i) => i < 3 ? bg[i] * (1 - a) + v * a : 1), [x, y] = [lum(fg), lum(bg)].sort((m, n) => n - m);
+    out.push({ text: t.slice(0, 60), ratio: Math.round((x + .05) / (y + .05) * 100) / 100, size: st.fontSize, weight: st.fontWeight, image, disabled: !!e.closest('[disabled],[aria-disabled=true]') }); }
+  return out.sort((m, n) => m.ratio - n.ratio);
+});
+function acquaintances(cards = 0, seed = 42) {
+  const s = makeLife(seed); s.city.world.week = 2; s.player.actions.week = 2;
+  s.player.wander.known = ['Aldric', 'Beren', 'Corvin'].map((name, index) => ({ ...woman(2),
+    id: `npc_w1_city_${index}`, husband: { name, socialClass: 'free' as const }, affection: 91,
+    suspicion: index < cards ? 100 : 0, card: index < cards }));
+  s.city.tiles.find(t => t.id === 'estate-2')!.building = { typeId: 'retainers-hall', level: 1, workers: 0, enabled: true };
+  return s;
+}
+function reminderState(kind: string) {
+  let s = kind === 'meeting' ? makeLife(42) : acquaintances(kind === 'two husbands' || kind === 'all' ? 2 : 1);
+  if (kind === 'scene') s.player.wander.known.forEach(row => { row.card = false; row.suspicion = 0; });
+  if (kind === 'all') s.player.wander.known.pop();
+  if (kind === 'two matters') s.player.wander.known = s.player.wander.known.slice(0, 1);
+  let scene = '';
+  if (kind === 'scene' || kind === 'all') {
+    s = withBrowserNpcs(s);
+    const npc = s.npcs[0], week = s.city.world.week;
+    npc.ntr.lanes[0].live = 30; npc.ntr.lastSceneWeek = week;
+    s.player.scene = { npcId: npc.character.id, kind: 'away', laneId: 'strangers', week, mood: 'middle', colour: null, lips: null, act: 'kissing', answer: null, view: null };
+    scene = `A scene with ${npc.character.name} is unanswered. End Week counts as saying nothing.`;
+  }
+  if (kind === 'meeting' || kind === 'all' || kind === 'two matters') {
+    for (let i = 0; i < 4 && !s.player.wander.meeting; i++) {
+      const r = executeCharacterLifeCommand(s, { type: 'GO_OUT', place: 'streets', expectedRevision: s.city.revision });
+      if (!r.success) throw Error(r.error.message); s = r.next;
+    }
+    expect(s.player.wander.meeting).not.toBeNull();
+  }
+  return { s, scene };
+}
+
+for (const [width, height] of [[1280, 900], [375, 812]] as const) test('contrast ' + width, async ({ page }) => {
+  await page.setViewportSize({ width, height }); const res: any = {}; const O = './contrast/';
+  const take = async (n: string, l: any) => { await expect(l).toBeVisible(); res[n] = await measure(l); };
+  await page.goto('/'); await importLife(page, reminderState('two matters').s); await go(page, 'city');
+  await take('reminder', page.locator('#life-wander-reminder'));
+  if (!await page.getByRole('region', { name: 'Go out', exact: true }).isVisible()) await page.getByText('Go out', { exact: true }).click();
+  await take('meeting', page.getByTestId('outing-meeting')); await take('husband', page.getByTestId('husband-card').first());
+  await take('go-out-panel', page.getByRole('region', { name: 'Go out', exact: true }));
+  await page.getByTestId('outing-meeting').getByRole('button').first().click(); const sums = page.locator('[data-acquaintance-summary]');
+  for (const s of await sums.all()) if (!await s.evaluate((e: any) => e.parentElement.open)) await s.click();
+  await take('cards', page.getByTestId('acquaintance-card').last());
+  await page.getByTestId('acquaintance-card').last().getByRole('button', { name: /^Talk/ }).click(); await take('panel-after-talk', page.getByRole('region', { name: 'Go out', exact: true }));
+  const over = await page.evaluate(() => [document.documentElement.scrollWidth, innerWidth]);
+  await page.getByTestId('life-end-week').click(); await take('report', page.getByRole('region', { name: 'From the city', exact: true }));
+  writeFileSync(O + 'contrast-' + width + '.json', JSON.stringify({ over, ...res }, null, 1));
+});

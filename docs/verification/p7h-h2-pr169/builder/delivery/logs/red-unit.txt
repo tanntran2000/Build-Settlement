@@ -1,0 +1,287 @@
+HEAD 9433b0429cd9cba7080213cba26e62b14691e4d8
+TREE f6922eae910d583ba5fe0fb7fe35de38ef92d383
+UTC 2026-12-28T01:06:14.620Z
+npm test -- packages/ui/src/__tests__/outing-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/outing-view.test.ts
+
+
+ RUN  v4.1.12 [local runtime path omitted]
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts (29 tests | 14 failed) 182ms
+     × uses recruitment space and the same pre-roll refusal for a taken bed and the resident cap 6ms
+     × P28 keeps name and age in the heading and starts meeting looks with her trade 3ms
+     × P29 chooses a free home after a full home and uses its own reason 3ms
+     × P29 chooses the first home when every home is full 2ms
+     × P29 preserves an explicit full-home choice and names that home’s refusal 2ms
+     × P30 says that Suspicion falls to the answer’s value 3ms
+     × P31 names the husband’s class as Free resident 2ms
+     × P31 names the husband’s class as Maker 2ms
+     × P31 names the husband’s class as Merchant 2ms
+     × P31 names the husband’s class as Luminary 2ms
+     × P31 names the husband’s class as Bound 2ms
+     × P31 capitalizes the worn lipstick colour 2ms
+     × P33 counts four outings without conflating outcomes 4ms
+     × P33 counts equal visits without conflating outcomes 2ms
+
+ Test Files  1 failed (1)
+      Tests  14 failed | 15 passed (29)
+   Start at  08:06:13
+   Duration  1.35s (transform 857ms, setup 0ms, import 1.00s, tests 182ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 14 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > acquaintance screens > uses recruitment space and the same pre-roll refusal for a taken bed and the resident cap
+AssertionError: expected null to be 'That home has no free bed.' // Object.is equality
+
+- Expected:
+"That home has no free bed."
+
++ Received:
+null
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:90:36
+     88|     for (const home of ['', 'estate-1', 'estate-2']) {
+     89|       const view = acquaintanceView(s, row, { home });
+     90|       expect(view.persuade.reason).toBe(persuadeAvailability(s, row.id…
+       |                                    ^
+     91|     }
+     92|     s.npcs = Array.from({ length: 100 }, () => ({ household: { home: '…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P28 keeps name and age in the heading and starts meeting looks with her trade
+AssertionError: expected 'Orlisse Heatherholt · 44 · Technician…' to be 'Technician from Ashfield · average he…' // Object.is equality
+
+Expected: "Technician from Ashfield · average height, very slim · porcelain skin · long wavy black hair · blue eyes · attractive"
+Received: "Orlisse Heatherholt · 44 · Technician from Ashfield · average height, very slim · porcelain skin · long wavy black hair · blue eyes · attractive"
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:131:24
+    129|     const view = meetingView(s)!;
+    130|     expect(full.startsWith(view.name + ' · ' + view.age + ' · ')).toBe…
+    131|     expect(view.looks).toBe(full.split(' · ').slice(2).join(' · '));
+       |                        ^
+    132|     expect(view.looks).not.toContain(view.name);
+    133|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P29 chooses a free home after a full home and uses its own reason
+AssertionError: expected undefined to be 'estate-2' // Object.is equality
+
+- Expected:
+"estate-2"
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:139:23
+    137|     expect(view.homes[0]).toMatchObject({ id: 'estate-1', free: 0 });
+    138|     expect(view.homes.find(home => home.id === 'estate-2')!.free).toBe…
+    139|     expect(view.home).toBe('estate-2');
+       |                       ^
+    140|     expect(view.persuade.reason).toBeNull();
+    141|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P29 chooses the first home when every home is full
+AssertionError: expected undefined to be 'estate-1' // Object.is equality
+
+- Expected:
+"estate-1"
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:148:23
+    146|     const view = acquaintanceView(s, row, {});
+    147|     expect(view.homes.every(home => home.free === 0)).toBe(true);
+    148|     expect(view.home).toBe(view.homes[0].id);
+       |                       ^
+    149|     expect(view.persuade.reason).toBe('That home has no free bed.');
+    150|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P29 preserves an explicit full-home choice and names that home’s refusal
+AssertionError: expected undefined to be 'estate-1' // Object.is equality
+
+- Expected:
+"estate-1"
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:154:23
+    152|     const { acquaintanceView } = await import('../outing-view.js');
+    153|     const s = homes(), row = s.player.wander.known[0], view = acquaint…
+    154|     expect(view.home).toBe('estate-1');
+       |                       ^
+    155|     expect(view.persuade.reason).toBe(persuadeAvailability(s, row.id, …
+    156|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P30 says that Suspicion falls to the answer’s value
+AssertionError: expected 'Pay him · 15 Money · Suspicion 50' to contain 'Suspicion falls to 50'
+
+Expected: "Suspicion falls to 50"
+Received: "Pay him · 15 Money · Suspicion 50"
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:161:35
+    159|     const s = game(), row = s.player.wander.known[0]; row.card = true;…
+    160|     const view = husbandView(s, row);
+    161|     expect(view.buttons[0].label).toContain('Suspicion falls to 50');
+       |                                   ^
+    162|     expect(view.buttons[1].label).toContain('Suspicion falls to 20');
+    163|   });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P31 names the husband’s class as Free resident
+AssertionError: expected 'free' to be 'Free resident' // Object.is equality
+
+Expected: "Free resident"
+Received: "free"
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:168:45
+    166|       const { womanView } = await import('../outing-view.js');
+    167|       const s = game(), row = s.player.wander.known[0]; row.husband.so…
+    168|       expect(womanView(s, row).socialClass).toBe(label);
+       |                                             ^
+    169|     });
+    170|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P31 names the husband’s class as Maker
+AssertionError: expected 'makers' to be 'Maker' // Object.is equality
+
+Expected: "Maker"
+Received: "makers"
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:168:45
+    166|       const { womanView } = await import('../outing-view.js');
+    167|       const s = game(), row = s.player.wander.known[0]; row.husband.so…
+    168|       expect(womanView(s, row).socialClass).toBe(label);
+       |                                             ^
+    169|     });
+    170|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P31 names the husband’s class as Merchant
+AssertionError: expected 'merchants' to be 'Merchant' // Object.is equality
+
+Expected: "Merchant"
+Received: "merchants"
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:168:45
+    166|       const { womanView } = await import('../outing-view.js');
+    167|       const s = game(), row = s.player.wander.known[0]; row.husband.so…
+    168|       expect(womanView(s, row).socialClass).toBe(label);
+       |                                             ^
+    169|     });
+    170|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P31 names the husband’s class as Luminary
+AssertionError: expected 'luminaries' to be 'Luminary' // Object.is equality
+
+Expected: "Luminary"
+Received: "luminaries"
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:168:45
+    166|       const { womanView } = await import('../outing-view.js');
+    167|       const s = game(), row = s.player.wander.known[0]; row.husband.so…
+    168|       expect(womanView(s, row).socialClass).toBe(label);
+       |                                             ^
+    169|     });
+    170|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P31 names the husband’s class as Bound
+AssertionError: expected 'bound' to be 'Bound' // Object.is equality
+
+Expected: "Bound"
+Received: "bound"
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:168:45
+    166|       const { womanView } = await import('../outing-view.js');
+    167|       const s = game(), row = s.player.wander.known[0]; row.husband.so…
+    168|       expect(womanView(s, row).socialClass).toBe(label);
+       |                                             ^
+    169|     });
+    170|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P31 capitalizes the worn lipstick colour
+AssertionError: expected 'cherry lipstick · Through week 4' to be 'Cherry lipstick · Through week 4' // Object.is equality
+
+Expected: "Cherry lipstick · Through week 4"
+Received: "cherry lipstick · Through week 4"
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:174:51
+    172|     const { acquaintanceView } = await import('../outing-view.js');
+    173|     const s = game(), row = s.player.wander.known[0]; row.lipstick = {…
+    174|     expect(acquaintanceView(s, row, {}).lipstick).toBe('Cherry lipstic…
+       |                                                   ^
+    175|   });
+    176|   for (const mode of ['four outings', 'equal visits', 'different visit…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P33 counts four outings without conflating outcomes
+AssertionError: expected [ 'Go out · Done', …(3) ] to deeply equal [ 'Go out · 4 times' ]
+
+- Expected
++ Received
+
+  [
+-   "Go out · 4 times",
++   "Go out · Done",
++   "Go out · Done",
++   "Go out · Done",
++   "Go out · Done",
+  ]
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:185:21
+    183|         : [0, 1].map(seq => ({ seq, action: 'visit' as const, npcId: r…
+    184|       const lines = wanderReportLines({ interactions: undefined }, { s…
+    185|       expect(lines).toEqual(mode === 'four outings' ? ['Go out · 4 tim…
+       |                     ^
+    186|         ? ['Visit · ' + name + ' · Done · 2 times'] : ['Visit · ' + na…
+    187|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/14]⎯
+
+ FAIL  packages/ui/src/__tests__/outing-view.test.ts > approved H2 corrections 28–33 > P33 counts equal visits without conflating outcomes
+AssertionError: expected [ …(2) ] to deeply equal [ Array(1) ]
+
+- Expected
++ Received
+
+  [
+-   "Visit · Orlisse Heatherholt · Done · 2 times",
++   "Visit · Orlisse Heatherholt · Done",
++   "Visit · Orlisse Heatherholt · Done",
+  ]
+
+ ❯ packages/ui/src/__tests__/outing-view.test.ts:185:21
+    183|         : [0, 1].map(seq => ({ seq, action: 'visit' as const, npcId: r…
+    184|       const lines = wanderReportLines({ interactions: undefined }, { s…
+    185|       expect(lines).toEqual(mode === 'four outings' ? ['Go out · 4 tim…
+       |                     ^
+    186|         ? ['Visit · ' + name + ' · Done · 2 times'] : ['Visit · ' + na…
+    187|     });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/14]⎯
+
+
+EXIT 1

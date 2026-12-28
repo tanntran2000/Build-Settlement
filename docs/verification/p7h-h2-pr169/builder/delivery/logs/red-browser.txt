@@ -1,0 +1,364 @@
+HEAD 9433b0429cd9cba7080213cba26e62b14691e4d8
+TREE f6922eae910d583ba5fe0fb7fe35de38ef92d383
+UTC 2026-12-28T01:07:41.473Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --grep P29|P32|P33|P34 --trace off --output test-results/h2-release-red
+
+Running 12 tests using 1 worker
+
+  x   1 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: meeting (14.3s)
+  x   2 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: husband (5.7s)
+  x   3 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: two husbands (5.7s)
+  x   4 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: two matters (5.5s)
+  x   5 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: all (5.7s)
+  ok  6 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: scene (680ms)
+  x   7 [chromium] › tests\e2e\outing.spec.ts:211:35 › P29 home selection and its reason agree; all beds taken: false (5.5s)
+  x   8 [chromium] › tests\e2e\outing.spec.ts:211:35 › P29 home selection and its reason agree; all beds taken: true (5.8s)
+  x   9 [chromium] › tests\e2e\outing.spec.ts:236:33 › P34 a gift resets its selector with 1 items remaining (5.9s)
+  x  10 [chromium] › tests\e2e\outing.spec.ts:236:33 › P34 a gift resets its selector with 0 items remaining (5.9s)
+  x  11 [chromium] › tests\e2e\outing.spec.ts:252:1 › P33 four outings have one counted line and no outcome (2.2s)
+  x  12 [chromium] › tests\e2e\outing.spec.ts:263:1 › P33 the city letter counts equal outings and visits once (5.8s)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: meeting 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#life-wander-reminder,#life-scene-reminder')
+    Expected: "A woman in the city waits for your answer. End Week counts as walking on."
+    Received: "Meetings: 1; husbands at the gate: 0; household scenes: 0. End Week walks on, backs off, and says nothing."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#life-wander-reminder,#life-scene-reminder') with timeout 5000ms
+      - waiting for locator('#life-wander-reminder,#life-scene-reminder')
+        14 × locator resolved to <p class="svelte-w9sbey" id="life-wander-reminder">Meetings: 1; husbands at the gate: 0; household s…</p>
+           - unexpected value "Meetings: 1; husbands at the gate: 0; household scenes: 0. End Week walks on, backs off, and says nothing."
+
+
+      202 |     : kind === 'two matters' ? meeting + ' ' + husband : kind === 'all' ? meeting + ' ' + husbands + ' ' + scene : scene;
+      203 |   await page.goto('/'); await importLife(page, s); await go(page, 'city');
+    > 204 |   await expect(page.locator('#life-wander-reminder,#life-scene-reminder')).toHaveText(expected);
+          |                                                                            ^
+      205 |   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
+      206 |   if (kind === 'meeting') await deliveryPicture(page.getByTestId('outing-meeting'), '01-meeting-1280');
+      207 |   if (kind === 'husband') await deliveryPicture(page.getByTestId('husband-card').first(), '03-husband-1280');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P32-reminder-describes-only-open-matters-meeting-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: husband 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#life-wander-reminder,#life-scene-reminder')
+    Expected: "A husband is at your gate. End Week counts as backing off."
+    Received: "Meetings: 0; husbands at the gate: 1; household scenes: 0. End Week walks on, backs off, and says nothing."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#life-wander-reminder,#life-scene-reminder') with timeout 5000ms
+      - waiting for locator('#life-wander-reminder,#life-scene-reminder')
+        14 × locator resolved to <p class="svelte-w9sbey" id="life-wander-reminder">Meetings: 0; husbands at the gate: 1; household s…</p>
+           - unexpected value "Meetings: 0; husbands at the gate: 1; household scenes: 0. End Week walks on, backs off, and says nothing."
+
+
+      202 |     : kind === 'two matters' ? meeting + ' ' + husband : kind === 'all' ? meeting + ' ' + husbands + ' ' + scene : scene;
+      203 |   await page.goto('/'); await importLife(page, s); await go(page, 'city');
+    > 204 |   await expect(page.locator('#life-wander-reminder,#life-scene-reminder')).toHaveText(expected);
+          |                                                                            ^
+      205 |   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
+      206 |   if (kind === 'meeting') await deliveryPicture(page.getByTestId('outing-meeting'), '01-meeting-1280');
+      207 |   if (kind === 'husband') await deliveryPicture(page.getByTestId('husband-card').first(), '03-husband-1280');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P32-reminder-describes-only-open-matters-husband-chromium\error-context.md
+
+  3) [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: two husbands 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#life-wander-reminder,#life-scene-reminder')
+    Expected: "2 husbands are at your gate. End Week counts as backing off."
+    Received: "Meetings: 0; husbands at the gate: 2; household scenes: 0. End Week walks on, backs off, and says nothing."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#life-wander-reminder,#life-scene-reminder') with timeout 5000ms
+      - waiting for locator('#life-wander-reminder,#life-scene-reminder')
+        14 × locator resolved to <p class="svelte-w9sbey" id="life-wander-reminder">Meetings: 0; husbands at the gate: 2; household s…</p>
+           - unexpected value "Meetings: 0; husbands at the gate: 2; household scenes: 0. End Week walks on, backs off, and says nothing."
+
+
+      202 |     : kind === 'two matters' ? meeting + ' ' + husband : kind === 'all' ? meeting + ' ' + husbands + ' ' + scene : scene;
+      203 |   await page.goto('/'); await importLife(page, s); await go(page, 'city');
+    > 204 |   await expect(page.locator('#life-wander-reminder,#life-scene-reminder')).toHaveText(expected);
+          |                                                                            ^
+      205 |   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
+      206 |   if (kind === 'meeting') await deliveryPicture(page.getByTestId('outing-meeting'), '01-meeting-1280');
+      207 |   if (kind === 'husband') await deliveryPicture(page.getByTestId('husband-card').first(), '03-husband-1280');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P32-reminder-describes-only-open-matters-two-husbands-chromium\error-context.md
+
+  4) [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: two matters 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#life-wander-reminder,#life-scene-reminder')
+    Expected: "A woman in the city waits for your answer. End Week counts as walking on. A husband is at your gate. End Week counts as backing off."
+    Received: "Meetings: 1; husbands at the gate: 1; household scenes: 0. End Week walks on, backs off, and says nothing."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#life-wander-reminder,#life-scene-reminder') with timeout 5000ms
+      - waiting for locator('#life-wander-reminder,#life-scene-reminder')
+        14 × locator resolved to <p class="svelte-w9sbey" id="life-wander-reminder">Meetings: 1; husbands at the gate: 1; household s…</p>
+           - unexpected value "Meetings: 1; husbands at the gate: 1; household scenes: 0. End Week walks on, backs off, and says nothing."
+
+
+      202 |     : kind === 'two matters' ? meeting + ' ' + husband : kind === 'all' ? meeting + ' ' + husbands + ' ' + scene : scene;
+      203 |   await page.goto('/'); await importLife(page, s); await go(page, 'city');
+    > 204 |   await expect(page.locator('#life-wander-reminder,#life-scene-reminder')).toHaveText(expected);
+          |                                                                            ^
+      205 |   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
+      206 |   if (kind === 'meeting') await deliveryPicture(page.getByTestId('outing-meeting'), '01-meeting-1280');
+      207 |   if (kind === 'husband') await deliveryPicture(page.getByTestId('husband-card').first(), '03-husband-1280');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P32-reminder-describes-only-open-matters-two-matters-chromium\error-context.md
+
+  5) [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: all ──
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  locator('#life-wander-reminder,#life-scene-reminder')
+    Expected: "A woman in the city waits for your answer. End Week counts as walking on. 2 husbands are at your gate. End Week counts as backing off. A scene with Ardis Frostmere is unanswered. End Week counts as saying nothing."
+    Received: "Meetings: 1; husbands at the gate: 2; household scenes: 1. End Week walks on, backs off, and says nothing."
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" locator('#life-wander-reminder,#life-scene-reminder') with timeout 5000ms
+      - waiting for locator('#life-wander-reminder,#life-scene-reminder')
+        14 × locator resolved to <p class="svelte-w9sbey" id="life-wander-reminder">Meetings: 1; husbands at the gate: 2; household s…</p>
+           - unexpected value "Meetings: 1; husbands at the gate: 2; household scenes: 1. End Week walks on, backs off, and says nothing."
+
+
+      202 |     : kind === 'two matters' ? meeting + ' ' + husband : kind === 'all' ? meeting + ' ' + husbands + ' ' + scene : scene;
+      203 |   await page.goto('/'); await importLife(page, s); await go(page, 'city');
+    > 204 |   await expect(page.locator('#life-wander-reminder,#life-scene-reminder')).toHaveText(expected);
+          |                                                                            ^
+      205 |   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
+      206 |   if (kind === 'meeting') await deliveryPicture(page.getByTestId('outing-meeting'), '01-meeting-1280');
+      207 |   if (kind === 'husband') await deliveryPicture(page.getByTestId('husband-card').first(), '03-husband-1280');
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P32-reminder-describes-only-open-matters-all-chromium\error-context.md
+
+  6) [chromium] › tests\e2e\outing.spec.ts:211:35 › P29 home selection and its reason agree; all beds taken: false 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByTestId('acquaintance-card').first().getByLabel(/^Home for/)
+    Expected: "estate-2"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByTestId('acquaintance-card').first().getByLabel(/^Home for/) with timeout 5000ms
+      - waiting for getByTestId('acquaintance-card').first().getByLabel(/^Home for/)
+        13 × locator resolved to <select id="c2home" class="svelte-1tndvz0">…</select>
+           - unexpected value ""
+
+
+      220 |   await page.getByText('Go out', { exact: true }).click(); await page.locator('[data-acquaintance-summary]').first().click();
+      221 |   const card = page.getByTestId('acquaintance-card').first(), home = card.getByLabel(/^Home for/), persuade = card.getByRole('button', { name: /^Persuade/ });
+    > 222 |   await expect(home).toHaveValue(full ? 'estate-1' : 'estate-2');
+          |                      ^
+      223 |   await expect(persuade).toHaveAttribute('aria-disabled', String(full));
+      224 |   if (full) await expect(card.getByText('That home has no free bed.', { exact: true })).toBeVisible();
+      225 |   else {
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P29-home-selection--afb90--agree-all-beds-taken-false-chromium\error-context.md
+
+  7) [chromium] › tests\e2e\outing.spec.ts:211:35 › P29 home selection and its reason agree; all beds taken: true 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByTestId('acquaintance-card').first().getByLabel(/^Home for/)
+    Expected: "estate-1"
+    Received: ""
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByTestId('acquaintance-card').first().getByLabel(/^Home for/) with timeout 5000ms
+      - waiting for getByTestId('acquaintance-card').first().getByLabel(/^Home for/)
+        13 × locator resolved to <select id="c2home" class="svelte-1tndvz0">…</select>
+           - unexpected value ""
+
+
+      220 |   await page.getByText('Go out', { exact: true }).click(); await page.locator('[data-acquaintance-summary]').first().click();
+      221 |   const card = page.getByTestId('acquaintance-card').first(), home = card.getByLabel(/^Home for/), persuade = card.getByRole('button', { name: /^Persuade/ });
+    > 222 |   await expect(home).toHaveValue(full ? 'estate-1' : 'estate-2');
+          |                      ^
+      223 |   await expect(persuade).toHaveAttribute('aria-disabled', String(full));
+      224 |   if (full) await expect(card.getByText('That home has no free bed.', { exact: true })).toBeVisible();
+      225 |   else {
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P29-home-selection--e0731-n-agree-all-beds-taken-true-chromium\error-context.md
+
+  8) [chromium] › tests\e2e\outing.spec.ts:236:33 › P34 a gift resets its selector with 1 items remaining 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('acquaintance-card').first().getByLabel(/^Gift for/).locator('option:checked')
+    Expected: "Choose an item"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('acquaintance-card').first().getByLabel(/^Gift for/).locator('option:checked') with timeout 5000ms
+      - waiting for getByTestId('acquaintance-card').first().getByLabel(/^Gift for/).locator('option:checked')
+
+
+      245 |   await keyActivate(page, card.getByRole('button', { name: /^Gift/ }));
+      246 |   await expect(card.locator('[data-visit-result]')).toBeFocused();
+    > 247 |   await expect(select.locator('option:checked')).toHaveText('Choose an item');
+          |                                                  ^
+      248 |   await expect(select.locator('option')).toHaveCount(remaining + 1);
+      249 |   await expect(card.getByRole('button', { name: /^Gift/ })).toHaveAttribute('aria-disabled', 'true');
+      250 | });
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P34-a-gift-resets-its-selector-with-1-items-remaining-chromium\error-context.md
+
+  9) [chromium] › tests\e2e\outing.spec.ts:236:33 › P34 a gift resets its selector with 0 items remaining 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByTestId('acquaintance-card').first().getByLabel(/^Gift for/).locator('option:checked')
+    Expected: "Choose an item"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" getByTestId('acquaintance-card').first().getByLabel(/^Gift for/).locator('option:checked') with timeout 5000ms
+      - waiting for getByTestId('acquaintance-card').first().getByLabel(/^Gift for/).locator('option:checked')
+
+
+      245 |   await keyActivate(page, card.getByRole('button', { name: /^Gift/ }));
+      246 |   await expect(card.locator('[data-visit-result]')).toBeFocused();
+    > 247 |   await expect(select.locator('option:checked')).toHaveText('Choose an item');
+          |                                                  ^
+      248 |   await expect(select.locator('option')).toHaveCount(remaining + 1);
+      249 |   await expect(card.getByRole('button', { name: /^Gift/ })).toHaveAttribute('aria-disabled', 'true');
+      250 | });
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P34-a-gift-resets-its-selector-with-0-items-remaining-chromium\error-context.md
+
+  10) [chromium] › tests\e2e\outing.spec.ts:252:1 › P33 four outings have one counted line and no outcome 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('region', { name: 'From the city', exact: true }).getByText(/^Go out/)
+    Expected: "Go out · 4 times"
+    Error: strict mode violation: getByRole('region', { name: 'From the city', exact: true }).getByText(/^Go out/) resolved to 4 elements:
+        1) <p class="svelte-mhubqa">Go out · Done</p> aka getByText('Go out · Done').first()
+        2) <p class="svelte-mhubqa">Go out · Done</p> aka getByText('Go out · Done').nth(1)
+        3) <p class="svelte-mhubqa">Go out · Done</p> aka getByText('Go out · Done').nth(2)
+        4) <p class="svelte-mhubqa">Go out · Done</p> aka getByText('Go out · Done').nth(3)
+
+    Call log:
+      - Expect "toHaveText" getByRole('region', { name: 'From the city', exact: true }).getByText(/^Go out/) with timeout 5000ms
+      - waiting for getByRole('region', { name: 'From the city', exact: true }).getByText(/^Go out/)
+
+
+      258 |   await page.getByTestId('life-end-week').click();
+      259 |   const report = page.getByRole('region', { name: 'From the city', exact: true });
+    > 260 |   await expect(report.getByText(/^Go out/)).toHaveText('Go out · 4 times');
+          |                                             ^
+      261 | });
+      262 |
+      263 | test('P33 the city letter counts equal outings and visits once', async ({ page }) => {
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P33-four-outings-have-one-counted-line-and-no-outcome-chromium\error-context.md
+
+  11) [chromium] › tests\e2e\outing.spec.ts:263:1 › P33 the city letter counts equal outings and visits once 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: getByRole('region', { name: 'From the city', exact: true }).locator('p')
+    Timeout: 5000ms
+    - Expected  - 2
+    + Received  + 4
+
+      Array [
+    -   "Go out · 2 times",
+    -   "Visit · Orlisse Heatherholt · Done · 2 times",
+    +   "Go out · Done",
+    +   "Go out · Done",
+    +   "Visit · Orlisse Heatherholt · Done",
+    +   "Visit · Orlisse Heatherholt · Done",
+      ]
+
+    Call log:
+      - Expect "toHaveText" getByRole('region', { name: 'From the city', exact: true }).locator('p') with timeout 5000ms
+      - waiting for getByRole('region', { name: 'From the city', exact: true }).locator('p')
+        14 × locator resolved to 4 elements
+
+
+      270 |   await page.goto('/'); await importLife(page, s); await page.getByTestId('life-end-week').click();
+      271 |   const report = page.getByRole('region', { name: 'From the city', exact: true });
+    > 272 |   await expect(report.locator('p')).toHaveText(['Go out · 2 times', 'Visit · ' + name + ' · Done · 2 times']);
+          |                                     ^
+      273 |   await deliveryPicture(report, '05-report-counted-1280');
+      274 | });
+      275 |
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-red\outing-P33-the-city-letter-57b59-ual-outings-and-visits-once-chromium\error-context.md
+
+  11 failed
+    [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: meeting 
+    [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: husband 
+    [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: two husbands 
+    [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: two matters 
+    [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: all ───
+    [chromium] › tests\e2e\outing.spec.ts:211:35 › P29 home selection and its reason agree; all beds taken: false 
+    [chromium] › tests\e2e\outing.spec.ts:211:35 › P29 home selection and its reason agree; all beds taken: true 
+    [chromium] › tests\e2e\outing.spec.ts:236:33 › P34 a gift resets its selector with 1 items remaining 
+    [chromium] › tests\e2e\outing.spec.ts:236:33 › P34 a gift resets its selector with 0 items remaining 
+    [chromium] › tests\e2e\outing.spec.ts:252:1 › P33 four outings have one counted line and no outcome 
+    [chromium] › tests\e2e\outing.spec.ts:263:1 › P33 the city letter counts equal outings and visits once 
+  1 passed (1.4m)
+[WebServer] (node:13832) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:26028) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:3776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9196) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:28876) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:23724) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:22400) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29032) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6844) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:4048) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:8208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9284) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:5356) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

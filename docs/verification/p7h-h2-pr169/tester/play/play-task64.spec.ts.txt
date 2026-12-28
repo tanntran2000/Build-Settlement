@@ -1,0 +1,24 @@
+import { test } from '@playwright/test';
+import { appendFileSync } from 'node:fs';
+import { importLife, makeLife, go } from './character-life-navigation.helpers.ts';
+import { woman } from '../../packages/simulation/src/__tests__/wander-fixture.ts';
+const log = (k: string, v: unknown) => appendFileSync('./play3/log3.txt', k + ': ' + JSON.stringify(v) + '\n');
+function known(arrive = 0, cards = 0) { const s = makeLife(42); s.city.world.week = 2; s.player.actions.week = 2; s.player.purse.moneyMilli = 100_000;
+  s.player.wander.known = ['Aldric', 'Beren', 'Corvin'].map((name, i) => ({ ...woman(2), id: `npc_w1_city_${i}`, husband: { name, socialClass: 'free' as const }, affection: 60, suspicion: i < arrive || i < cards ? 100 : 0, card: i < cards }));
+  s.player.actions.entries = s.player.wander.known.slice(0, arrive).map((r, seq) => ({ seq, action: 'visit', npcId: r.id, outcome: 'done' })) as any;
+  s.city.tiles.find(t => t.id === 'estate-2')!.building = { typeId: 'retainers-hall', level: 1, workers: 0, enabled: true }; return s; }
+test.setTimeout(25_000);
+const open = async (page: any) => { if (!await page.getByRole('region', { name: 'Go out', exact: true }).isVisible()) await page.getByText('Go out', { exact: true }).click(); };
+const week = async (page: any) => { await page.getByTestId('life-end-week').click(); await page.waitForTimeout(300); await page.getByRole('button', { name: 'Plan next week', exact: true }).click(); await go(page, 'city'); await page.waitForTimeout(400); };
+const look = async (page: any) => ({ cards: await page.getByTestId('husband-card').count(), visible: (await Promise.all((await page.getByTestId('husband-card').all()).map((c: any) => c.isVisible()))).filter(Boolean).length, reminder: await page.locator('#life-wander-reminder').allInnerTexts(), focus: await page.evaluate(() => document.activeElement?.textContent?.slice(0, 60)) });
+for (const n of [2, 3]) for (const opened of [true, false]) test('arrivals ' + n + opened, async ({ page }) => { await page.goto('/'); await importLife(page, known(n)); await go(page, 'city'); if (opened) await open(page);
+  await week(page); log('arrive ' + n + ' panel open before ' + opened, await look(page));
+  for (let i = 0; i < n; i++) { const b = page.getByRole('button', { name: /^Threaten/ }).first(); if (!await b.isVisible().catch(() => false)) { log(' no button left at', i); break; } await b.click(); await page.waitForTimeout(150); log(' after answer ' + (i + 1), await look(page)); } });
+test('old week', async ({ page }) => { await page.goto('/'); await importLife(page, known(0, 1)); await go(page, 'city'); await page.waitForTimeout(300);
+  await page.getByRole('button', { name: /^Threaten/ }).click(); await page.getByRole('button', { name: /^The streets/ }).click(); await page.waitForTimeout(150); const r = () => page.locator('[data-outing-result],[data-visit-result]').allInnerTexts();
+  log('results this week', await r()); await week(page); log('results next week', await r()); log('open women', await page.getByTestId('acquaintance-card').count());
+  await importLife(page, makeLife(42)); await go(page, 'city'); await page.waitForTimeout(300); log('panel open after quiet Import', await page.getByRole('region', { name: 'Go out', exact: true }).count()); });
+test('gift', async ({ page }) => { const s = known(); const items = s.city.society!.items; items.consumables.push({ id: items.nextItemId++, defId: 'cherry-lipstick' } as any); 
+  await page.goto('/'); await importLife(page, s); await go(page, 'city'); await open(page); await page.locator('[data-acquaintance-summary]').first().waitFor(); for (const x of (await page.locator('[data-acquaintance-summary]').all()).slice(0, 2)) await x.click(); await page.getByTestId('acquaintance-card').nth(1).waitFor();
+  log('labels', await page.getByTestId('acquaintance-card').first().locator('label').allInnerTexts()); const boxes = page.getByTestId('acquaintance-card').locator('select').and(page.locator('[id$=item]')); const n = await boxes.count(); for (let i = 0; i < n; i++) await boxes.nth(i).selectOption({ index: 1 });
+  await page.getByTestId('acquaintance-card').first().getByRole('button', { name: /^Gift/ }).click(); await page.waitForTimeout(200); log('gift boxes', await boxes.evaluateAll((e: any[]) => e.map(x => [x.selectedIndex, x.selectedOptions[0]?.textContent ?? null]))); });

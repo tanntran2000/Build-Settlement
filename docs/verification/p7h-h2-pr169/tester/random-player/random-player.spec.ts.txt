@@ -1,0 +1,49 @@
+import { test } from '@playwright/test';
+import { appendFileSync } from 'node:fs';
+import { importLife, makeLife, go, exportLife } from './character-life-navigation.helpers.ts';
+import { woman } from '../../packages/simulation/src/__tests__/wander-fixture.ts';
+const O = './monkey/', log = (v: unknown) => appendFileSync(O + 'log.txt', JSON.stringify(v) + '\n');
+function known(arrive = 0, cards = 0) { const s = makeLife(42); s.city.world.week = 2; s.player.actions.week = 2; s.player.purse.moneyMilli = 100_000;
+  s.player.wander.known = ['Aldric', 'Beren', 'Corvin'].map((name, i) => ({ ...woman(2), id: `npc_w1_city_${i}`, husband: { name, socialClass: 'free' as const }, affection: 60, suspicion: i < arrive || i < cards ? 100 : 0, card: i < cards }));
+  s.player.actions.entries = s.player.wander.known.slice(0, arrive).map((r, seq) => ({ seq, action: 'visit', npcId: r.id, outcome: 'done' })) as any;
+  s.city.tiles.find(t => t.id === 'estate-2')!.building = { typeId: 'retainers-hall', level: 1, workers: 0, enabled: true }; return s; }
+
+const rnd = (a: number) => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
+const from = Number(process.env.M_FROM ?? 1), count = Number(process.env.M_COUNT ?? 8), steps = Number(process.env.M_STEPS ?? 90);
+for (let seed = from; seed < from + count; seed++) test('monkey ' + seed, async ({ page }) => {
+  test.setTimeout(100_000); page.setDefaultTimeout(4000); const r = rnd(seed), pick = <T,>(a: T[]) => a[Math.floor(r() * a.length)], bad: any[] = [], tally: Record<string, number> = {}, trail: string[] = [];
+  page.on('pageerror', e => bad.push(['pageerror', String(e)]));
+  let block = false; const fresh = () => { const s = known(Math.floor(r() * 3), 0); const keep = 1 + Math.floor(r() * 3); s.player.wander.known = s.player.wander.known.slice(0, keep); s.player.actions.entries = s.player.actions.entries.slice(0, Math.min(keep, s.player.actions.entries.length)); for (const d of ['cherry-lipstick', 'peach-lipstick', 'cherry-lipstick']) s.city.society!.items.consumables.push({ id: s.city.society!.items.nextItemId++, defId: d } as any); return s; };
+  await page.route(/assets\/(OutingPanel|AcquaintanceCard|outing-text)-.*\.js/, x => block ? x.abort() : x.continue()); block = r() < .4;
+  await page.goto('/'); await importLife(page, fresh()); await go(page, 'city');
+  const outer = page.locator('[data-life-view="city"] > details').first(), chosen: Record<string, { home?: string; part?: string }> = {};
+  const state = () => page.evaluate(() => { const o = document.querySelector('[data-life-view="city"] > details') as HTMLDetailsElement; const inner = [...o.querySelectorAll('details')].filter(d => d.querySelector(':scope > summary[data-acquaintance-summary]')) as HTMLDetailsElement[];
+    return { open: o.open, outerControls: o.open ? 0 : o.querySelectorAll('button,select').length, alert: o.querySelectorAll('[role=alert]').length, results: [...o.querySelectorAll('[data-outing-result],[data-visit-result]')].map(e => e.textContent), cards: o.querySelectorAll('[data-testid=husband-card]').length, reminder: document.querySelector('#life-wander-reminder')?.textContent ?? '',
+      women: inner.map(d => ({ name: d.querySelector('summary')!.textContent!, open: d.open, controls: d.querySelectorAll('button,select').length, loaded: !!d.querySelector('[data-testid=acquaintance-card]'), selects: [...d.querySelectorAll('select')].map(s => ({ label: d.querySelector(`label[for="${s.id}"]`)?.textContent ?? '', index: s.selectedIndex, value: s.value, n: s.options.length })), nameless: [...d.querySelectorAll('button[aria-disabled=true]')].filter(b => !b.getAttribute('aria-describedby') || !document.getElementById(b.getAttribute('aria-describedby')!)?.textContent).length })) }; });
+  const cards = (t: string) => /husband is/.test(t) ? 1 : Number(/(\d+) husbands/.exec(t)?.[1] ?? 0);
+  let before = await state();
+  for (let i = 0; i < steps && !bad.length; i++) {
+    const kinds = ['outer', 'inner', 'inner', 'select', 'select', 'button', 'button', 'button', 'button', 'week', 'levy', 'net', ...(r() < .15 ? ['import'] : [])]; const k = pick(kinds); let label = k, week = false, imp = false;
+    try {
+      if (k === 'outer') await outer.locator(':scope > summary').click();
+      else if (k === 'inner') { const n = await page.locator('[data-acquaintance-summary]').count(); if (!n || !before.open) continue; await page.locator('[data-acquaintance-summary]').nth(Math.floor(r() * n)).click(); }
+      else if (k === 'net') { block = !block && r() < .5; label = 'net ' + (block ? 'down' : 'up'); }
+      else if (k === 'select') { const w = before.women.filter(x => x.loaded && x.selects.length); if (!w.length || !before.open) continue; const x = pick(w), q = pick(x.selects.filter(q => q.n > 1)); if (!q) continue; const idx = Math.floor(r() * q.n);
+        await page.getByLabel(q.label, { exact: true }).selectOption({ index: idx }); const v = await page.getByLabel(q.label, { exact: true }).inputValue(); label = 'select ' + q.label + ' ' + v; const c = chosen[x.name] ??= {}; if (/^Home/.test(q.label)) c.home = v; if (/^Intimacy/.test(q.label)) c.part = v; }
+      else if (k === 'button') { if (!before.open) continue; const b = outer.locator('button[aria-disabled=false]'); const n = await b.count(); if (!n) continue; const x = b.nth(Math.floor(r() * n)); label = 'press ' + (await x.innerText()).slice(0, 30); await x.click(); }
+      else if (k === 'week') { const e = page.getByTestId('life-end-week'); if (await e.getAttribute('aria-disabled') === 'true') continue; await e.click(); await page.getByRole('button', { name: 'Plan next week', exact: true }).click(); await go(page, 'city'); week = true; }
+      else if (k === 'levy') { await page.locator('#life-nav-player').click(); await page.locator('button[aria-disabled=false][aria-label$="weekly levy"], button:not([aria-disabled])[aria-label$="weekly levy"]').first().click(); await page.getByRole('dialog', { name: 'Player', exact: true }).getByRole('button', { name: 'Close', exact: true }).click(); await go(page, 'city'); }
+      else if (k === 'import') { await importLife(page, r() < .5 ? fresh() : makeLife(42)); await go(page, 'city'); imp = true; for (const n of Object.keys(chosen)) delete chosen[n]; }
+    } catch (e) { bad.push(['step failed', label, String(e).slice(0, 300)]); }
+    trail.push(label); tally[k] = (tally[k] ?? 0) + 1; await page.waitForTimeout(k === 'week' || imp ? 250 : 90); const a = await state();
+    const no = (w: string, x?: unknown) => bad.push([w, x]);
+    if (a.outerControls) no('controls in the closed panel'); for (const w of a.women) { if (!w.open && w.controls) no('controls in a closed card', w.name); if (w.nameless) no('blocked without reason', w); for (const q of w.selects) if (q.index < 0) no('blank select', q);
+      const c = chosen[w.name]; if (c && w.loaded) for (const q of w.selects) { if (/^Home/.test(q.label) && c.home && q.value !== c.home) no('home lost', [w.name, c, q]); if (/^Intimacy/.test(q.label) && c.part && q.value !== c.part) no('part lost', [w.name, c, q]); } }
+    if (week && a.results.length) no('old result', a.results); if (imp && a.results.length) no('result after import', a.results);
+    const due = cards(a.reminder), was = cards(before.reminder); if (week && due > 0 && !a.alert && (!a.open || a.cards !== due)) no('husbands hidden after a week', [due, a.cards, a.open]); if (a.cards > due && a.reminder) no('more cards than due', [a.cards, due]);
+    if (!week && !imp && k !== 'outer' && a.open !== before.open && !/press The/.test(label)) no('panel moved by itself', label);
+    if (!week && !imp && k === 'levy') for (const w of a.women) { const o = before.women.find(x => x.name === w.name); if (o && o.open !== w.open) no('card moved by levy', w.name); }
+    if (a.open && !a.alert && !block && due && was === due && k === 'outer' && !a.women.length) no('panel empty', a);
+    before = a; }
+  log({ seed, steps: trail.length, tally, bad, tail: bad.length ? trail.slice(-12) : undefined });
+});

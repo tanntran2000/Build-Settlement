@@ -1,0 +1,52 @@
+Authority: explicit owner exception to merge origin/main into feat/wander-screens once.
+git status --porcelain
+
+EXIT 0
+git branch --show-current
+feat/wander-screens
+
+EXIT 0
+git rev-parse HEAD
+789dd9e5d0be6be49e3e97c07ec34cf60f209ff2
+
+EXIT 0
+git fetch origin main
+From https://github.com/tanntran2000/Build-Settlement
+ * branch              main       -> FETCH_HEAD
+
+EXIT 0
+git rev-parse origin/main
+e5a11fbb689f17bc386287d978df66de4a5e9847
+
+EXIT 0
+git merge-tree --write-tree 789dd9e5d0be6be49e3e97c07ec34cf60f209ff2 e5a11fbb689f17bc386287d978df66de4a5e9847
+4c48f25756d1cc6240025bee9b9efbdd5841469f
+
+EXIT 0
+git merge --no-ff -m Merge main into feat/wander-screens e5a11fbb689f17bc386287d978df66de4a5e9847
+Merge made by the 'ort' strategy.
+
+EXIT 0
+git rev-parse HEAD^{tree}
+4c48f25756d1cc6240025bee9b9efbdd5841469f
+
+EXIT 0
+git push origin feat/wander-screens
+To https://github.com/tanntran2000/Build-Settlement.git
+   789dd9e5..5d830c68  feat/wander-screens -> feat/wander-screens
+
+EXIT 0
+git rev-parse HEAD
+5d830c68c0a3458fa712b2cbf7b7e92f8d454e8d
+
+EXIT 0
+git show -s --format=%H%n%T%n%P%n%s HEAD
+5d830c68c0a3458fa712b2cbf7b7e92f8d454e8d
+4c48f25756d1cc6240025bee9b9efbdd5841469f
+789dd9e5d0be6be49e3e97c07ec34cf60f209ff2 e5a11fbb689f17bc386287d978df66de4a5e9847
+Merge main into feat/wander-screens
+
+EXIT 0
+git status --porcelain
+
+EXIT 0

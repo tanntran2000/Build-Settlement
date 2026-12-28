@@ -1,0 +1,76 @@
+HEAD 3240b528ffbe1881c79820aa81ca2099e6ff5f84
+TREE 5e1c0d9e9834174ed8a313b06e557aa88431f383
+UTC 2026-12-28T01:10:06.130Z
+node node_modules/@playwright/test/cli.js test tests/e2e/outing.spec.ts --trace off --output test-results/h2-release-green
+
+Running 25 tests using 1 worker
+
+  ok  1 [chromium] › tests\e2e\outing.spec.ts:46:1 › Go out loads on opening and meeting focus returns to its place button (1.3s)
+  ok  2 [chromium] › tests\e2e\outing.spec.ts:66:1 › a reloaded meeting remains open without taking focus (527ms)
+H2_SCREEN_METRICS {"width":1280,"horizontalOverflow":false,"minimumTextContrast":5.365435785687814}
+  ok  3 [chromium] › tests\e2e\outing.spec.ts:80:34 › three acquaintances and two husbands fit at 1280 (501ms)
+H2_SCREEN_METRICS {"width":375,"horizontalOverflow":false,"minimumTextContrast":5.365435785687814}
+  ok  4 [chromium] › tests\e2e\outing.spec.ts:80:34 › three acquaintances and two husbands fit at 375 (566ms)
+  ok  5 [chromium] › tests\e2e\outing.spec.ts:118:1 › a visit result and a husband answer keep focus inside their card (889ms)
+  ok  6 [chromium] › tests\e2e\outing.spec.ts:128:1 › a repeated husband answer keeps the shared refusal instead of an unknown failure (449ms)
+  ok  7 [chromium] › tests\e2e\outing.spec.ts:135:1 › Persuade names a free home and records its result once in the report (759ms)
+  ok  8 [chromium] › tests\e2e\outing.spec.ts:154:1 › a saved husband card returns without taking focus after reload (701ms)
+  ok  9 [chromium] › tests\e2e\outing.spec.ts:163:44 › a new husband card takes focus on returning to the city; panel opened: false (624ms)
+  ok 10 [chromium] › tests\e2e\outing.spec.ts:163:44 › a new husband card takes focus on returning to the city; panel opened: true (679ms)
+  ok 11 [chromium] › tests\e2e\outing.spec.ts:177:1 › meeting and husbands stand before the map while one reminder counts the household scene too (469ms)
+  ok 12 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: meeting (426ms)
+  ok 13 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: husband (478ms)
+  ok 14 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: two husbands (474ms)
+  ok 15 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: two matters (427ms)
+  ok 16 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: all (444ms)
+  ok 17 [chromium] › tests\e2e\outing.spec.ts:195:91 › P32 reminder describes only open matters: scene (408ms)
+  ok 18 [chromium] › tests\e2e\outing.spec.ts:211:35 › P29 home selection and its reason agree; all beds taken: false (596ms)
+  x  19 [chromium] › tests\e2e\outing.spec.ts:211:35 › P29 home selection and its reason agree; all beds taken: true (5.5s)
+  ok 20 [chromium] › tests\e2e\outing.spec.ts:236:33 › P34 a gift resets its selector with 1 items remaining (924ms)
+  ok 21 [chromium] › tests\e2e\outing.spec.ts:236:33 › P34 a gift resets its selector with 0 items remaining (597ms)
+  ok 22 [chromium] › tests\e2e\outing.spec.ts:252:1 › P33 four outings have one counted line and no outcome (1.8s)
+  ok 23 [chromium] › tests\e2e\outing.spec.ts:263:1 › P33 the city letter counts equal outings and visits once (449ms)
+  ok 24 [chromium] › tests\e2e\outing.spec.ts:276:1 › the Lord keeps her stored name on a print after she has gone (504ms)
+  ok 25 [chromium] › tests\e2e\outing.spec.ts:285:1 › a stale log gives its reason before the press and End Week repairs it (559ms)
+
+
+  1) [chromium] › tests\e2e\outing.spec.ts:211:35 › P29 home selection and its reason agree; all beds taken: true 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator:  getByTestId('acquaintance-card').first().getByLabel(/^Home for/)
+    Expected: "estate-1"
+    Received: "estate-2"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveValue" getByTestId('acquaintance-card').first().getByLabel(/^Home for/) with timeout 5000ms
+      - waiting for getByTestId('acquaintance-card').first().getByLabel(/^Home for/)
+        13 × locator resolved to <select id="c2home" class="svelte-1tndvz0">…</select>
+           - unexpected value "estate-2"
+
+
+      220 |   await page.getByText('Go out', { exact: true }).click(); await page.locator('[data-acquaintance-summary]').first().click();
+      221 |   const card = page.getByTestId('acquaintance-card').first(), home = card.getByLabel(/^Home for/), persuade = card.getByRole('button', { name: /^Persuade/ });
+    > 222 |   await expect(home).toHaveValue(full ? 'estate-1' : 'estate-2');
+          |                      ^
+      223 |   await expect(persuade).toHaveAttribute('aria-disabled', String(full));
+      224 |   if (full) await expect(card.getByText('That home has no free bed.', { exact: true })).toBeVisible();
+      225 |   else {
+        at [local runtime path omitted]
+
+    Error Context: test-results\h2-release-green\outing-P29-home-selection--e0731-n-agree-all-beds-taken-true-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\outing.spec.ts:211:35 › P29 home selection and its reason agree; all beds taken: true 
+  24 passed (27.6s)
+[WebServer] (node:3008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] (node:17556) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+[WebServer] (Use `node --trace-warnings ...` to show where the warning was created)
+(node:23684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:17248) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

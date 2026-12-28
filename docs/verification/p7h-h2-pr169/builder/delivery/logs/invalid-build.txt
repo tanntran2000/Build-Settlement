@@ -1,0 +1,32 @@
+HEAD 0e803b4bf4689addf07eb7630ad0877834f38835
+TREE 1c0a87c270b50c7fa1ba36839e99352ca4282186
+UTC 2026-12-28T01:11:03.346Z
+npm run build --workspace=@haven/ui
+
+> @haven/ui@0.1.0 build
+> vite build
+
+vite v6.4.6 building for production...
+✓ 0 modules transformed.
+✗ Build failed in 19ms
+error during build:
+[check-shipped-data] npc-wander.json#meetCap: expected integer in [0, 100]
+    at bad ([runtime])
+    at [runtime]
+    at check ([runtime])
+    at check ([runtime])
+    at Object.validateNpcWander [as check] ([runtime])
+    at checkShippedData ([runtime])
+    at Object.buildStart ([runtime])
+    at Object.handler ([runtime])
+    at [runtime]
+    at async Promise.all (index 6)
+npm error Lifecycle script `build` failed with error:
+npm error code 1
+npm error path [local runtime path omitted]
+npm error workspace @haven/ui@0.1.0
+npm error location [local runtime path omitted]
+npm error command failed
+npm error command [local runtime path omitted]
+
+EXIT 1
