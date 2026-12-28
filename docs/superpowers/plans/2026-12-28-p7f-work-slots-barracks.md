@@ -100,6 +100,8 @@
 
 **Type errors in F1.** The Builder stopped under AGENTS §4 after two rounds on the type check (packet `carry-over/p7f-f1-local/hold-1/` at `16356761`). The owner (Tân) released it on 2026-12-28, verbatim: "Cho sửa tiếp F1". In F1, errors of `npm run typecheck` may be fixed until it passes, in at most five more rounds, without changing an expected value, an assertion or a rule of the game, and without `any` casts over product code, `@ts-ignore`, `@ts-expect-error` or a changed compiler setting. Every other subject keeps the limit of two rounds.
 
+**More existing tests in F1.** After the second stop (packet `carry-over/p7f-f1-local/hold-2/` on `docs/codex-handoff`: 22 failures in 12 files, all from the new save fields or the guard bot that was not written yet) the owner (Tân) approved on 2026-12-28, verbatim: "Cho sửa thêm test F1". It covers `law-week.test.ts`, `fixtures/p7e-e2-path-diff.ts` and `guard-bot.test.ts` (67 to 68 command types), and every other existing test of F1 that fails only because of `postLead`, `garrison`, the ruleset number or `SET_POST_LEAD`. Such a test may add, set or take away exactly these fields. Numbers, digests and results of the game stay as they are. The Builder lists each file. A test that fails for another reason is a HOLD.
+
 **For F2**
 
 13. **Raid.** Deaths = max(0, min(all workers of enabled Watch Houses and Barracks, 1 / 2 / 3) − ⌊soldiers in enabled Barracks / 4⌋). The dead are chosen by kind over the whole city: Watch House guards, Barracks guards, recruits with the fewest weeks, soldiers; within a kind in today's order of `city.tiles`. A raid still needs at least one worker there to happen.
