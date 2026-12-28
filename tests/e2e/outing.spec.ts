@@ -542,3 +542,100 @@ test('fix-2 P4 a stored gift that is equipped and returned stays unselected', as
     await expectFix2GiftReset(acquaintanceCard(page, index));
   }
 });
+
+for (const chunk of ['OutingPanel', 'AcquaintanceCard', 'outing-text']) for (const nextWeek of [false, true]) test(`fix-3 retries ${chunk} after closing; next week: ${nextWeek}`, async ({ page }) => {
+  let blocked = true, requests = 0;
+  const errors: string[] = [];
+  page.on('pageerror', error => { errors.push(error.name); });
+  await page.route(`**/assets/${chunk}-*.js`, route => { requests++; return blocked ? route.abort() : route.continue(); });
+  const s = acquaintances(1);
+  if (nextWeek) {
+    s.player.wander.known[1].suspicion = 100;
+    s.player.actions.entries = [{ seq: 0, action: 'visit', npcId: s.player.wander.known[1].id, outcome: 'done' }];
+  }
+  await page.goto('/'); await importLife(page, s); await go(page, 'city');
+  await expect(page.getByRole('alert').filter({ hasText: 'Could not load this panel.' }).first()).toBeVisible();
+  await expect.poll(() => requests).toBeGreaterThan(0);
+  const failedRequests = requests; blocked = false;
+  if (nextWeek) await nextFix2Week(page);
+  const disclosure = chunk === 'AcquaintanceCard' ? acquaintanceDetails(page, 0) : outingDetails(page);
+  if (await disclosure.evaluate(node => (node as HTMLDetailsElement).open)) await disclosure.locator(':scope > summary').click();
+  await expect(disclosure).toHaveJSProperty('open', false);
+  await disclosure.locator(':scope > summary').click();
+  const husband = page.getByTestId('husband-card');
+  await expect(husband).toBeVisible();
+  expect(requests).toBeGreaterThan(failedRequests);
+  await husband.getByRole('button', { name: /^Threaten him/ }).click();
+  await expect(page.getByTestId('husband-card')).toHaveCount(0);
+  await expect(page.locator('#life-wander-reminder')).toHaveCount(0);
+  expect(errors).toEqual([]);
+  expect(await runtimeCodes(page)).toContain('PANEL_LOAD_FAILED');
+  expect(await runtimeCodes(page)).not.toContain('UNHANDLED_REJECTION');
+});
+
+for (const part of ['panel', 'card'] as const) test('fix-3 closing the ' + part + ' removes every control without changing the save', async ({ page }) => {
+  await page.goto('/'); await importLife(page, acquaintances(1)); await go(page, 'city');
+  await expect(page.getByTestId('husband-card')).toBeVisible();
+  const before = await exportLife(page); await go(page, 'city');
+  const disclosure = part === 'panel' ? outingDetails(page) : acquaintanceDetails(page, 0);
+  await disclosure.locator(':scope > summary').click();
+  await expect(disclosure).toHaveJSProperty('open', false);
+  await expect(disclosure.locator('button,select,input,textarea')).toHaveCount(0);
+  await disclosure.evaluate(node => { node.querySelectorAll('button').forEach(button => button.click()); });
+  expect(await exportLife(page)).toEqual(before); await go(page, 'city');
+  await disclosure.locator(':scope > summary').click();
+  await page.getByTestId('husband-card').getByRole('button', { name: /^Threaten him/ }).click();
+  await expect(page.getByTestId('husband-card')).toHaveCount(0);
+  expect((await exportLife(page)).player.wander.known[0].card).toBe(false);
+});
+
+for (const part of ['panel', 'card'] as const) test('fix-3 closing the ' + part + ' retains home and part but discards gift and result', async ({ page }) => {
+  const s = acquaintances(), items = s.city.society!.items, gift = items.nextItemId++;
+  seedFixtureMansionBeds(s.city);
+  items.consumables.push({ id: gift, defId: 'cherry-lipstick' }, { id: items.nextItemId++, defId: 'peach-lipstick' });
+  await page.goto('/'); await importLife(page, s); await openFix2Women(page);
+  const card = acquaintanceCard(page, 0);
+  await card.getByLabel(/^Home for/).selectOption('estate-2'); await card.getByLabel(/^Intimacy with/).selectOption('mouth');
+  await card.getByRole('button', { name: /^Talk/ }).click();
+  await expect(card.locator('[data-visit-result]')).toBeVisible();
+  await card.getByLabel(/^Gift for/).selectOption(String(gift));
+  const disclosure = part === 'panel' ? outingDetails(page) : acquaintanceDetails(page, 0);
+  await disclosure.locator(':scope > summary').click(); await expect(disclosure).toHaveJSProperty('open', false);
+  await disclosure.locator(':scope > summary').click(); await expect(card).toBeVisible();
+  await expect(acquaintanceDetails(page, 1)).toHaveJSProperty('open', true);
+  await expect(acquaintanceDetails(page, 2)).toHaveJSProperty('open', false);
+  await expect(card.getByLabel(/^Home for/)).toHaveValue('estate-2');
+  await expect(card.getByLabel(/^Intimacy with/)).toHaveValue('mouth');
+  await expectFix2GiftReset(card);
+  await expect(page.locator('[data-outing-result],[data-visit-result]')).toHaveCount(0);
+  await card.getByRole('button', { name: /^Talk/ }).click();
+  await expect(card.locator('[data-visit-result]')).toBeFocused();
+});
+
+test('fix-3 a new week discards the chosen gift while retaining home and part', async ({ page }) => {
+  const s = acquaintances(), items = s.city.society!.items, gift = items.nextItemId++;
+  seedFixtureMansionBeds(s.city); items.consumables.push({ id: gift, defId: 'cherry-lipstick' });
+  await page.goto('/'); await importLife(page, s); await openFix2Women(page, 1);
+  const card = acquaintanceCard(page, 0);
+  await card.getByLabel(/^Home for/).selectOption('estate-2'); await card.getByLabel(/^Intimacy with/).selectOption('mouth');
+  await card.getByLabel(/^Gift for/).selectOption(String(gift));
+  await nextFix2Week(page);
+  await expectFix2GiftReset(card);
+  await expect(card.getByLabel(/^Home for/)).toHaveValue('estate-2');
+  await expect(card.getByLabel(/^Intimacy with/)).toHaveValue('mouth');
+});
+
+for (const action of ['empty', 'persuade'] as const) test('fix-3 closing Go out discards its ' + action + ' panel result', async ({ page }) => {
+  const s = acquaintances(); seedFixtureMansionBeds(s.city);
+  await page.goto('/'); await importLife(page, s); await openFix2Women(page, 1);
+  if (action === 'empty') await page.getByRole('region', { name: 'Go out', exact: true }).getByRole('button', { name: /^The streets/ }).click();
+  else {
+    await acquaintanceCard(page, 0).getByLabel(/^Home for/).selectOption('estate-2');
+    await acquaintanceCard(page, 0).getByRole('button', { name: /^Persuade/ }).click();
+  }
+  await expect(page.locator('[data-outing-result]')).toBeVisible();
+  await outingDetails(page).locator(':scope > summary').click(); await expect(outingDetails(page)).toHaveJSProperty('open', false);
+  await outingDetails(page).locator(':scope > summary').click();
+  await expect(page.getByRole('region', { name: 'Go out', exact: true })).toBeVisible();
+  await expect(page.locator('[data-outing-result]')).toHaveCount(0);
+});
