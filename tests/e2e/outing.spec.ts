@@ -1,6 +1,7 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { join } from 'node:path';
 import { wanderNpc } from '../../packages/core/src/index.ts';
+import { withNpcs } from '../../packages/core/src/__tests__/helpers/npcs.ts';
 import { executeCharacterLifeCommand } from '../../packages/simulation/src/character-life-command.ts';
 import { go, importLife, keyActivate, makeLife, withBrowserNpcs } from './character-life-navigation.helpers.ts';
 import { woman } from '../../packages/simulation/src/__tests__/wander-fixture.ts';
@@ -15,6 +16,31 @@ function acquaintances(cards = 0) {
 }
 async function picture(locator: Locator, name: string) {
   if (process.env.H2_SHOTS) await locator.screenshot({ path: join(process.env.H2_SHOTS, name + '.png') });
+}
+async function deliveryPicture(locator: Locator, name: string) {
+  if (process.env.H2_DELIVERY_SHOTS) await locator.screenshot({ path: join(process.env.H2_DELIVERY_SHOTS, name + '.png') });
+}
+function reminderState(kind: string) {
+  let s = kind === 'meeting' ? makeLife(42) : acquaintances(kind === 'two husbands' || kind === 'all' ? 2 : 1);
+  if (kind === 'scene') s.player.wander.known.forEach(row => { row.card = false; row.suspicion = 0; });
+  if (kind === 'all') s.player.wander.known.pop();
+  if (kind === 'two matters') s.player.wander.known = s.player.wander.known.slice(0, 1);
+  let scene = '';
+  if (kind === 'scene' || kind === 'all') {
+    s = withBrowserNpcs(s);
+    const npc = s.npcs[0], week = s.city.world.week;
+    npc.ntr.lanes[0].live = 30; npc.ntr.lastSceneWeek = week;
+    s.player.scene = { npcId: npc.character.id, kind: 'away', laneId: 'strangers', week, mood: 'middle', colour: null, lips: null, act: 'kissing', answer: null, view: null };
+    scene = `A scene with ${npc.character.name} is unanswered. End Week counts as saying nothing.`;
+  }
+  if (kind === 'meeting' || kind === 'all' || kind === 'two matters') {
+    for (let i = 0; i < 4 && !s.player.wander.meeting; i++) {
+      const r = executeCharacterLifeCommand(s, { type: 'GO_OUT', place: 'streets', expectedRevision: s.city.revision });
+      if (!r.success) throw Error(r.error.message); s = r.next;
+    }
+    expect(s.player.wander.meeting).not.toBeNull();
+  }
+  return { s, scene };
 }
 
 test('Go out loads on opening and meeting focus returns to its place button', async ({ page }) => {
@@ -85,6 +111,7 @@ for (const width of [1280, 375]) test('three acquaintances and two husbands fit 
     await page.locator('[data-acquaintance-summary]').last().click();
     await expect(page.getByTestId('acquaintance-card')).toHaveCount(3);
     await picture(page.getByTestId('acquaintance-card').last(), '07-acquaintance-375');
+    await deliveryPicture(page.getByTestId('acquaintance-card').last(), '06-acquaintance-375');
   }
 });
 
@@ -143,7 +170,7 @@ for (const alreadyOpened of [false, true]) test('a new husband card takes focus 
   await page.getByRole('button', { name: 'Plan next week', exact: true }).click();
   await go(page, 'city');
   await expect(page.getByTestId('husband-card').getByRole('heading')).toBeFocused();
-  await expect(page.locator('#life-wander-reminder')).toContainText('husbands at the gate: 1');
+  await expect(page.locator('#life-wander-reminder')).toHaveText('A husband is at your gate. End Week counts as backing off.');
   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
 });
 
@@ -160,9 +187,90 @@ test('meeting and husbands stand before the map while one reminder counts the ho
   await page.goto('/'); await importLife(page, s); await go(page, 'city');
   await expect(page.getByTestId('outing-meeting')).toBeVisible();
   await expect(page.getByTestId('husband-card')).toHaveCount(2);
-  await expect(page.locator('#life-wander-reminder')).toHaveText('Meetings: 1; husbands at the gate: 2; household scenes: 1. End Week walks on, backs off, and says nothing.');
+  await expect(page.locator('#life-wander-reminder')).toHaveText('A woman in the city waits for your answer. End Week counts as walking on. 2 husbands are at your gate. End Week counts as backing off. ' + `A scene with ${npc.character.name} is unanswered. End Week counts as saying nothing.`);
   expect(await page.getByTestId('outing-meeting').evaluate(node => !!(node.compareDocumentPosition(document.querySelector('[data-testid="husband-card"]')!) & Node.DOCUMENT_POSITION_FOLLOWING))).toBe(true);
   await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
+});
+
+for (const kind of ['meeting', 'husband', 'two husbands', 'two matters', 'all', 'scene']) test('P32 reminder describes only open matters: ' + kind, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const { s, scene } = reminderState(kind);
+  const meeting = 'A woman in the city waits for your answer. End Week counts as walking on.';
+  const husband = 'A husband is at your gate. End Week counts as backing off.';
+  const husbands = '2 husbands are at your gate. End Week counts as backing off.';
+  const expected = kind === 'meeting' ? meeting : kind === 'husband' ? husband : kind === 'two husbands' ? husbands
+    : kind === 'two matters' ? meeting + ' ' + husband : kind === 'all' ? meeting + ' ' + husbands + ' ' + scene : scene;
+  await page.goto('/'); await importLife(page, s); await go(page, 'city');
+  await expect(page.locator('#life-wander-reminder,#life-scene-reminder')).toHaveText(expected);
+  await expect(page.getByTestId('life-end-week')).toHaveAttribute('aria-disabled', 'false');
+  if (kind === 'meeting') await deliveryPicture(page.getByTestId('outing-meeting'), '01-meeting-1280');
+  if (kind === 'husband') await deliveryPicture(page.getByTestId('husband-card').first(), '03-husband-1280');
+  if (kind === 'two matters') await deliveryPicture(page.locator('[data-life-nav-zone="top"]'), '04-end-week-two-matters-1280');
+});
+
+for (const full of [false, true]) test('P29 home selection and its reason agree; all beds taken: ' + full, async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  let s = acquaintances();
+  if (full) {
+    s.city.world.week = 3; s.player.actions.week = 3;
+    s.player.wander.known.forEach(row => { row.lastMetWeek = 3; });
+    s = withNpcs(s, [1, 2].flatMap(week => [0, 1, 2].map(slot => ({ week, source: 'guild' as const, slot }))));
+  }
+  await page.goto('/'); await importLife(page, s); await go(page, 'city');
+  await page.getByText('Go out', { exact: true }).click(); await page.locator('[data-acquaintance-summary]').first().click();
+  const card = page.getByTestId('acquaintance-card').first(), home = card.getByLabel(/^Home for/), persuade = card.getByRole('button', { name: /^Persuade/ });
+  await expect(home).toHaveValue(full ? 'estate-1' : 'estate-2');
+  await expect(persuade).toHaveAttribute('aria-disabled', String(full));
+  if (full) await expect(card.getByText('That home has no free bed.', { exact: true })).toBeVisible();
+  else {
+    await deliveryPicture(card, '02-acquaintance-1280');
+    await home.selectOption('estate-1');
+    await expect(home).toHaveValue('estate-1');
+    await expect(persuade).toHaveAttribute('aria-disabled', 'true');
+    await expect(card.getByText('That home has no free bed.', { exact: true })).toBeVisible();
+    await home.selectOption('estate-2');
+    await expect(persuade).toHaveAttribute('aria-disabled', 'false');
+  }
+});
+
+for (const remaining of [1, 0]) test('P34 a gift resets its selector with ' + remaining + ' items remaining', async ({ page }) => {
+  const s = acquaintances(), items = s.city.society!.items;
+  const given = items.nextItemId++;
+  items.consumables.push({ id: given, defId: 'cherry-lipstick' });
+  if (remaining) items.consumables.push({ id: items.nextItemId++, defId: 'peach-lipstick' });
+  await page.goto('/'); await importLife(page, s); await go(page, 'city');
+  await page.getByText('Go out', { exact: true }).click(); await page.locator('[data-acquaintance-summary]').first().click();
+  const card = page.getByTestId('acquaintance-card').first(), select = card.getByLabel(/^Gift for/);
+  await select.selectOption(String(given));
+  await keyActivate(page, card.getByRole('button', { name: /^Gift/ }));
+  await expect(card.locator('[data-visit-result]')).toBeFocused();
+  await expect(select.locator('option:checked')).toHaveText('Choose an item');
+  await expect(select.locator('option')).toHaveCount(remaining + 1);
+  await expect(card.getByRole('button', { name: /^Gift/ })).toHaveAttribute('aria-disabled', 'true');
+});
+
+test('P33 four outings have one counted line and no outcome', async ({ page }) => {
+  const s = acquaintances();
+  await page.goto('/'); await importLife(page, s); await go(page, 'city');
+  await page.getByText('Go out', { exact: true }).click();
+  const place = page.getByRole('region', { name: 'Go out', exact: true }).getByRole('button', { name: /^The streets/ });
+  for (let i = 0; i < 4; i++) await keyActivate(page, place);
+  await page.getByTestId('life-end-week').click();
+  const report = page.getByRole('region', { name: 'From the city', exact: true });
+  await expect(report.getByText(/^Go out/)).toHaveText('Go out · 4 times');
+});
+
+test('P33 the city letter counts equal outings and visits once', async ({ page }) => {
+  await page.setViewportSize({ width: 1280, height: 900 });
+  const s = acquaintances(), row = s.player.wander.known[0], name = wanderNpc(s.city.world.worldMetadata.worldSeed, row).npc.character.name;
+  s.player.actions.entries = [
+    { seq: 0, action: 'goOut', npcId: null, outcome: 'done' }, { seq: 1, action: 'goOut', npcId: null, outcome: 'done' },
+    { seq: 2, action: 'visit', npcId: row.id, outcome: 'done' }, { seq: 3, action: 'visit', npcId: row.id, outcome: 'done' },
+  ];
+  await page.goto('/'); await importLife(page, s); await page.getByTestId('life-end-week').click();
+  const report = page.getByRole('region', { name: 'From the city', exact: true });
+  await expect(report.locator('p')).toHaveText(['Go out · 2 times', 'Visit · ' + name + ' · Done · 2 times']);
+  await deliveryPicture(report, '05-report-counted-1280');
 });
 
 test('the Lord keeps her stored name on a print after she has gone', async ({ page }) => {
