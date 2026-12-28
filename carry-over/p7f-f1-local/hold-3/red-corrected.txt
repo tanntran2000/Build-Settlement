@@ -1,0 +1,501 @@
+UTC 2026-12-28T11:53:14.111Z
+HEAD 73ec00aa3d04655fdc469fd3f9075d0fc82344fc
+Command npm test -- packages/core/src/posts/__tests__ packages/simulation/src/__tests__/post-leads.test.ts packages/simulation/src/__tests__/post-teams.test.ts packages/persistence/src/__tests__/upgrade-v22.test.ts packages/core/src/world/__tests__/npc.test.ts packages/simulation/src/__tests__/character-life-command.test.ts packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/core/src/posts/__tests__ packages/simulation/src/__tests__/post-leads.test.ts packages/simulation/src/__tests__/post-teams.test.ts packages/persistence/src/__tests__/upgrade-v22.test.ts packages/core/src/world/__tests__/npc.test.ts packages/simulation/src/__tests__/character-life-command.test.ts packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/core/src/posts/__tests__/catalog.test.ts (12 tests | 12 failed) 13ms
+   × pins all sixteen work skills and the supported place counts 7ms
+   × rejects malformed helperDivisor with its data path 1ms
+   × rejects malformed friendMin with its data path 0ms
+   × rejects malformed rivalMin with its data path 0ms
+   × rejects malformed training.weeks with its data path 0ms
+   × rejects malformed training.volunteers with its data path 0ms
+   × rejects malformed training.goodCombat with its data path 0ms
+   × rejects malformed training.goodWeeks with its data path 0ms
+   × rejects malformed training.goodVolunteers with its data path 1ms
+   × rejects malformed training.soldierSecurity with its data path 1ms
+   × rejects malformed training.soldiersPerLifeSaved with its data path 0ms
+   × rejects a missing skill, mismatched bond threshold and impossible training threshold 0ms
+ ❯ packages/core/src/posts/__tests__/invariants.test.ts (9 tests | 9 failed) 16ms
+   × preserves labels while guards leave, then removes newest recruits before soldiers 9ms
+   × rejects another building without repairing it 1ms
+   × rejects empty entry without repairing it 1ms
+   × rejects short buckets without repairing it 1ms
+   × rejects long buckets without repairing it 1ms
+   × rejects negative without repairing it 1ms
+   × rejects fractional without repairing it 1ms
+   × rejects over workers without repairing it 1ms
+   × checks garrison against enabled Barracks and the city validator 1ms
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts (5 tests | 5 failed) 64ms
+   × upgrades every frozen v22 life checkpoint, preserving every old field and source byte 8ms
+   × promotes each old posted NPC, adds no trained people, and appends keys 26ms
+   × refuses an existing own garrison without overwriting source 10ms
+   × refuses an existing own postLead without overwriting source 9ms
+   × refuses duplicate old posts rather than repairing them into a team 9ms
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts (27 tests | 23 failed) 121ms
+   × calculates one rounded sum for [100,100,100] 8ms
+   × calculates one rounded sum for [100,80,60] 1ms
+   × calculates one rounded sum for [100,75] 1ms
+   × calculates one rounded sum for [100] 1ms
+   × calculates one rounded sum for [49,49] 0ms
+   × calculates Authority, Security and order steps independently per member 0ms
+   × handles rival graph 0 without dropping a helper twice 0ms
+   × handles rival graph 1 without dropping a helper twice 0ms
+   × handles rival graph 2 without dropping a helper twice 0ms
+   × handles rival graph 3 without dropping a helper twice 0ms
+   × handles rival graph 4 without dropping a helper twice 0ms
+   × handles rival graph 5 without dropping a helper twice 0ms
+   × handles rival graph 6 without dropping a helper twice 0ms
+   × handles rival graph 7 without dropping a helper twice 0ms
+   × drops the higher-id helper on equal parts and evaluates each part once 0ms
+   × keeps helpers at half while an exhausted lead retains her title and loses her traits 27ms
+   × excludes a helper during rest without clearing her post 10ms
+   × excludes a helper during training without clearing her post 8ms
+   × excludes a helper during surgery without clearing her post 9ms
+   × excludes a helper during away without clearing her post 7ms
+   × shares raw and prepared team output, counts materials per building and keeps helper traits inactive 7ms
+   × uses the best market team once and applies post Authority and Security through the same rule 8ms
+   × meets at opening posts in different homes even after posts disappear, but not during ordered rest 8ms
+ ❯ packages/core/src/world/__tests__/npc.test.ts (41 tests | 1 failed) 885ms
+     × accepts posts on distinct manager tiles and an empty list 13ms
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts (10 tests | 10 failed) 217ms
+   × assigns two places, transfers the lead freely and refuses the third unchanged 52ms
+   × allows three at level two, rejects no lead, two leads and lead without post 45ms
+   × settles a replacement lead after UNASSIGN_NPC and round-trips 21ms
+   × settles a replacement lead after RELEASE_NPC and round-trips 20ms
+   × settles a replacement lead after MOVE_NPC_HOME and round-trips 19ms
+   × settles a replacement lead after MOVE_TO_ROOM and round-trips 19ms
+   × uses own skill then lower id for promotion, ignoring equipment and exhaustion 2ms
+   × announces only End Week promotions after automatic contract departure 17ms
+   × loads stored helpers before their lead without weakening malformed row checks 15ms
+   × preserves imported garrison labels through worker, close, replace, upgrade, release and raid 5ms
+ ❯ packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts (52 tests | 1 failed) 603ms
+   × E2B2_POST excludes due/event-free absence and floors equipped skills once, retaining working traits 10ms
+ ❯ packages/simulation/src/__tests__/character-life-command.test.ts (36 tests | 1 failed) 1775ms
+     × pins gameplay rejection codes on valid affordable or isolated fixtures 55ms
+
+ Test Files  8 failed (8)
+      Tests  62 failed | 130 passed (192)
+   Start at  18:53:14
+   Duration  3.68s (transform 6.60s, setup 0ms, import 9.84s, tests 3.69s, environment 1ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 62 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > upgrades every frozen v22 life checkpoint, preserving every old field and source byte
+AssertionError: F1 v22 upgrader: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v22.test.ts:8:97
+
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:10:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/62]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > promotes each old posted NPC, adds no trained people, and appends keys
+AssertionError: F1 v22 upgrader: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v22.test.ts:8:97
+
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:13:132
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/62]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > refuses an existing own garrison without overwriting source
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > refuses an existing own postLead without overwriting source
+AssertionError: F1 v22 upgrader: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v22.test.ts:8:97
+
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:14:262
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/62]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > refuses duplicate old posts rather than repairing them into a team
+AssertionError: F1 v22 upgrader: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ upgrade packages/persistence/src/__tests__/upgrade-v22.test.ts:8:97
+
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:15:167
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > pins gameplay rejection codes on valid affordable or isolated fixtures
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ success packages/simulation/src/__tests__/character-life-command.test.ts:73:21
+     71|
+     72| function success(r: CharacterLifeCommandResult) {
+     73|   expect(r.success).toBe(true);
+       |                     ^
+     74|   if (!r.success) throw Error(r.error.message);
+     75|   return r;
+ ❯ oldAction packages/simulation/src/__tests__/character-life-command.test.ts:79:10
+ ❯ packages/simulation/src/__tests__/character-life-command.test.ts:204:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts > E2B2_POST excludes due/event-free absence and floors equipped skills once, retaining working traits
+TypeError: Cannot convert undefined or null to object
+ ❯ packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts:304:48
+    302|     const again = core.buildItemWeekContext(s);
+    303|     expect(JSON.stringify(s)).toBe(before); expect(again).toStrictEqua…
+    304|     return { skills: Object.fromEntries(Object.entries(ctx.posts).map(…
+       |                                                ^
+    305|   });
+    306|   const full = { 'field-1': { management: 85, technical: 91, medical: …
+ ❯ packages/simulation/src/__tests__/npc-ntr-behaviour.test.ts:286:136
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > assigns two places, transfers the lead freely and refuses the third unchanged
+AssertionError: POST_OCCUPIED: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/post-leads.test.ts:11:220
+
+ ❯ posted packages/simulation/src/__tests__/post-leads.test.ts:12:78
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts:16:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > allows three at level two, rejects no lead, two leads and lead without post
+AssertionError: POST_OCCUPIED: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/post-leads.test.ts:11:220
+
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts:28:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > settles a replacement lead after UNASSIGN_NPC and round-trips
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > settles a replacement lead after RELEASE_NPC and round-trips
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > settles a replacement lead after MOVE_NPC_HOME and round-trips
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > settles a replacement lead after MOVE_TO_ROOM and round-trips
+AssertionError: POST_OCCUPIED: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/post-leads.test.ts:11:220
+
+ ❯ posted packages/simulation/src/__tests__/post-leads.test.ts:12:78
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts:33:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > uses own skill then lower id for promotion, ignoring equipment and exhaustion
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts:40:71
+     38| });
+     39| it('uses own skill then lower id for promotion, ignoring equipment and…
+     40|   const settle = Reflect.get(core, 'settlePostLeads'); expect(settle).…
+       |                                                                       ^
+     41|   const s = start(); s.npcs.reverse(); for (const n of s.npcs) { n.pos…
+     42|   s.npcs[0].character.skills.management = 55;
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > announces only End Week promotions after automatic contract departure
+AssertionError: POST_OCCUPIED: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/post-leads.test.ts:11:220
+
+ ❯ posted packages/simulation/src/__tests__/post-leads.test.ts:12:78
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts:46:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > loads stored helpers before their lead without weakening malformed row checks
+AssertionError: POST_OCCUPIED: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/post-leads.test.ts:11:220
+
+ ❯ posted packages/simulation/src/__tests__/post-leads.test.ts:12:78
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts:51:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-leads.test.ts > preserves imported garrison labels through worker, close, replace, upgrade, release and raid
+AssertionError: INVALID_STATE: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ ok packages/simulation/src/__tests__/post-leads.test.ts:11:220
+
+ ❯ packages/simulation/src/__tests__/post-leads.test.ts:62:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > calculates one rounded sum for [100,100,100]
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > calculates one rounded sum for [100,80,60]
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > calculates one rounded sum for [100,75]
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > calculates one rounded sum for [100]
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > calculates one rounded sum for [49,49]
+AssertionError: F1 shared bonus: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bonus packages/simulation/src/__tests__/post-teams.test.ts:13:205
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:15:158
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > calculates Authority, Security and order steps independently per member
+AssertionError: F1 shared bonus: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bonus packages/simulation/src/__tests__/post-teams.test.ts:13:205
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:17:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[15/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > handles rival graph 0 without dropping a helper twice
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > handles rival graph 1 without dropping a helper twice
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > handles rival graph 2 without dropping a helper twice
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > handles rival graph 3 without dropping a helper twice
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > handles rival graph 4 without dropping a helper twice
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > handles rival graph 5 without dropping a helper twice
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > handles rival graph 6 without dropping a helper twice
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > handles rival graph 7 without dropping a helper twice
+AssertionError: F1 shared bonus: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bonus packages/simulation/src/__tests__/post-teams.test.ts:13:205
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:24:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[16/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > drops the higher-id helper on equal parts and evaluates each part once
+AssertionError: F1 shared bonus: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ bonus packages/simulation/src/__tests__/post-teams.test.ts:13:205
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:28:10
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[17/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > keeps helpers at half while an exhausted lead retains her title and loses her traits
+AssertionError: F1 posts: expected undefined to be defined
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:33:100
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[18/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > excludes a helper during rest without clearing her post
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > excludes a helper during training without clearing her post
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > excludes a helper during surgery without clearing her post
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > excludes a helper during away without clearing her post
+AssertionError: expected undefined to be defined
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:42:80
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[19/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > shares raw and prepared team output, counts materials per building and keeps helper traits inactive
+AssertionError: expected undefined to be defined
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:47:87
+     45|   const s=fixture(); s.npcs=s.npcs.slice(0,2); s.profiles=s.profiles.s…
+     46|   items.equipped[s.npcs[1].character.id]={necklace:{id:1,defId:'ledger…
+     47|   const ctx=core.buildItemWeekContext(s),posts=Reflect.get(ctx,'posts'…
+       |                                                                                       ^
+     48|   expect(resolveWorkshopOperation(s.city,s.npcs)).toEqual(resolveWorks…
+     49|   expect(itemOutput(1000,'field-1','management',ctx)).toBe(1150);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[20/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > uses the best market team once and applies post Authority and Security through the same rule
+AssertionError: expected undefined to be defined
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:55:87
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[21/62]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > meets at opening posts in different homes even after posts disappear, but not during ordered rest
+AssertionError: expected 19 to be 22 // Object.is equality
+
+- Expected
++ Received
+
+- 22
++ 19
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:74:129
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[22/62]⎯
+
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > pins all sixteen work skills and the supported place counts
+AssertionError: F1 catalog is shipped: expected undefined to be defined
+ ❯ catalog packages/core/src/posts/__tests__/catalog.test.ts:5:108
+      3| import { NPC_MANAGER_BUILDING_TYPES } from '../../world/npc-content.js…
+      4|
+      5| const catalog = () => { const data = Reflect.get(core, 'NPC_POSTS'); e…
+       |                                                                                                            ^
+      6| it('pins all sixteen work skills and the supported place counts', () =…
+      7|   const data = catalog(), places = Reflect.get(core, 'postPlaces');
+ ❯ packages/core/src/posts/__tests__/catalog.test.ts:7:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[23/62]⎯
+
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects malformed helperDivisor with its data path
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects malformed friendMin with its data path
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects malformed rivalMin with its data path
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects malformed training.weeks with its data path
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects malformed training.volunteers with its data path
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects malformed training.goodCombat with its data path
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects malformed training.goodWeeks with its data path
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects malformed training.goodVolunteers with its data path
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects malformed training.soldierSecurity with its data path
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects malformed training.soldiersPerLifeSaved with its data path
+AssertionError: F1 catalog is shipped: expected undefined to be defined
+ ❯ catalog packages/core/src/posts/__tests__/catalog.test.ts:5:108
+      3| import { NPC_MANAGER_BUILDING_TYPES } from '../../world/npc-content.js…
+      4|
+      5| const catalog = () => { const data = Reflect.get(core, 'NPC_POSTS'); e…
+       |                                                                                                            ^
+      6| it('pins all sixteen work skills and the supported place counts', () =…
+      7|   const data = catalog(), places = Reflect.get(core, 'postPlaces');
+ ❯ packages/core/src/posts/__tests__/catalog.test.ts:17:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[24/62]⎯
+
+ FAIL  packages/core/src/posts/__tests__/catalog.test.ts > rejects a missing skill, mismatched bond threshold and impossible training threshold
+AssertionError: F1 catalog is shipped: expected undefined to be defined
+ ❯ catalog packages/core/src/posts/__tests__/catalog.test.ts:5:108
+      3| import { NPC_MANAGER_BUILDING_TYPES } from '../../world/npc-content.js…
+      4|
+      5| const catalog = () => { const data = Reflect.get(core, 'NPC_POSTS'); e…
+       |                                                                                                            ^
+      6| it('pins all sixteen work skills and the supported place counts', () =…
+      7|   const data = catalog(), places = Reflect.get(core, 'postPlaces');
+ ❯ packages/core/src/posts/__tests__/catalog.test.ts:22:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[25/62]⎯
+
+ FAIL  packages/core/src/posts/__tests__/invariants.test.ts > preserves labels while guards leave, then removes newest recruits before soldiers
+AssertionError: trimGarrison: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/core/src/posts/__tests__/invariants.test.ts:5:90
+
+ ❯ packages/core/src/posts/__tests__/invariants.test.ts:7:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[26/62]⎯
+
+ FAIL  packages/core/src/posts/__tests__/invariants.test.ts > rejects another building without repairing it
+ FAIL  packages/core/src/posts/__tests__/invariants.test.ts > rejects empty entry without repairing it
+ FAIL  packages/core/src/posts/__tests__/invariants.test.ts > rejects short buckets without repairing it
+ FAIL  packages/core/src/posts/__tests__/invariants.test.ts > rejects long buckets without repairing it
+ FAIL  packages/core/src/posts/__tests__/invariants.test.ts > rejects negative without repairing it
+ FAIL  packages/core/src/posts/__tests__/invariants.test.ts > rejects fractional without repairing it
+ FAIL  packages/core/src/posts/__tests__/invariants.test.ts > rejects over workers without repairing it
+AssertionError: isGarrison: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/core/src/posts/__tests__/invariants.test.ts:5:90
+
+ ❯ packages/core/src/posts/__tests__/invariants.test.ts:23:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[27/62]⎯
+
+ FAIL  packages/core/src/posts/__tests__/invariants.test.ts > checks garrison against enabled Barracks and the city validator
+AssertionError: isGarrison: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ feature packages/core/src/posts/__tests__/invariants.test.ts:5:90
+
+ ❯ packages/core/src/posts/__tests__/invariants.test.ts:27:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[28/62]⎯
+
+ FAIL  packages/core/src/world/__tests__/npc.test.ts > isNpcWorldSessionState > accepts posts on distinct manager tiles and an empty list
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/core/src/world/__tests__/npc.test.ts:128:265
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[29/62]⎯
+
+
+EXIT 1
+END UTC 2026-12-28T11:53:18.608Z
