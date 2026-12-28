@@ -30,6 +30,7 @@ function fixture() {
   if (!r.success)
     throw Error(r.error.message);
   const s = withNpcs(r.value, NPC_TEST_KEYS);
+  s.city.tiles.find(tile => tile.id === 'field-1')!.building!.level = 2;
   for (const [i, n] of s.npcs.entries()) {
     n.postTileId = 'field-1';
     Reflect.set(n, 'postLead', i === 0);
@@ -136,9 +137,12 @@ it('uses the best market team once and applies post Authority and Security throu
   expect(report.items).toBeDefined();
   expect(market.society!.items.market.map(o => o.priceMilli)).toEqual(core.drawItemMarket(42, market.world.week).map(o => o.priceMilli * 80 / 100));
 });
-it.each([[0, 0, 4], [60, 0, 2], [0, 60, 5], [60, 60, 3]])('counts a post neighbour once for closeness=%i rivalry=%i', (closeness, rivalry, wanted) => {
+it.each((['same', 'different'] as const).flatMap(home =>
+  ([[0, 0, 4], [60, 0, 2], [0, 60, 5], [60, 60, 3]] as const).map(values => [home, ...values] as const)
+))('counts a post neighbour once with %s homes, closeness=%i rivalry=%i', (home, closeness, rivalry, wanted) => {
   const s = fixture();
   s.npcs = s.npcs.slice(0, 2);
+  if (home === 'different') s.npcs[1].household.home = 'house-5';
   for (const n of s.npcs) {
     n.life.stress = 0;
     n.character.relationshipToPlayer.affection = 0;

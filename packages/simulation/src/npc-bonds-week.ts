@@ -60,15 +60,15 @@ export function dropNpcBonds(session: NpcWorldSessionState, id: string): void {
   session.bonds = session.bonds.filter(bond => bond.a !== id && bond.b !== id);
 }
 
-function met(a: WorldNpc, b: WorldNpc, week: number): boolean {
-  return a.household.home === b.household.home || (a.intent?.week === week && b.intent?.week === week &&
+function met(a: WorldNpc, b: WorldNpc, week: number, workedAt?: ReadonlyMap<string,string>): boolean {
+  return a.household.home === b.household.home || (workedAt?.has(a.character.id) && workedAt.get(a.character.id)===workedAt.get(b.character.id)) || (a.intent?.week === week && b.intent?.week === week &&
     a.intent.id === 'hobby' && b.intent.id === 'hobby' && a.intent.hobby !== null && a.intent.hobby === b.intent.hobby);
 }
 
 const pairOrder = (a: NpcBond, b: NpcBond) => a.a < b.a ? -1 : a.a > b.a ? 1 : a.b < b.b ? -1 : a.b > b.b ? 1 : 0;
 const pairKey = (a: string, b: string) => JSON.stringify([a, b]);
 
-export function runBondStep(session: CharacterLifeSessionState, input: { week: number; seed: number }): NonNullable<InteractionReport['bonds']> {
+export function runBondStep(session: CharacterLifeSessionState, input: { week: number; seed: number; workedAt?: ReadonlyMap<string,string> }): NonNullable<InteractionReport['bonds']> {
   const rules = NPC_BONDS.bonds, ordered = [...session.npcs].sort(byId);
   const npcs = new Map(ordered.map(npc => [npc.character.id, npc]));
   const minds = new Map(ordered.map(npc => [npc.character.id, npc.life.mind]));
@@ -81,7 +81,7 @@ export function runBondStep(session: CharacterLifeSessionState, input: { week: n
   const pairs: [string, string][] = [];
   for (let i = 0; i < ordered.length; i++) for (let j = i + 1; j < ordered.length; j++) {
     const a = ordered[i], b = ordered[j];
-    if (!before.has(pairKey(a.character.id, b.character.id)) && met(a, b, input.week)) pairs.push([a.character.id, b.character.id]);
+    if (!before.has(pairKey(a.character.id, b.character.id)) && met(a, b, input.week, input.workedAt)) pairs.push([a.character.id, b.character.id]);
   }
   const random = npcLifeRandom(input.seed, `bond-meet:${input.week}`);
   for (let i = pairs.length - 1; i > 0; i--) {
@@ -104,7 +104,7 @@ export function runBondStep(session: CharacterLifeSessionState, input: { week: n
       continue; // First meetings do not drift again this week.
     }
     const shared = a.life.hobbies.some(hobby => b.life.hobbies.includes(hobby));
-    bond.closeness = clamp(bond.closeness + lychee + (met(a, b, input.week) ? rules.met + (shared ? rules.sharedHobby : 0) : rules.notMet));
+    bond.closeness = clamp(bond.closeness + lychee + (met(a, b, input.week, input.workedAt) ? rules.met + (shared ? rules.sharedHobby : 0) : rules.notMet));
     const jealous = [a, b].every(npc => !npc.ntr.letGo && npc.character.emotions.jealousy >= rules.rivalJealousy.jealousyMin &&
       npc.character.relationshipToPlayer.affection >= rules.rivalJealousy.affectionMin);
     const gap = Math.abs(minds.get(bond.a)! - minds.get(bond.b)!) >= rules.rivalMind.gap;

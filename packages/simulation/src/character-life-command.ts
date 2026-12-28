@@ -169,7 +169,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
         next.player.character.health=Math.min(100,health+report.items.regen);
       }
-      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds });
+      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds, workedAt, neighbours: context?.neighbours });
       next.npcs = lifeWeek.npcs;
       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
         Object.freeze(lifeWeek.report.exhausted); Object.freeze(lifeWeek.report.recovered); Object.freeze(lifeWeek.report.birthdays);
@@ -185,7 +185,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       }
       const promoted = settlePostLeads(next.npcs, next.city);
       if (promoted.length) report = Object.freeze({...report, newLeads: [...(report.newLeads ?? []), ...promoted.map(npcId => ({npcId,tileId:next.npcs.find(npc=>npc.character.id===npcId)!.postTileId!}))]});
-      const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed, worked });
+      const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed, worked, workedAt });
       if (interactionWeek.recovered.length) {
         const npcLife = { ...(report.npcLife ?? { exhausted: [], recovered: [], birthdays: [] }),
           recovered: [...new Set([...(report.npcLife?.recovered ?? []), ...interactionWeek.recovered])].sort() };
