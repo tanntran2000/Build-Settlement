@@ -173,6 +173,23 @@ The review of PR #168 at `6db86a58` found edited saves that pass the validator a
 23. **A log of another week than the city** (corrected after TASK-61; Tân, 2026-12-27, verbatim: "Ok làm đi"). `main` accepts such an edited save and many older tests start that way, so it still loads while nobody is known, no meeting is open and the log has no `goOut`, `visit` or `persuade`. With any of these it is refused: no save before version 22 can carry them. In a save that loads, the commands of this plan answer `STALE_COMMAND`, "The plan changed. Refresh the action before retrying.", before any roll or cost; End Week makes the log right again.
 24. **Deadlines at the end of the number range** (after TASK-62; Tân, 2026-12-27, verbatim: "Duyệt sửa H1 lượt 3"). Every week this plan's rules write ahead (`awayUntil`, `askFrom`, `untilWeek` of her lipstick and of a print) is at most `Number.MAX_SAFE_INTEGER`. No duration changes in play.
 
+## Clarifications after H2 Step 0 (2026-12-28)
+
+Packet: `carry-over/p7h-h2-local/step-0/` on `docs/codex-handoff` at `3c059e32`; trial tree `f6922eae910d583ba5fe0fb7fe35de38ef92d383`. Tester, cloud, on that tree: unit 6,513 / 6,513, smoke 722 / 722, lint, typecheck, architecture and build pass, first download 235,089 B, six weeks played by hand.
+
+**Tân, 2026-12-28, verbatim: "Duyệt file và test H2"**, in answer to one question that named the three product files, the one existing test, the display copy and the seven corrections below.
+
+25. **Files added to the H2 list:** `simulation/src/npc-wander-command.ts` (export `meetingAvailability`), `simulation/src/npc-acquisition.ts` (export `recruitmentSpace`), `ui/src/TileManagement.svelte` (closing log for the report, refusal codes, "City Requirements" after "Go out"). No rule and no number changes.
+26. **One existing test changes:** `tests/e2e/character-life-navigation.spec.ts`, 1600 px: "Go out" is the first panel at y 75 to 85, and City Requirements follows it.
+27. **Display copy:** the lines of `missing-text.md` in the packet, except where points 28 to 34 replace them.
+28. **Meeting card:** name and age stand in the heading only; the line of looks begins with her trade.
+29. **Home for Persuade:** the first home with a free bed is chosen from the start, otherwise the first home, so that the reason fits the home shown.
+30. **Husband's answers:** "Suspicion falls to {suspicion}" for Pay and Threaten.
+31. **Labels:** husband's class as Free resident, Maker, Merchant, Luminary, Bound; the colour of a lipstick with a capital letter.
+32. **Line beside End Week:** one sentence for each open matter and none for a zero, in this order: "A woman in the city waits for your answer. End Week counts as walking on." / "A husband is at your gate. End Week counts as backing off." or "{count} husbands are at your gate. End Week counts as backing off." / the existing sentence of a household scene, unchanged.
+33. **Report:** equal lines of the log stand once with " · {count} times"; an outing shows no outcome ("Go out", "Go out · 4 times").
+34. **After a gift** the item choice returns to "Choose an item".
+
 ## File allowlist
 
 ```
@@ -186,6 +203,8 @@ H1  core: data/{npc-wander (new), npc-wander-text (new), npc-generator, tuning}.
     tests: guard-bot/{commands,properties}.ts, helpers/npcs.ts
 H2  ui: OutingPanel.svelte, AcquaintanceCard.svelte, outing-view.ts, outing-text.json (new), lazy-panel.ts, CharacterLifeCity.svelte,
     CharacterLifeShell.svelte (reminder), report-letters.ts, SoloWeekReport.svelte
+    and, by points 25 and 26: TileManagement.svelte; simulation: npc-wander-command.ts, npc-acquisition.ts; tests/e2e: character-life-navigation.spec.ts
+    and the files of Task H2.0
     tests/e2e: outing.spec.ts (new)
 ```
 
