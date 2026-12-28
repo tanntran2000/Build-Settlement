@@ -15,10 +15,11 @@
   export let difficulty: DifficultyId;
   export let locked: boolean;
   export let wanderLog: WanderReportContext | null = null;
-  let cityTitle = '';
+  let cityText = { report: '', times: '' };
   let cityTextLoad: Promise<void> | undefined;
-  $: cityLines = report ? wanderReportLines(report, wanderLog, npcs) : [];
-  $: if (cityLines.length && !cityTextLoad) cityTextLoad = import('./outing-text.json').then(module => { cityTitle = module.default.ui.report; });
+  function loadCityText() { return import('./outing-text.json').then(module => { cityText = module.default.ui; }); }
+  $: cityLines = report ? wanderReportLines(report, wanderLog, npcs, cityText.times) : [];
+  $: if (cityLines.length && !cityTextLoad) cityTextLoad = loadCityText();
 
 </script>
 
@@ -161,7 +162,7 @@
         </ul>
       </section>
     {/if}
-    {#if cityLines.length && cityTitle}<section class="npc-life-notes ledger-letter" aria-label={cityTitle}><h3>{cityTitle}</h3>
+    {#if cityLines.length && cityText.report}<section class="npc-life-notes ledger-letter" aria-label={cityText.report}><h3>{cityText.report}</h3>
       {#each cityLines as line, index (index)}<p>{line}</p>{/each}
     </section>{/if}
     {@const interactions = interactionReportGroups(report, npcs)}

@@ -78,12 +78,13 @@
   $: sceneNpc = storageSession.npcs.find(npc => npc.character.id === storageSession.player.scene?.npcId);
   $: sceneReminder = !locked && storageSession.player.scene?.answer === null && sceneNpc
     ? `A scene with ${sceneNpc.character.name} is unanswered. End Week counts as saying nothing.` : '';
-  let wanderReminderText = '';
+  let wanderReminderText: { meeting: string; husband: string; husbands: string } | undefined;
   let wanderReminderLoad: Promise<void> | undefined;
   $: meetings = Number(!!storageSession.player.wander.meeting);
   $: husbands = storageSession.player.wander.known.filter(row => row.card).length;
-  $: if (meetings + husbands && !wanderReminderLoad) wanderReminderLoad = import('./outing-text.json').then(module => { wanderReminderText = module.default.ui.reminder; });
-  $: wanderReminder = !locked && meetings + husbands ? wanderReminderText.replace('{meetings}', String(meetings)).replace('{husbands}', String(husbands)).replace('{scenes}', String(Number(!!sceneReminder))) : '';
+  $: if (meetings + husbands && !wanderReminderLoad) wanderReminderLoad = import('./outing-text.json').then(module => { wanderReminderText = module.default.ui.reminders; });
+  $: wanderReminder = !locked && wanderReminderText && meetings + husbands ? [meetings ? wanderReminderText.meeting : '',
+    husbands ? (husbands === 1 ? wanderReminderText.husband : wanderReminderText.husbands.replace('{count}', String(husbands))) : '', sceneReminder].filter(Boolean).join(' ') : '';
   $: robbery = storageSession.player.purse.robbery;
   $: mansion = mansionPlanningEffects(storageSession);
   $: endWeekReason = state.society?.pendingCard ? 'Answer the crisis first.' : robbery ? 'Answer the robbery first.' : '';

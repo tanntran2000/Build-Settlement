@@ -17,6 +17,7 @@
     const fields = { id: row.id, action: action.action,
       ...(action.action === 'gift' ? { itemId: draft.itemId } : {}), ...(action.action === 'intimacy' ? { part } : {}) };
     if (!oncommand('VISIT', fields)) return;
+    if (action.action === 'gift') item = '';
     await tick();
     const agreed = session.player.actions.entries.at(-1)?.outcome === 'done';
     const copy = action.action === 'talk' || action.action === 'gift' ? text[action.action] : text[action.action][agreed ? 'yes' : 'no'];
@@ -31,7 +32,7 @@
   async function persuade() {
     if (view.persuade.reason) return;
     const name = view.name;
-    if (!oncommand('PERSUADE', { id: row.id, homeTileId: home })) return;
+    if (!oncommand('PERSUADE', { id: row.id, homeTileId: view.home })) return;
     await onresult(name);
   }
 </script>
@@ -63,7 +64,7 @@
     {#if action.terms.length}<details><summary>{text.ui.factors}</summary><p>{action.band} · {action.terms.join(' · ')}</p></details>{/if}
   </div>{/each}</div>
   <div data-persuade><label for={id + 'home'}>{outingText(text.ui.home, { name: view.name })}</label>
-  <select id={id + 'home'} bind:value={home}><option value="">{text.ui.chooseHome}</option>{#each view.homes as option (option.id)}<option value={option.id}>{option.label} · {outingText(text.ui.freeBeds, { free: option.free })}</option>{/each}</select>
+  <select id={id + 'home'} value={view.home} onchange={event => { home = event.currentTarget.value; }}><option value="">{text.ui.chooseHome}</option>{#each view.homes as option (option.id)}<option value={option.id}>{option.label} · {outingText(text.ui.freeBeds, { free: option.free })}</option>{/each}</select>
   <p>{view.persuade.failure}</p>
   <button type="button" aria-disabled={!!view.persuade.reason} aria-describedby={view.persuade.reason ? id + 'persuade' : undefined} onclick={persuade}>{WANDER_TEXT.labels.persuade} · {view.persuade.percent}% · {outingText(text.ui.cost, { points: 1 })}</button>
   {#if view.persuade.reason}<p id={id + 'persuade'}>{view.persuade.reason}</p>{/if}</div>

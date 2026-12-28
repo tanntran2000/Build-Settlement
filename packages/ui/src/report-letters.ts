@@ -286,12 +286,15 @@ export interface WanderReportContext {
   rows: readonly Acquaintance[];
   entries: CharacterLifeSessionState['player']['actions']['entries'];
 }
-export function wanderReportLines(report: Readonly<Pick<TileTrialReport, 'interactions'>>, context: WanderReportContext | null, npcs: readonly WeekReportNpcContext[]): string[] {
+export function wanderReportLines(report: Readonly<Pick<TileTrialReport, 'interactions'>>, context: WanderReportContext | null, npcs: readonly WeekReportNpcContext[], repeated: string): string[] {
   const names = new Map(npcs.map(npc => [npc.character.id, npc.character.name]));
   if (context) for (const row of context.rows) names.set(row.id, wanderNpc(context.seed, row).npc.character.name);
   const actions = (context?.entries ?? []).filter(row => row.action === 'goOut' || row.action === 'visit' || row.action === 'persuade')
-    .map(row => INTERACTION_LABELS[row.action] + (row.npcId ? ' · ' + (names.get(row.npcId) ?? row.npcId) : '') + ' · ' + INTERACTION_OUTCOMES[row.outcome]);
-  return [...actions, ...(report.interactions?.wander ?? []).map(row => row.text)];
+    .map(row => INTERACTION_LABELS[row.action] + (row.npcId ? ' · ' + (names.get(row.npcId) ?? row.npcId) : '') + (row.action === 'goOut' ? '' : ' · ' + INTERACTION_OUTCOMES[row.outcome]));
+  const counts = new Map<string, number>();
+  for (const line of actions) counts.set(line, (counts.get(line) ?? 0) + 1);
+  return [...counts].map(([line, count]) => count > 1 ? repeated.replace('{line}', line).replace('{count}', String(count)) : line)
+    .concat((report.interactions?.wander ?? []).map(row => row.text));
 }
 
 export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, 'interactions'> & { week?: number }>, npcs: readonly WeekReportNpcContext[]) {

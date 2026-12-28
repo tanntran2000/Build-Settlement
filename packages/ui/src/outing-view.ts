@@ -16,12 +16,14 @@ export function outingPlaces(session: CharacterLifeSessionState) {
 export function womanView(session: CharacterLifeSessionState, row: Acquaintance) {
   const { npc, profile } = wanderNpc(session.city.world.worldMetadata.worldSeed, row);
   return { name: npc.character.name, age: npc.character.age, looks: describeShort({ character: npc.character, profile, role: 'npc', postBuildingName: null }),
-    husband: row.husband.name, socialClass: row.husband.socialClass, likes: copy.likes[row.likes] };
+    husband: row.husband.name, socialClass: copy.ui.classes[row.husband.socialClass], likes: copy.likes[row.likes] };
 }
 export function meetingView(session: CharacterLifeSessionState) {
   const row = session.player.wander.meeting;
-  return row ? { ...womanView(session, row), place: row.place, opening: copy.meeting[row.place],
-    reason: meetingAvailability(session)?.message ?? null } : null;
+  if (!row) return null;
+  const woman = womanView(session, row);
+  return { ...woman, looks: woman.looks.split(' · ').slice(2).join(' · '), place: row.place, opening: copy.meeting[row.place],
+    reason: meetingAvailability(session)?.message ?? null };
 }
 export type OutingPlace = WanderPlace;
 
@@ -33,17 +35,18 @@ export function acquaintanceView(session: CharacterLifeSessionState, row: Acquai
   const homes = session.city.tiles.filter(tile => homeBeds(session.city, tile.id) > 0).map(tile => ({
     id: tile.id, label: TRIAL_BUILDINGS[tile.building!.typeId].name + ' (' + tile.id + ')', free: recruitmentSpace(session, tile.id).free,
   }));
-  return { ...identity, gifts, homes,
+  const home = homes.some(option => option.id === draft.home) ? draft.home! : (homes.find(option => option.free > 0) ?? homes[0])?.id ?? '';
+  return { ...identity, gifts, homes, home,
     meters: (['affection', 'trust', 'suspicion'] as const).map(key => ({ key, label: copy.ui.meters[key], value: row[key] })),
     visits: visitsLeft(session, row.id), weeksSince: session.city.world.week - row.lastMetWeek,
-    lipstick: row.lipstick ? outingText(copy.ui.lipstick, { colour: row.lipstick.colour, week: row.lipstick.untilWeek }) : copy.ui.noLipstick,
+    lipstick: row.lipstick ? outingText(copy.ui.lipstick, { colour: row.lipstick.colour[0].toUpperCase() + row.lipstick.colour.slice(1), week: row.lipstick.untilWeek }) : copy.ui.noLipstick,
     actions: (['talk', 'gift', 'date', 'intimacy'] as const).map(action => {
       const chance = action === 'date' || action === 'intimacy' ? visitChance(session, row, action) : null;
       return { action, label: copy.ui.actions[action], percent: chance?.percent ?? null, band: chance?.band ?? '',
         terms: chance?.factors ?? [], suspicion: NPC_WANDER.suspicion[action],
         reason: visitAvailability(session, row.id, action, draft.itemId, draft.part ?? 'hand')?.message ?? null };
     }),
-    persuade: { percent: NPC_WANDER.persuade.percent, reason: persuadeAvailability(session, row.id, draft.home ?? '')?.message ?? null,
+    persuade: { percent: NPC_WANDER.persuade.percent, reason: persuadeAvailability(session, row.id, home)?.message ?? null,
       failure: outingText(copy.ui.persuadeFailure, NPC_WANDER.persuade) },
     parts: Object.keys(NPC_INTERACTION.actions.intimacy.mindByPart) as SexPart[],
   };

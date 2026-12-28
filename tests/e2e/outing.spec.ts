@@ -1,8 +1,9 @@
 import { expect, test, type Locator } from '@playwright/test';
 import { join } from 'node:path';
-import { wanderNpc } from '../../packages/core/src/index.ts';
+import { homeBeds, wanderNpc } from '../../packages/core/src/index.ts';
 import { withNpcs } from '../../packages/core/src/__tests__/helpers/npcs.ts';
 import { executeCharacterLifeCommand } from '../../packages/simulation/src/character-life-command.ts';
+import { recruitmentSpace } from '../../packages/simulation/src/npc-acquisition.ts';
 import { go, importLife, keyActivate, makeLife, withBrowserNpcs } from './character-life-navigation.helpers.ts';
 import { woman } from '../../packages/simulation/src/__tests__/wander-fixture.ts';
 
@@ -212,9 +213,10 @@ for (const full of [false, true]) test('P29 home selection and its reason agree;
   await page.setViewportSize({ width: 1280, height: 900 });
   let s = acquaintances();
   if (full) {
-    s.city.world.week = 3; s.player.actions.week = 3;
-    s.player.wander.known.forEach(row => { row.lastMetWeek = 3; });
-    s = withNpcs(s, [1, 2].flatMap(week => [0, 1, 2].map(slot => ({ week, source: 'guild' as const, slot }))));
+    s.city.world.week = 10; s.player.actions.week = 10;
+    s.player.wander.known.forEach(row => { row.lastMetWeek = 10; });
+    s = withNpcs(s, Array.from({ length: homeBeds(s.city, 'estate-2') }, (_, index) => ({ week: 1 + Math.floor(index / 3), source: 'guild' as const, slot: index % 3 })));
+    expect(recruitmentSpace(s, 'estate-2').free).toBe(0);
   }
   await page.goto('/'); await importLife(page, s); await go(page, 'city');
   await page.getByText('Go out', { exact: true }).click(); await page.locator('[data-acquaintance-summary]').first().click();
