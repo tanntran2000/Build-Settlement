@@ -98,6 +98,8 @@
 11. **Existing tests** change exactly as in §2 of the packet. An expected value that is not in its list (c) is a HOLD. Tests that belong to raid, training, Watch House staffing or the crime preview wait for F2.
 12. **UI in F1:** an NPC can be posted wherever a place is free, with the labels of today; the craft forecast uses the team. No other change can be seen, and `SET_POST_LEAD` has no button yet.
 
+**Type errors in F1.** The Builder stopped under AGENTS §4 after two rounds on the type check (packet `carry-over/p7f-f1-local/hold-1/` at `16356761`). The owner (Tân) released it on 2026-12-28, verbatim: "Cho sửa tiếp F1". In F1, errors of `npm run typecheck` may be fixed until it passes, in at most five more rounds, without changing an expected value, an assertion or a rule of the game, and without `any` casts over product code, `@ts-ignore`, `@ts-expect-error` or a changed compiler setting. Every other subject keeps the limit of two rounds.
+
 **For F2**
 
 13. **Raid.** Deaths = max(0, min(all workers of enabled Watch Houses and Barracks, 1 / 2 / 3) − ⌊soldiers in enabled Barracks / 4⌋). The dead are chosen by kind over the whole city: Watch House guards, Barracks guards, recruits with the fewest weeks, soldiers; within a kind in today's order of `city.tiles`. A raid still needs at least one worker there to happen.
