@@ -1,8 +1,9 @@
 import tuningJson from '../data/tuning.json' with { type: 'json' };
-import { deepFreeze, validateTuning } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateTuning } from '../data/validate.js';
 
 export type DifficultyId = 'normal' | 'easy';
-export const DIFFICULTY_TRIAL = deepFreeze(validateTuning(tuningJson).DIFFICULTY_TRIAL);
+export const DIFFICULTY_TRIAL = deepFreeze(shipped<ReturnType<typeof validateTuning>>(tuningJson).DIFFICULTY_TRIAL);
 
 export function difficultyProfile(id: DifficultyId) {
   return DIFFICULTY_TRIAL.profiles[id];

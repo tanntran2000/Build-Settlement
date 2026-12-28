@@ -11,9 +11,9 @@
   import LazyPanel from './LazyPanel.svelte';
   import { SoloWeekReport, type PanelLoader } from './lazy-panel.js';
   import { homeRobberyReportText } from './report-labels.js';
-  import type { WeekReportNpcContext } from './report-letters.js';
+  import type { WeekReportNpcContext, WanderReportContext } from './report-letters.js';
   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
-  import { type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
+  import { WANDER_TEXT, type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import { serializeCharacterLifeSave, deserializeCharacterLifeSave, TILE_SAVE_MAX_BYTES } from '@haven/persistence';
   import { errorLog } from './error-log.js';
@@ -51,6 +51,7 @@
   let checkpointAction = 0;
   let report: Readonly<TileTrialReport> | null = null;
   let reportNpcs: WeekReportNpcContext[] = [];
+  let reportWander: WanderReportContext | null = null;
   let reportOpened = false;
   let reportLoad: ReturnType<typeof SoloWeekReport.load> | undefined;
   const reportPanel: PanelLoader = {
@@ -98,7 +99,7 @@
     }
     if (!result.success) {
       const known = ['INVALID_COMMAND', 'STALE_COMMAND', 'FORBIDDEN', 'UNSUPPORTED_RULESET', 'INVALID_STATE', 'INVALID_WORKFORCE', 'INVALID_PLAN', 'EXECUTION_ERROR', 'WEEK_MISMATCH', 'INVALID_TILE', 'INVALID_BUILDING', 'INVALID_PLACEMENT', 'OCCUPIED', 'EMPTY_TILE', 'MAX_LEVEL', 'INSUFFICIENT_RESOURCES', 'LOCKED_PLOT', 'NOT_AVAILABLE', 'WRONG_TIER', 'WALL_COMPLETE', 'PREREQUISITE_MISSING', 'UNSUPPORTED_ACTION', 'CARD_PENDING', 'CITY_FALLEN', 'UNKNOWN_CARD', 'UNKNOWN_OPTION', 'OPTION_UNAVAILABLE', 'SLOT_MISMATCH', 'KIND_MISMATCH', 'NOT_ENOUGH_GOLD', 'NOT_ENOUGH_MONEY', 'INVALID_AMOUNT', 'INVENTORY_FULL', 'NO_SHOP', 'ITEM_UNKNOWN', 'NOT_SELLABLE', 'RECIPE_UNKNOWN', 'NO_WORKSHOP', 'MISSING_INPUT', 'QUEUE_FULL', 'ORDER_UNKNOWN', 'WORKSHOP_BUSY', 'FIXED_BUILDING', 'HOME_OCCUPIED', 'ONE_PER_CITY', 'HALL_LIMIT', 'UNKNOWN_NPC', 'NO_BED', 'ROOM_LOCKED', 'ROOM_LIMIT', 'ROOM_MAX_LEVEL', 'ROOM_FULL', 'MANSION_FULL', 'SUITE_ROLE_ONLY', 'NOT_A_HOME', 'NO_BUILDING', 'OFFER_GONE', 'NPC_CAP', 'NOT_A_SLAVE', 'STORAGE_FULL', 'NO_CONDOM', 'GAGGED', 'LET_GO', 'NOTICE_MISSING', 'NOTICE_CHOICE', 'CHASE_UNAVAILABLE', 'SLOT_FULL', 'FURNITURE_LIMIT', 'BED_IN_USE', 'TRAINEE_LIMIT', 'REFUSAL_OPEN', 'SCENE_OPEN', 'NPC_LOCKED', 'NO_ACTION_POINTS', 'BAD_PART', 'WRONG_NOTICE'];
-      if (!known.includes(result.error.code)) {
+      if (!known.includes(result.error.code) && !Object.hasOwn(WANDER_TEXT.errors, result.error.code) && result.error.code !== 'TOO_EARLY') {
         error = 'The action failed. Download the error log for review.';
         errorLog.record(type === 'END_WEEK' ? 'END_WEEK' : 'RUNTIME', 'UNKNOWN_COMMAND_FAILURE');
         return false;
@@ -112,6 +113,7 @@
       return false;
     }
     if (result.report) {
+      reportWander = player ? { seed: state.world.worldMetadata.worldSeed, rows: structuredClone(player.wander.known), entries: structuredClone(player.actions.entries) } : null;
       report = result.report;
       reportNpcs = [...result.next.npcs, ...(npcs ?? []).filter(npc => !result.next.npcs.some(nextNpc => nextNpc.character.id === npc.character.id))];
       const acquisition = state.society?.acquisition;
@@ -303,6 +305,7 @@
       <p>{player!.character.name}</p><p>Leader of Haven</p>
     {/snippet}
     {#snippet city()}
+      {#snippet requirements()}
       <section class="card life-requirements" aria-label="City Requirements">
         <header><h3>City Requirements</h3>
         {#if report}<p>Last resolved week: {formatLifeWeek(report.week)}</p>
@@ -332,8 +335,9 @@
           </div>
         </div>
       </section>
+      {/snippet}
       {#if npcs && outside && player && profiles}
-      <CharacterLifeCity session={{city:state,outside,npcs,bonds,player,profiles}} bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
+      <CharacterLifeCity {requirements} visible={destination === 'city' && activeWindow === null} session={{city:state,outside,npcs,bonds,player,profiles}} bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
         onselect={id => { selectTile(id); void openLifeCity(true); }} onworkersinput={() => { workforceError = ''; }} onworkersinvalid={() => errorLog.record('RUNTIME','INVALID_WORKFORCE_INPUT')} oncommand={command} onopenreports={() => { destination = 'reports'; activeWindow = null; void focusLifeReport(); }} />
       {/if}
     {/snippet}
@@ -347,7 +351,7 @@
     {/snippet}
     {#snippet reports()}
       {#if reportOpened}
-        <LazyPanel panel={reportPanel} {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} />
+        <LazyPanel panel={reportPanel} {report} difficulty={state.society!.difficulty} npcs={reportNpcs} planningWeek={state.world.week} {locked} wanderLog={reportWander} />
       {/if}
       <button class="ledger-wax" aria-disabled={!locked} onclick={event => { if (event.detail < 2) nextLifeWeek(); }}>Plan next week</button>
     {/snippet}

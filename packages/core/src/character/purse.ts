@@ -1,5 +1,6 @@
 import tuningJson from '../data/tuning.json' with { type: 'json' };
-import { deepFreeze, validateTuning } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateTuning } from '../data/validate.js';
 import { applyDifficulty, difficultyProfile, type DifficultyId } from '../trial/difficulty.js';
 
 import { mixSeed } from '../trial/crime.js';
@@ -7,7 +8,7 @@ import { createSeededRandom } from '../world/random.js';
 import type { PlayerCharacter } from './types.js';
 import type { MansionPurseTerms } from '../mansion/effects.js';
 
-export const PURSE_TRIAL = deepFreeze(validateTuning(tuningJson).PURSE_TRIAL);
+export const PURSE_TRIAL = deepFreeze(shipped<ReturnType<typeof validateTuning>>(tuningJson).PURSE_TRIAL);
 
 export function levySatisfactionCost(percent: number, creditedDonationGoldMilli = 0): number {
   const excessPercent = Math.max(0, percent - PURSE_TRIAL.levyFreePercent);

@@ -3,7 +3,8 @@ import { npcCityPostActive } from '../mansion/rules.js';
 import { ntrPostSkills } from '../ntr/rules.js';
 import type { WorldNpc } from '../world/npc.js';
 import json from '../data/items.json' with { type: 'json' };
-import { deepFreeze, validateItems } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateItems } from '../data/validate.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { readDenseArray } from '../world/arrays.js';
 import { createSeededRandom } from '../world/random.js';
@@ -38,7 +39,7 @@ export interface ItemTrial {
   stackCap:number; inventoryCap:number; consumableCap:number; storageCap:number; storageWeeks:number;
   effects:{threshold:number;outputStep:number;outputPercent:number;outputCapPercent:number;securityStep:number;securityCap:number;authorityStep:number;marketStep:number;marketCapPercent:number;fatalStep:number;fatalCap:number;woundStep:number;woundFloor:number;wardenSecurity:number;crownAuthority:number;ironhideWoundReduction:number;ledgerOutputPercent:number};
 }
-const catalog = validateItems(json);
+const catalog = shipped<ReturnType<typeof validateItems>>(json);
 export const ITEM_CATALOG = deepFreeze(catalog.definitions);
 export const ITEM_TRIAL = deepFreeze(catalog.ITEM_TRIAL);
 

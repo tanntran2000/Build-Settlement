@@ -3,17 +3,23 @@
   import { ITEM_GOAL_LABELS, craftWork, craftDestination, WORKSHOP_IDLE_COPY } from './items-view.js';
   import { garrisonReportLine, lawReportLines, crimeReportLine, crisisReportLines, outsideReportLines, orderReportLines, ORDER_GOODS } from './society-view.js';
   import ReportLetter from './ReportLetter.svelte';
-  import { interactionReportGroups, interactionTraitLine, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps } from './report-letters.js';
-  import type { WeekReportNpcContext } from './report-letters.js';
+  import { interactionReportGroups, interactionTraitLine, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps, wanderReportLines } from './report-letters.js';
+  import type { WeekReportNpcContext, WanderReportContext } from './report-letters.js';
   import SocietyReport from './SocietyReport.svelte';
   import { formatFulfillment, formatMilli } from './milli-format.js';
   import { formatLifeWeek } from './life-calendar.js';
+  import { loadOutingText } from './lazy-panel.js';
 
   export let report: Readonly<TileTrialReport> | null;
   export let npcs: readonly WeekReportNpcContext[];
   export let planningWeek: number;
   export let difficulty: DifficultyId;
   export let locked: boolean;
+  export let wanderLog: WanderReportContext | null = null;
+  let cityText = { report: '', times: '' };
+  function loadCityText(phase: boolean) { void loadOutingText().then(text => { if (text && phase === locked) cityText = text.ui; }); }
+  $: cityLines = report ? wanderReportLines(report, wanderLog, npcs, cityText.times) : [];
+  $: if (cityLines.length && !cityText.report) loadCityText(locked);
 
 </script>
 
@@ -156,6 +162,9 @@
         </ul>
       </section>
     {/if}
+    {#if cityLines.length && cityText.report}<section class="npc-life-notes ledger-letter" aria-label={cityText.report}><h3>{cityText.report}</h3>
+      {#each cityLines as line, index (index)}<p>{line}</p>{/each}
+    </section>{/if}
     {@const interactions = interactionReportGroups(report, npcs)}
     {@const traitLine = interactionTraitLine(report)}
       {#if interactions.length || traitLine}<section aria-label="With your household"><h3>With your household</h3>

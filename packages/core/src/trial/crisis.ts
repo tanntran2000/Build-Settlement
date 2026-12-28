@@ -1,5 +1,6 @@
 import tuningJson from '../data/tuning.json' with { type: 'json' };
-import { deepFreeze, validateTuning } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateTuning } from '../data/validate.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { CARD_OPTIONS, isPendingCard, type CardOption } from './event-card.js';
 
@@ -11,7 +12,7 @@ export interface CrisisState {
  promise: { stage: CrisisCardKind; weeksLeft: 1 | 2 } | null;
  lastChoice: { stage: CrisisCardKind; option: CardOption; goldMilli: number } | null;
 }
-export const CRISIS_TRIAL = deepFreeze(validateTuning(tuningJson).CRISIS_TRIAL);
+export const CRISIS_TRIAL = deepFreeze(shipped<ReturnType<typeof validateTuning>>(tuningJson).CRISIS_TRIAL);
 export interface CrisisOptionView { option: CardOption; available: boolean; reason: string | null; goldMilli: number; tensionDelta: number }
 export function crisisOptions(kind: CrisisCardKind, f: {population:number;goldMilli:number;security:number;promisePending:boolean}): CrisisOptionView[] {
  const cost=f.population*CRISIS_TRIAL.pay[kind].milliPerResident;

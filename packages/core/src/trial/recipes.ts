@@ -1,5 +1,6 @@
 import json from '../data/recipes.json' with { type: 'json' };
-import { CatalogError, deepFreeze, validateRecipes } from '../data/validate.js';
+import { CatalogError, deepFreeze, shipped } from '../data/freeze.js';
+import type { validateRecipes } from '../data/validate.js';
 import { ITEM_CATALOG, type MaterialFamily, type Rarity, type Slot } from './items.js';
 
 export type RecipeKind = 'refine' | 'upgrade' | 'fixed';
@@ -26,7 +27,7 @@ export interface CraftTrial {
   // Outputs of `make-` recipes that belong to the Hospital and the Drug Store.
   brews: string[];
 }
-const data = validateRecipes(json);
+const data = shipped<ReturnType<typeof validateRecipes>>(json);
 export const RECIPES = deepFreeze(data.recipes);
 export const CRAFT_TRIAL = deepFreeze(data.CRAFT_TRIAL);
 

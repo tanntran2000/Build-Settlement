@@ -1,5 +1,6 @@
 import lawsJson from '../data/laws.json' with { type: 'json' };
-import { deepFreeze, validateLaws } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateLaws } from '../data/validate.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { readDenseArray } from '../world/arrays.js';
 import type { SocietyClassKey, SocietyState } from './society.js';
@@ -21,10 +22,10 @@ export interface LawDefinition {
   };
 }
 
-export const LAW_CATALOG: Readonly<Record<LawId, LawDefinition>> = deepFreeze(validateLaws(lawsJson).catalog);
+export const LAW_CATALOG: Readonly<Record<LawId, LawDefinition>> = deepFreeze(shipped<ReturnType<typeof validateLaws>>(lawsJson).catalog);
 
-export const LAW_TRIAL = deepFreeze(validateLaws(lawsJson).trial);
-export const LAW_MESSAGES = deepFreeze(validateLaws(lawsJson).messages);
+export const LAW_TRIAL = deepFreeze(shipped<ReturnType<typeof validateLaws>>(lawsJson).trial);
+export const LAW_MESSAGES = deepFreeze(shipped<ReturnType<typeof validateLaws>>(lawsJson).messages);
 export interface LawsState {
   active: LawId[];
   votedWeek: number | null;

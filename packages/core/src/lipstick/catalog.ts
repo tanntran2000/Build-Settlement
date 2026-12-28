@@ -1,9 +1,10 @@
 import json from '../data/npc-lipstick.json' with { type: 'json' };
-import { deepFreeze, validateNpcLipstick } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateNpcLipstick } from '../data/validate.js';
 import { npcLifeRandom } from '../world/npc-life.js';
 import { LIPSTICK_COLOURS, type LipstickColour } from './types.js';
 
-export const NPC_LIPSTICK = deepFreeze(validateNpcLipstick(json));
+export const NPC_LIPSTICK = deepFreeze(shipped<ReturnType<typeof validateNpcLipstick>>(json));
 export function lipstickColour(defId: string): LipstickColour | null {
   return LIPSTICK_COLOURS.find(colour => defId === colour + '-lipstick') ?? null;
 }

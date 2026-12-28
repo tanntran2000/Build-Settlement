@@ -52,7 +52,7 @@ for (const width of [320, 375, 1280, 1600]) {
     await expect(shell).toHaveCSS('font-size', '16px');
     const geometry = await shell.evaluate(el => {
       const box = (selector: string) => { const r = el.querySelector(selector)!.getBoundingClientRect(); return { x: r.x, y: r.y, width: r.width, bottom: r.bottom }; };
-      return { width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height, sidebar: box('aside'), content: box('.content-header'), bottom: box('[data-life-nav-zone="bottom"]'), requirements: box('[aria-label="City Requirements"]'), columns: [...el.querySelectorAll('.requirements-strip > div')].map(n => n.getBoundingClientRect().y), overflow: document.documentElement.scrollWidth > innerWidth };
+      return { width: el.getBoundingClientRect().width, height: el.getBoundingClientRect().height, sidebar: box('aside'), content: box('.content-header'), bottom: box('[data-life-nav-zone="bottom"]'), outing: box('[data-life-view="city"] > details:first-child'), requirements: box('[aria-label="City Requirements"]'), columns: [...el.querySelectorAll('.requirements-strip > div')].map(n => n.getBoundingClientRect().y), overflow: document.documentElement.scrollWidth > innerWidth };
     });
     expect(geometry.width).toBe(width); expect(geometry.height).toBeGreaterThanOrEqual(width === 1600 ? 1000 : 900);
     expect(geometry.overflow).toBe(false);
@@ -61,8 +61,9 @@ for (const width of [320, 375, 1280, 1600]) {
       await expect.soft(shell.getByTestId('trial-tile-field-1').getByText('Farm', { exact: true })).toHaveCSS('font-size', '24px');
       expect(geometry.sidebar.width).toBe(316); expect(geometry.content.x).toBe(344);
       expect(geometry.bottom.bottom).toBe(982);
-      expect(geometry.requirements.y).toBeGreaterThanOrEqual(75);
-      expect(geometry.requirements.y).toBeLessThanOrEqual(85);
+      expect(geometry.outing.y).toBeGreaterThanOrEqual(75);
+      expect(geometry.outing.y).toBeLessThanOrEqual(85);
+      expect(geometry.requirements.y).toBeGreaterThanOrEqual(geometry.outing.bottom);
       expect(geometry.columns[0]).toBe(geometry.columns[1]);
     }
     const dialog = await openCityWindow(page, 'Information');

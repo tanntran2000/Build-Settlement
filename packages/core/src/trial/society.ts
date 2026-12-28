@@ -1,5 +1,6 @@
 import tuningJson from '../data/tuning.json' with { type: 'json' };
-import { deepFreeze, validateTuning } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateTuning } from '../data/validate.js';
 import { isLawsState, type LawsState } from './law.js';
 import { isCrisisState, type CrisisState } from './crisis.js';
 import type { PendingCard } from './event-card.js';
@@ -45,7 +46,7 @@ export interface SocietyState {
   research: OutsideResearch;
 }
 // Reversible TRIAL starting values from the approved society spec.
-export const SOCIETY_TRIAL = deepFreeze(validateTuning(tuningJson).SOCIETY_TRIAL);
+export const SOCIETY_TRIAL = deepFreeze(shipped<ReturnType<typeof validateTuning>>(tuningJson).SOCIETY_TRIAL);
 const groups = ['makers', 'luminaries', 'merchants'] as const;
 const classes = ['free', ...groups] as const;
 const count = (n: unknown): n is number => Number.isSafeInteger(n) && (n as number) >= 0;

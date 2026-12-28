@@ -1,5 +1,5 @@
 import mansion from '../data/mansion.json' with { type: 'json' };
-import { deepFreeze } from '../data/validate.js';
+import { deepFreeze } from '../data/freeze.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { REQUIRED_SKILLS } from '../domain/gamestate.js';
 import { readDenseArray } from '../world/arrays.js';

@@ -1,7 +1,8 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { AcquisitionPanel, MansionPanel } from './lazy-panel.js';
-  import { tick } from 'svelte';
+  import { AcquisitionPanel, MansionPanel, OutingPanel } from './lazy-panel.js';
+  import { WANDER_TEXT } from '@haven/core';
+  import { tick, type Snippet } from 'svelte';
   import { SCENE_OPEN, sceneOpen, applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
   import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
   import OutsideCity from './OutsideCity.svelte';
@@ -13,6 +14,7 @@
   import { mansionRoomChoices } from './mansion-view.js';
   import { buildOptions } from './society-view.js';
   import { formatMilli as units } from './milli-format.js';
+  import type { OutingMemory } from './outing-view.js';
 
   export let state: TileTrialState;
   export let session: import('@haven/core').CharacterLifeSessionState;
@@ -21,6 +23,8 @@
   export let npcs: WorldNpc[];
   export let selectedId: string;
   export let uiEpoch: number;
+  export let visible = true;
+  export let requirements: Snippet | undefined = undefined;
   export let typeId: string;
   export let workers: string;
   export let workforceError: string;
@@ -33,6 +37,24 @@
   export let onopenreports: () => void;
   $: upkeepBps = difficultyProfile(state.society!.difficulty).upkeepBps;
   let managementHeading: HTMLHeadingElement | undefined;
+  let outingOpen = false;
+  let wanderFocusId: string | null = null;
+  let wanderEpoch = -1;
+  let outingMemory: OutingMemory = { expanded: {}, seen: [], choices: {} };
+  $: {
+    const cards = session.player.wander.known.filter(row => row.card).map(row => row.id).sort();
+    const matters = [...cards, ...(session.player.wander.meeting ? [session.player.wander.meeting.id] : [])];
+    if (wanderEpoch !== uiEpoch) {
+      wanderEpoch = uiEpoch; outingOpen = !!matters.length; wanderFocusId = null;
+      outingMemory = { expanded: {}, seen: [], choices: {} };
+    }
+    else {
+      if (matters.some(id => !outingMemory.seen.includes(id))) outingOpen = true;
+      wanderFocusId = cards.find(id => !outingMemory.seen.includes(id)) ?? (wanderFocusId && cards.includes(wanderFocusId) ? wanderFocusId : null);
+    }
+    outingMemory.expanded = Object.fromEntries(session.player.wander.known.map(row => [row.id, row.card && !outingMemory.seen.includes(row.id) ? true : outingMemory.expanded[row.id]]));
+    outingMemory.seen = matters;
+  }
   let moveDrafts: Record<string, string> = {};
   let roomDrafts: Record<string, string> = {};
   let moveContext = '';
@@ -104,6 +126,11 @@
   }
 </script>
 
+  {#key uiEpoch}<details open={outingOpen} ontoggle={event => { outingOpen = event.currentTarget.open; if (!outingOpen) wanderFocusId = null; }}>
+    <summary>{WANDER_TEXT.labels.goOut}</summary>
+    {#if outingOpen}<LazyPanel panel={OutingPanel} {session} {oncommand} {visible} memory={outingMemory} focusOnCard={wanderFocusId} oncardfocused={() => { wanderFocusId = null; }} />{/if}
+  </details>{/key}
+  {@render requirements?.()}
   <InsideCity {session} {state} {npcs} {purse} {selectedId} {uiEpoch} {locked} {managementError} {onselect} {oncommand} />
   <LibraryPanel {state} {locked} {managementError} {oncommand} />
   <div class="layout">
@@ -235,6 +262,7 @@
 </section>
 <style>
   section { min-width: 0; overflow-wrap: anywhere; }
+  summary { min-height: 44px; cursor: pointer; padding-block: 12px; }
   .card { margin-bottom: 16px; background: var(--bg-tertiary); padding: 20px; } h3 { font-size: var(--life-card-heading); margin-bottom: 12px; }
   p { margin: 8px 0; line-height: 1.5; }
   .layout { display: grid; grid-template-columns: minmax(0, 1.66fr) minmax(0, 1fr); gap: 22px; align-items: start; }

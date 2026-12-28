@@ -1,5 +1,6 @@
 import json from '../data/npc-condition.json' with { type: 'json' };
-import { deepFreeze, validateNpcCondition } from '../data/validate.js';
+import { deepFreeze, shipped } from '../data/freeze.js';
+import type { validateNpcCondition } from '../data/validate.js';
 import type { SexPart } from '../world/npc-life.js';
 import type { BodyRegion, NpcMark } from './types.js';
 export interface TakeOffRule { base: number; perObedience: number; min: number }
@@ -62,4 +63,4 @@ export interface NpcConditionCatalog {
   drugStore: { always: string[]; hospital: string[]; lipsticks: string[]; shelf: Record<'common' | 'rare' | 'epic', number>; steelBps: number };
   text: { harassment: string; warn: string; permanent: string; exposed: string; stray: string; takeOff: string; bored: string; pheromone: string; berserk: string };
 }
-export const NPC_CONDITION: NpcConditionCatalog = deepFreeze(validateNpcCondition(json));
+export const NPC_CONDITION: NpcConditionCatalog = deepFreeze(shipped<ReturnType<typeof validateNpcCondition>>(json));
