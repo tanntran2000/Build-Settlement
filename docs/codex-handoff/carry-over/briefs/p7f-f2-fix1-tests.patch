@@ -1,0 +1,132 @@
+diff --git a/packages/ui/src/__tests__/barracks-view.test.ts b/packages/ui/src/__tests__/barracks-view.test.ts
+index d8aca60e..f66df241 100644
+--- a/packages/ui/src/__tests__/barracks-view.test.ts
++++ b/packages/ui/src/__tests__/barracks-view.test.ts
+@@ -1,9 +1,9 @@
+ import { expect,it,vi } from 'vitest';
+-import { createCharacterLifeSession,DEFAULT_PLAYER_DRAFT,societyPopulation } from '@haven/core';
++import { createCharacterLifeSession,DEFAULT_PLAYER_DRAFT,isLiveCharacterLifeSessionState,societyPopulation } from '@haven/core';
+ import { withNpcs,NPC_TEST_KEYS } from '@haven/core/testing/npcs';
+ import { executeCharacterLifeCommand } from '@haven/simulation';
+ import * as simulation from '@haven/simulation';
+-import { barracksView,POSTS_TEXT } from '../posts-view.js';
++import { barracksView,postTeamView,POSTS_TEXT } from '../posts-view.js';
+ import { crimeChanceRow,crimeReportLine,planningOrderCity } from '../society-view.js';
+ import { postReportRows,reportLettersWithPosts } from '../report-letters.js';
+ const town=()=>{
+@@ -63,3 +63,23 @@ it('runs the weekly preview once across three worker drafts, and again for a new
+ it('uses every newly approved Barracks and team sentence exactly',()=>{
+   expect(POSTS_TEXT).toMatchObject({paused:'Training is paused. The recruits keep what they learned.',close:'Everyone goes home and the training is lost. Soldiers: {soldiers}. Recruits: {recruits}.',proposed:{weeksLeft:'Recruits: {count} · Weeks left: {weeks}',ready:'Training goes on this week.',losses:'Fewer workers. These go home: guards {guards}, recruits {recruits}, soldiers {soldiers}.',sum:'The sum is rounded down.',upkeep:'Its upkeep is not paid this week.',pause:'Pause the Barracks?',replace:'Replace the Barracks?'}});
+ });
++
++// Her bond holds only by the Love Potion. End Week settles the potion first, so she does not go away and works.
++const potionTown=(typeId:'watch-house'|'military-barracks')=>{
++  const s=town(),n=s.npcs[0],week=s.city.world.week;s.city.society!.garrison=typeId==='watch-house'?{}:{'service-1':{soldiers:0,recruits:[1,0,0,0]}};
++  s.city.tiles.find(t=>t.id==='service-1')!.building={typeId,level:1,workers:typeId==='watch-house'?0:2,enabled:true};
++  n.character.relationshipToPlayer.affection=45;n.character.relationshipToPlayer.attraction=35;n.condition.loveGain=10;n.condition.doses.love=week;
++  n.ntr.planned={week,kind:'encounter',laneId:'strangers',venue:'slum',part:'mouth',absent:true};
++  expect(isLiveCharacterLifeSessionState(s)).toBe(true);return s;
++};
++const endWeek=(s:ReturnType<typeof town>)=>{const r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});if(!r.success)throw Error(r.error.message);return r;};
++it('counts the guard who works after the Love Potion is settled in the crime preview',()=>{
++  const s=potionTown('watch-house'),before=JSON.stringify(s),row=crimeChanceRow(planningOrderCity(s));
++  expect(row).toBe(`Crime events: ${endWeek(s).report!.crimeEvent!.chancePercent}% a week`);expect(JSON.stringify(s)).toBe(before);
++  expect(postTeamView(s,'service-1')).toMatchObject({total:2,leadWarning:'',members:[{working:true,reason:'Working this week.'}]});
++});
++it('shows the training that End Week does after the Love Potion is settled',()=>{
++  const s=potionTown('military-barracks'),view=barracksView(s,'service-1'),row=endWeek(s).report!.garrison![0];
++  expect(row).toMatchObject({volunteers:2,guardsSigned:0,paused:false});
++  expect(view).toMatchObject({nextVolunteers:row.volunteers,reason:'',recruits:[{count:1,weeksLeft:3}]});
++});
+diff --git a/packages/ui/src/__tests__/posts-view.test.ts b/packages/ui/src/__tests__/posts-view.test.ts
+index 421c5e12..4719b83f 100644
+--- a/packages/ui/src/__tests__/posts-view.test.ts
++++ b/packages/ui/src/__tests__/posts-view.test.ts
+@@ -1,8 +1,10 @@
+ import { expect, it } from 'vitest';
+-import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, NPC_POSTS, type CharacterLifeSessionState } from '@haven/core';
++import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, NPC_POSTS, CRAFT_TRIAL, buildingWorkerCap, societyPopulation, type CharacterLifeSessionState } from '@haven/core';
+ import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+ import { postChoices, postTeamView } from '../posts-view.js';
+ import { postSummary } from '../society-view.js';
++import { workshopForecast } from '../items-view.js';
++import { executeCharacterLifeCommand } from '@haven/simulation';
+ function town(): CharacterLifeSessionState {
+   const r=createCharacterLifeSession(42,{...DEFAULT_PLAYER_DRAFT,currentName:'Keeper'});
+   if(!r.success)throw Error(r.error.message);
+@@ -22,7 +24,9 @@ it('names the actual lead and adds a helping count only when helpers exist on ei
+   expect(postSummary(s.npcs,'forest-1')).toBe('');
+ });
+ it.each(Object.keys(NPC_POSTS.skills))('shows the shared weekly sum for %s',typeId=>{
+-  const s=town();s.city.tiles.find(t=>t.id==='field-1')!.building!.typeId=typeId;
++  const s=town(),b=s.city.tiles.find(t=>t.id==='field-1')!.building!;b.typeId=typeId;
++  // A Smithy and a Hospital work only with their workers, a Hospital also with Herbs.
++  if(typeId==='smithy'||typeId==='hospital')b.workers=buildingWorkerCap(typeId,b.level);s.city.society!.stocksMilli.herbs=9000000;
+   const view=postTeamView(s,'field-1');expect(view.total).toBe(expected[typeId]);
+   expect(view.members.map(m=>m.part)).toEqual(typeId==='smithy'||typeId==='hospital'||typeId==='drug-store'?[2,1,0.5]:['watch-house','military-barracks','town-hall'].includes(typeId)?[5,1.5,0.5]:[10,3,1]);
+ });
+@@ -63,3 +67,44 @@ it('keeps a paused post assignable with a free place, warns before assignment an
+   const choice=postChoices(s,s.npcs[2].character.id).find(r=>r.tileId==='field-1')!;
+   expect(choice.reason).toBe('');expect(choice.addition).toBe(0);expect(choice.label).toContain('This building is paused.');
+ });
++
++// Every line below must agree with what End Week then does.
++function craftTown(typeId:'smithy'|'hospital'|'drug-store',workers:number|'full',herbs:number) {
++  const s=town(),tile=s.city.tiles.find(t=>t.id===(typeId==='smithy'?'spec-1':typeId==='hospital'?'service-1':'slum-1'))!;
++  s.city.world.settlements[s.city.world.activeSettlementId!].inventory.gold=10000000;s.city.society!.stocksMilli.herbs=herbs;
++  tile.building={typeId,level:1,workers:workers==='full'?buildingWorkerCap(typeId,1):workers,enabled:true};s.npcs.forEach((n,i)=>{n.postTileId=i===0?tile.id:null;n.postLead=i===0;});
++  return {s,tileId:tile.id};
++}
++it.each([
++  ['smithy',0,0,0,'Idle this week: no workers.'],['smithy',1,0,2,'Working this week.'],
++  ['hospital',0,9000000,0,'Idle this week: no workers.'],['hospital',1,9000000,0,'Idle this week: Hospital is not fully staffed.'],
++  ['hospital','full',0,0,'Idle this week: not enough Herbs.'],['hospital','full',9000000,2,'Working this week.'],['drug-store',0,0,2,'Working this week.'],
++] as const)('a %s with %s workers and %i Herbs gives +%i orders: %s',(typeId,workers,herbs,orders,reason)=>{
++  const {s,tileId}=craftTown(typeId,workers,herbs),view=postTeamView(s,tileId),forecast=workshopForecast(s.city,s.npcs,tileId,s)!;
++  expect(view.total).toBe(orders);expect(view.members[0].reason).toBe(reason);
++  expect(forecast.capacity).toBe(orders?orders+(typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:s.city.tiles.find(t=>t.id===tileId)!.building!.workers):0);
++  s.npcs[0].postTileId=null;s.npcs[0].postLead=false;
++  const choice=postChoices(s,s.npcs[0].character.id).find(row=>row.tileId===tileId)!;
++  expect(choice).toMatchObject({addition:orders,reason:''});expect(choice.label.endsWith(orders?`orders +${orders}`:reason)).toBe(true);
++});
++it('an enabled Market whose upkeep is not paid still lowers the prices, on both views as in End Week',()=>{
++  const prices=(skill:number)=>{
++    const s=town(),soc=s.city.society!;s.city.tiles.find(t=>t.id==='field-1')!.building=null;for(const t of s.city.tiles)if(t.building)t.building.workers=0;
++    soc.classes.free=5;for(const key of ['makers','luminaries','merchants'] as const)soc.classes[key].common=0;
++    const place=s.city.world.settlements[s.city.world.activeSettlementId!];place.inventory.gold=0;place.cohorts[0].count=societyPopulation(soc);
++    s.npcs.forEach((n,i)=>{n.postTileId=i===0?'spec-1':null;n.postLead=i===0;});s.npcs[0].character.skills.negotiation=skill;
++    const view=postTeamView(s,'spec-1'),r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});
++    if(!r.success)throw Error(r.error.message);
++    const free=structuredClone(s);free.npcs[0].postTileId=null;free.npcs[0].postLead=false;
++    return {view,choice:postChoices(free,free.npcs[0].character.id).find(row=>row.tileId==='spec-1')!,price:r.next.city.society!.items.market[0].priceMilli};
++  };
++  const none=prices(50),full=prices(100);
++  expect(full.view.total).toBe(10);expect(full.view.members[0].reason).toBe('Working this week.');expect(full.choice.addition).toBe(10);
++  expect(none.view.total).toBe(0);expect(full.price).toBe(Math.floor(none.price*90/100));
++});
++it('only the best Market counts for what she would add',()=>{
++  const s=town();s.city.society!.wallRing=2;for(const id of ['spec-1','spec-2'])s.city.tiles.find(t=>t.id===id)!.building={typeId:'town-market',level:1,workers:0,enabled:true};
++  s.npcs.forEach((n,i)=>{n.postTileId=i===0?'spec-1':null;n.postLead=i===0;});
++  expect(postChoices(s,s.npcs[1].character.id).find(row=>row.tileId==='spec-2')).toMatchObject({role:'leads',addition:0});
++  s.npcs[0].postTileId='spec-2';expect(postChoices(s,s.npcs[1].character.id).find(row=>row.tileId==='spec-2')).toMatchObject({role:'helps',addition:3});
++});
+diff --git a/tests/e2e/work-slots.spec.ts b/tests/e2e/work-slots.spec.ts
+index 67925c9d..9d3f4f44 100644
+--- a/tests/e2e/work-slots.spec.ts
++++ b/tests/e2e/work-slots.spec.ts
+@@ -95,6 +95,15 @@ test('a stale full-post draft names its reason before the press and retains the
+   await expect(page.locator('#life-assign-error')).toHaveText('Every place there is taken.');await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision',revision!);
+   await selectArea(page,'Description');await selectArea(page,'Work');await expect(page.locator('#life-assign-error')).toHaveText('Every place there is taken.');
+ });
++test('a draft for a post that is gone names its tile in the list and below it',async({page})=>{
++  const s=town();for(const n of s.npcs){n.postTileId=null;n.postLead=false;}const id=s.npcs[0].character.id;
++  await start(page,s);await selectPerson(page,id);await selectArea(page,'Work');await page.locator(`#npc-slot-${id}`).selectOption('service-1');
++  await go(page,'city');await page.getByTestId('trial-tile-service-1').click();await page.locator('#trial-type').selectOption('tavern');
++  await page.getByRole('region',{name:'Manage tile',exact:true}).getByRole('button',{name:'Replace',exact:true}).click();
++  await selectPerson(page,id);await selectArea(page,'Work');
++  await expect(page.locator(`#npc-slot-${id} option:checked`)).toHaveText('Unavailable — Tavern (service-1)');
++  await expect(page.locator('[data-post-selected]')).toHaveText('Unavailable — Tavern (service-1)');
++});
+ test('new cards load on opening and a failed card can be retried',async({page})=>{
+   let requests=0,blocked=true;await page.route('**/assets/BarracksCard-*.js*',route=>{requests++;return blocked?route.abort():route.continue();});
+   await start(page,barrackTown());expect(requests).toBe(0);await go(page,'city');await page.getByTestId('trial-tile-service-1').click();expect(requests).toBe(0);
