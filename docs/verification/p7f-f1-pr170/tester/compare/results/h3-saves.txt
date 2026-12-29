@@ -1,0 +1,26 @@
+$ node n-saves.mjs  (head 1acc80addb9ada5a297bd9b2849a9822526fb4c0; main 73ec00aa) 2026-12-29T07:28:40Z
+v22 ok OK posted 12 leads 12 garrison {} barracks service-1 8
+control                            OK                     OK
+v22 with postLead                  INCOMPATIBLE_SAVE      StoreRecordError:Invalid store record: characters:npc_w1_guild_0
+v22 with garrison                  INCOMPATIBLE_SAVE      StoreRecordError:Invalid store record: city:city
+v22 two on one tile                INCOMPATIBLE_SAVE      StoreRecordError:Invalid store record: characters:npc_w2_guild_0
+v23 missing postLead               INVALID_SAVE_STATE     StoreRecordError:Invalid store record: characters:npc_w1_guild_0
+v23 missing garrison               INVALID_SAVE_STATE     StoreRecordError:Invalid store record: city:city
+no lead                            INVALID_SAVE_STATE     StoreRecordError:Invalid store record: characters:npc_w1_guild_0
+two leads                          INVALID_SAVE_STATE     StoreRecordError:Invalid store record: characters:npc_w1_guild_0
+two, one lead                      OK                     OK
+four on one tile                   INVALID_SAVE_STATE     StoreRecordError:Invalid store record: characters:npc_w3_guild_0
+two in watch house                 INVALID_SAVE_STATE     StoreRecordError:Invalid store record: characters:npc_w7_guild_0
+lead without post                  INVALID_SAVE_STATE     StoreRecordError:Invalid store record: characters:npc_w1_guild_0
+postLead 1                         INVALID_SAVE_STATE     StoreRecordError:Invalid store record: characters:npc_w1_guild_0
+garrison fine                      OK                     OK
+garrison farm                      INVALID_SAVE_STATE     StoreRecordError:Invalid store record: city:city
+garrison unknown tile              INVALID_SAVE_STATE     StoreRecordError:Invalid store record: city:city
+garrison too many                  INVALID_SAVE_STATE     StoreRecordError:Invalid store record: city:city
+garrison huge                      INVALID_SAVE_STATE     StoreRecordError:Invalid store record: city:city
+garrison extra key                 INVALID_SAVE_STATE     StoreRecordError:Invalid store record: city:city
+garrison null recruits             INVALID_SAVE_STATE     StoreRecordError:Invalid store record: city:city
+garrison __proto__ id              INVALID_SAVE_STATE     StoreRecordError:Invalid store record: city:city
+garrison null                      INVALID_SAVE_STATE     StoreRecordError:Invalid store record: city:city
+garrison array                     INVALID_SAVE_STATE     StoreRecordError:Invalid store record: city:city
+=== exit 0 2026-12-29T07:28:41Z

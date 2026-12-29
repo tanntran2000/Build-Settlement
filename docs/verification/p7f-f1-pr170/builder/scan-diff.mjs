@@ -1,0 +1,14 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+import assert from 'node:assert/strict';
+const out=path.dirname(fileURLToPath(import.meta.url));
+const diff=spawnSync('git',['diff','--unified=0','73ec00aa...HEAD','--'],{shell:false,encoding:'utf8',maxBuffer:16*1024*1024});
+assert.equal(diff.status,0);
+const added=diff.stdout.split('\n').filter(line=>line.startsWith('+')&&!line.startsWith('+++')).join('\n');
+const rules={privateKey:/-----BEGIN (?:RSA |EC |OPENSSH )?PRIVATE KEY-----/g,githubToken:/\b(?:gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{40,})\b/g,awsKey:/\bAKIA[A-Z0-9]{16}\b/g,email:/[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi};
+const counts=Object.fromEntries(Object.entries(rules).map(([name,rule])=>[name,[...added.matchAll(rule)].length]));
+const result={head:spawnSync('git',['rev-parse','HEAD'],{shell:false,encoding:'utf8'}).stdout.trim(),scope:'Added lines of complete committed diff',counts,limitation:'Known credential/private-key/email patterns; no credential values printed.'};
+fs.writeFileSync(path.join(out,'diff-scan.txt'),JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result));assert(Object.values(counts).every(n=>n===0));
