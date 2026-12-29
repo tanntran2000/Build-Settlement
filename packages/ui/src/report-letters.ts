@@ -1,8 +1,9 @@
+import raidCopy from './raid-text.json' with { type: 'json' };
 import { applyDifficulty, difficultyProfile, NPC_BONDS, NPC_HOBBIES, wanderNpc, type Acquaintance, type CharacterLifeSessionState, type DifficultyId, type PurseWeekReport, type NpcIntent, type NpcSecret, type NpcStatus } from '@haven/core';
 import type { CrisisStage, LawWeekReport, TileTrialReport } from '@haven/core';
 import { formatFulfillment, formatMilli } from './milli-format.js';
 import { homeRobberyReportText, INTERACTION_LABELS, INTERACTION_OUTCOMES, signedMilli } from './report-labels.js';
-import { CLASS_LABELS, crimeReportLine, crisisReportLines, garrisonReportLine, lawReportLines, orderReportLines, type ClassId } from './society-view.js';
+import { CLASS_LABELS, END_SCREEN_COPY, crisisReportLines, lawReportLines, orderReportLines, type ClassId } from './society-view.js';
 import { POSTS_TEXT,postText } from './posts-view.js';
 
 export type LetterId = 'steward' | 'quartermaster' | 'census' | 'captain' | 'council' | 'streets';
@@ -363,4 +364,24 @@ export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, '
 export function interactionTraitLine(report: Readonly<Pick<TileTrialReport, 'interactions'>>): string | null {
   const trait = report.interactions?.trait;
   return trait ? 'Lord trait: ' + NPC_BONDS.lordTraits[trait.road].name + ' — Tier ' + trait.tier + '.' : null;
+}
+
+function garrisonText(pattern:string,n:number,g=0):string {return pattern.replace('{n}',String(n)).replace('{g}',String(g));}
+export function crimeReportLine(report:Readonly<TileTrialReport>):string {
+ const c=report.crimeEvent,e=c?.event;
+ if(!e)return 'A quiet week on the streets.';
+ if(c?.wifeSaved)return `The Wife saved the Lord. ${c.wifeSaved.name} died.`;
+ switch(e.kind){
+ case 'robbery':
+  if(e.lossMilli===0)return `A gang tried to rob the ${e.target==='gold'?'treasury':'stores'} but took nothing.`;
+  return `A gang robbed the ${e.target==='gold'?'treasury':'stores'}: −${formatMilli(e.lossMilli!)} ${e.target![0].toUpperCase()+e.target!.slice(1)}.`;
+ case 'smear':return `Rumours spread about the Lord: Standing −${e.standingLoss}.`;
+ case 'raid':return e.soldiersKilled===0?raidCopy.none:e.soldiersSaved?raidCopy.saved.replace('{dead}',String(e.soldiersKilled)).replace('{saved}',String(e.soldiersSaved)):garrisonText(raidCopy.deaths,e.soldiersKilled??0);
+ case 'assassination':return e.outcome==='foiled'?'Guards stopped an assassin.':e.outcome==='wounded'?`An assassin wounded you: health −${c!.lordHealthLoss}, Standing −${e.standingLoss}, Authority −${e.authorityLoss}.`:END_SCREEN_COPY.assassination.text;
+ }
+}
+
+
+export function garrisonReportLine(report:Readonly<TileTrialReport>):string {
+ const o=report.order;return o?garrisonText(raidCopy.onDuty,o.soldiers,o.garrisonSecurity):'';
 }
