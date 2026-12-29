@@ -150,6 +150,10 @@ Step 0 of F2 was a complete local trial (packet `carry-over/p7f-f2-local/step-0/
 - an enabled Market lowers prices even when its upkeep is not paid (the rule of `main`), and what an NPC would add counts against the best Market in the city;
 - a draft for a post that is gone reads "Unavailable — {building}", as on `main`.
 
+**Before G5 of F2.** dot held the merge of PR #171 because two results differed from this plan:
+- the bot with Barracks in training had played 250 seeds, not 500; the F2 brief asked for too few. The Tester plays seeds 251 to 500 at the same head;
+- End Week in the cloud was 1.7 to 3.1 % slower than `main` in two of three towns. Tân, 2026-12-30 local time, verbatim: "Nhận mức 3% cloud". This holds for PR #171; the limit of 50 ms on TUF stays.
+
 ## File allowlist
 
 ```
