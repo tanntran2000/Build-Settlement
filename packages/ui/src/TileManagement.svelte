@@ -12,6 +12,7 @@
   import { SoloWeekReport, type PanelLoader } from './lazy-panel.js';
   import { homeRobberyReportText } from './report-labels.js';
   import type { WeekReportNpcContext, WanderReportContext } from './report-letters.js';
+  import { TRIAL_BUILDINGS } from '@haven/core';
   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
   import { WANDER_TEXT, type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
@@ -115,7 +116,8 @@
     if (result.report) {
       reportWander = player ? { seed: state.world.worldMetadata.worldSeed, rows: structuredClone(player.wander.known), entries: structuredClone(player.actions.entries) } : null;
       report = result.report;
-      reportNpcs = [...result.next.npcs, ...(npcs ?? []).filter(npc => !result.next.npcs.some(nextNpc => nextNpc.character.id === npc.character.id))];
+      reportNpcs = [...result.next.npcs, ...(npcs ?? []).filter(npc => !result.next.npcs.some(nextNpc => nextNpc.character.id === npc.character.id))]
+        .map(npc=>({...npc,postBuildingName:TRIAL_BUILDINGS[result.next.city.tiles.find(t=>t.id===npc.postTileId)?.building?.typeId??'']?.name}));
       const acquisition = state.society?.acquisition;
       if (acquisition?.week === state.world.week) {
         for (const { id, name } of acquisition.departures) if (!reportNpcs.some(npc => npc.character.id === id)) reportNpcs.push({ character: { id, name } });

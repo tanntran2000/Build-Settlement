@@ -159,7 +159,7 @@
           {#if !inHall}
             <p>Only Retainers' Hall residents can hold a city post.</p>
           {:else if visible}
-            <LazyPanel panel={PostTeam} {session} {locked} npcId={npc.character.id} draft={drafts[npc.character.id]} {onapply}
+            <LazyPanel panel={PostTeam} retryable {session} {locked} npcId={npc.character.id} draft={drafts[npc.character.id]} {onapply}
               onpick={(value:string|undefined)=>{ if(value===undefined)delete drafts[selectedCharacterId];else drafts[selectedCharacterId]=value;drafts={...drafts}; }} />
           {/if}
           {@const reason = departureReason(session.city, npc, locked, false, session)}

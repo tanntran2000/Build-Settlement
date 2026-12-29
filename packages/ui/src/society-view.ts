@@ -1,5 +1,6 @@
 import { applyDifficulty, difficultyProfile, buildingWorkerCap, societySoldiers, garrisonSecurity, idleWatchHouse, SOCIETY_BUILDINGS, SOCIETY_PLOT_IDS, societyPlot, societyStaff, TRIAL_BUILDINGS, GOODS_STOCK_TRIAL, type TileTrialState, RING4_TRIAL, RETAINERS_HALL_TRIAL, npcBeds, type SocietyTier, type SocietyWallRing, type DifficultyId } from '@haven/core';
 import { societyWorkforce, SOCIETY_WEEK_TRIAL as T, type SocietyNote } from '@haven/simulation';
+import raidCopy from './raid-text.json';
 export type ClassId = 'free' | 'makers' | 'luminaries' | 'merchants' | 'bound';
 export type ColourKey = ClassId | 'none';
 export const CLASS_LABELS: Record<ClassId,string> = {free:'Free residents',makers:'Makers',luminaries:'Luminaries',merchants:'Merchants',bound:'The Bound'};
@@ -150,15 +151,16 @@ import { securityTarget, crimeTarget, authorityTarget, orderBand, stressPenalty,
 import {orderFacts, executeCharacterLifeCommand} from '@haven/simulation';
 export const RESEARCH_LABELS:Record<ResearchTopic,string>={'deep-mining':'Deep Mining','watch-patrols':'Watch Patrols','barracks-drill':'Barracks Drill'};
 const planningOrderTargets = Symbol('planning Order targets');
-type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets'] };
+const planningCrimeChance = Symbol('planning Crime chance');
+type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets']; [planningCrimeChance]?: number };
 
 export function planningOrderCity(session: CharacterLifeSessionState): PlanningOrderCity {
   const { city, player } = session;
   if (city.phase === 'report') {
     // R-032: forecast the week 'Plan next week' opens, on a copy; the report keeps its own Order values.
     const next = executeCharacterLifeCommand(structuredClone(session), { type: 'NEXT_WEEK', expectedRevision: city.revision });
-    const targets = next.success ? planningOrderCity(next.next)[planningOrderTargets] : undefined;
-    return targets ? { ...city, [planningOrderTargets]: targets } : city;
+    const projected = next.success ? planningOrderCity(next.next) : undefined;
+    return projected ? { ...city, [planningOrderTargets]: projected[planningOrderTargets], [planningCrimeChance]: projected[planningCrimeChance] } : city;
   }
   if (city.phase !== 'planning') return city;
   const penalty = stressPenalty(player.needs, player.character.emotions.stress, city.world.week);
@@ -172,7 +174,7 @@ export function planningOrderCity(session: CharacterLifeSessionState): PlanningO
     const report = runTileTrialWeek(draft, buildItemWeekContext(opening), levySatisfactionCost(levyPercent, donation),
       { terms, stressPenalty: penalty });
     // Keep projected targets on the view copy. Commands and checkpoints use the original city.
-    return report.order ? { ...city, [planningOrderTargets]: report.order.targets } : city;
+    return report.order ? { ...city, [planningOrderTargets]: report.order.targets, [planningCrimeChance]: report.crimeEvent?.chancePercent } : city;
   } catch {
     // Match the other planning forecasts when a week exceeds safe arithmetic.
     return city;
@@ -229,8 +231,9 @@ import { crimeChancePercent } from '@haven/core';
 export function standingRow(city:TileTrialState):string {
  const n=city.society!.standing;return `Standing ${n} · ${orderBand(n)}`;
 }
-export function crimeChanceRow(city:TileTrialState):string {
- return `Crime events: ${crimeChancePercent(city.society!.order.crime,idleWatchHouse(city))}% a week`;
+export function crimeChanceRow(city:PlanningOrderCity):string {
+ const chance=city[planningCrimeChance]??crimeChancePercent(city.society!.order.crime,idleWatchHouse(city,forecastWorkshopOperation(city)?.operatingIds));
+ return `Crime events: ${chance}% a week`;
 }
 export const END_SCREEN_COPY:Record<'rebellion'|'assassination'|'wounds',{title:string;text:string}>={
  wounds:{title:'Your Lord Has Died',text:'Your wounds proved fatal.'},
@@ -246,7 +249,7 @@ export function crimeReportLine(report:Readonly<TileTrialReport>):string {
   if(e.lossMilli===0)return `A gang tried to rob the ${e.target==='gold'?'treasury':'stores'} but took nothing.`;
   return `A gang robbed the ${e.target==='gold'?'treasury':'stores'}: −${formatMilli(e.lossMilli!)} ${e.target![0].toUpperCase()+e.target!.slice(1)}.`;
  case 'smear':return `Rumours spread about the Lord: Standing −${e.standingLoss}.`;
- case 'raid':return `A gang attacked the garrison: ${e.soldiersKilled} soldier${e.soldiersKilled===1?'':'s'} died.`;
+ case 'raid':return e.soldiersKilled===0?raidCopy.none:e.soldiersSaved?raidCopy.saved.replace('{dead}',String(e.soldiersKilled)).replace('{saved}',String(e.soldiersSaved)):`A gang attacked the garrison: ${e.soldiersKilled} soldier${e.soldiersKilled===1?'':'s'} died.`;
  case 'assassination':return e.outcome==='foiled'?'Guards stopped an assassin.':e.outcome==='wounded'?`An assassin wounded you: health −${c!.lordHealthLoss}, Standing −${e.standingLoss}, Authority −${e.authorityLoss}.`:END_SCREEN_COPY.assassination.text;
  }
 }

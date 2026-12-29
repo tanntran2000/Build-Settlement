@@ -3,6 +3,7 @@ import type { CrisisStage, LawWeekReport, TileTrialReport } from '@haven/core';
 import { formatFulfillment, formatMilli } from './milli-format.js';
 import { homeRobberyReportText, INTERACTION_LABELS, INTERACTION_OUTCOMES, signedMilli } from './report-labels.js';
 import { CLASS_LABELS, crimeReportLine, crisisReportLines, garrisonReportLine, lawReportLines, orderReportLines, type ClassId } from './society-view.js';
+import { POSTS_TEXT,postText } from './posts-view.js';
 
 export type LetterId = 'steward' | 'quartermaster' | 'census' | 'captain' | 'council' | 'streets';
 export type Seal = 'Bad' | 'Watch' | 'News';
@@ -189,14 +190,16 @@ function letterRows(report: Readonly<TileTrialReport>, id: LetterId): LetterRow[
   return rows;
 }
 
-export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterView[] {
+export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterView[] { return lettersFor(report,[]); }
+export function reportLettersWithPosts(report:Readonly<TileTrialReport>,npcs:readonly WeekReportNpcContext[]):ReportLetterView[] { return lettersFor(report,npcs); }
+function lettersFor(report: Readonly<TileTrialReport>,npcs:readonly WeekReportNpcContext[]): ReportLetterView[] {
   const letters = [
     letter('steward', 'Your steward', stewardHeadline(report)),
     letter('quartermaster', 'Quartermaster', quartermasterHeadline(report)),
     // Happiness is required report data and belongs to Census Details.
     letter('census', 'Census clerk', censusHeadline(report)),
   ];
-  if (report.order || report.crimeEvent) letters.push(letter('captain', 'Captain of the watch', captainHeadline(report)));
+  if (report.order || report.crimeEvent || report.garrison?.length || report.newLeads?.length) letters.push(letter('captain', 'Captain of the watch', captainHeadline(report)));
   const laws = report.laws;
   if (laws && (laws.inForce.length > 0 || laws.unfunded.length > 0 || laws.promise)) {
     letters.push(letter('council', 'Clerk of the Council', councilHeadline(laws)));
@@ -207,6 +210,10 @@ export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterVi
     // Spec §6.1 four-row amendment: reserve actual crime events, then prioritise city-relative tone.
     const selected = new Set<number>();
     if (item.id === 'captain' && report.crimeEvent?.event) selected.add(report.order ? 4 : 0);
+    if(item.id==='captain'){
+      const offset=candidates.length,news=postReportRows(report,npcs);candidates.push(...news);
+      for(let i=0;i<news.length&&selected.size<4;i++)selected.add(offset+i);
+    }
     if (item.id === 'steward') {
       candidates.forEach((row, index) => {
         if (row.label === 'Household upkeep' || row.label === 'Mansion' || row.label === 'Needs') selected.add(index);
@@ -275,10 +282,22 @@ export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: Di
 }
 
 export interface WeekReportNpcContext {
+  postBuildingName?: string;
   character: { id: string; name: string };
   household?: { status: NpcStatus };
   secret?: Pick<NpcSecret, 'id'> | null;
   intent?: Pick<NpcIntent, 'id' | 'week' | 'hobby' | 'factors'> | null;
+}
+export function postReportRows(report:Readonly<Pick<TileTrialReport,'garrison'|'newLeads'>>,npcs:readonly WeekReportNpcContext[]=[]):LetterRow[] {
+  const rows:LetterRow[]=[];
+  const add=(label:string,tone:LetterRow['tone'])=>rows.push({label,value:'',tone});
+  for(const row of report.garrison??[]){
+    if(row.volunteers)add(postText(POSTS_TEXT.volunteers,{count:row.volunteers}),'gain');
+    if(row.soldiers)add(postText(POSTS_TEXT.newSoldiers,{count:row.soldiers}),'gain');
+    if(row.paused)add(POSTS_TEXT.paused,'loss');
+  }
+  for(const row of report.newLeads??[]){const npc=npcs.find(n=>n.character.id===row.npcId);add(postText(POSTS_TEXT.newLead,{name:npc?.character.name??row.npcId,building:npc?.postBuildingName??row.tileId}),'gain');}
+  return rows;
 }
 
 export interface WanderReportContext {

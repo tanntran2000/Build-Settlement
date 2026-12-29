@@ -53,7 +53,7 @@ export function settlePostLeads(npcs: WorldNpc[], city: TileTrialState): string[
   }
   return promoted;
 }
-export function teamContributions(team: PostTeam | undefined, part: (skills: Skills) => number): {id:string;numerator:number}[] {
+export function teamContributions(team: PostTeam | undefined, part: (skills: Skills) => number): {id:string;numerator:number;counted:boolean}[] {
   if (!team)
     return [];
   const values = new Map(team.members.map(m => [m.id, Math.max(0, part(m.skills))])), lead = team.members.find(m => m.lead), helpers = new Set(team.members.filter(m => !m.lead).map(m => m.id));
@@ -67,7 +67,7 @@ export function teamContributions(team: PostTeam | undefined, part: (skills: Ski
   for (const [a, b] of [...team.rivals].sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1))
     if (helpers.has(a) && helpers.has(b))
       helpers.delete(values.get(a)! < values.get(b)! ? a : values.get(a)! > values.get(b)! ? b : a > b ? a : b);
-  return team.members.map(m => ({id:m.id,numerator:m.lead ? values.get(m.id)!*NPC_POSTS.helperDivisor : helpers.has(m.id) ? values.get(m.id)! : 0}));
+  return team.members.map(m => ({id:m.id,numerator:m.lead ? values.get(m.id)!*NPC_POSTS.helperDivisor : helpers.has(m.id) ? values.get(m.id)! : 0,counted:m.lead||helpers.has(m.id)}));
 }
 export function teamBonus(team: PostTeam | undefined, part: (skills: Skills) => number): number {
   return Math.floor(teamContributions(team,part).reduce((n,m)=>n+m.numerator,0)/NPC_POSTS.helperDivisor);
@@ -141,4 +141,12 @@ export function garrisonTrainingTerms(team: PostTeam | undefined) {
   const lead = team?.members.find(member => member.lead);
   const data = NPC_POSTS.training, good = !!lead && lead.skills.combat >= data.goodCombat;
   return { hasLead: !!lead, weeks: good ? data.goodWeeks : data.weeks, volunteers: good ? data.goodVolunteers : data.volunteers };
+}
+export function barracksCounts(city:TileTrialState,tileId:string) {
+  const b=city.tiles.find(t=>t.id===tileId)?.building,g=city.society?.garrison[tileId];
+  const soldiers=g?.soldiers??0,recruits=g?.recruits??Array<number>(NPC_POSTS.training.weeks).fill(0);
+  return {soldiers,recruits,guards:(b?.workers??0)-soldiers-recruits.reduce((a,n)=>a+n,0)};
+}
+export function trainingWeeksLeft(learned:number,terms:ReturnType<typeof garrisonTrainingTerms>):number {
+  return Math.max(1,terms.weeks-learned);
 }

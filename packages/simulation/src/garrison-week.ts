@@ -1,5 +1,6 @@
 import { buildingWorkerCap, garrisonTrainingTerms, NPC_POSTS, type PostTeam, type TileTrialState, type TileTrialReport } from '@haven/core';
 import { societyEmployment } from './society-facilities.js';
+import { trainingWeeksLeft } from '@haven/core';
 
 export function runGarrisonWeek(city: TileTrialState, posts: Record<string, PostTeam>, operatingIds: ReadonlySet<string>): NonNullable<TileTrialReport['garrison']> {
   const report: NonNullable<TileTrialReport['garrison']> = [], society = city.society!;
@@ -17,7 +18,7 @@ export function runGarrisonWeek(city: TileTrialState, posts: Record<string, Post
     }
     const next = { soldiers: previous?.soldiers ?? 0, recruits: Array<number>(NPC_POSTS.training.weeks).fill(0) };
     for (const [learned, count] of (previous?.recruits ?? []).entries()) {
-      if (learned + 1 >= terms.weeks) { next.soldiers += count; row.soldiers += count; }
+      if (trainingWeeksLeft(learned,terms) === 1) { next.soldiers += count; row.soldiers += count; }
       else next.recruits[learned + 1] += count;
     }
     let guards = b.workers - next.soldiers - next.recruits.reduce((a,n) => a+n,0);

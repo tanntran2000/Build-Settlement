@@ -46,3 +46,8 @@ it('previews posting without mutating the session and blocks Make lead before a 
   const s=town(),before=JSON.stringify(s);postChoices(s,s.npcs[2].character.id);expect(JSON.stringify(s)).toBe(before);
   s.city.phase='report';expect(postTeamView(s,'field-1').members[1].makeLeadReason).toBe('Plan next week to change the lead.');
 });
+it('names the excluded higher-id helper when two rivals both have zero natural parts',()=>{
+  const s=town();s.npcs[1].character.skills.technical=50;s.npcs[2].character.skills.technical=49;
+  s.bonds.push({a:s.npcs[1].character.id,b:s.npcs[2].character.id,closeness:0,rivalry:60,lovers:false,since:1});
+  expect(postTeamView(s,'field-1').relations).toContain(`${s.npcs[1].character.name} and ${s.npcs[2].character.name} are rivals. ${s.npcs[2].character.name} adds nothing while they share this post.`);
+});
