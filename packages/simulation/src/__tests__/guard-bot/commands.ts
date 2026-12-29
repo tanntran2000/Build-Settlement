@@ -31,7 +31,7 @@ const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'] as const;
 const careItems = ['ointment-1', 'ointment-2', 'ointment-3', 'fresh-perfume', 'rose-perfume'];
 const gifts = [...Object.keys(NPC_CONDITION.potions), 'lust-book', 'perverse-book', 'magic-book'];
 
-function context(s: S) {
+function context(s: S,preparedPosts=false) {
   const city = s.city, society = city.society!, items = society.items;
   const stock = city.world.settlements[city.world.activeSettlementId!].inventory;
   const available = city.tiles.filter(tile => {
@@ -46,7 +46,7 @@ function context(s: S) {
   const worn = Object.entries(items.equipped).flatMap(([characterId, equipment]) =>
     Object.keys(equipment).map(slot => ({ characterId, slot })));
   const workshops = Object.entries(items.workshops ?? {}).filter(([, row]) => row.orders.length > 0);
-  return { city, society, items, stock, available, buildings, homes, rooms, slots, worn, workshops };
+  return { city, society, items, stock, available, buildings, homes, rooms, slots, worn, workshops,preparedPosts };
 }
 type Context = ReturnType<typeof context>;
 const condoms = (c: Context) => c.items.consumables.filter(row => row.defId.endsWith('condom'));
@@ -86,6 +86,7 @@ function wallPlan(c: Context) {
 function goals(c: Context): string[] {
   const wall = wallPlan(c);
   return [...new Set([
+    ...(c.preparedPosts?['military-barracks']:[]),
     ...workshopFocus(c),
     ...(c.society.wallRing < 4 ? [wall.prerequisite] : []),
     ...(c.stock.wood < wall.cost.wood + OUTSIDE_TRIAL.deepShaft.woodMilli ? ['logging'] : []),
@@ -306,8 +307,11 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
   const held = [...c.items.inventory, ...c.items.consumables];
   const itemId = pick(held, random, held[0])?.id ?? 0;
   const emptyPosts = c.slots.filter(id => !s.npcs.some(npc => npc.postTileId === id));
+  const teamPosts=c.slots.filter(id=>s.npcs.some(n=>n.postTileId===id));
+  const barracks=c.slots.filter(id=>c.city.tiles.find(t=>t.id===id)?.building?.typeId==='military-barracks');
+  const preferredPosts=barracks.length?barracks:teamPosts.length?teamPosts:c.slots;
   const residents = s.npcs.filter(n => n.household.home !== 'estate-1' &&
-    (emptyPosts.length > 0 || n.postTileId === null));
+    (c.preparedPosts?n.postTileId===null:emptyPosts.length > 0 || n.postTileId === null));
   const posted = pick(residents, random, anyNpc);
   const home = pick(c.homes.filter(t => t.id !== 'estate-1'), random, c.homes[0]);
   switch (type) {
@@ -363,7 +367,7 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
     }
     case 'REPEAL_LAW': return { lawId: pick(c.society.laws.active, random, LAW_IDS[0]) };
     case 'ASSIGN_NPC': return { npcId: posted?.character.id ?? npcId,
-      tileId: pick(emptyPosts.length ? emptyPosts : c.slots, random, 'field-1') };
+      tileId: pick(c.preparedPosts?preferredPosts:emptyPosts.length ? emptyPosts : c.slots, random, 'field-1') };
     case 'UNASSIGN_NPC': return { npcId };
     case 'SET_POST_LEAD': {
       const helpers = s.npcs.filter(n => n.postTileId !== null && !n.postLead &&
@@ -535,12 +539,12 @@ function ready(s: S, c: Context, type: CommandType): boolean {
   }
 }
 
-function plausible(s: S, random: Random): Record<string, unknown> {
-  const c = context(s);
+function plausible(s: S, random: Random,preparedPosts=false): Record<string, unknown> {
+  const c = context(s,preparedPosts);
   // A lead can only change once a helper exists. Keep earlier command draws
   // unchanged until the new action can actually be used.
   const types = ALL_COMMAND_TYPES.filter(type => type !== 'SET_POST_LEAD' || ready(s, c, type));
-  const weights = types.map(type => ready(s, c, type) ? 3 : 1);
+  const weights = types.map(type => ready(s, c, type) ? c.preparedPosts&&['SET_WORKERS','ASSIGN_NPC','SET_POST_LEAD'].includes(type)?12:3 : 1);
   let ticket = random() * weights.reduce((sum, weight) => sum + weight, 0), index = 0;
   while (index < weights.length - 1 && ticket >= weights[index]) { ticket -= weights[index]; index++; }
   const type = types[index];
@@ -548,8 +552,8 @@ function plausible(s: S, random: Random): Record<string, unknown> {
 }
 
 // Fifteen equally likely malformed classes; every returned value survives JSON unchanged.
-export function drawMalformed(s: S, random: Random): unknown {
-  const command = plausible(s, random), kind = Math.floor(random() * 15);
+export function drawMalformed(s: S, random: Random,preparedPosts=false): unknown {
+  const command = plausible(s, random,preparedPosts), kind = Math.floor(random() * 15);
   const numberKey = Object.keys(command).find(key => key !== 'expectedRevision' && typeof command[key] === 'number') ?? 'expectedRevision';
   switch (kind) {
     case 0: return { ...command, expectedRevision: s.city.revision - 1 };
@@ -574,6 +578,6 @@ export function drawMalformed(s: S, random: Random): unknown {
   }
 }
 
-export function drawCommand(s: S, random: Random): unknown {
-  return random() < 0.8 ? plausible(s, random) : drawMalformed(s, random);
+export function drawCommand(s: S, random: Random,preparedPosts=false): unknown {
+  return random() < 0.8 ? plausible(s, random,preparedPosts) : drawMalformed(s, random,preparedPosts);
 }

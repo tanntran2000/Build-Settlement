@@ -2,12 +2,13 @@ import type { DifficultyId } from '@haven/core';
 import type { CharacterLifeCommandResult } from '../../character-life-command.js';
 
 export type PropertyId = 'P1' | 'P2' | 'P3' | 'P4' | 'P5' | 'P6';
-export interface GuardRun { seed: number; difficulty: DifficultyId; weeks: number }
+export interface GuardRun { seed: number; difficulty: DifficultyId; weeks: number; preparedPosts?: boolean }
 export interface GuardFailure { property: PropertyId; step: number; message: string }
 export interface NtrTierDiagnostic {
   targetWeek: number; observedThroughWeek: number; reached: { curious: number; willing: number; corrupted: number };
 }
 export interface GuardResult {
+  preparedPosts?: boolean;
   commands: unknown[];
   hashes: string[];
   coverage: Record<string, { tried: number; accepted: number }>;

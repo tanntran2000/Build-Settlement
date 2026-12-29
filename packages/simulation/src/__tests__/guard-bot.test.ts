@@ -3,13 +3,28 @@ import { mkdirSync, writeFileSync } from 'node:fs';
 import { isAbsolute, relative, resolve, sep, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
-import { afterAll, describe, expect, it } from 'vitest';
+import { afterAll, describe, expect, it, vi } from 'vitest';
 import { createSeededRandom, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type CharacterLifeSessionState, type DifficultyId } from '@haven/core';
 import { withNpcs, NPC_TEST_KEYS } from '@haven/core/testing/npcs';
 import { executeCharacterLifeCommand } from '../character-life-command.js';
 import { ALL_COMMAND_TYPES } from './guard-bot/commands.js';
 import { runGuard, compareRuns, compareReload, runReplay, toReplay } from './guard-bot/run.js';
 import type { GuardRun, GuardResult, ReplayFile } from './guard-bot/types.js';
+it('prepared posts form a team and train recruits in twenty weeks, with the start preserved in replay',()=>{
+  vi.stubEnv('GUARD_BOT_POSTS','1');
+  try{
+    let team=false,recruit=false;
+    const run={seed:1,difficulty:'normal' as const,weeks:20};
+    const played=runGuard(run,{execute(state,command){const r=executeCharacterLifeCommand(state,command);if(r.success){
+      team ||= r.next.npcs.some(n=>n.postTileId!==null&&r.next.npcs.filter(other=>other.postTileId===n.postTileId).length>1);
+      recruit ||= Object.values(r.next.city.society!.garrison).some(g=>g.recruits.some(n=>n>0));
+    }return r;}});
+    expect(played.failure).toBeNull();expect(played.weeksPlayed).toBe(20);expect(team).toBe(true);expect(recruit).toBe(true);
+    const replay=toReplay(run,{...played,failure:{property:'P1',step:1,message:'Prepared-start replay fixture'}});
+    expect(replay.preparedPosts).toBe(true);vi.stubEnv('GUARD_BOT_POSTS','0');const restored=runReplay(replay);
+    expect(restored.failure).toBeNull();expect(restored.commands).toEqual(played.commands);expect(restored.hashes).toEqual(played.hashes);
+  }finally{vi.unstubAllEnvs();}
+},20_000);
 
 type Coverage = GuardResult['coverage'];
 type OpenKind = 'card' | 'robbery' | 'refusal' | 'notice';
