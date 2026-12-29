@@ -71,6 +71,7 @@ Maintained by Claude. One row per task. Reviewed with Tân every 5 tasks to prop
 | TASK-67 | review (PR #170 P7-F F1 @ 9661b2f9) | T3 Claude on TUF (2), new thread `6b3307a8-e854-83ee-b5bf-32dff19280a2` | launch 01:06:38Z, end 01:13:38Z (2026-12-29) | yes | 4 findings (3 P2, 1 P3), all confirmed: v22 saves with a recoverable plan refused, the wrong NPC named, a test that could not fail, one city index per NPC; review `reviews/TASK-67.md` | none | FAIL → fix-1 |
 | TASK-68 | re-review (PR #170 fix-1 @ f9111b48) | same launcher, resumed thread `6b3307a8-e854-83ee-b5bf-32dff19280a2` | launch 06:49:54Z, end 06:53:56Z | yes | 2 P2, both confirmed: a damaged v21 file loads, a later fault hides the first bad row; review `reviews/TASK-68.md` | saves failed twice; owner asked: "Cho sửa 2 lỗi bản lưu" | FAIL → fix-2 |
 | TASK-69 | re-review (PR #170 fix-2 @ 1acc80ad) | same launcher, resumed thread `6b3307a8-e854-83ee-b5bf-32dff19280a2` | launch 07:11:10Z, end 07:15:31Z | yes | closed, no new finding; review `reviews/TASK-69.md` | none | **PASS** |
+| TASK-70 | review (PR #171 P7-F F2 @ 43dfb620) | T3 Claude on TUF (2), new thread `6b33af24-6f74-83ee-8b72-3c4ac765a0a8` | launch 13:01:12Z, end 13:08:11Z (2026-12-29) | yes | 4 findings (3 P2, 1 P3), all confirmed, screens only: forecasts skip the Love Potion and the open scene, unstaffed workshops promise orders, an unpaid Market shows no discount, a vanished draft loses its tile; review `reviews/TASK-70.md` | none | FAIL → fix-1 |
 
 ## Assessment set: product PRs since TASK-03
 
