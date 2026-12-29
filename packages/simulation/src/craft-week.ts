@@ -8,6 +8,7 @@ export interface CraftWeekResult {
   crafted:NonNullable<ItemWeekReport['crafted']>; workshopsIdle:string[];
 }
 type Place=NonNullable<ItemWeekReport['crafted']>[number]['place'];
+import { postPart } from '@haven/core';
 
 // Called after drops, expiry, goals and restocking. Ready outputs own their ids
 // already; delivery never allocates a replacement or consumes a random stream.
@@ -45,7 +46,7 @@ export function completeCraftOrders(items:ItemsState,input:CraftWeekInput):Craft
       const type=building.typeId;
       const staffed=type==='drug-store'||building.workers>0&&(type!=='hospital'||building.workers===buildingWorkerCap(type,building.level));
       if(staffed&&['smithy','hospital','drug-store'].includes(type)){
-        capacity=(type==='drug-store'?CRAFT_TRIAL.drugStoreBase:building.workers)+teamBonus(input.ctx?.posts[tileId],skills=>CRAFT_TRIAL.skillSteps.filter(step=>skills[type==='smithy'?'technical':'medical']>=step).length);
+        capacity=(type==='drug-store'?CRAFT_TRIAL.drugStoreBase:building.workers)+teamBonus(input.ctx?.posts[tileId],skills=>postPart(type,skills));
       }
     }
     if(!capacity){result.workshopsIdle.push(tileId);continue;}

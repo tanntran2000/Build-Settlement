@@ -5,6 +5,7 @@ import { BASIC_PIECES, gearWeek, wornGear, takeOffPercent, NPC_BONDS, NPC_CONDIT
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
 import { projectMansionWeek } from './mansion-projection.js';
+import { postPart } from '@haven/core';
 
 export const itemTitle = (s: string) => s.replace(/(^|[-_ ])\w/g, part => part.replace(/[-_]/g,' ').toUpperCase());
 const everyday: Slot[] = ['earrings','necklace','top','bottom','shoes','ring','weapon','hand'];
@@ -204,7 +205,7 @@ export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],t
       return {capacity:0,reason};
     }
 
-    return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+teamBonus(ctx.posts[tileId],skills=>CRAFT_TRIAL.skillSteps.filter(step=>skills[b.typeId==='smithy'?'technical':'medical']>=step).length),reason:null};
+    return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+teamBonus(ctx.posts[tileId],skills=>postPart(b.typeId,skills)),reason:null};
   } catch {
     // Imported checkpoints can exceed safe arithmetic in the weekly projection.
     return undefined;

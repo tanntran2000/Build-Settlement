@@ -1,10 +1,10 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { EquipmentView, RolePicker, LordPrints, SceneCard } from './lazy-panel.js';
+  import { EquipmentView, RolePicker, LordPrints, SceneCard, PostTeam } from './lazy-panel.js';
   import HouseholdNotice from './HouseholdNotice.svelte';
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
-  import { freePostPlaces, SCENE_OPEN, sceneOpen, homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
+  import { SCENE_OPEN, sceneOpen, homeBeds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
     type CharacterLifeSessionState, type CharacterView, type MansionRole, type SexPart } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import CharacterProfile from './CharacterProfile.svelte';
@@ -21,8 +21,6 @@
   let areas: Record<string, CharacterArea> = {};
   let drafts: Record<string, string> = {};
   let assignError: { npcId: string; message: string } | null = null;
-  $: slots = managerSlotTileIds(session.city);
-  $: freeSlots = slots.filter(id => freePostPlaces(session,id)>0);
   $: roster = [
     { id: PLAYER_CHARACTER_ID, name: 'You', role: 'Leader of Haven', npc: null },
     ...session.npcs.map(npc => ({ id: npc.character.id, name: npc.character.name, role: postLabel(npc.postTileId), npc })),
@@ -36,7 +34,6 @@
     profile: session.profiles.find(profile => profile.id === npc.character.id)!,
     role: 'npc', postBuildingName: npc.postTileId ? buildingName(npc.postTileId) : null, wornOutfit: wornOutfitPhrase(session, npc),
   } : { character: session.player.character, profile: session.player.profile, role: 'player', postBuildingName: null }) satisfies CharacterView;
-  $: displayedPost = drafts[selectedCharacterId] ?? freeSlots[0] ?? '';
   $: npcHome = npc ? session.city.tiles.find(tile => tile.id === npc.household.home) : undefined;
   $: inHall = npcHome?.building?.typeId === 'retainers-hall';
   $: hallIds = new Set(session.npcs.filter(person => session.city.tiles.some(tile =>
@@ -98,14 +95,6 @@
     onapply(result.next);
     await tick();
     playerButton.focus();
-  }
-  function run(type: 'ASSIGN_NPC' | 'UNASSIGN_NPC', npcId: string) {
-    const fields = type === 'ASSIGN_NPC' ? { tileId: displayedPost } : {};
-    const result = executeCharacterLifeCommand(session, { type, expectedRevision: session.city.revision, npcId, ...fields });
-    delete drafts[npcId];
-    drafts = { ...drafts };
-    assignError = result.success ? null : { npcId, message: result.error.message };
-    if (result.success) onapply(result.next);
   }
 </script>
 
@@ -169,21 +158,10 @@
           {#if assignError?.npcId === npc.character.id}<p id="life-assign-error" role="alert">{assignError.message}</p>{/if}
           {#if !inHall}
             <p>Only Retainers' Hall residents can hold a city post.</p>
-          {:else if npc.postTileId}
-            <button disabled={locked || !!sceneReason} aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
-              onclick={() => run('UNASSIGN_NPC', npc.character.id)}>Unassign</button>
-          {:else if freeSlots.length || Object.hasOwn(drafts, npc.character.id)}
-            <label for={`npc-slot-${npc.character.id}`}>Manager post for {npc.character.name}</label>
-            <select id={`npc-slot-${npc.character.id}`} value={displayedPost} disabled={locked || !!sceneReason}
-              aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
-              onchange={event => { drafts[npc.character.id] = event.currentTarget.value; }}>
-              {#if !freeSlots.includes(displayedPost)}<option value={displayedPost}>Unavailable — {slotName(displayedPost)}</option>{/if}
-              {#each freeSlots as id}<option value={id}>{slotName(id)}</option>{/each}
-            </select>
-            <button disabled={locked || !!sceneReason} aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
-              onclick={() => run('ASSIGN_NPC', npc.character.id)}>Assign</button>
+          {:else if visible}
+            <LazyPanel panel={PostTeam} {session} {locked} npcId={npc.character.id} draft={drafts[npc.character.id]} {onapply}
+              onpick={(value:string|undefined)=>{ if(value===undefined)delete drafts[selectedCharacterId];else drafts[selectedCharacterId]=value;drafts={...drafts}; }} />
           {/if}
-          {#if inHall && !npc.postTileId && !freeSlots.length}<p>No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.</p>{/if}
           {@const reason = departureReason(session.city, npc, locked, false, session)}
           <button type="button" data-acquisition-action="RELEASE_NPC" aria-disabled={!!reason}
             aria-describedby={reason ? 'npc-release-reason' : undefined}
@@ -199,12 +177,10 @@
   section, header, .roster, .roster-entry { min-width: 0; overflow-wrap: anywhere; }
   .roster { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   h3 { margin: 0; } p { margin: 8px 0; }
-  select, button { font: inherit; border-radius: 6px; padding: 10px; border: 1px solid var(--border-color); max-width: 100%; }
-  select { color: var(--text-main); background: var(--bg-tertiary); }
+  button { font: inherit; border-radius: 6px; padding: 10px; border: 1px solid var(--border-color); max-width: 100%; }
   button { background: var(--accent-green); color: #000; cursor: pointer; margin: 4px 4px 4px 0; }
   button:disabled { opacity: .5; cursor: default; }
   [aria-pressed='true'] { border: 3px solid var(--text-main); font-weight: bold; }
-  label { display: block; margin: 8px 0 4px; }
   [role='alert'] { padding: 12px; border-left: 3px solid var(--accent-red); }
   :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
 </style>

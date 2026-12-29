@@ -3,6 +3,7 @@ import { buildPostTeams, teamBonus, LAW_CATALOG, lawTerms, ITEM_TRIAL,
   type ItemWeekContext, type TileTrialReport, type TileTrialState, type WeeklyResource, type WorldNpc } from '@haven/core';
 import { authorityTaxBps } from './order-week.js';
 import { FARM_GOLD_PER_BATCH_MILLI, FARM_MAX_BATCHES, FARM_WHEAT_PER_BATCH_MILLI } from './weekly.js';
+import { outputPart } from '@haven/core';
 
 type PostContext=Pick<ItemWeekContext,'posts'>;
 export type WorkshopTileOperation={operating:boolean;reason?:'upkeep'|'herbs'|'disabled'|'staff'};
@@ -25,7 +26,7 @@ export function scaled(a: number, b: number, divisor = 1): number {
 export function itemOutput(amount:number,tileId:string,skill:'management'|'technical',ctx?:PostContext):number {
   const team=ctx?.posts[tileId];if(!team)return amount;
   const effects=ITEM_TRIAL.effects;
-  const skillPercent=teamBonus(team,skills=>Math.min(effects.outputCapPercent,Math.floor(Math.max(0,skills[skill]-effects.threshold)/effects.outputStep)*effects.outputPercent));
+  const skillPercent=teamBonus(team,skills=>outputPart(skills,skill));
   const ledgerPercent=team.leadTraits.includes('ledger')?effects.ledgerOutputPercent:0;
   return scaled(amount,100+skillPercent+ledgerPercent,100);
 }

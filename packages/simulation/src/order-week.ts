@@ -1,6 +1,7 @@
 import { trainedSoldiers, teamBonus, societySoldiers, garrisonSecurity, lawTerms, type LawTerms, ORDER_TRIAL as O, SOCIETY_BUILDINGS, societyPlot, societyPopulation, buildingWorkerCap,trialBuilding, securityTarget, crimeTarget, authorityTarget, driftToward, ITEM_TRIAL, type ItemWeekContext, type OrderFacts, type OrderReport, type TileTrialState } from '@haven/core';
 
 const classes=['free','makers','luminaries','merchants'] as const;
+import { postPart } from '@haven/core';
 export function orderFacts(s:TileTrialState,fundedTileIds:ReadonlySet<string>,terms:LawTerms=lawTerms([])):OrderFacts {
  const society=s.society!;
  const facts:OrderFacts={lawSecurity:terms.securityTarget,lawCrime:terms.crimeTarget,lawAuthority:terms.authorityTarget,standing:society.standing,wallRing:society.wallRing,watchHouses:[],barracksWorkers:0,soldiers:societySoldiers(s,fundedTileIds),population:societyPopulation(society),slumOther:0,corruption:society.corruption,desperation:society.desperation,tension:society.tension,
@@ -31,9 +32,9 @@ export function resolveOrderWeek(s:TileTrialState,fundedTileIds:ReadonlySet<stri
  for(const tile of s.tiles){
   const b=tile.building,team=ctx?.posts[tile.id];
   if(!b?.enabled||!fundedTileIds.has(tile.id)||!team)continue;
-  if(b.typeId==='watch-house'||b.typeId==='military-barracks')postCombatSecurity+=teamBonus(team,skills=>Math.min(effects.securityCap,Math.floor(Math.max(0,skills.combat-effects.threshold)/effects.securityStep)));
+  if(b.typeId==='watch-house'||b.typeId==='military-barracks')postCombatSecurity+=teamBonus(team,skills=>postPart(b.typeId,skills));
   if(b.typeId==='watch-house'&&team.leadTraits.includes('warden'))wardenSecurity+=effects.wardenSecurity;
-  if(b.typeId==='town-hall')townHallNegotiationAuthority+=teamBonus(team,skills=>Math.floor(Math.max(0,skills.negotiation-effects.threshold)/effects.authorityStep));
+  if(b.typeId==='town-hall')townHallNegotiationAuthority+=teamBonus(team,skills=>postPart(b.typeId,skills));
  }
  const playerManagementAuthority=ctx?Math.floor(Math.max(0,ctx.playerSkills.management-effects.threshold)/effects.authorityStep):0;
  const crownAuthority=ctx?.playerTraits.includes('crown')?effects.crownAuthority:0;

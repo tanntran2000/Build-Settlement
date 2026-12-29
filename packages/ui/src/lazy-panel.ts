@@ -50,6 +50,7 @@ export const AcquisitionPanel = lazyPanel('AcquisitionPanel', () => import('./Ac
 export const DrugStorePanel = lazyPanel('DrugStorePanel', () => import('./DrugStorePanel.svelte'));
 export const NpcGiftPanel = lazyPanel('NpcGiftPanel', () => import('./NpcGiftPanel.svelte'));
 export const SoloWeekReport = lazyPanel('SoloWeekReport', () => import('./SoloWeekReport.svelte'));
+export const PostTeam = lazyPanel('PostTeam', () => import('./PostTeam.svelte'));
 
 export const LordPrints = lazyPanel('LordPrints', () => import('./LordPrints.svelte'));
 export const SceneCard = lazyPanel('SceneCard', () => import('./SceneCard.svelte'));

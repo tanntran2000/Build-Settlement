@@ -1,6 +1,6 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { AcquisitionPanel, MansionPanel, OutingPanel } from './lazy-panel.js';
+  import { AcquisitionPanel, MansionPanel, OutingPanel, PostTeam } from './lazy-panel.js';
   import { WANDER_TEXT } from '@haven/core';
   import { tick, type Snippet } from 'svelte';
   import { SCENE_OPEN, sceneOpen, applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
@@ -37,6 +37,9 @@
   export let onopenreports: () => void;
   $: upkeepBps = difficultyProfile(state.society!.difficulty).upkeepBps;
   let managementHeading: HTMLHeadingElement | undefined;
+  let teamOpen = false;
+  let teamTile = '';
+  $: if (teamTile !== selectedId) { teamTile = selectedId; teamOpen = false; }
   let outingOpen = false;
   let wanderFocusId: string | null = null;
   let wanderEpoch = -1;
@@ -140,6 +143,11 @@
       <h3 bind:this={managementHeading} tabindex="-1">{selected.id} · {selected.terrain}</h3>
       {#if selected.building && definition}
         <h3>{definition.name} · Level {selected.building.level}</h3>
+        {#if slots.includes(selectedId)}
+          <details bind:open={teamOpen}><summary>Building team</summary>
+            {#if teamOpen && visible}<LazyPanel panel={PostTeam} {session} {locked} tileId={selectedId} {oncommand} />{/if}
+          </details>
+        {/if}
         {#if home}
           <p>Household upkeep: {units(applyDifficulty(definition.upkeepMilli * selected.building.level, upkeepBps))} Gold/week, paid after city operations. Skipped when Gold runs short.</p>
           <section aria-label="Home residents">

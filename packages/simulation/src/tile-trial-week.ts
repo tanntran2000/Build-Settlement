@@ -15,6 +15,7 @@ import { PROCESSOR_FOOD_PER_BATCH_MILLI,PROCESSOR_MAX_BATCHES,PROCESSOR_WHEAT_PE
 import { homeUpkeepMilli, mansionUpkeepFunded, MANSION_TILE_ID } from '@haven/core';
 import type { MansionWeekCharge } from './mansion-week.js';
 import { runGarrisonWeek } from './garrison-week.js';
+import { postPart } from '@haven/core';
 
 export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPenalty=0,mansion?:MansionWeekCharge): Readonly<TileTrialReport> {
   if (!s.society || !s.goodsStock) throw Error('Invalid society city.');
@@ -230,8 +231,7 @@ function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospital
   items.drugShelf=drawDrugShelf(seed,s.world.week);
   let marketNegotiationPercent=0;
   for(const tile of s.tiles)if(tile.building?.enabled&&tile.building.typeId==='town-market'&&ctx?.posts[tile.id]){
-    const effect=ITEM_TRIAL.effects;
-    marketNegotiationPercent=Math.max(marketNegotiationPercent,teamBonus(ctx.posts[tile.id],skills=>Math.min(effect.marketCapPercent,Math.floor(Math.max(0,skills.negotiation-effect.threshold)/effect.marketStep))));
+    marketNegotiationPercent=Math.max(marketNegotiationPercent,teamBonus(ctx.posts[tile.id],skills=>postPart('town-market',skills)));
   }
   if(marketNegotiationPercent)items.market=items.market.map(offer=>({...offer,priceMilli:scaled(offer.priceMilli,100-marketNegotiationPercent,100)}));
   return report;
