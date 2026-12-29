@@ -1,0 +1,20 @@
+Short excerpt; raw SHA256 8dcb5fca52c62bc498e00f545077336e3bae14ba9eafe1d4c5e797c4eb210888.
+UTC 2026-12-29T11:16:35.106Z
+HEAD fe9a4f7a1849ea2711c867d74a7fdcf2d93029d3
+Tree b1a555792c0faa1758b834362d6686492ba109ec
+Command: npm test -- packages/simulation/src/__tests__/guard-bot.test.ts -t prepared posts form
+
+ ❯ packages/simulation/src/__tests__/guard-bot.test.ts (12 tests | 1 failed | 11 skipped) 2102ms
+ Test Files  1 failed (1)
+      Tests  1 failed | 11 skipped (12)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  packages/simulation/src/__tests__/guard-bot.test.ts > prepared posts form a team and train recruits in twenty weeks, with the start preserved in replay
+     23|     const replay=toReplay(run,{...played,failure:{property:'P1',step:1…
+     24|     expect(replay.preparedPosts).toBe(true);vi.stubEnv('GUARD_BOT_POST…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T11:16:39.461Z
+

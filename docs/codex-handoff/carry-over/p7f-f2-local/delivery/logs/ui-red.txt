@@ -1,0 +1,35 @@
+Short excerpt; raw SHA256 b4a7b89b86575058c8f8543bf2cff0704d662a3bb1bf955f0c9ca09ada1a5f5d.
+UTC 2026-12-29T11:09:31.150Z
+HEAD 2cc624ec979891c5a42963c9c06100f32e8e8807
+Tree ac959a4d2a8a051b385b9804ee16bb02e6de76ce
+Command: npm test -- packages/ui/src/__tests__/posts-view.test.ts packages/ui/src/__tests__/barracks-view.test.ts packages/ui/src/__tests__/garrison-view.test.ts packages/ui/src/__tests__/crime-view.test.ts
+
+ ❯ packages/ui/src/__tests__/garrison-view.test.ts (8 tests | 3 failed) 16ms
+ ❯ packages/ui/src/__tests__/crime-view.test.ts (41 tests | 3 failed) 22ms
+ ❯ packages/ui/src/__tests__/posts-view.test.ts (23 tests | 2 failed) 166ms
+ ❯ packages/ui/src/__tests__/barracks-view.test.ts (10 tests | 5 failed) 188ms
+ Test Files  4 failed (4)
+      Tests  13 failed | 69 passed (82)
+⎯⎯⎯⎯⎯⎯ Failed Tests 13 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > names a missing working lead before End Week
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > letters name volunteers, graduates, paused recruits and the newly promoted lead
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > sums both Barracks into three city news rows and keeps Security in the Captain letter
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > runs the weekly preview once across three worker drafts, and again for a new session
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > uses every newly approved Barracks and team sentence exactly
+ FAIL  packages/ui/src/__tests__/crime-view.test.ts > renders 1 raid deaths
+ FAIL  packages/ui/src/__tests__/crime-view.test.ts > renders 2 raid deaths
+ FAIL  packages/ui/src/__tests__/crime-view.test.ts > renders 3 raid deaths
+ FAIL  packages/ui/src/__tests__/garrison-view.test.ts > renders 0 soldiers and report bonus
+ FAIL  packages/ui/src/__tests__/garrison-view.test.ts > renders 1 soldiers and report bonus
+ FAIL  packages/ui/src/__tests__/garrison-view.test.ts > renders 6 soldiers and report bonus
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > names the actual lead and adds a helping count only when helpers exist on either map
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows free places, role and marginal output; puts full buildings last with their reason
+     36|   expect(rows.at(-1)).toMatchObject({tileId:'service-1',free:0,reason:…
+     37| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/13]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T11:09:35.369Z
+
