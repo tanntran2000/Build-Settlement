@@ -118,6 +118,32 @@ The Builder stopped under AGENTS §4 after two rounds on the new test helper `wi
 16. **Draws.** Training, leads and saved lives use no random draw. Another Security or idle Watch House can lead to another event, as today, with the same draws of the same stream.
 17. The crime chance on screen uses the same NPC guards and upkeep as End Week.
 
+## Clarifications after F2 Step 0 (2026-12-29)
+
+Step 0 of F2 was a complete local trial (packet `carry-over/p7f-f2-local/step-0/` at `78f7488c` on `docs/codex-handoff`, trial tree `b6a66234c392f1887d7a1a70bbe40ab425a94db0`). The Tester repeated it in the cloud: gates 1 to 7 pass (unit 6,690 of 6,690); an own oracle of the Barracks rules found 0 differences in 728 weeks; without an NPC in a Barracks or a Watch House every week equals `main`. The full smoke did not start at first (JSON import, see 18), then gave 771 passed and 3 failed, all three old labels (see 26).
+
+**F2 approval:** the owner (Tân) approved on 2026-12-29, after Step 0 and the Tester's run, verbatim: "Duyệt file và test F2". It covers the test changes of 26, the files of 27, the texts of 24 and one PR as in 28. Any other existing test, expected value or file is a HOLD.
+
+18. **JSON imports.** `society-view.ts` and `posts-view.ts` are also read by Node in the browser tests (`ledger.spec.ts`), so every JSON import in them carries `with { type: 'json' }`, as in core, and takes the default export.
+19. **A post is named with its tile:** "Farm (field-1) · 1 of 2 places free · helps · output +0 %" and "Farm (field-1) · Every place there is taken." Without the tile two Farms read the same. Below the list the chosen row stands once more in full, because a narrow screen cuts the closed list.
+20. **On the map** a building shows its lead, and " · N helping" only when somebody helps.
+21. **The helper line** ("Half of what she would give as lead.") stands only at a helper who counts. A helper dropped for a rival has only the rival line.
+22. **Letters:** volunteers and new soldiers are one line each for the whole city, summed over all Barracks, and the paused line appears once. Two Barracks must not push Security out of the Captain's letter.
+23. **Barracks card:** the next volunteers come from the weekly preview, which runs once for a session and not for each key pressed in the workers field (40 ms with 50 NPCs).
+24. **Texts.** Changed lines of the table below, and new ones:
+    - Paused: "Training is paused. The recruits keep what they learned." The card names the exact reason as well.
+    - The question names the button: "Pause the Barracks?" or "Replace the Barracks?", then "Everyone goes home and the training is lost. Soldiers: {soldiers}. Recruits: {recruits}."
+    - "Recruits: {count} · Weeks left: {weeks}"; "Training goes on this week."; "Fewer workers. These go home: guards {guards}, recruits {recruits}, soldiers {soldiers}."; "The sum is rounded down."; "Its upkeep is not paid this week."
+    - All other new lines as in the packet's text table.
+    - **Soldiers are only the trained ones.** The old lines that call every garrison worker a soldier become "Garrison {n} · +{g} Security", "Garrison: {n} on duty, Security +{g}." and "A gang attacked the garrison. {n} died."
+25. **Guard bot:** a second, opt-in start with three NPCs and an empty Barracks, chosen with `GUARD_BOT_POSTS=1`. The changed choice of posts, buildings and weights holds only in that start; the ordinary bot keeps every draw. One new test plays the prepared start.
+26. **Existing tests that change** (labels and texts, and one forecast; no result of the game):
+    - `character-life-navigation.spec.ts`, `world-npc-session.spec.ts`, `crime.spec.ts` as in the packet's first table, with the labels of 19 and 20;
+    - `goods-stock.spec.ts` (list of posts) and `character-life-boundary.spec.ts` (free rows first with the same tiles, full rows last and disabled), found by the full smoke;
+    - `garrison-view.test.ts`, `crime-view.test.ts`, `garrison.spec.ts`, `crime.spec.ts` for the garrison wording of 24.
+27. **Files outside the F2 list:** `craft-week.ts`, `workshop-operation.ts` (simulation), `items-view.ts`, `LazyPanel.svelte`, `posts-text.json`, `posts-summary-text.json`, `raid-text.json` (ui); new `posts-view.test.ts`, `barracks-view.test.ts`; `guard-bot/{commands,run,types}.ts` and `guard-bot.test.ts`; the tests of 26.
+28. **Size:** 832 changed lines without JSON in the trial. One PR, no split.
+
 ## File allowlist
 
 ```
