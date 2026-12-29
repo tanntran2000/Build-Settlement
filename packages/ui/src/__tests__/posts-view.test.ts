@@ -51,3 +51,8 @@ it('names the excluded higher-id helper when two rivals both have zero natural p
   s.bonds.push({a:s.npcs[1].character.id,b:s.npcs[2].character.id,closeness:0,rivalry:60,lovers:false,since:1});
   expect(postTeamView(s,'field-1').relations).toContain(`${s.npcs[1].character.name} and ${s.npcs[2].character.name} are rivals. ${s.npcs[2].character.name} adds nothing while they share this post.`);
 });
+it('keeps a paused post assignable with a free place, warns before assignment and forecasts zero current-week output',()=>{
+  const s=town();s.npcs[2].postTileId=null;s.npcs[2].postLead=false;s.city.tiles.find(t=>t.id==='field-1')!.building!.enabled=false;
+  const choice=postChoices(s,s.npcs[2].character.id).find(r=>r.tileId==='field-1')!;
+  expect(choice.reason).toBe('');expect(choice.addition).toBe(0);expect(choice.label).toContain('This building is paused.');
+});

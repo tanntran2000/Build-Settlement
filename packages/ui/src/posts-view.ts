@@ -58,14 +58,14 @@ export function postTeamView(session:CharacterLifeSessionState,tileId:string) {
 }
 export function postChoices(session:CharacterLifeSessionState,npcId:string) {
   const npc=session.npcs.find(n=>n.character.id===npcId);if(!npc)return [];
-  const ctx=buildItemWeekContext(session);
+  const ctx=buildItemWeekContext(session),operation=forecastWorkshopOperation(session.city,session);
   return managerSlotTileIds(session.city).map(tileId=>{
     const b=session.city.tiles.find(t=>t.id===tileId)!.building!,free=freePostPlaces(session,tileId),places=postPlaces(b.typeId,b.level);
     const hasTeam=session.npcs.some(n=>n.postTileId===tileId),role=hasTeam?text.helps.toLowerCase():text.leads.toLowerCase();
     const preview={...session,npcs:session.npcs.map(n=>n.character.id===npcId?{...n,postTileId:tileId,postLead:!hasTeam}:n)},team=buildItemWeekContext(preview).posts[tileId];
-    const addition=teamBonus(team,s=>postPart(b.typeId,s))-teamBonus(ctx.posts[tileId],s=>postPart(b.typeId,s));
-    const reason=free===0?text.proposed.full:!b.enabled?text.proposed.disabled:'';
+    const addition=operation?.operatingIds.has(tileId)?teamBonus(team,s=>postPart(b.typeId,s))-teamBonus(ctx.posts[tileId],s=>postPart(b.typeId,s)):0;
+    const reason=free===0?text.proposed.full:'',note=!b.enabled?text.proposed.disabled:!operation?.operatingIds.has(tileId)?text.proposed.upkeep:'';
     const unit=postUnit(b.typeId),building=TRIAL_BUILDINGS[b.typeId].name;
-    return {tileId,free,places,role,addition,reason,label:postText(reason?text.proposed.fullPost:text.proposed.places,{building,free,places,role,unit:text.proposed[unit],addition,suffix:postSuffix(unit),reason})};
+    return {tileId,free,places,role,addition,reason,label:postText(reason?text.proposed.fullPost:text.proposed.places,{building,free,places,role,unit:text.proposed[unit],addition,suffix:postSuffix(unit),reason})+(!reason&&note?` · ${note}`:'')};
   }).sort((a,b)=>Number(!!a.reason)-Number(!!b.reason));
 }
