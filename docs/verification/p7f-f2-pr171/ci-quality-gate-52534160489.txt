@@ -1,0 +1,27 @@
+Quality Gate CI, run 52534160489, attempt 1, head 90eeca4987533ac10a1927a2631072fd5c8755bf: success
+https://github.com/tanntran2000/Build-Settlement/actions/runs/52534160489
+Excerpt: steps and totals. The full log stays on GitHub.
+
+quality-gate: success (attempt 1)
+  1 Set up job: success (2026-12-29T13:48:16Z to 2026-12-29T13:48:17Z)
+  2 Checkout repository: success (2026-12-29T13:48:17Z to 2026-12-29T13:48:22Z)
+  3 Setup Node.js 24: success (2026-12-29T13:48:22Z to 2026-12-29T13:48:23Z)
+  4 Save Git evidence manifest: success (2026-12-29T13:48:23Z to 2026-12-29T13:48:23Z)
+  5 Install dependencies from lockfile: success (2026-12-29T13:48:23Z to 2026-12-29T13:48:25Z)
+  6 Verify dependencies (npm audit): success (2026-12-29T13:48:25Z to 2026-12-29T13:48:26Z)
+  7 Run ESLint gate: success (2026-12-29T13:48:26Z to 2026-12-29T13:48:36Z)
+  8 Strict workspace typecheck (Core, Simulation, Persistence, Content, UI): success (2026-12-29T13:48:36Z to 2026-12-29T13:48:58Z)
+  9 Run automated unit & architecture tests (Vitest): success (2026-12-29T13:48:58Z to 2026-12-29T13:52:19Z)
+  10 Build all packages (Core, Simulation, UI): success (2026-12-29T13:52:19Z to 2026-12-29T13:52:35Z)
+  11 Install Playwright Chromium: success (2026-12-29T13:52:35Z to 2026-12-29T13:52:53Z)
+  12 Run browser smoke tests (Playwright): success (2026-12-29T13:52:53Z to 2026-12-29T14:24:34Z)
+  13 Upload Git evidence manifest (3 days): success (2026-12-29T14:24:34Z to 2026-12-29T14:24:35Z)
+  14 Upload Playwright failure evidence (3 days): skipped (2026-12-29T14:24:35Z to 2026-12-29T14:24:35Z)
+  27 Post Setup Node.js 24: success (2026-12-29T14:24:35Z to 2026-12-29T14:24:35Z)
+  28 Post Checkout repository: success (2026-12-29T14:24:35Z to 2026-12-29T14:24:35Z)
+  29 Complete job: success (2026-12-29T14:24:35Z to 2026-12-29T14:24:35Z)
+
+2026-12-29T13:48:26.2082630Z {"auditReportVersion":2,"vulnerabilities":{},"metadata":{"vulnerabilities":{"info":0,"low":0,"moderate":0,"high":0,"critical":0,"total":0},"dependencies":{"prod":11,"dev":226,"optional":53,"peer":0,"peerOptional":0,"total":236}}}
+2026-12-29T13:52:19.3511163Z  Test Files  270 passed (270)
+2026-12-29T13:52:19.3543316Z       Tests  6706 passed (6706)
+2026-12-29T14:24:34.3415152Z   777 passed (31.6m)

@@ -1,0 +1,9 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process');
+const base='d6562643c518f66f010cb8d40de1f963626997d0',file='packages/ui/src/__tests__/posts-view.test.ts',out=__dirname;
+function git(args,env=process.env){const r=spawnSync('git',args,{shell:false,env,encoding:'utf8',maxBuffer:16*1024*1024});assert.equal(r.status,0,r.stderr);return r.stdout.trim();}
+assert.equal(git(['diff','--name-only',base,'HEAD']),file);assert.equal(git(['diff','--numstat',base,'HEAD']),`4\t2\t${file}`);
+const input=process.argv[2];assert.equal(git(['hash-object',input]),'44f31bed2c1b5bc234d49311cb81a409dc202371');
+const index=path.join(out,'scope.index'),env={...process.env,GIT_INDEX_FILE:index};git(['read-tree',base],env);git(['apply','--cached',input],env);assert.equal(git(['write-tree'],env),git(['rev-parse','HEAD^{tree}']));
+const patch=spawnSync('git',['diff','--binary',base,'HEAD'],{shell:false,maxBuffer:4*1024*1024});assert.equal(patch.status,0);fs.writeFileSync(path.join(out,'fix.patch'),patch.stdout);
+assert.equal(git(['status','--porcelain','-uall']),'');fs.mkdirSync(path.join(out,'tables'),{recursive:true});fs.writeFileSync(path.join(out,'tables/files.csv'),`file,added,deleted,kind\n${file},4,2,test\n`);fs.writeFileSync(path.join(out,'tables/commits.txt'),git(['log','--format=%H %s',base+'..HEAD'])+'\n');
+const text=`HEAD ${git(['rev-parse','HEAD'])}\nTree ${git(['rev-parse','HEAD^{tree}'])}\nFix base ${base}\nOne permitted test file; product lines 0; test lines 6. All product blobs equal the fix base.\nThe byte-verified approved patch reproduces the exact final tree. Existing expected values are unchanged.\nNo untracked worktree files from the interrupted measurements; all external partial artifacts retained. Temporary verification index retained privately.\nExit: 0\n`;fs.writeFileSync(path.join(out,'scope.txt'),text);console.log(text);
