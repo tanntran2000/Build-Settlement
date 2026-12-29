@@ -212,6 +212,7 @@ function lettersFor(report: Readonly<TileTrialReport>,npcs:readonly WeekReportNp
     if (item.id === 'captain' && report.crimeEvent?.event) selected.add(report.order ? 4 : 0);
     if(item.id==='captain'){
       const offset=candidates.length,news=postReportRows(report,npcs);candidates.push(...news);
+      if(report.order&&news.length)selected.add(0);
       for(let i=0;i<news.length&&selected.size<4;i++)selected.add(offset+i);
     }
     if (item.id === 'steward') {
@@ -291,11 +292,11 @@ export interface WeekReportNpcContext {
 export function postReportRows(report:Readonly<Pick<TileTrialReport,'garrison'|'newLeads'>>,npcs:readonly WeekReportNpcContext[]=[]):LetterRow[] {
   const rows:LetterRow[]=[];
   const add=(label:string,tone:LetterRow['tone'])=>rows.push({label,value:'',tone});
-  for(const row of report.garrison??[]){
-    if(row.volunteers)add(postText(POSTS_TEXT.volunteers,{count:row.volunteers}),'gain');
-    if(row.soldiers)add(postText(POSTS_TEXT.newSoldiers,{count:row.soldiers}),'gain');
-    if(row.paused)add(POSTS_TEXT.paused,'loss');
-  }
+  let volunteers=0,soldiers=0,paused=false;
+  for(const row of report.garrison??[]){volunteers+=row.volunteers;soldiers+=row.soldiers;paused ||= row.paused;}
+  if(volunteers)add(postText(POSTS_TEXT.volunteers,{count:volunteers}),'gain');
+  if(soldiers)add(postText(POSTS_TEXT.newSoldiers,{count:soldiers}),'gain');
+  if(paused)add(POSTS_TEXT.paused,'loss');
   for(const row of report.newLeads??[]){const npc=npcs.find(n=>n.character.id===row.npcId);add(postText(POSTS_TEXT.newLead,{name:npc?.character.name??row.npcId,building:npc?.postBuildingName??row.tileId}),'gain');}
   return rows;
 }

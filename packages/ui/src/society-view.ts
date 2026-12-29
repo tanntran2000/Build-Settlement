@@ -4,7 +4,7 @@ import raidCopy from './raid-text.json' with { type: 'json' };
 import summaryCopy from './posts-summary-text.json' with { type: 'json' };
 export function postSummary(npcs: readonly import('@haven/core').WorldNpc[], tileId:string):string {
  const team=npcs.filter(n=>n.postTileId===tileId),lead=team.find(n=>n.postLead);
- return lead?`${lead.character.name} · ${team.length-1} ${summaryCopy.helping}`:'';
+ return lead?lead.character.name+(team.length>1?` · ${team.length-1} ${summaryCopy.helping}`:''):'';
 }
 export type ClassId = 'free' | 'makers' | 'luminaries' | 'merchants' | 'bound';
 export type ColourKey = ClassId | 'none';
@@ -253,7 +253,7 @@ export function crimeReportLine(report:Readonly<TileTrialReport>):string {
   if(e.lossMilli===0)return `A gang tried to rob the ${e.target==='gold'?'treasury':'stores'} but took nothing.`;
   return `A gang robbed the ${e.target==='gold'?'treasury':'stores'}: −${formatMilli(e.lossMilli!)} ${e.target![0].toUpperCase()+e.target!.slice(1)}.`;
  case 'smear':return `Rumours spread about the Lord: Standing −${e.standingLoss}.`;
- case 'raid':return e.soldiersKilled===0?raidCopy.none:e.soldiersSaved?raidCopy.saved.replace('{dead}',String(e.soldiersKilled)).replace('{saved}',String(e.soldiersSaved)):`A gang attacked the garrison: ${e.soldiersKilled} soldier${e.soldiersKilled===1?'':'s'} died.`;
+ case 'raid':return e.soldiersKilled===0?raidCopy.none:e.soldiersSaved?raidCopy.saved.replace('{dead}',String(e.soldiersKilled)).replace('{saved}',String(e.soldiersSaved)):garrisonText(raidCopy.deaths,e.soldiersKilled??0);
  case 'assassination':return e.outcome==='foiled'?'Guards stopped an assassin.':e.outcome==='wounded'?`An assassin wounded you: health −${c!.lordHealthLoss}, Standing −${e.standingLoss}, Authority −${e.authorityLoss}.`:END_SCREEN_COPY.assassination.text;
  }
 }
@@ -276,9 +276,10 @@ export function lawReportLines(report:Readonly<TileTrialReport>):string[] {
  return lines;
 }
 
+function garrisonText(pattern:string,n:number,g=0):string {return pattern.replace('{n}',String(n)).replace('{g}',String(g));}
 export function soldiersRow(state:TileTrialState):string {
- const n=societySoldiers(state);return `Soldiers ${n} · Garrison +${garrisonSecurity(n)} Security`;
+ const n=societySoldiers(state);return garrisonText(raidCopy.garrison,n,garrisonSecurity(n));
 }
 export function garrisonReportLine(report:Readonly<TileTrialReport>):string {
- const o=report.order;return o?`Garrison: ${o.soldiers} soldier${o.soldiers===1?'':'s'}, Security +${o.garrisonSecurity}.`:'';
+ const o=report.order;return o?garrisonText(raidCopy.onDuty,o.soldiers,o.garrisonSecurity):'';
 }

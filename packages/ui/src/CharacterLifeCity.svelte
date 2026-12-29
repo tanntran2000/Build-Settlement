@@ -164,7 +164,7 @@
         {/if}
         {#if selected.building.typeId==='military-barracks'}
           <details bind:open={barracksOpen}><summary>{barracks}</summary></details>
-          {#if visible&&(barracksOpen||barracksAction)}<LazyPanel panel={BarracksCard} retryable {session} tileId={selectedId} {workers} showCard={barracksOpen} pending={!!barracksAction} onanswer={answerBarracks} />{/if}
+          {#if visible&&(barracksOpen||barracksAction)}<LazyPanel panel={BarracksCard} retryable {session} tileId={selectedId} {workers} showCard={barracksOpen} pending={barracksAction?.type??''} onanswer={answerBarracks} />{/if}
         {/if}
         {#if home}
           <p>Household upkeep: {units(applyDifficulty(definition.upkeepMilli * selected.building.level, upkeepBps))} Gold/week, paid after city operations. Skipped when Gold runs short.</p>

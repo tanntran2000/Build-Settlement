@@ -6,7 +6,7 @@
   export let tileId:string;
   export let workers:string;
   export let showCard=true;
-  export let pending=false;
+  export let pending='';
   export let onanswer:(confirm:boolean)=>void=()=>{};
   let dialog:HTMLDialogElement,cancel:HTMLButtonElement;
   $: view=barracksView(session,tileId,/^\d+$/.test(workers)?Number(workers):undefined);
@@ -27,7 +27,7 @@
 </section>
 {/if}
 <dialog bind:this={dialog} aria-labelledby="barracks-question" oncancel={event=>{event.preventDefault();answer(false);}}>
-  <h3 id="barracks-question">{copy.proposed.question}</h3>
+  <h3 id="barracks-question">{pending==='REPLACE'?copy.proposed.replace:copy.proposed.pause}</h3>
   <p>{postText(copy.close,{soldiers:view.soldiers,recruits})}</p>
   <button bind:this={cancel} onclick={()=>answer(false)}>{copy.proposed.cancel}</button><button onclick={()=>answer(true)}>{copy.proposed.confirm}</button>
 </dialog>

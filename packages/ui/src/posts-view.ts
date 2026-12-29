@@ -12,11 +12,19 @@ export function postUnit(typeId:string):PostUnit {
   return typeId==='town-market'?'discount':typeId==='town-hall'?'authority':['military-barracks','watch-house'].includes(typeId)?'security':['smithy','hospital','drug-store'].includes(typeId)?'orders':'output';
 }
 export const postSuffix=(unit:string)=>unit==='output'||unit==='discount'?' %':'';
+const previews=new WeakMap<CharacterLifeSessionState,ReturnType<typeof executeCharacterLifeCommand>>();
+function weeklyPreview(session:CharacterLifeSessionState) {
+  let preview=previews.get(session);
+  if(!preview){preview=executeCharacterLifeCommand(session,{type:'END_WEEK',expectedRevision:session.city.revision,expectedWeek:session.city.world.week});previews.set(session,preview);}
+  return preview;
+}
 export function barracksView(session:CharacterLifeSessionState,tileId:string,workers?:number) {
   const counts=barracksCounts(session.city,tileId),ctx=buildItemWeekContext(session),terms=garrisonTrainingTerms(ctx.posts[tileId]);
   const b=session.city.tiles.find(t=>t.id===tileId)?.building,operation=forecastWorkshopOperation(session.city,session);
-  let reason=!b?.enabled?text.proposed.disabled:!operation?.operatingIds.has(tileId)?text.proposed.upkeep:!terms.hasLead?counts.recruits.some(n=>n>0)?text.paused:text.trainingNeeds:'';
-  const preview=executeCharacterLifeCommand(session,{type:'END_WEEK',expectedRevision:session.city.revision,expectedWeek:session.city.world.week});
+  const lead=session.npcs.find(n=>n.postTileId===tileId&&n.postLead);
+  let reason=!b?.enabled?text.proposed.disabled:!operation?.operatingIds.has(tileId)?text.proposed.upkeep:!terms.hasLead?lead?absentReason(session,lead):text.trainingNeeds:'';
+  if(reason&&counts.recruits.some(n=>n>0))reason=`${text.paused} ${reason}`;
+  const preview=weeklyPreview(session);
   if(!preview.success&&!reason)reason=preview.error.message;
   const nextVolunteers=preview.success?preview.report?.garrison?.find(r=>r.tileId===tileId)?.volunteers??0:0;
   const copy=structuredClone(session.city);
@@ -40,7 +48,7 @@ export function postTeamView(session:CharacterLifeSessionState,tileId:string) {
   const people=session.npcs.filter(n=>n.postTileId===tileId).sort((a,b)=>a.character.id<b.character.id?-1:1);
   const members=people.map(n=>{
     const working=!!effective?.members.some(m=>m.id===n.character.id);
-    return {id:n.character.id,name:n.character.name,lead:n.postLead,part:(parts.find(p=>p.id===n.character.id)?.numerator??0)/NPC_POSTS.helperDivisor,working,
+    return {id:n.character.id,name:n.character.name,lead:n.postLead,counted:parts.find(p=>p.id===n.character.id)?.counted??false,part:(parts.find(p=>p.id===n.character.id)?.numerator??0)/NPC_POSTS.helperDivisor,working,
       reason:working?text.proposed.working:!b?.enabled?text.proposed.disabled:!operates?text.proposed.upkeep:absentReason(session,n),makeLeadReason:leadReason(session,n.character.id)};
   });
   const relations:string[]=[];
@@ -65,7 +73,7 @@ export function postChoices(session:CharacterLifeSessionState,npcId:string) {
     const preview={...session,npcs:session.npcs.map(n=>n.character.id===npcId?{...n,postTileId:tileId,postLead:!hasTeam}:n)},team=buildItemWeekContext(preview).posts[tileId];
     const addition=operation?.operatingIds.has(tileId)?teamBonus(team,s=>postPart(b.typeId,s))-teamBonus(ctx.posts[tileId],s=>postPart(b.typeId,s)):0;
     const reason=free===0?text.proposed.full:'',note=!b.enabled?text.proposed.disabled:!operation?.operatingIds.has(tileId)?text.proposed.upkeep:'';
-    const unit=postUnit(b.typeId),building=TRIAL_BUILDINGS[b.typeId].name;
+    const unit=postUnit(b.typeId),building=`${TRIAL_BUILDINGS[b.typeId].name} (${tileId})`;
     return {tileId,free,places,role,addition,reason,label:postText(reason?text.proposed.fullPost:text.proposed.places,{building,free,places,role,unit:text.proposed[unit],addition,suffix:postSuffix(unit),reason})+(!reason&&note?` · ${note}`:'')};
   }).sort((a,b)=>Number(!!a.reason)-Number(!!b.reason));
 }

@@ -44,6 +44,7 @@
         {#if draft&&!choices.some(c=>c.tileId===draft)}<option value={draft}>{copy.proposed.full}</option>{/if}
         {#each choices as choice}<option value={choice.tileId} disabled={!!choice.reason}>{choice.label}</option>{/each}
       </select>
+      {#if selected}<p data-post-selected>{choices.find(choice=>choice.tileId===selected)?.label}</p>{/if}
       {#if choiceReason}<p id={`post-choice-${npcId}`} data-post-choice-reason>{choiceReason}</p>{/if}
       <button disabled={!!reason||!selected} aria-describedby={reason?`post-lock-${npcId}`:error?'life-assign-error':choiceReason?`post-choice-${npcId}`:!choices.some(c=>!c.reason)?`post-empty-${npcId}`:undefined} onclick={()=>run('ASSIGN_NPC',npcId,{tileId:selected})}>{copy.proposed.assign}</button>
       {#if !choices.some(c=>!c.reason)}<p id={`post-empty-${npcId}`}>{copy.proposed.none}</p>{/if}
@@ -56,7 +57,7 @@
         <strong>{member.name}</strong> · {member.lead?copy.leads:copy.helps} · {copy.proposed[team.unit]} +{member.part}{postSuffix(team.unit)}
         <p>{member.reason}</p>
         {#if !member.lead}
-          <p>{copy.helperPart}</p>
+          {#if member.counted}<p>{copy.helperPart}</p>{/if}
           <button disabled={!!member.makeLeadReason} aria-describedby={member.makeLeadReason?`lead-reason-${member.id}`:undefined} onclick={()=>run('SET_POST_LEAD',member.id)}>{copy.proposed.makeLead}</button>
           {#if member.makeLeadReason}<p id={`lead-reason-${member.id}`}>{member.makeLeadReason}</p>{/if}
         {/if}
