@@ -39,11 +39,12 @@ export function upgradeV22WorldSession(raw: unknown): WorldSessionState | null {
 export function upgradeV22NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
   return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds']) && city(copy.city) && upgradeV22NpcRows(copy.npcs), isNpcWorldSessionState);
 }
-export function upgradeV22Session(raw: unknown, week: number): CharacterLifeSessionState | null {
+export function upgradeV22Session(raw: unknown, week: number, recover = false): CharacterLifeSessionState | null {
   if (!Number.isSafeInteger(week) || week < 1)
     return null;
   return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) &&
     record(copy.city) && record(copy.city.world) && copy.city.world.week === week &&
     city(copy.city) && upgradeV22NpcRows(copy.npcs),
-    (copy): copy is CharacterLifeSessionState => recoverV18NtrPlans(copy, isCharacterLifeSessionState));
+    (copy): copy is CharacterLifeSessionState => recover
+      ? recoverV18NtrPlans(copy, isCharacterLifeSessionState) : isCharacterLifeSessionState(copy));
 }

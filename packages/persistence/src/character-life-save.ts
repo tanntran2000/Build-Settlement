@@ -67,7 +67,15 @@ export function deserializeCharacterLifeSave(text: unknown): { success: true; st
     }
     const state = value.state;
     if (version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET || version === V20_RULESET || version === V21_RULESET || version === V22_RULESET) {
-      const upgraded = version === V14_RULESET ? upgradeV14Session(state, savedSessionWeek(state)) : version === V15_RULESET ? upgradeV15Session(state, savedSessionWeek(state)) : version === V16_RULESET ? upgradeV16Session(state, savedSessionWeek(state)) : version === V17_RULESET ? upgradeV17Session(state, savedSessionWeek(state)) : version === V18_RULESET ? upgradeV18Session(state, savedSessionWeek(state)) : version === V19_RULESET ? upgradeV19Session(state, savedSessionWeek(state)) : version === V20_RULESET ? upgradeV20Session(state, savedSessionWeek(state)) : version === V21_RULESET ? upgradeV21Session(state, savedSessionWeek(state)) : upgradeV22Session(state, savedSessionWeek(state));
+      const upgraded = version === V14_RULESET ? upgradeV14Session(state, savedSessionWeek(state))
+        : version === V15_RULESET ? upgradeV15Session(state, savedSessionWeek(state))
+        : version === V16_RULESET ? upgradeV16Session(state, savedSessionWeek(state))
+        : version === V17_RULESET ? upgradeV17Session(state, savedSessionWeek(state))
+        : version === V18_RULESET ? upgradeV18Session(state, savedSessionWeek(state))
+        : version === V19_RULESET ? upgradeV19Session(state, savedSessionWeek(state))
+        : version === V20_RULESET ? upgradeV20Session(state, savedSessionWeek(state))
+        : version === V21_RULESET ? upgradeV21Session(state, savedSessionWeek(state))
+        : upgradeV22Session(state, savedSessionWeek(state), true);
       return upgraded ? { success: true, state: upgraded } : fail('INCOMPATIBLE_SAVE', OLD);
     }
     if (value.cityRulesetId !== SOCIETY_RULESET) return fail('INCOMPATIBLE_SAVE', OLD);

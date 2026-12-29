@@ -92,12 +92,13 @@ export function isWorldNpcRecord(raw: unknown, city: TileTrialState, index?: Npc
 // Called only after a refused complete roster. Prefixes omit the lead requirement:
 // a helper may be stored before her lead, while capacities and rooms still apply.
 export function firstInvalidWorldNpcId(npcs: readonly WorldNpc[], city: TileTrialState,
-  index: NpcValidationIndex): string | undefined {
+  index: NpcValidationIndex, requireLeads = true): string | undefined {
   const prefix: WorldNpc[] = [];
   for (const npc of npcs) {
     prefix.push(npc);
     if (!validNpcList(prefix, city, false, true, index, false)) return npc.character.id;
   }
+  if (!requireLeads) return undefined;
   const teams = new Map<string, { first: string; leads: number }>();
   for (const npc of npcs) {
     if (npc.postTileId === null) continue;
