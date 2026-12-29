@@ -1,7 +1,7 @@
 import { expect, test, type Page } from '@playwright/test';
 import { isCharacterLifeSessionState, societyPopulation, generateNpc } from '../../packages/core/src/index.ts';
 import { join } from 'node:path';
-import { makeLifeWithNpcs, importLife, exportLife, go, selectPerson, selectArea } from './character-life-navigation.helpers.ts';
+import { makeLifeWithNpcs, withOnePlaceLeft, importLife, exportLife, go, selectPerson, selectArea } from './character-life-navigation.helpers.ts';
 function town() {
   const s=makeLifeWithNpcs(42),soc=s.city.society!;
   soc.wallRing=2;soc.classes.free=500;
@@ -83,6 +83,15 @@ test('the resolved Captain letter and details show volunteers and new soldiers',
   await start(page,barrackTown());await go(page,'city');await page.getByTestId('life-end-week').click();
   await expect(page.getByText('2 volunteered at the Barracks.',{exact:true}).first()).toBeVisible();
   await expect(page.getByText('1 finished training and took the oath.',{exact:true}).first()).toBeVisible();
+});
+test('a stale full-post draft names its reason before the press and retains the refusal across Work tab remounts',async({page})=>{
+  let s=town();for(const n of s.npcs){n.postTileId=null;n.postLead=false;}s.city.tiles.find(t=>t.id==='forest-1')!.building!.level=1;s=withOnePlaceLeft(s,'forest-1');
+  await start(page,s);await selectPerson(page,s.npcs[0].character.id);await selectArea(page,'Work');await page.locator(`#npc-slot-${s.npcs[0].character.id}`).selectOption('forest-1');
+  await selectPerson(page,s.npcs[1].character.id);await selectArea(page,'Work');await page.locator(`#npc-slot-${s.npcs[1].character.id}`).selectOption('forest-1');await page.getByRole('button',{name:'Assign',exact:true}).click();
+  await selectPerson(page,s.npcs[0].character.id);const revision=await page.getByTestId('life-shell').getAttribute('data-revision');
+  await expect(page.locator('[data-post-choice-reason]')).toHaveText('Every place there is taken.');await page.getByRole('button',{name:'Assign',exact:true}).click();
+  await expect(page.locator('#life-assign-error')).toHaveText('Every place there is taken.');await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision',revision!);
+  await selectArea(page,'Description');await selectArea(page,'Work');await expect(page.locator('#life-assign-error')).toHaveText('Every place there is taken.');
 });
 test('new cards load on opening and a failed card can be retried',async({page})=>{
   let requests=0,blocked=true;await page.route('**/assets/BarracksCard-*.js*',route=>{requests++;return blocked?route.abort():route.continue();});

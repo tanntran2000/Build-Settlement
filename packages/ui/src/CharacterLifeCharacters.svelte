@@ -21,6 +21,7 @@
   let areas: Record<string, CharacterArea> = {};
   let drafts: Record<string, string> = {};
   let assignError: { npcId: string; message: string } | null = null;
+  let postErrors: Record<string,string> = {};
   $: roster = [
     { id: PLAYER_CHARACTER_ID, name: 'You', role: 'Leader of Haven', npc: null },
     ...session.npcs.map(npc => ({ id: npc.character.id, name: npc.character.name, role: postLabel(npc.postTileId), npc })),
@@ -89,7 +90,7 @@
   async function release(npcId: string, reason: string) {
     if (reason) return;
     const result = executeCharacterLifeCommand(session, { type: 'RELEASE_NPC', expectedRevision: session.city.revision, npcId });
-    if (!result.success) { assignError = { npcId, message: result.error.message }; return; }
+    if (!result.success) { postErrors[npcId]=''; assignError = { npcId, message: result.error.message }; return; }
     assignError = null;
     requestedCharacterId = PLAYER_CHARACTER_ID;
     onapply(result.next);
@@ -159,7 +160,7 @@
           {#if !inHall}
             <p>Only Retainers' Hall residents can hold a city post.</p>
           {:else if visible}
-            <LazyPanel panel={PostTeam} retryable {session} {locked} npcId={npc.character.id} draft={drafts[npc.character.id]} {onapply}
+            <LazyPanel panel={PostTeam} retryable {session} {locked} memory={postErrors} npcId={npc.character.id} draft={drafts[npc.character.id]} {onapply}
               onpick={(value:string|undefined)=>{ if(value===undefined)delete drafts[selectedCharacterId];else drafts[selectedCharacterId]=value;drafts={...drafts}; }} />
           {/if}
           {@const reason = departureReason(session.city, npc, locked, false, session)}

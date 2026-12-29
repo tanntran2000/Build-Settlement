@@ -151,16 +151,15 @@ import { securityTarget, crimeTarget, authorityTarget, orderBand, stressPenalty,
 import {orderFacts, executeCharacterLifeCommand} from '@haven/simulation';
 export const RESEARCH_LABELS:Record<ResearchTopic,string>={'deep-mining':'Deep Mining','watch-patrols':'Watch Patrols','barracks-drill':'Barracks Drill'};
 const planningOrderTargets = Symbol('planning Order targets');
-const planningCrimeChance = Symbol('planning Crime chance');
-type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets']; [planningCrimeChance]?: number };
+type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets'] & { chancePercent?: number } };
 
 export function planningOrderCity(session: CharacterLifeSessionState): PlanningOrderCity {
   const { city, player } = session;
   if (city.phase === 'report') {
     // R-032: forecast the week 'Plan next week' opens, on a copy; the report keeps its own Order values.
     const next = executeCharacterLifeCommand(structuredClone(session), { type: 'NEXT_WEEK', expectedRevision: city.revision });
-    const projected = next.success ? planningOrderCity(next.next) : undefined;
-    return projected ? { ...city, [planningOrderTargets]: projected[planningOrderTargets], [planningCrimeChance]: projected[planningCrimeChance] } : city;
+    const targets = next.success ? planningOrderCity(next.next)[planningOrderTargets] : undefined;
+    return targets ? { ...city, [planningOrderTargets]: targets } : city;
   }
   if (city.phase !== 'planning') return city;
   const penalty = stressPenalty(player.needs, player.character.emotions.stress, city.world.week);
@@ -174,7 +173,7 @@ export function planningOrderCity(session: CharacterLifeSessionState): PlanningO
     const report = runTileTrialWeek(draft, buildItemWeekContext(opening), levySatisfactionCost(levyPercent, donation),
       { terms, stressPenalty: penalty });
     // Keep projected targets on the view copy. Commands and checkpoints use the original city.
-    return report.order ? { ...city, [planningOrderTargets]: report.order.targets, [planningCrimeChance]: report.crimeEvent?.chancePercent } : city;
+    return report.order ? { ...city, [planningOrderTargets]: { ...report.order.targets, chancePercent: report.crimeEvent?.chancePercent } } : city;
   } catch {
     // Match the other planning forecasts when a week exceeds safe arithmetic.
     return city;
@@ -232,7 +231,7 @@ export function standingRow(city:TileTrialState):string {
  const n=city.society!.standing;return `Standing ${n} · ${orderBand(n)}`;
 }
 export function crimeChanceRow(city:PlanningOrderCity):string {
- const chance=city[planningCrimeChance]??crimeChancePercent(city.society!.order.crime,idleWatchHouse(city,forecastWorkshopOperation(city)?.operatingIds));
+ const chance=city[planningOrderTargets]?.chancePercent??crimeChancePercent(city.society!.order.crime,idleWatchHouse(city,forecastWorkshopOperation(city)?.operatingIds));
  return `Crime events: ${chance}% a week`;
 }
 export const END_SCREEN_COPY:Record<'rebellion'|'assassination'|'wounds',{title:string;text:string}>={
