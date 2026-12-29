@@ -1,6 +1,6 @@
 <script lang="ts">
   import { tick } from 'svelte';
-  import type { CharacterLifeSessionState } from '@haven/core';
+  import { TRIAL_BUILDINGS, type CharacterLifeSessionState } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import { postChoices, postTeamView, postText, postSuffix, leadReason, POSTS_TEXT as copy } from './posts-view.js';
   export let session: CharacterLifeSessionState;
@@ -17,6 +17,8 @@
   $: npc = session.npcs.find(n=>n.character.id===npcId);
   $: choices = npc && !npc.postTileId ? postChoices(session,npcId) : [];
   $: selected = draft ?? choices.find(c=>!c.reason)?.tileId ?? '';
+  $: selectedBuilding = session.city.tiles.find(t=>t.id===selected)?.building;
+  $: selectedLabel = choices.find(choice=>choice.tileId===selected)?.label??postText(copy.proposed.unavailable,{building:selectedBuilding?`${TRIAL_BUILDINGS[selectedBuilding.typeId].name} (${selected})`:selected});
   $: shownTile = npc?.postTileId ?? tileId;
   $: team = postTeamView(session,shownTile);
   $: reason = locked ? copy.proposed.workLock : npc ? leadReason(session,npcId) : '';
@@ -41,10 +43,10 @@
     {:else}
       <label for={`npc-slot-${npcId}`}>{postText(copy.proposed.postLabel,{name:npc.character.name})}</label>
       <select id={`npc-slot-${npcId}`} value={selected} disabled={!!reason} aria-describedby={reason?`post-lock-${npcId}`:undefined} onchange={e=>onpick(e.currentTarget.value)}>
-        {#if draft&&!choices.some(c=>c.tileId===draft)}<option value={draft}>{copy.proposed.full}</option>{/if}
+        {#if draft&&!choices.some(c=>c.tileId===draft)}<option value={draft}>{selectedLabel}</option>{/if}
         {#each choices as choice}<option value={choice.tileId} disabled={!!choice.reason}>{choice.label}</option>{/each}
       </select>
-      {#if selected}<p data-post-selected>{choices.find(choice=>choice.tileId===selected)?.label}</p>{/if}
+      {#if selected}<p data-post-selected>{selectedLabel}</p>{/if}
       {#if choiceReason}<p id={`post-choice-${npcId}`} data-post-choice-reason>{choiceReason}</p>{/if}
       <button disabled={!!reason||!selected} aria-describedby={reason?`post-lock-${npcId}`:error?'life-assign-error':choiceReason?`post-choice-${npcId}`:!choices.some(c=>!c.reason)?`post-empty-${npcId}`:undefined} onclick={()=>run('ASSIGN_NPC',npcId,{tileId:selected})}>{copy.proposed.assign}</button>
       {#if !choices.some(c=>!c.reason)}<p id={`post-empty-${npcId}`}>{copy.proposed.none}</p>{/if}

@@ -1,8 +1,9 @@
 import { buildItemWeekContext, managerSlotTileIds, freePostPlaces, postPlaces, postPart, teamBonus, teamContributions, NPC_POSTS, npcTrainingSkill, sceneOpen, SCENE_OPEN, TRIAL_BUILDINGS, type CharacterLifeSessionState, type WorldNpc } from '@haven/core';
-import { forecastWorkshopOperation } from './society-view.js';
+import { workshopIdleReason } from './items-view.js';
+import { openWeek } from '../../simulation/src/character-life-command.js';
 import text from './posts-text.json' with { type: 'json' };
 import { barracksCounts, garrisonTrainingTerms, trainingWeeksLeft, trimGarrison } from '@haven/core';
-import { executeCharacterLifeCommand } from '@haven/simulation';
+import { executeCharacterLifeCommand, resolveWorkshopOperation } from '@haven/simulation';
 export { text as POSTS_TEXT };
 export function postText(pattern:string, values:Record<string,string|number>):string {
   return pattern.replace(/\{(\w+)\}/g,(_,key:string)=>String(values[key]??`{${key}}`));
@@ -18,11 +19,27 @@ function weeklyPreview(session:CharacterLifeSessionState) {
   if(!preview){preview=executeCharacterLifeCommand(session,{type:'END_WEEK',expectedRevision:session.city.revision,expectedWeek:session.city.world.week});previews.set(session,preview);}
   return preview;
 }
+function postFacts(opening:CharacterLifeSessionState) {
+  const ctx=buildItemWeekContext(opening);
+  let operation:ReturnType<typeof resolveWorkshopOperation>|undefined;
+  try {operation=resolveWorkshopOperation(opening.city,ctx);} catch { /* Match the other forecasts on unsafe weekly arithmetic. */ }
+  return {ctx,operation};
+}
+function postReason(city:CharacterLifeSessionState['city'],tileId:string,operation:ReturnType<typeof resolveWorkshopOperation>|undefined):string {
+  const b=city.tiles.find(t=>t.id===tileId)?.building;
+  if(!b?.enabled)return text.proposed.disabled;
+  if(b.typeId==='town-market')return '';
+  if(['smithy','hospital','drug-store'].includes(b.typeId)&&operation?.byTile[tileId])return workshopIdleReason(operation.byTile[tileId],b.workers)??'';
+  return operation?.operatingIds.has(tileId)?'':text.proposed.upkeep;
+}
+function bestMarket(opening:CharacterLifeSessionState,ctx:ReturnType<typeof buildItemWeekContext>):number {
+  return opening.city.tiles.reduce((best,tile)=>tile.building?.enabled&&tile.building.typeId==='town-market'?Math.max(best,teamBonus(ctx.posts[tile.id],s=>postPart('town-market',s))):best,0);
+}
 export function barracksView(session:CharacterLifeSessionState,tileId:string,workers?:number) {
-  const counts=barracksCounts(session.city,tileId),ctx=buildItemWeekContext(session),terms=garrisonTrainingTerms(ctx.posts[tileId]);
-  const b=session.city.tiles.find(t=>t.id===tileId)?.building,operation=forecastWorkshopOperation(session.city,session);
-  const lead=session.npcs.find(n=>n.postTileId===tileId&&n.postLead);
-  let reason=!b?.enabled?text.proposed.disabled:!operation?.operatingIds.has(tileId)?text.proposed.upkeep:!terms.hasLead?lead?absentReason(session,lead):text.trainingNeeds:'';
+  const opening=openWeek(session).session,{ctx,operation}=postFacts(opening);
+  const counts=barracksCounts(session.city,tileId),terms=garrisonTrainingTerms(ctx.posts[tileId]);
+  const b=session.city.tiles.find(t=>t.id===tileId)?.building,lead=opening.npcs.find(n=>n.postTileId===tileId&&n.postLead);
+  let reason=postReason(opening.city,tileId,operation)||(!terms.hasLead?lead?absentReason(opening,lead):text.trainingNeeds:'');
   if(reason&&counts.recruits.some(n=>n>0))reason=`${text.paused} ${reason}`;
   const preview=weeklyPreview(session);
   if(!preview.success&&!reason)reason=preview.error.message;
@@ -42,17 +59,17 @@ export function leadReason(session:CharacterLifeSessionState,npcId:string):strin
   return session.city.phase==='report'?text.proposed.planning:session.player.actions.pending?.npcId===npcId?text.proposed.refusal:sceneOpen(session,npcId)?SCENE_OPEN.message:'';
 }
 export function postTeamView(session:CharacterLifeSessionState,tileId:string) {
-  const b=session.city.tiles.find(t=>t.id===tileId)?.building,typeId=b?.typeId??'',ctx=buildItemWeekContext(session),team=ctx.posts[tileId];
-  const operation=forecastWorkshopOperation(session.city,session),operates=b?.enabled&&operation?.operatingIds.has(tileId);
-  const effective=operates?team:undefined,parts=teamContributions(effective,s=>postPart(typeId,s));
-  const people=session.npcs.filter(n=>n.postTileId===tileId).sort((a,b)=>a.character.id<b.character.id?-1:1);
+  const opening=openWeek(session).session,{ctx,operation}=postFacts(opening);
+  const b=opening.city.tiles.find(t=>t.id===tileId)?.building,typeId=b?.typeId??'',team=ctx.posts[tileId],reason=postReason(opening.city,tileId,operation);
+  const effective=reason?undefined:team,parts=teamContributions(effective,s=>postPart(typeId,s));
+  const people=opening.npcs.filter(n=>n.postTileId===tileId).sort((a,b)=>a.character.id<b.character.id?-1:1);
   const members=people.map(n=>{
     const working=!!effective?.members.some(m=>m.id===n.character.id);
     return {id:n.character.id,name:n.character.name,lead:n.postLead,counted:parts.find(p=>p.id===n.character.id)?.counted??false,part:(parts.find(p=>p.id===n.character.id)?.numerator??0)/NPC_POSTS.helperDivisor,working,
-      reason:working?text.proposed.working:!b?.enabled?text.proposed.disabled:!operates?text.proposed.upkeep:absentReason(session,n),makeLeadReason:leadReason(session,n.character.id)};
+      reason:working?text.proposed.working:reason||absentReason(opening,n),makeLeadReason:leadReason(session,n.character.id)};
   });
   const relations:string[]=[];
-  for(const bond of session.bonds){
+  for(const bond of opening.bonds){
     const a=members.find(n=>n.id===bond.a),b=members.find(n=>n.id===bond.b);
     if(!a||!b)continue;
     if(bond.closeness>=NPC_POSTS.friendMin)relations.push(postText(text.friends,{a:a.name,b:b.name}));
@@ -66,13 +83,14 @@ export function postTeamView(session:CharacterLifeSessionState,tileId:string) {
 }
 export function postChoices(session:CharacterLifeSessionState,npcId:string) {
   const npc=session.npcs.find(n=>n.character.id===npcId);if(!npc)return [];
-  const ctx=buildItemWeekContext(session),operation=forecastWorkshopOperation(session.city,session);
+  const opening=openWeek(session).session,{ctx}=postFacts(opening);
   return managerSlotTileIds(session.city).map(tileId=>{
     const b=session.city.tiles.find(t=>t.id===tileId)!.building!,free=freePostPlaces(session,tileId),places=postPlaces(b.typeId,b.level);
     const hasTeam=session.npcs.some(n=>n.postTileId===tileId),role=hasTeam?text.helps.toLowerCase():text.leads.toLowerCase();
-    const preview={...session,npcs:session.npcs.map(n=>n.character.id===npcId?{...n,postTileId:tileId,postLead:!hasTeam}:n)},team=buildItemWeekContext(preview).posts[tileId];
-    const addition=operation?.operatingIds.has(tileId)?teamBonus(team,s=>postPart(b.typeId,s))-teamBonus(ctx.posts[tileId],s=>postPart(b.typeId,s)):0;
-    const reason=free===0?text.proposed.full:'',note=!b.enabled?text.proposed.disabled:!operation?.operatingIds.has(tileId)?text.proposed.upkeep:'';
+    const preview={...opening,npcs:opening.npcs.map(n=>n.character.id===npcId?{...n,postTileId:tileId,postLead:!hasTeam}:n)},{ctx:after,operation}=postFacts(preview);
+    const note=postReason(preview.city,tileId,operation);
+    const addition=note?0:b.typeId==='town-market'?bestMarket(preview,after)-bestMarket(opening,ctx):teamBonus(after.posts[tileId],s=>postPart(b.typeId,s))-teamBonus(ctx.posts[tileId],s=>postPart(b.typeId,s));
+    const reason=free===0?text.proposed.full:'';
     const unit=postUnit(b.typeId),building=`${TRIAL_BUILDINGS[b.typeId].name} (${tileId})`;
     return {tileId,free,places,role,addition,reason,label:postText(reason?text.proposed.fullPost:text.proposed.places,{building,free,places,role,unit:text.proposed[unit],addition,suffix:postSuffix(unit),reason})+(!reason&&note?` · ${note}`:'')};
   }).sort((a,b)=>Number(!!a.reason)-Number(!!b.reason));

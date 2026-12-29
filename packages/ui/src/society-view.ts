@@ -89,7 +89,7 @@ export function workforceSummary(city:TileTrialState):string {
 }
 import { buildItemWeekContext, OUTSIDE_PLOTS, OUTSIDE_TRIAL as O, outsidePlot, type CharacterLifeSessionState, type TileTrialReport } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
-import { payNpcWages } from '../../simulation/src/household-week.js';
+import { openWeek } from '../../simulation/src/character-life-command.js';
 import { runTileTrialWeek } from '../../simulation/src/tile-trial-week.js';
 import { formatMilli } from './milli-format.js';
 export function outsideRings(city:TileTrialState) {
@@ -103,7 +103,7 @@ export function outsideRings(city:TileTrialState) {
 }
 function workshopOpening(city: TileTrialState, session?: CharacterLifeSessionState) {
   if (!session) return { city, context: undefined };
-  const opening = payNpcWages(session).session;
+  const opening = openWeek(session).session;
   return { city: opening.city, context: buildItemWeekContext(opening) };
 }
 export function forecastWorkshopOperation(city: TileTrialState, session?: CharacterLifeSessionState) {
@@ -168,7 +168,7 @@ export function planningOrderCity(session: CharacterLifeSessionState): PlanningO
   if (city.phase !== 'planning') return city;
   const penalty = stressPenalty(player.needs, player.character.emotions.stress, city.world.week);
   try {
-    const opening = payNpcWages(session).session;
+    const opening = openWeek(session).session;
     const terms = mansionTerms(opening);
     if (!terms) return city;
     const { levyPercent, donatedThisWeekMilli } = player.purse;
