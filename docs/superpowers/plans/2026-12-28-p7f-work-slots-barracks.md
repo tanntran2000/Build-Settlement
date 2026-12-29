@@ -104,6 +104,8 @@
 
 **Browser tests in F1.** The Tester's full smoke at `55186cdea7701fe941441cb666dbea00b46341d8` gave 744 passed and 23 failed. All 23 are old tests of the rule "one building, one worker" or of an old save row; none is a product fault. The owner (Tân) approved the change on 2026-12-29 (Vietnam time), verbatim: "Cho sửa 23 test". It covers four files under `tests/e2e/`: `character-life-navigation.helpers.ts`, `character-life-navigation.spec.ts`, `mansion-rooms.spec.ts` and `world-npc-session.spec.ts`. The exact changes, expected texts included, are in `docs/codex-handoff/carry-over/briefs/p7f-f1-browser-tests-tuf.md` on `docs/codex-handoff`. No product file changes. Any other failing test is a HOLD.
 
+The Builder stopped under AGENTS §4 after two rounds on the new test helper `withOnePlaceLeft` (packet `carry-over/p7f-f1-local/hold-3/` at `f943b351`). The owner (Tân) released a third round on 2026-12-29, verbatim: "Cho sửa lượt 3 F1". It covers the one line in `docs/codex-handoff/carry-over/briefs/p7f-f1-hold3-release-tuf.md`.
+
 **For F2**
 
 13. **Raid.** Deaths = max(0, min(all workers of enabled Watch Houses and Barracks, 1 / 2 / 3) − ⌊soldiers in enabled Barracks / 4⌋). The dead are chosen by kind over the whole city: Watch House guards, Barracks guards, recruits with the fewest weeks, soldiers; within a kind in today's order of `city.tiles`. A raid still needs at least one worker there to happen.
