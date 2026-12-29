@@ -1,0 +1,57 @@
+UTC 2026-12-29T10:03:37.713Z
+HEAD 751414446ab0e94b790564728e79de13925142c8
+Tree b6a66234c392f1887d7a1a70bbe40ab425a94db0
+Command: npm run test:architecture
+
+[Compact excerpt; complete raw output retained privately, original hash in execution-inventory.csv]
+ℹ tests 154
+ℹ pass 154
+ℹ fail 0
+ℹ duration_ms 20985.465
+✔ s1: expression-valued context="module" generics={"T"} gets its actual multiline location (29.6163ms)
+✔ s1: expression-valued context="module" generics={'T'} gets its actual multiline location (28.6539ms)
+✔ s1: expression-valued context="module" generics={`T`} gets its actual multiline location (27.8619ms)
+✔ s1: expression-valued context="module" generics={typeName} gets its actual multiline location (34.6525ms)
+✔ s1: parser fallback retains every required dependency syntax in instance body (198.6042ms)
+✔ s1: parser fallback retains every required dependency syntax in module body (196.2164ms)
+✔ s1: fallback keeps both body type violations and attribute locations across script blocks (20.7818ms)
+✔ s1: BOM ranges preserve multiline attribute and body locations (22.9481ms)
+✔ s1: fallback reports computed body imports alongside the unsupported attribute (18.8688ms)
+✔ s1: fallback distinguishes actual script attributes from comment/string/markup/CSS lookalikes (35.7031ms)
+✔ s1: a malformed body remains an INCOMPLETE parse failure (18.0386ms)
+✔ s1: the reported expression-attribute CLI reproduction exits 2 with line and reason (1453.6645ms)
+✔ scan includes exactly eligible production .ts/.svelte, recursively (35.1999ms)
+✔ computed dependency cannot pass: import(name); (17.93ms)
+✔ computed dependency cannot pass: import(`@haven/${name}`); (16.7674ms)
+✔ computed dependency cannot pass: import('@haven/' + name); (19.7088ms)
+✔ computed dependency cannot pass: require(name); (17.4569ms)
+✔ computed dependency cannot pass: require(); (16.1907ms)
+✔ unresolved internal/relative dependency: import './missing'; (16.7787ms)
+✔ unresolved internal/relative dependency: import '@haven/core/no-such-file'; (19.3332ms)
+✔ unresolved internal/relative dependency: import '@haven/core/../../missing'; (16.0982ms)
+✔ relative asset imports resolve without expanding the production scan (23.0197ms)
+✔ parse error is incomplete verification: packages/core/src/index.ts const = ; (18.4152ms)
+✔ parse error is incomplete verification: packages/ui/src/Bad.svelte <script lang="ts">const = ;</script> (17.0971ms)
+✔ parse error is incomplete verification: packages/ui/src/Bad.svelte <script>import "@haven/core";</script><div> (17.6847ms)
+✔ missing and empty scope fail without fabricated line numbers (14.5382ms)
+✔ a scope containing only excluded files is empty (20.4257ms)
+✔ unreadable root and source preserve path/cause without a line (16.1097ms)
+✔ manifest failure cannot make internal imports appear external (16.787ms)
+✔ two/three package cycles include a witness and every import location (25.935ms)
+✔ within-package file cycles are legal, package DAG has no cycles (18.2083ms)
+✔ diagnostics and graph output are stable across scans and creation order (36.7625ms)
+✔ symlink escape is verification failure, never scanned or followed (44.6206ms)
+✔ a source root symlink cannot escape and an internal symlink can be scanned (43.7866ms)
+✔ inspected TypeScript, Svelte and local config code is never executed (19.384ms)
+✔ CLI exit 0/1/2 means PASS/VIOLATION/INCOMPLETE; output is stable JSON (8090.2038ms)
+ℹ tests 154
+ℹ suites 0
+ℹ pass 154
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 20985.465
+
+Exit: 0
+End UTC 2026-12-29T10:03:59.029Z

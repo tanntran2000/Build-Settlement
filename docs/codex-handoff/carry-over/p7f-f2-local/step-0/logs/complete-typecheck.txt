@@ -1,0 +1,39 @@
+UTC 2026-12-29T10:03:06.018Z
+HEAD 751414446ab0e94b790564728e79de13925142c8
+Tree b6a66234c392f1887d7a1a70bbe40ab425a94db0
+Command: npm run typecheck
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: <local-path>
+Getting Svelte diagnostics...
+
+svelte-check found 0 errors and 0 warnings
+
+Exit: 0
+End UTC 2026-12-29T10:03:32.317Z

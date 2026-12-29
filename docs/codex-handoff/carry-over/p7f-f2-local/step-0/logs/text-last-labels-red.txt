@@ -1,0 +1,53 @@
+UTC 2026-12-29T09:59:50.590Z
+HEAD 44584407202b2b5b3c5301ea9d5cd572fa9f58a9
+Tree c09beb3bfe5ed3ddf3066eef2aa975714f6f0111
+Command: node <local-path>
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  {
+    barracks: 'Barracks training',
+    helping: 'helping',
+    resume: 'Resume this building before assigning workers.',
+-   retry: 'Try again',
+    team: 'Building team',
+    tileLock: 'Plan next week to manage this building.'
+  }
+
+    at Object.<anonymous> (<local-path>
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: {
+    team: 'Building team',
+    barracks: 'Barracks training',
+    tileLock: 'Plan next week to manage this building.',
+    resume: 'Resume this building before assigning workers.',
+    helping: 'helping'
+  },
+  expected: {
+    team: 'Building team',
+    barracks: 'Barracks training',
+    tileLock: 'Plan next week to manage this building.',
+    resume: 'Resume this building before assigning workers.',
+    helping: 'helping',
+    retry: 'Try again'
+  },
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+Exit: 1
+End UTC 2026-12-29T09:59:50.703Z

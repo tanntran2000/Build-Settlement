@@ -1,0 +1,11 @@
+const fs=require('node:fs'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process');
+const file='packages/ui/src/posts-summary-text.json';
+assert(fs.existsSync(file),'New summary, helper-count and building-lock lines must be stored in data');
+const expected={team:'Building team',barracks:'Barracks training',tileLock:'Plan next week to manage this building.',resume:'Resume this building before assigning workers.',helping:'helping',retry:'Try again'};
+assert.deepEqual(JSON.parse(fs.readFileSync(file,'utf8')),expected);
+const plan=spawnSync('git',['show','eae47dcff9cb8abbda554b73312e632430d06b51:docs/superpowers/plans/2026-12-28-p7f-work-slots-barracks.md'],{shell:false,encoding:'utf8'});assert.equal(plan.status,0);
+const approved=JSON.parse(fs.readFileSync('packages/ui/src/posts-text.json','utf8'));delete approved.proposed;
+const cards=JSON.parse(fs.readFileSync('packages/ui/src/posts-text.json','utf8')).proposed;assert.equal(cards.reportTitle,'Barracks');assert.equal(cards.reportRegion,'Barracks report');
+Object.assign(approved,JSON.parse(fs.readFileSync('packages/ui/src/raid-text.json','utf8')));
+for(const value of Object.values(approved))assert(plan.stdout.includes('"'+value+'"'),value);
+console.log(`Approved copy ${Object.keys(approved).length}/14 exact; summary, lock, retry and report labels in data; exit=0`);

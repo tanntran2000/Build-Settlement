@@ -1,0 +1,92 @@
+UTC 2026-12-29T08:52:40.051Z
+Command: node node_modules/@playwright/test/cli.js test tests/e2e/work-slots.spec.ts --grep Barracks|retried --trace off
+
+Running 3 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\work-slots.spec.ts:54:1 › Barracks card previews training; close and replace ask once, cancel changes nothing and focus returns (5.7s)
+  x  2 [chromium] › tests\e2e\work-slots.spec.ts:70:1 › 375 px keeps a three-NPC team and Barracks readable with 100 NPCs (160ms)
+  x  3 [chromium] › tests\e2e\work-slots.spec.ts:81:1 › new cards load on opening and a failed card can be retried (5.8s)
+
+
+  1) [chromium] › tests\e2e\work-slots.spec.ts:54:1 › Barracks card previews training; close and replace ask once, cancel changes nothing and focus returns 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Barracks training', { exact: true }).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Barracks training', { exact: true }).first() with timeout 5000ms
+      - waiting for getByText('Barracks training', { exact: true }).first()
+
+
+      54 | test('Barracks card previews training; close and replace ask once, cancel changes nothing and focus returns',async({page})=>{
+      55 |   const s=await start(page,barrackTown());await go(page,'city');await page.getByTestId('trial-tile-service-1').click();
+    > 56 |   const open=page.getByText('Barracks training',{exact:true}).first();await expect(open).toBeVisible();await open.click();
+         |                                                                                          ^
+      57 |   const card=page.getByRole('region',{name:'Barracks training',exact:true});await expect(card).toContainText('Guards: 2');await expect(card).toContainText('Soldiers: 3');
+      58 |   await picture(page,'03-barracks-training-1280','[aria-label="Barracks training"]');
+      59 |   const pause=page.getByRole('region',{name:'Manage tile',exact:true}).getByRole('button',{name:'Pause',exact:true});
+        at <local-path>\tests\e2e\work-slots.spec.ts:56:90
+
+    Error Context: test-results\work-slots-Barracks-card-p-a76f3-s-nothing-and-focus-returns-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\work-slots.spec.ts:70:1 › 375 px keeps a three-NPC team and Barracks readable with 100 NPCs 
+
+    RangeError: No more epithets are available for this NPC key.
+
+       at ..\..\packages\core\src\world\npc-generator.ts:129
+
+      127 |   const culture = catalog.cultures[catalog.originCulture[origin]];
+      128 |   const given = drawOne(random, culture.given), first = drawOne(random, culture.epithets);
+    > 129 |   if (source !== 'city' && nameSalt >= culture.epithets.length) throw new RangeError('No more epithets are available for this NPC key.');
+          |                                                                       ^
+      130 |   const name = source === 'city' ? cityNpcName(seed, week, slot as number, nameSalt)
+      131 |     : given + ' ' + drawEpithet(seed, id, culture.epithets, first, nameSalt);
+      132 |   const age = source === 'city' ? drawRange(random, row.age!)
+        at generateNpc (<local-path>\packages\core\src\world\npc-generator.ts:129:71)
+        at barrackTown (<local-path>\tests\e2e\work-slots.spec.ts:24:27)
+        at <local-path>\tests\e2e\work-slots.spec.ts:71:11
+
+    Error Context: test-results\work-slots-375-px-keeps-a--38aac-acks-readable-with-100-NPCs-chromium\error-context.md
+
+  3) [chromium] › tests\e2e\work-slots.spec.ts:81:1 › new cards load on opening and a failed card can be retried 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Barracks training', { exact: true }).first()
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Barracks training', { exact: true }).first() with timeout 5000ms
+      - waiting for getByText('Barracks training', { exact: true }).first()
+
+
+      82 |   let requests=0;await page.route('**/assets/BarracksCard-*.js',route=>++requests===1?route.abort():route.continue());
+      83 |   await start(page,barrackTown());expect(requests).toBe(0);await go(page,'city');await page.getByTestId('trial-tile-service-1').click();expect(requests).toBe(0);
+    > 84 |   const open=page.getByText('Barracks training',{exact:true}).first();await expect(open).toBeVisible();await open.click();
+         |                                                                                          ^
+      85 |   await expect(page.getByText('Could not load this panel.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Try again',exact:true}).click();
+      86 |   await expect(page.getByRole('region',{name:'Barracks training',exact:true})).toBeVisible();expect(requests).toBe(2);
+      87 | });
+        at <local-path>\tests\e2e\work-slots.spec.ts:84:90
+
+    Error Context: test-results\work-slots-new-cards-load--3bf37--failed-card-can-be-retried-chromium\error-context.md
+
+  3 failed
+    [chromium] › tests\e2e\work-slots.spec.ts:54:1 › Barracks card previews training; close and replace ask once, cancel changes nothing and focus returns 
+    [chromium] › tests\e2e\work-slots.spec.ts:70:1 › 375 px keeps a three-NPC team and Barracks readable with 100 NPCs 
+    [chromium] › tests\e2e\work-slots.spec.ts:81:1 › new cards load on opening and a failed card can be retried 
+(node:11484) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:25952) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:13592) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit: 1
+End UTC 2026-12-29T08:53:00.478Z

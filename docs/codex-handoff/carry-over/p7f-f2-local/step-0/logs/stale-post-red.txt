@@ -1,0 +1,42 @@
+UTC 2026-12-29T09:22:08.599Z
+HEAD 1378d9ec9687c90cf8a89bba508dd1b7cce9b5b4
+Tree 19013dbb424ea676aa91e42da69239ab9ba94d63
+Command: node node_modules/@playwright/test/cli.js test tests/e2e/work-slots.spec.ts --grep stale full-post --trace off
+
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests\e2e\work-slots.spec.ts:87:1 › a stale full-post draft names its reason before the press and retains the refusal across Work tab remounts (6.2s)
+
+
+  1) [chromium] › tests\e2e\work-slots.spec.ts:87:1 › a stale full-post draft names its reason before the press and retains the refusal across Work tab remounts 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-post-choice-reason]')
+    Expected: "Every place there is taken."
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveText" locator('[data-post-choice-reason]') with timeout 5000ms
+      - waiting for locator('[data-post-choice-reason]')
+
+
+      90 |   await selectPerson(page,s.npcs[1].character.id);await selectArea(page,'Work');await page.locator(`#npc-slot-${s.npcs[1].character.id}`).selectOption('forest-1');await page.getByRole('button',{name:'Assign',exact:true}).click();
+      91 |   await selectPerson(page,s.npcs[0].character.id);const revision=await page.getByTestId('life-shell').getAttribute('data-revision');
+    > 92 |   await expect(page.locator('[data-post-choice-reason]')).toHaveText('Every place there is taken.');await page.getByRole('button',{name:'Assign',exact:true}).click();
+         |                                                           ^
+      93 |   await expect(page.locator('#life-assign-error')).toHaveText('Every place there is taken.');await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision',revision!);
+      94 |   await selectArea(page,'Description');await selectArea(page,'Work');await expect(page.locator('#life-assign-error')).toHaveText('Every place there is taken.');
+      95 | });
+        at <local-path>\tests\e2e\work-slots.spec.ts:92:59
+
+    Error Context: test-results\work-slots-a-stale-full-po-d2521-al-across-Work-tab-remounts-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\work-slots.spec.ts:87:1 › a stale full-post draft names its reason before the press and retains the refusal across Work tab remounts 
+(node:5864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit: 1
+End UTC 2026-12-29T09:22:21.609Z

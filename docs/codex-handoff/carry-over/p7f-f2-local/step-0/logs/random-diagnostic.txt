@@ -1,0 +1,30 @@
+UTC 2026-12-29T09:06:10.344Z
+HEAD 905fcd12918009824825486d3ca780ad8ee96a14
+Tree 79a3bb777fa47b5088cc6c7eb363d1d9cc45a9c0
+Command: node <local-path> random
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: seed=1 step=3 END_WEEK
+    at counts (<local-path>
+    at Object.<anonymous> (<local-path>
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+Exit: 1
+End UTC 2026-12-29T09:06:10.580Z

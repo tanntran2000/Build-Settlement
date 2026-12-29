@@ -1,0 +1,29 @@
+UTC 2026-12-29T09:50:42.815Z
+HEAD b83b902e6e0aa52d9e7edc0ce2c6132cb5b0f3bb
+Tree b32eda66c306b3c1c085812e0f0a59985cfc0937
+Command: node <local-path>
+node:internal/assert/utils:77
+    throw err;
+    ^
+
+AssertionError [ERR_ASSERTION]: New summary, helper-count and building-lock lines must be stored in data
+    at Object.<anonymous> (<local-path>
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+Exit: 1
+End UTC 2026-12-29T09:50:42.917Z

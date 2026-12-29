@@ -1,0 +1,34 @@
+UTC 2026-12-29T09:11:16.720Z
+HEAD 905fcd12918009824825486d3ca780ad8ee96a14
+Tree 79a3bb777fa47b5088cc6c7eb363d1d9cc45a9c0
+Command: node <local-path> random
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
++ actual - expected
+
++ 0
+- -0
+
+    at Object.<anonymous> (<local-path>
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: 0,
+  expected: -0,
+  operator: 'strictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+Exit: 1
+End UTC 2026-12-29T09:11:17.088Z

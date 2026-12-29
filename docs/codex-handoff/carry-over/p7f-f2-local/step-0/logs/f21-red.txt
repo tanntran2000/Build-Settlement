@@ -1,0 +1,172 @@
+UTC 2026-12-29T08:41:40.926Z
+Command: npm test -- packages/ui/src/__tests__/posts-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/posts-view.test.ts
+
+
+ RUN  v4.1.12 <local-path>
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts (20 tests | 20 failed) 122ms
+   × shows the shared weekly sum for farm 24ms
+   × shows the shared weekly sum for processor 8ms
+   × shows the shared weekly sum for sheep-pasture 6ms
+   × shows the shared weekly sum for herb-garden 6ms
+   × shows the shared weekly sum for logging 6ms
+   × shows the shared weekly sum for mine 6ms
+   × shows the shared weekly sum for quarry 6ms
+   × shows the shared weekly sum for workshop 6ms
+   × shows the shared weekly sum for weaver 5ms
+   × shows the shared weekly sum for smithy 5ms
+   × shows the shared weekly sum for town-market 5ms
+   × shows the shared weekly sum for town-hall 4ms
+   × shows the shared weekly sum for watch-house 4ms
+   × shows the shared weekly sum for military-barracks 3ms
+   × shows the shared weekly sum for hospital 4ms
+   × shows the shared weekly sum for drug-store 4ms
+   × shows free places, role and marginal output; puts full buildings last with their reason 6ms
+   × names the absent lead, keeps helpers at half and names the working restriction 5ms
+   × names friends and the excluded rival with a zero part 5ms
+   × previews posting without mutating the session and blocks Make lead before a refusal is answered 4ms
+
+ Test Files  1 failed (1)
+      Tests  20 failed (20)
+   Start at  15:41:41
+   Duration  1.21s (transform 637ms, setup 0ms, import 824ms, tests 122ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 20 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for farm
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for processor
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for sheep-pasture
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for herb-garden
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for logging
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for mine
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for quarry
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for workshop
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for weaver
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for town-market
+AssertionError: expected +0 to be 14 // Object.is equality
+
+- Expected
++ Received
+
+- 14
++ 0
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts:19:59
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/20]⎯
+
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for smithy
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for hospital
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for drug-store
+AssertionError: expected +0 to be 3 // Object.is equality
+
+- Expected
++ Received
+
+- 3
++ 0
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts:19:59
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/20]⎯
+
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for town-hall
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for watch-house
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows the shared weekly sum for military-barracks
+AssertionError: expected +0 to be 7 // Object.is equality
+
+- Expected
++ Received
+
+- 7
++ 0
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts:19:59
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/20]⎯
+
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > shows free places, role and marginal output; puts full buildings last with their reason
+AssertionError: expected undefined to match object { free: 2, places: 3, …(3) }
+
+- Expected:
+{
+  "addition": 1,
+  "free": 2,
+  "places": 3,
+  "reason": "",
+  "role": "helps",
+}
+
++ Received:
+undefined
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts:27:16
+     25|   s.npcs[1].postTileId='service-1';s.npcs[1].postLead=true;
+     26|   const rows=postChoices(s,s.npcs[2].character.id),mine=rows.find(r=>r…
+     27|   expect(mine).toMatchObject({free:2,places:3,role:'helps',addition:1,…
+       |                ^
+     28|   expect(mine.label).toContain('Mine · 2 of 3 places free · helps · ou…
+     29|   expect(rows.at(-1)).toMatchObject({tileId:'service-1',free:0,reason:…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/20]⎯
+
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > names the absent lead, keeps helpers at half and names the working restriction
+AssertionError: expected +0 to be 4 // Object.is equality
+
+- Expected
++ Received
+
+- 4
++ 0
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts:34:22
+     32|   const s=town();s.npcs[0].interaction.orderedRest=true;
+     33|   const view=postTeamView(s,'field-1');
+     34|   expect(view.total).toBe(4);expect(view.members[0]).toMatchObject({wo…
+       |                      ^
+     35|   expect(view.leadWarning).toBe(`${s.npcs[0].character.name} leads but…
+     36| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/20]⎯
+
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > names friends and the excluded rival with a zero part
+AssertionError: expected +0 to be 11 // Object.is equality
+
+- Expected
++ Received
+
+- 11
++ 0
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts:41:22
+     39|   s.bonds.push({a,b,closeness:60,rivalry:60} as typeof s.bonds[number]…
+     40|   const view=postTeamView(s,'field-1');
+     41|   expect(view.total).toBe(11);expect(view.members[1].part).toBe(0);
+       |                      ^
+     42|   expect(view.relations).toContain(`${s.npcs[0].character.name} and ${…
+     43|   expect(view.relations).toContain(`${s.npcs[0].character.name} and ${…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/20]⎯
+
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > previews posting without mutating the session and blocks Make lead before a refusal is answered
+TypeError: Cannot read properties of undefined (reading 'makeLeadReason')
+ ❯ packages/ui/src/__tests__/posts-view.test.ts:47:67
+     45| it('previews posting without mutating the session and blocks Make lead…
+     46|   const s=town(),before=JSON.stringify(s);postChoices(s,s.npcs[2].char…
+     47|   s.city.phase='report';expect(postTeamView(s,'field-1').members[1].ma…
+       |                                                                   ^
+     48| });
+     49|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/20]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T08:41:42.865Z

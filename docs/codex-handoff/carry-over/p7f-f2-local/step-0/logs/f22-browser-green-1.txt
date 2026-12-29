@@ -1,0 +1,67 @@
+UTC 2026-12-29T08:55:50.197Z
+Command: node node_modules/@playwright/test/cli.js test tests/e2e/work-slots.spec.ts --trace off
+
+Running 5 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\work-slots.spec.ts:30:1 › Work tab lists free places with the marginal part and full posts last (631ms)
+  ok 2 [chromium] › tests\e2e\work-slots.spec.ts:38:1 › the building team names rivals, changes the lead and retains keyboard focus (807ms)
+  ok 3 [chromium] › tests\e2e\work-slots.spec.ts:54:1 › Barracks card previews training; close and replace ask once, cancel changes nothing and focus returns (1.1s)
+  x  4 [chromium] › tests\e2e\work-slots.spec.ts:70:1 › 375 px keeps a three-NPC team and Barracks readable with 100 NPCs (90ms)
+  x  5 [chromium] › tests\e2e\work-slots.spec.ts:81:1 › new cards load on opening and a failed card can be retried (5.8s)
+
+
+  1) [chromium] › tests\e2e\work-slots.spec.ts:70:1 › 375 px keeps a three-NPC team and Barracks readable with 100 NPCs 
+
+    RangeError: No more epithets are available for this NPC key.
+
+       at ..\..\packages\core\src\world\npc-generator.ts:129
+
+      127 |   const culture = catalog.cultures[catalog.originCulture[origin]];
+      128 |   const given = drawOne(random, culture.given), first = drawOne(random, culture.epithets);
+    > 129 |   if (source !== 'city' && nameSalt >= culture.epithets.length) throw new RangeError('No more epithets are available for this NPC key.');
+          |                                                                       ^
+      130 |   const name = source === 'city' ? cityNpcName(seed, week, slot as number, nameSalt)
+      131 |     : given + ' ' + drawEpithet(seed, id, culture.epithets, first, nameSalt);
+      132 |   const age = source === 'city' ? drawRange(random, row.age!)
+        at generateNpc (<local-path>\packages\core\src\world\npc-generator.ts:129:71)
+        at barrackTown (<local-path>\tests\e2e\work-slots.spec.ts:24:27)
+        at <local-path>\tests\e2e\work-slots.spec.ts:71:11
+
+    Error Context: test-results\work-slots-375-px-keeps-a--38aac-acks-readable-with-100-NPCs-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\work-slots.spec.ts:81:1 › new cards load on opening and a failed card can be retried 
+
+    Error: expect(locator).toBeVisible() failed
+
+    Locator: getByText('Could not load this panel.', { exact: true })
+    Expected: visible
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toBeVisible" getByText('Could not load this panel.', { exact: true }) with timeout 5000ms
+      - waiting for getByText('Could not load this panel.', { exact: true })
+
+
+      83 |   await start(page,barrackTown());expect(requests).toBe(0);await go(page,'city');await page.getByTestId('trial-tile-service-1').click();expect(requests).toBe(0);
+      84 |   const open=page.getByText('Barracks training',{exact:true}).first();await expect(open).toBeVisible();await open.click();
+    > 85 |   await expect(page.getByText('Could not load this panel.',{exact:true})).toBeVisible();await page.getByRole('button',{name:'Try again',exact:true}).click();
+         |                                                                           ^
+      86 |   await expect(page.getByRole('region',{name:'Barracks training',exact:true})).toBeVisible();expect(requests).toBe(2);
+      87 | });
+      88 |
+        at <local-path>\tests\e2e\work-slots.spec.ts:85:75
+
+    Error Context: test-results\work-slots-new-cards-load--3bf37--failed-card-can-be-retried-chromium\error-context.md
+
+  2 failed
+    [chromium] › tests\e2e\work-slots.spec.ts:70:1 › 375 px keeps a three-NPC team and Barracks readable with 100 NPCs 
+    [chromium] › tests\e2e\work-slots.spec.ts:81:1 › new cards load on opening and a failed card can be retried 
+  3 passed (15.3s)
+(node:16176) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit: 1
+End UTC 2026-12-29T08:56:06.041Z

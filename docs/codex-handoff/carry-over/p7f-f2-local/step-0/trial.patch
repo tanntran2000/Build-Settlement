@@ -1,0 +1,1549 @@
+diff --git a/packages/core/src/posts/rules.ts b/packages/core/src/posts/rules.ts
+index 4c0c5400..7971b083 100644
+--- a/packages/core/src/posts/rules.ts
++++ b/packages/core/src/posts/rules.ts
+@@ -5,6 +5,8 @@ import { ITEM_CATALOG, effectiveSkills, npcSkills, isWearable, isOpenItemSlot, t
+ import { npcCityPostActive } from '../mansion/rules.js';
+ import { ntrPostSkills } from '../ntr/rules.js';
+ import { NPC_POSTS, postPlaces } from './catalog.js';
++import { ITEM_TRIAL } from '../trial/items.js';
++import { CRAFT_TRIAL } from '../trial/recipes.js';
+ export interface PostTeam {
+   members: {
+     id: string;
+@@ -51,9 +53,9 @@ export function settlePostLeads(npcs: WorldNpc[], city: TileTrialState): string[
+   }
+   return promoted;
+ }
+-export function teamBonus(team: PostTeam | undefined, part: (skills: Skills) => number): number {
++export function teamContributions(team: PostTeam | undefined, part: (skills: Skills) => number): {id:string;numerator:number;counted:boolean}[] {
+   if (!team)
+-    return 0;
++    return [];
+   const values = new Map(team.members.map(m => [m.id, Math.max(0, part(m.skills))])), lead = team.members.find(m => m.lead), helpers = new Set(team.members.filter(m => !m.lead).map(m => m.id));
+   if (lead)
+     for (const [a, b] of team.rivals) {
+@@ -65,7 +67,23 @@ export function teamBonus(team: PostTeam | undefined, part: (skills: Skills) =>
+   for (const [a, b] of [...team.rivals].sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1))
+     if (helpers.has(a) && helpers.has(b))
+       helpers.delete(values.get(a)! < values.get(b)! ? a : values.get(a)! > values.get(b)! ? b : a > b ? a : b);
+-  return Math.floor(((lead ? values.get(lead.id)! : 0) * NPC_POSTS.helperDivisor + [...helpers].reduce((sum, id) => sum + values.get(id)!, 0)) / NPC_POSTS.helperDivisor);
++  return team.members.map(m => ({id:m.id,numerator:m.lead ? values.get(m.id)!*NPC_POSTS.helperDivisor : helpers.has(m.id) ? values.get(m.id)! : 0,counted:m.lead||helpers.has(m.id)}));
++}
++export function teamBonus(team: PostTeam | undefined, part: (skills: Skills) => number): number {
++  return Math.floor(teamContributions(team,part).reduce((n,m)=>n+m.numerator,0)/NPC_POSTS.helperDivisor);
++}
++export function outputPart(skills: Skills, skill: keyof Skills): number {
++  const e=ITEM_TRIAL.effects;
++  return Math.min(e.outputCapPercent,Math.floor(Math.max(0,skills[skill]-e.threshold)/e.outputStep)*e.outputPercent);
++}
++export function postPart(typeId:string, skills:Skills):number {
++  const e=ITEM_TRIAL.effects,skill=NPC_POSTS.skills[typeId];
++  if(!skill)return 0;
++  if(typeId==='town-market')return Math.min(e.marketCapPercent,Math.floor(Math.max(0,skills.negotiation-e.threshold)/e.marketStep));
++  if(typeId==='town-hall')return Math.floor(Math.max(0,skills.negotiation-e.threshold)/e.authorityStep);
++  if(typeId==='watch-house'||typeId==='military-barracks')return Math.min(e.securityCap,Math.floor(Math.max(0,skills.combat-e.threshold)/e.securityStep));
++  if(['smithy','hospital','drug-store'].includes(typeId))return CRAFT_TRIAL.skillSteps.filter(step=>skills[skill]>=step).length;
++  return outputPart(skills,skill);
+ }
+ export function buildPostWork(city: TileTrialState, npcs: readonly WorldNpc[], bonds: readonly NpcBond[] = []) {
+   const tiles = new Map(city.tiles.map(tile => [tile.id, tile])), people = new Map<string, WorldNpc>(), posts: Record<string, PostTeam> = {}, workedAt = new Map<string, string>(), neighbours = new Map<string, {
+@@ -119,3 +137,16 @@ export function buildPostWork(city: TileTrialState, npcs: readonly WorldNpc[], b
+ export function buildPostTeams(city: TileTrialState, npcs: readonly WorldNpc[], bonds: readonly NpcBond[] = []): Record<string, PostTeam> {
+   return buildPostWork(city, npcs, bonds).posts;
+ }
++export function garrisonTrainingTerms(team: PostTeam | undefined) {
++  const lead = team?.members.find(member => member.lead);
++  const data = NPC_POSTS.training, good = !!lead && lead.skills.combat >= data.goodCombat;
++  return { hasLead: !!lead, weeks: good ? data.goodWeeks : data.weeks, volunteers: good ? data.goodVolunteers : data.volunteers };
++}
++export function barracksCounts(city:TileTrialState,tileId:string) {
++  const b=city.tiles.find(t=>t.id===tileId)?.building,g=city.society?.garrison[tileId];
++  const soldiers=g?.soldiers??0,recruits=g?.recruits??Array<number>(NPC_POSTS.training.weeks).fill(0);
++  return {soldiers,recruits,guards:(b?.workers??0)-soldiers-recruits.reduce((a,n)=>a+n,0)};
++}
++export function trainingWeeksLeft(learned:number,terms:ReturnType<typeof garrisonTrainingTerms>):number {
++  return Math.max(1,terms.weeks-learned);
++}
+diff --git a/packages/core/src/trial/crime.ts b/packages/core/src/trial/crime.ts
+index 102bd48f..9ae1c79a 100644
+--- a/packages/core/src/trial/crime.ts
++++ b/packages/core/src/trial/crime.ts
+@@ -3,6 +3,9 @@ import { deepFreeze, shipped } from '../data/freeze.js';
+ import type { validateTuning } from '../data/validate.js';
+ import type { TileTrialState } from './types.js';
+ import { createSeededRandom } from '../world/random.js';
++import type { PostTeam } from '../posts/rules.js';
++import { NPC_POSTS } from '../posts/catalog.js';
++import { societySoldiers, trainedSoldiers } from './order.js';
+ 
+ export const CRIME_TRIAL = deepFreeze(shipped<ReturnType<typeof validateTuning>>(tuningJson).CRIME_TRIAL);
+ export function crimeChancePercent(crime: number, idleWatchHouse = false): number { return CRIME_TRIAL.baseChance + Math.trunc(crime / 2) + (idleWatchHouse ? CRIME_TRIAL.idleWatchHouse : 0); }
+@@ -15,6 +18,11 @@ export function mixSeed(seed: number, week: number): number {
+ export function crimeRandom(seed: number, week: number): () => number { return createSeededRandom(mixSeed(seed, week)); }
+ export function standingAuthorityTerm(standing: number): number { return Math.trunc((standing - CRIME_TRIAL.standing.newGame) / CRIME_TRIAL.standing.authorityDivisor) || 0; }
+ 
+-export function idleWatchHouse(state: TileTrialState, operatingIds?: ReadonlySet<string>): boolean {
+- return state.tiles.some(t => t.building?.typeId === 'watch-house' && (!t.building.enabled || t.building.workers === 0 || (operatingIds !== undefined && !operatingIds.has(t.id))));
++export function idleWatchHouse(state: TileTrialState, operatingIds?: ReadonlySet<string>, posts?: Record<string,PostTeam>): boolean {
++ return state.tiles.some(t => t.building?.typeId === 'watch-house' && (!t.building.enabled || (t.building.workers === 0 && !posts?.[t.id]?.members.length) || (operatingIds !== undefined && !operatingIds.has(t.id))));
++}
++export function raidLosses(state: TileTrialState, severity: ReturnType<typeof crimeSeverity>) {
++ const exposed = Math.min(societySoldiers(state), CRIME_TRIAL.raidDeaths[severity]);
++ const dead = Math.max(0, exposed - Math.floor(trainedSoldiers(state)/NPC_POSTS.training.soldiersPerLifeSaved));
++ return { dead, saved: exposed - dead };
+ }
+diff --git a/packages/core/src/trial/order.ts b/packages/core/src/trial/order.ts
+index 2442743e..7420d979 100644
+--- a/packages/core/src/trial/order.ts
++++ b/packages/core/src/trial/order.ts
+@@ -4,11 +4,12 @@ import type { validateTuning } from '../data/validate.js';
+ import type { SocietyWallRing, TileTrialState } from './types.js';
+ import { standingAuthorityTerm } from './crime.js';
+ import { hasWeeklyKeys } from '../domain/canonical-state.js';
++import { NPC_POSTS } from '../posts/catalog.js';
+ 
+ export interface OrderState { security: number; crime: number; authority: number }
+ export interface OrderFacts {
+  lawSecurity: number; lawCrime: number; lawAuthority: number;
+- standing: number; soldiers: number;
++ standing: number; soldiers: number; trainedSoldiers?: number;
+  wallRing: SocietyWallRing; watchHouses: { level: 1|2; slum: boolean; workers: number }[]; barracksWorkers: number;
+  population: number; slumOther: number; corruption: number; desperation: number; tension: number;
+  meanSatisfaction: number; townHallStaffed: boolean; patrols: boolean; drill: boolean;
+@@ -25,6 +26,7 @@ export function securityTarget(f: OrderFacts): number {
+   target += (patrolled + BigInt(house.slum ? b.slumWatchHouseBonus : 0))*BigInt(house.workers)/2n;
+  }
+  target += BigInt(f.barracksWorkers)*BigInt(f.drill ? b.drilledPerWorker : b.barracksPerWorker);
++ target += BigInt(f.trainedSoldiers ?? 0)*BigInt(NPC_POSTS.training.soldierSecurity);
+  target -= BigInt(f.population)/BigInt(b.residentsPerPoint) + BigInt(f.slumOther)*BigInt(b.slumPenalty);
+  if (f.corruption > 60) target -= BigInt(b.darkPenalty);
+  return clamp(target+BigInt(f.lawSecurity)+BigInt(garrisonSecurity(f.soldiers)));
+@@ -57,3 +59,6 @@ export function soldierTiles(state: TileTrialState) {
+ export function societySoldiers(state: TileTrialState, operatingIds?: ReadonlySet<string>): number {
+  return soldierTiles(state).reduce((n,t) => n + (!operatingIds || operatingIds.has(t.id) ? t.building!.workers : 0),0);
+ }
++export function trainedSoldiers(state: TileTrialState, operatingIds?: ReadonlySet<string>): number {
++ return state.tiles.reduce((n,t) => n + (t.building?.enabled && t.building.typeId === 'military-barracks' && (!operatingIds || operatingIds.has(t.id)) ? state.society?.garrison[t.id]?.soldiers ?? 0 : 0),0);
++}
+diff --git a/packages/core/src/trial/types.ts b/packages/core/src/trial/types.ts
+index e2d70abf..cf76a06f 100644
+--- a/packages/core/src/trial/types.ts
++++ b/packages/core/src/trial/types.ts
+@@ -39,7 +39,7 @@ export interface CrisisReport {
+ }
+ export interface CrimeEventReport {
+  standingBefore:number; standingAfter:number; chancePercent:number;
+- event:null | {kind:'robbery'|'smear'|'raid'|'assassination';severity:'minor'|'serious'|'severe';target?:keyof OrderReport['theftMilli'];lossMilli?:number;soldiersKilled?:number;outcome?:'foiled'|'wounded'|'killed'|'saved';standingLoss?:number;authorityLoss?:number};
++ event:null | {kind:'robbery'|'smear'|'raid'|'assassination';severity:'minor'|'serious'|'severe';target?:keyof OrderReport['theftMilli'];lossMilli?:number;soldiersKilled?:number;soldiersSaved?:number;outcome?:'foiled'|'wounded'|'killed'|'saved';standingLoss?:number;authorityLoss?:number};
+  lordHealthLoss:number;
+  wifeSaved?: { id: string; name: string };
+ }
+@@ -58,6 +58,7 @@ export interface PurseWeekReport {
+   moneyAfterMilli: number;
+ }
+ export interface TileTrialReport {
++  garrison?: { tileId: string; volunteers: number; guardsSigned: number; soldiers: number; paused: boolean }[];
+   newLeads?: { tileId: string; npcId: string }[];
+   interactions?: Readonly<InteractionReport>;
+   mansion?: Readonly<MansionWeekReport>;
+diff --git a/packages/simulation/src/__tests__/garrison-training.test.ts b/packages/simulation/src/__tests__/garrison-training.test.ts
+new file mode 100644
+index 00000000..affffa03
+--- /dev/null
++++ b/packages/simulation/src/__tests__/garrison-training.test.ts
+@@ -0,0 +1,119 @@
++import { expect, it } from 'vitest';
++import * as core from '@haven/core';
++import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
++import * as weekly from '../garrison-week.js';
++import { resolveCrimeWeek } from '../crime-week.js';
++import { orderFacts } from '../order-week.js';
++import { runTileTrialWeek } from '../tile-trial-week.js';
++
++function town(level = 1, workers = 0, combat = 50) {
++  const city = core.createSocietyState();
++  for (const tile of city.tiles) if (tile.building) tile.building.workers = 0;
++  city.society!.classes.free = 200;
++  city.world.settlements[city.world.activeSettlementId!].cohorts[0].count = core.societyPopulation(city.society!);
++  const tile = city.tiles.find(t => t.id === 'service-1')!;
++  tile.building = { typeId: 'military-barracks', level, workers, enabled: true };
++  const skills = { management: 50, technical: 50, negotiation: 50, medical: 50, combat };
++  const posts: Record<string, core.PostTeam> = { [tile.id]: { members: [{ id: 'lead', lead: true, skills }], rivals: [], leadTraits: [] } };
++  return { city, tile, posts, operating: new Set([tile.id]) };
++}
++const train = (s: ReturnType<typeof town>) => weekly.runGarrisonWeek(s.city, s.posts, s.operating);
++it.each([[1, 50, 8], [1, 70, 5], [2, 50, 12], [2, 70, 7]])('trains level %i at combat %i in %i weeks from empty and full', (level, combat, weeks) => {
++  for (const full of [false, true]) {
++    const cap = level === 1 ? 4 : 8, s = town(level, full ? cap : 0, combat);
++    const people = core.societyPopulation(s.city.society!);
++    for (let week = 1; week <= weeks; week++) {
++      train(s);
++      expect(core.societyPopulation(s.city.society!)).toBe(people);
++      if (full) expect(s.tile.building!.workers).toBe(cap);
++      if (week < weeks) expect(s.city.society!.garrison[s.tile.id]?.soldiers ?? 0).toBeLessThan(cap);
++    }
++    expect(s.city.society!.garrison[s.tile.id]).toEqual({ soldiers: cap, recruits: [0, 0, 0, 0] });
++    expect(s.tile.building!.workers).toBe(cap);
++  }
++});
++it('has no volunteer without an idle Free resident or a guard', () => {
++  const s = town(); s.city.society!.classes.free = 0;
++  expect(train(s)).toEqual([]);
++  expect(s.tile.building!.workers).toBe(0);
++  expect(s.city.society!.garrison).toEqual({});
++});
++it.each(['no lead', 'helper only', 'unpaid', 'closed'])('pauses without losing progress: %s', why => {
++  const s = town(1, 2, 70);
++  s.city.society!.garrison[s.tile.id] = { soldiers: 1, recruits: [0, 0, 1, 0] };
++  if (why === 'no lead') s.posts = {};
++  if (why === 'helper only') s.posts[s.tile.id].members[0].lead = false;
++  if (why === 'unpaid') s.operating.clear();
++  // Closing is handled by SET_ENABLED; a disabled preview must still never train.
++  if (why === 'closed') s.tile.building!.enabled = false;
++  expect(train(s)).toEqual([{ tileId: s.tile.id, volunteers: 0, guardsSigned: 0, soldiers: 0, paused: true }]);
++  expect(s.city.society!.garrison[s.tile.id]).toEqual({ soldiers: 1, recruits: [0, 0, 1, 0] });
++});
++it('uses this week combat after a rise or fall, with graduation before volunteers', () => {
++  const s = town(1, 4, 69);
++  s.city.society!.garrison[s.tile.id] = { soldiers: 3, recruits: [0, 0, 1, 0] };
++  train(s); expect(s.city.society!.garrison[s.tile.id]).toEqual({ soldiers: 3, recruits: [0, 0, 0, 1] });
++  train(s); expect(s.city.society!.garrison[s.tile.id].soldiers).toBe(4);
++  s.city.society!.garrison[s.tile.id] = { soldiers: 3, recruits: [0, 0, 0, 1] };
++  s.posts[s.tile.id].members[0].skills.combat = 70;
++  expect(train(s)[0].soldiers).toBe(1);
++});
++it('takes idle Free workers before guards, then signs existing guards without population changes', () => {
++  const s = town(1, 2, 70), people = core.societyPopulation(s.city.society!);
++  expect(train(s)).toEqual([{ tileId: s.tile.id, volunteers: 2, guardsSigned: 0, soldiers: 0, paused: false }]);
++  expect(s.tile.building!.workers).toBe(4);
++  expect(train(s)[0]).toMatchObject({ volunteers: 2, guardsSigned: 2 });
++  expect(core.societyPopulation(s.city.society!)).toBe(people);
++});
++it('adds four trained soldiers to the 11 / 15 worker contribution, before the clamp', () => {
++  const s = town(1, 4); s.city.society!.garrison[s.tile.id] = { soldiers: 4, recruits: [0, 0, 0, 0] };
++  const facts = orderFacts(s.city, s.operating); facts.population = 0;
++  expect(core.securityTarget(facts)).toBe(30);
++  expect(core.securityTarget({ ...facts, drill: true })).toBe(34);
++  expect(core.securityTarget(orderFacts(s.city, new Set()))).toBe(core.securityTarget({ ...orderFacts(s.city, new Set()), trainedSoldiers: 0 }));
++});
++it.each([[3, 3, 0], [4, 2, 1], [12, 0, 3]])('%i soldiers reduce severe raid deaths to %i with %i saved even unpaid', (soldiers, dead, saved) => {
++  const s = town(2, Math.min(8, soldiers));
++  s.city.society!.garrison[s.tile.id] = { soldiers: Math.min(8, soldiers), recruits: [0, 0, 0, 0] };
++  if (soldiers > 8) {
++    s.city.tiles.find(t => t.id === 'service-2')!.building = { typeId: 'military-barracks', level: 1, workers: 4, enabled: true };
++    s.city.society!.garrison['service-2'] = { soldiers: 4, recruits: [0, 0, 0, 0] };
++  }
++  s.city.society!.order.crime = 100;
++  const before = core.societyPopulation(s.city.society!), draws = [0, 0.85];
++  const event = resolveCrimeWeek(s.city, new Set(), () => draws.shift()!).event!;
++  expect(event.soldiersKilled).toBe(dead);
++  expect(event.soldiersSaved ?? 0).toBe(saved);
++  expect(core.societyPopulation(s.city.society!)).toBe(before - dead);
++  expect(draws).toEqual([]);
++});
++it('loses guards across the whole city before its youngest recruits and soldiers', () => {
++  const s = town(2, 4);
++  s.city.society!.garrison[s.tile.id] = { soldiers: 3, recruits: [0, 1, 0, 0] };
++  s.city.tiles.find(t => t.id === 'service-2')!.building = { typeId: 'military-barracks', level: 1, workers: 2, enabled: true };
++  s.city.society!.garrison['service-2'] = { soldiers: 0, recruits: [1, 0, 0, 0] };
++  s.city.society!.order.crime = 50;
++  const draws = [0, 0.85]; resolveCrimeWeek(s.city, new Set(), () => draws.shift()!);
++  expect(s.city.society!.garrison[s.tile.id]).toEqual({ soldiers: 3, recruits: [0, 1, 0, 0] });
++  expect(s.city.tiles.find(t => t.id === 'service-2')!.building!.workers).toBe(0);
++  expect(s.city.society!.garrison['service-2']).toBeUndefined();
++});
++it('keeps a paid working NPC Watch House staffed with no workers; pauses exhausted, unpaid and closed', () => {
++  const s = town(); s.tile.building!.typeId = 'watch-house';
++  expect(core.idleWatchHouse(s.city, s.operating, s.posts)).toBe(false);
++  expect(core.idleWatchHouse(s.city, new Set(), s.posts)).toBe(true);
++  expect(core.idleWatchHouse(s.city, s.operating, {})).toBe(true);
++  s.tile.building!.enabled = false;
++  expect(core.idleWatchHouse(s.city, s.operating, s.posts)).toBe(true);
++});
++it('starts an F1 guard-filled Barracks at End Week and reports the two guards signing up', () => {
++  const r = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Keeper' });
++  if (!r.success) throw Error(r.error.message);
++  const s = withNpcs(r.value, NPC_TEST_KEYS.slice(0, 1));
++  s.city.tiles.find(t => t.id === 'service-1')!.building = { typeId: 'military-barracks', level: 1, workers: 4, enabled: true };
++  s.npcs[0].postTileId = 'service-1'; s.npcs[0].postLead = true; s.npcs[0].character.skills.combat = 70;
++  s.city.world.settlements[s.city.world.activeSettlementId!].inventory.gold = 10000000;
++  const ctx = core.buildItemWeekContext(s), report = runTileTrialWeek(s.city, ctx);
++  expect(report.garrison).toEqual([{ tileId: 'service-1', volunteers: 2, guardsSigned: 2, soldiers: 0, paused: false }]);
++  expect(s.city.society!.garrison['service-1']).toEqual({ soldiers: 0, recruits: [2, 0, 0, 0] });
++});
+diff --git a/packages/simulation/src/craft-week.ts b/packages/simulation/src/craft-week.ts
+index 1f57aac4..4076c36c 100644
+--- a/packages/simulation/src/craft-week.ts
++++ b/packages/simulation/src/craft-week.ts
+@@ -8,6 +8,7 @@ export interface CraftWeekResult {
+   crafted:NonNullable<ItemWeekReport['crafted']>; workshopsIdle:string[];
+ }
+ type Place=NonNullable<ItemWeekReport['crafted']>[number]['place'];
++import { postPart } from '@haven/core';
+ 
+ // Called after drops, expiry, goals and restocking. Ready outputs own their ids
+ // already; delivery never allocates a replacement or consumes a random stream.
+@@ -45,7 +46,7 @@ export function completeCraftOrders(items:ItemsState,input:CraftWeekInput):Craft
+       const type=building.typeId;
+       const staffed=type==='drug-store'||building.workers>0&&(type!=='hospital'||building.workers===buildingWorkerCap(type,building.level));
+       if(staffed&&['smithy','hospital','drug-store'].includes(type)){
+-        capacity=(type==='drug-store'?CRAFT_TRIAL.drugStoreBase:building.workers)+teamBonus(input.ctx?.posts[tileId],skills=>CRAFT_TRIAL.skillSteps.filter(step=>skills[type==='smithy'?'technical':'medical']>=step).length);
++        capacity=(type==='drug-store'?CRAFT_TRIAL.drugStoreBase:building.workers)+teamBonus(input.ctx?.posts[tileId],skills=>postPart(type,skills));
+       }
+     }
+     if(!capacity){result.workshopsIdle.push(tileId);continue;}
+diff --git a/packages/simulation/src/crime-week.ts b/packages/simulation/src/crime-week.ts
+index 5e3d0dd0..9aade588 100644
+--- a/packages/simulation/src/crime-week.ts
++++ b/packages/simulation/src/crime-week.ts
+@@ -1,4 +1,4 @@
+-import { trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
++import { raidLosses, trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
+ import { releaseSocietyWorkers } from './society-facilities.js';
+ 
+ interface PreparedCrime {
+@@ -12,9 +12,9 @@ interface PreparedCrime {
+ 
+ // The draws use post-theft Security/Crime. The law promise between selection
+ // and application can change Authority and satisfaction, which consume no draws.
+-export function prepareCrimeWeek(s:TileTrialState, fundedTileIds:ReadonlySet<string>, rng:()=>number):PreparedCrime {
++export function prepareCrimeWeek(s:TileTrialState, fundedTileIds:ReadonlySet<string>, rng:()=>number, ctx?:ItemWeekContext):PreparedCrime {
+  const society=s.society!,order=society.order;
+- const chancePercent=crimeChancePercent(order.crime,idleWatchHouse(s,fundedTileIds));
++ const chancePercent=crimeChancePercent(order.crime,idleWatchHouse(s,fundedTileIds,ctx?.posts));
+  const plan:PreparedCrime={chancePercent,event:null,goldLossMilli:0};
+  if(rng()*100>=chancePercent)return plan;
+  const soldiers=societySoldiers(s);
+@@ -48,7 +48,7 @@ export function resolveCrimeWeek(
+  const society=s.society!,order=society.order,standingBefore=society.standing;
+  const clamp=(n:number)=>Math.max(0,Math.min(100,n));
+  society.standing=clamp(standingBefore+Math.sign(C.standing.newGame-standingBefore)*C.standing.drift);
+- const plan=prepared??prepareCrimeWeek(s,fundedTileIds,rng??crimeRandom(s.world.worldMetadata.worldSeed,s.world.week-1));
++ const plan=prepared??prepareCrimeWeek(s,fundedTileIds,rng??crimeRandom(s.world.worldMetadata.worldSeed,s.world.week-1),ctx);
+  const {event,chancePercent}=plan;
+  const report:CrimeEventReport={standingBefore,standingAfter:society.standing,chancePercent,event,lordHealthLoss:0};
+  if(!event)return report;
+@@ -61,9 +61,20 @@ export function resolveCrimeWeek(
+  }else if(kind==='smear'){
+   const before=society.standing;society.standing=clamp(before-C.smear[severity]);event.standingLoss=before-society.standing;
+  }else if(kind==='raid'){
+-  const barracks=soldierTiles(s),soldiers=societySoldiers(s);
+-  const deaths=Math.min(soldiers,C.raidDeaths[severity]);let left=deaths;
+-  for(const tile of barracks){const count=Math.min(left,tile.building!.workers);tile.building!.workers-=count;left-=count;trimGarrison(society,tile.id,tile.building!.workers);}
++  const barracks=soldierTiles(s),losses=raidLosses(s,severity),deaths=losses.dead;let left=deaths;
++  // Kinds span the whole city; each pass retains city.tiles order within its kind.
++  const take=(tile:typeof barracks[number],available:number,remove?:(n:number)=>void)=>{
++   const count=Math.min(left,available); if(!count)return;
++   remove?.(count);tile.building!.workers-=count;left-=count;
++   trimGarrison(society,tile.id,tile.building!.workers);
++  };
++  for(const tile of barracks)if(tile.building!.typeId==='watch-house')take(tile,tile.building!.workers);
++  const camps=s.tiles.filter(t=>t.building?.enabled&&t.building.typeId==='military-barracks');
++  for(const tile of camps){const g=society.garrison[tile.id];take(tile,tile.building!.workers-(g?g.soldiers+g.recruits.reduce((a,n)=>a+n,0):0));}
++  const groups=camps.reduce((n,t)=>Math.max(n,society.garrison[t.id]?.recruits.length??0),0);
++  for(let week=0;week<groups;week++)for(const tile of camps){const g=society.garrison[tile.id];if(g)take(tile,g.recruits[week],n=>{g.recruits[week]-=n;});}
++  for(const tile of camps){const g=society.garrison[tile.id];if(g)take(tile,g.soldiers,n=>{g.soldiers-=n;});}
++  if(losses.saved)event.soldiersSaved=losses.saved;
+   left=deaths;const free=Math.min(left,society.classes.free);society.classes.free-=free;left-=free;
+   for(const key of ['free','makers','luminaries','merchants'] as const){const count=Math.min(left,society.classes.bound[key]);society.classes.bound[key]-=count;left-=count;}
+   s.world.settlements[s.world.activeSettlementId!].cohorts.find(c=>c.id==='weekly_middle')!.count=societyPopulation(society);
+diff --git a/packages/simulation/src/garrison-week.ts b/packages/simulation/src/garrison-week.ts
+new file mode 100644
+index 00000000..9ab597b9
+--- /dev/null
++++ b/packages/simulation/src/garrison-week.ts
+@@ -0,0 +1,35 @@
++import { buildingWorkerCap, garrisonTrainingTerms, NPC_POSTS, type PostTeam, type TileTrialState, type TileTrialReport } from '@haven/core';
++import { societyEmployment } from './society-facilities.js';
++import { trainingWeeksLeft } from '@haven/core';
++
++export function runGarrisonWeek(city: TileTrialState, posts: Record<string, PostTeam>, operatingIds: ReadonlySet<string>): NonNullable<TileTrialReport['garrison']> {
++  const report: NonNullable<TileTrialReport['garrison']> = [], society = city.society!;
++  const employment = societyEmployment(city);
++  let idle = Math.max(0, employment.workforce.free - employment.assigned.free);
++  for (const tile of city.tiles) {
++    const b = tile.building;
++    if (b?.typeId !== 'military-barracks') continue;
++    const terms = garrisonTrainingTerms(posts[tile.id]), previous = society.garrison[tile.id];
++    const waiting = previous?.recruits.some(n => n > 0) ?? false;
++    const row = { tileId: tile.id, volunteers: 0, guardsSigned: 0, soldiers: 0, paused: false };
++    if (!b.enabled || !operatingIds.has(tile.id) || !terms.hasLead) {
++      if (waiting) report.push({ ...row, paused: true });
++      continue;
++    }
++    const next = { soldiers: previous?.soldiers ?? 0, recruits: Array<number>(NPC_POSTS.training.weeks).fill(0) };
++    for (const [learned, count] of (previous?.recruits ?? []).entries()) {
++      if (trainingWeeksLeft(learned,terms) === 1) { next.soldiers += count; row.soldiers += count; }
++      else next.recruits[learned + 1] += count;
++    }
++    let guards = b.workers - next.soldiers - next.recruits.reduce((a,n) => a+n,0);
++    for (let i = 0; i < terms.volunteers; i++) {
++      if (b.workers < buildingWorkerCap(b.typeId,b.level) && idle > 0) { b.workers++; idle--; }
++      else if (guards > 0) { guards--; row.guardsSigned++; }
++      else break;
++      next.recruits[0]++; row.volunteers++;
++    }
++    if (next.soldiers || next.recruits.some(n => n > 0)) society.garrison[tile.id] = next;
++    if (row.volunteers || row.soldiers) report.push(row);
++  }
++  return report;
++}
+diff --git a/packages/simulation/src/order-week.ts b/packages/simulation/src/order-week.ts
+index 7f50129f..2f96660b 100644
+--- a/packages/simulation/src/order-week.ts
++++ b/packages/simulation/src/order-week.ts
+@@ -1,6 +1,7 @@
+-import { teamBonus, societySoldiers, garrisonSecurity, lawTerms, type LawTerms, ORDER_TRIAL as O, SOCIETY_BUILDINGS, societyPlot, societyPopulation, buildingWorkerCap,trialBuilding, securityTarget, crimeTarget, authorityTarget, driftToward, ITEM_TRIAL, type ItemWeekContext, type OrderFacts, type OrderReport, type TileTrialState } from '@haven/core';
++import { trainedSoldiers, teamBonus, societySoldiers, garrisonSecurity, lawTerms, type LawTerms, ORDER_TRIAL as O, SOCIETY_BUILDINGS, societyPlot, societyPopulation, buildingWorkerCap,trialBuilding, securityTarget, crimeTarget, authorityTarget, driftToward, ITEM_TRIAL, type ItemWeekContext, type OrderFacts, type OrderReport, type TileTrialState } from '@haven/core';
+ 
+ const classes=['free','makers','luminaries','merchants'] as const;
++import { postPart } from '@haven/core';
+ export function orderFacts(s:TileTrialState,fundedTileIds:ReadonlySet<string>,terms:LawTerms=lawTerms([])):OrderFacts {
+  const society=s.society!;
+  const facts:OrderFacts={lawSecurity:terms.securityTarget,lawCrime:terms.crimeTarget,lawAuthority:terms.authorityTarget,standing:society.standing,wallRing:society.wallRing,watchHouses:[],barracksWorkers:0,soldiers:societySoldiers(s,fundedTileIds),population:societyPopulation(society),slumOther:0,corruption:society.corruption,desperation:society.desperation,tension:society.tension,
+@@ -14,6 +15,8 @@ export function orderFacts(s:TileTrialState,fundedTileIds:ReadonlySet<string>,te
+   else if(SOCIETY_BUILDINGS[b.typeId]?.tier==='slum')facts.slumOther++;
+   if(b.typeId==='town-hall')facts.townHallStaffed=true;
+  }
++ const trained = trainedSoldiers(s,fundedTileIds);
++ if (trained) facts.trainedSoldiers = trained;
+  return facts;
+ }
+ export function authorityTaxBps(authority:number):number {return (authority-50)*O.tax.bpsPerPoint;}
+@@ -29,9 +32,9 @@ export function resolveOrderWeek(s:TileTrialState,fundedTileIds:ReadonlySet<stri
+  for(const tile of s.tiles){
+   const b=tile.building,team=ctx?.posts[tile.id];
+   if(!b?.enabled||!fundedTileIds.has(tile.id)||!team)continue;
+-  if(b.typeId==='watch-house'||b.typeId==='military-barracks')postCombatSecurity+=teamBonus(team,skills=>Math.min(effects.securityCap,Math.floor(Math.max(0,skills.combat-effects.threshold)/effects.securityStep)));
++  if(b.typeId==='watch-house'||b.typeId==='military-barracks')postCombatSecurity+=teamBonus(team,skills=>postPart(b.typeId,skills));
+   if(b.typeId==='watch-house'&&team.leadTraits.includes('warden'))wardenSecurity+=effects.wardenSecurity;
+-  if(b.typeId==='town-hall')townHallNegotiationAuthority+=teamBonus(team,skills=>Math.floor(Math.max(0,skills.negotiation-effects.threshold)/effects.authorityStep));
++  if(b.typeId==='town-hall')townHallNegotiationAuthority+=teamBonus(team,skills=>postPart(b.typeId,skills));
+  }
+  const playerManagementAuthority=ctx?Math.floor(Math.max(0,ctx.playerSkills.management-effects.threshold)/effects.authorityStep):0;
+  const crownAuthority=ctx?.playerTraits.includes('crown')?effects.crownAuthority:0;
+diff --git a/packages/simulation/src/tile-trial-week.ts b/packages/simulation/src/tile-trial-week.ts
+index e59cffd2..6d3c8593 100644
+--- a/packages/simulation/src/tile-trial-week.ts
++++ b/packages/simulation/src/tile-trial-week.ts
+@@ -14,6 +14,8 @@ import { resolveTrialImmigration } from "./tile-trial-immigration.js";
+ import { PROCESSOR_FOOD_PER_BATCH_MILLI,PROCESSOR_MAX_BATCHES,PROCESSOR_WHEAT_PER_BATCH_MILLI } from "./weekly.js";
+ import { homeUpkeepMilli, mansionUpkeepFunded, MANSION_TILE_ID } from '@haven/core';
+ import type { MansionWeekCharge } from './mansion-week.js';
++import { runGarrisonWeek } from './garrison-week.js';
++import { postPart } from '@haven/core';
+ 
+ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPenalty=0,mansion?:MansionWeekCharge): Readonly<TileTrialReport> {
+   if (!s.society || !s.goodsStock) throw Error('Invalid society city.');
+@@ -123,7 +125,7 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
+   const mansionAuthority = mansion && (() => {
+     const { plain, paid, upkeepMilli } = mansion.terms;
+     if (plain.authority === paid.authority && plain.fatalChanceBps === paid.fatalChanceBps) return plain.authority;
+-    preparedCrime = prepareCrimeWeek(s, operatingIds, crimeRandom(s.world.worldMetadata.worldSeed, s.world.week - 1));
++    preparedCrime = prepareCrimeWeek(s, operatingIds, crimeRandom(s.world.worldMetadata.worldSeed, s.world.week - 1),ctx);
+     fundedAfterTheft = mansionUpkeepFunded(s, upkeepMilli, stocks.gold - preparedCrime.goldLossMilli);
+     const effects = fundedAfterTheft ? paid : plain;
+     fatalReduction = effects.fatalChanceBps;
+@@ -139,6 +141,7 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
+   if(lawPromise?.outcome==='broken')societyReport.classes[lawPromise.group].satisfactionAfter=s.society.satisfaction[lawPromise.group];
+   const laws={inForce:[...s.society.laws.active],costs:lawGold.costs,unfunded:lawGold.unfunded,incomeMilli:lawIncomeMilli,promise:lawPromise};
+   const crimeEvent=resolveCrimeWeek(s,operatingIds,undefined,ctx,fatalReduction,preparedCrime,mansion?.terms.wife);
++  const garrison=runGarrisonWeek(s,ctx?.posts??{},operatingIds);
+   if(immigration&&crimeEvent.event?.soldiersKilled)immigration=Object.freeze({...immigration,populationAfter:societyPopulation(s.society)});
+   const crisis=s.society.crisis.fallCause==='assassination'?undefined:resolveCrisisWeek(s,{foodDemandMilli,foodConsumedMilli});
+   const items=resolveItemWeek(s,ctx,hospitalOperated,crisis?.stageBefore==='rebellion',materialPosts);
+@@ -168,7 +171,8 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
+     householdUpkeep.paidMilli = trialSafe(householdUpkeep.paidMilli + due);
+   }
+   const goods = Object.freeze({ demandMilli, servedMilli, fulfillmentBps, woodUsed, ironUsed, revenueMilli });
+-  return Object.freeze({ items, laws, crimeEvent, ...(crisis ? {crisis} : {}), order, outside, week: s.world.week - 1, before: Object.freeze(before), after: Object.freeze({ ...stocks }), taxMilli, farmBatchGoldMilli, farmExtraUpkeepMilli, upkeepPaidMilli, unpaidUpkeepMilli, foodDemandMilli, foodConsumedMilli, happinessBefore, happinessAfter: s.happiness, goods, ...(goodsStock ? { goodsStock } : {}), ...(societyReport ? { society:societyReport,luxuryImportedMilli,trainingGoldMilli } : {}), activities: Object.freeze(activities), ...(immigration ? { immigration } : {}), ...(householdUpkeep ? { householdUpkeep: Object.freeze(householdUpkeep) } : {}) });
++  const training = garrison.length ? { garrison } : {};
++  return Object.freeze({ ...training, items, laws, crimeEvent, ...(crisis ? {crisis} : {}), order, outside, week: s.world.week - 1, before: Object.freeze(before), after: Object.freeze({ ...stocks }), taxMilli, farmBatchGoldMilli, farmExtraUpkeepMilli, upkeepPaidMilli, unpaidUpkeepMilli, foodDemandMilli, foodConsumedMilli, happinessBefore, happinessAfter: s.happiness, goods, ...(goodsStock ? { goodsStock } : {}), ...(societyReport ? { society:societyReport,luxuryImportedMilli,trainingGoldMilli } : {}), activities: Object.freeze(activities), ...(immigration ? { immigration } : {}), ...(householdUpkeep ? { householdUpkeep: Object.freeze(householdUpkeep) } : {}) });
+ }
+ 
+ function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospitalOperated:boolean,wasRebellion:boolean,materialPosts:readonly {tileId:string;typeId:string}[]):ItemWeekReport {
+@@ -227,8 +231,7 @@ function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospital
+   items.drugShelf=drawDrugShelf(seed,s.world.week);
+   let marketNegotiationPercent=0;
+   for(const tile of s.tiles)if(tile.building?.enabled&&tile.building.typeId==='town-market'&&ctx?.posts[tile.id]){
+-    const effect=ITEM_TRIAL.effects;
+-    marketNegotiationPercent=Math.max(marketNegotiationPercent,teamBonus(ctx.posts[tile.id],skills=>Math.min(effect.marketCapPercent,Math.floor(Math.max(0,skills.negotiation-effect.threshold)/effect.marketStep))));
++    marketNegotiationPercent=Math.max(marketNegotiationPercent,teamBonus(ctx.posts[tile.id],skills=>postPart('town-market',skills)));
+   }
+   if(marketNegotiationPercent)items.market=items.market.map(offer=>({...offer,priceMilli:scaled(offer.priceMilli,100-marketNegotiationPercent,100)}));
+   return report;
+diff --git a/packages/simulation/src/workshop-operation.ts b/packages/simulation/src/workshop-operation.ts
+index c489db22..33832b6e 100644
+--- a/packages/simulation/src/workshop-operation.ts
++++ b/packages/simulation/src/workshop-operation.ts
+@@ -3,6 +3,7 @@ import { buildPostTeams, teamBonus, LAW_CATALOG, lawTerms, ITEM_TRIAL,
+   type ItemWeekContext, type TileTrialReport, type TileTrialState, type WeeklyResource, type WorldNpc } from '@haven/core';
+ import { authorityTaxBps } from './order-week.js';
+ import { FARM_GOLD_PER_BATCH_MILLI, FARM_MAX_BATCHES, FARM_WHEAT_PER_BATCH_MILLI } from './weekly.js';
++import { outputPart } from '@haven/core';
+ 
+ type PostContext=Pick<ItemWeekContext,'posts'>;
+ export type WorkshopTileOperation={operating:boolean;reason?:'upkeep'|'herbs'|'disabled'|'staff'};
+@@ -25,7 +26,7 @@ export function scaled(a: number, b: number, divisor = 1): number {
+ export function itemOutput(amount:number,tileId:string,skill:'management'|'technical',ctx?:PostContext):number {
+   const team=ctx?.posts[tileId];if(!team)return amount;
+   const effects=ITEM_TRIAL.effects;
+-  const skillPercent=teamBonus(team,skills=>Math.min(effects.outputCapPercent,Math.floor(Math.max(0,skills[skill]-effects.threshold)/effects.outputStep)*effects.outputPercent));
++  const skillPercent=teamBonus(team,skills=>outputPart(skills,skill));
+   const ledgerPercent=team.leadTraits.includes('ledger')?effects.ledgerOutputPercent:0;
+   return scaled(amount,100+skillPercent+ledgerPercent,100);
+ }
+diff --git a/packages/ui/src/BarracksCard.svelte b/packages/ui/src/BarracksCard.svelte
+new file mode 100644
+index 00000000..04533557
+--- /dev/null
++++ b/packages/ui/src/BarracksCard.svelte
+@@ -0,0 +1,36 @@
++<script lang="ts">
++  import { tick } from 'svelte';
++  import type { CharacterLifeSessionState } from '@haven/core';
++  import { barracksView,postText,POSTS_TEXT as copy } from './posts-view.js';
++  export let session:CharacterLifeSessionState;
++  export let tileId:string;
++  export let workers:string;
++  export let showCard=true;
++  export let pending=false;
++  export let onanswer:(confirm:boolean)=>void=()=>{};
++  let dialog:HTMLDialogElement,cancel:HTMLButtonElement;
++  $: view=barracksView(session,tileId,/^\d+$/.test(workers)?Number(workers):undefined);
++  $: recruits=view.recruits.reduce((n,row)=>n+row.count,0);
++  $: if(pending)void openQuestion();
++  async function openQuestion(){await tick();if(pending&&!dialog.open){dialog.showModal();cancel.focus();}}
++  function answer(confirm:boolean){dialog.close();onanswer(confirm);}
++</script>
++{#if showCard}
++<section aria-label={copy.proposed.barracks}>
++  <h4>{copy.proposed.barracks}</h4>
++  <p>{copy.proposed.guards}: {view.guards}</p><p>{copy.proposed.soldiers}: {view.soldiers}</p>
++  <p>{copy.proposed.recruits}: {recruits}</p>
++  <ul>{#each view.recruits as row}<li>{postText(copy.proposed.weeksLeft,{count:row.count,weeks:row.weeksLeft})}</li>{/each}</ul>
++  <p>{postText(copy.proposed.nextVolunteers,{count:view.nextVolunteers})}</p>
++  <p>{view.reason||copy.proposed.ready}</p>
++  {#if Object.values(view.losses).some(n=>n>0)}<p role="status">{postText(copy.proposed.losses,view.losses)}</p>{/if}
++</section>
++{/if}
++<dialog bind:this={dialog} aria-labelledby="barracks-question" oncancel={event=>{event.preventDefault();answer(false);}}>
++  <h3 id="barracks-question">{copy.proposed.question}</h3>
++  <p>{postText(copy.close,{soldiers:view.soldiers,recruits})}</p>
++  <button bind:this={cancel} onclick={()=>answer(false)}>{copy.proposed.cancel}</button><button onclick={()=>answer(true)}>{copy.proposed.confirm}</button>
++</dialog>
++<style>
++  section{min-width:0;overflow-wrap:anywhere}p{margin:8px 0}ul{padding-left:20px}dialog{max-width:min(32rem,calc(100vw - 32px));box-sizing:border-box;background:var(--bg-secondary);color:var(--text-main);border:2px solid var(--border-color);padding:20px;border-radius:12px;overflow-wrap:anywhere}dialog::backdrop{background:rgba(0,0,0,.7)}button{font:inherit;padding:10px;margin:8px 8px 0 0}button:focus-visible{outline:3px solid var(--accent-blue);outline-offset:3px}
++</style>
+diff --git a/packages/ui/src/CharacterLifeCharacters.svelte b/packages/ui/src/CharacterLifeCharacters.svelte
+index 3379392b..e5783870 100644
+--- a/packages/ui/src/CharacterLifeCharacters.svelte
++++ b/packages/ui/src/CharacterLifeCharacters.svelte
+@@ -1,10 +1,10 @@
+ <script lang="ts">
+   import LazyPanel from './LazyPanel.svelte';
+-  import { EquipmentView, RolePicker, LordPrints, SceneCard } from './lazy-panel.js';
++  import { EquipmentView, RolePicker, LordPrints, SceneCard, PostTeam } from './lazy-panel.js';
+   import HouseholdNotice from './HouseholdNotice.svelte';
+   import { tick } from 'svelte';
+   import { departureReason } from './acquisition-view.js';
+-  import { freePostPlaces, SCENE_OPEN, sceneOpen, homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
++  import { SCENE_OPEN, sceneOpen, homeBeds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
+     type CharacterLifeSessionState, type CharacterView, type MansionRole, type SexPart } from '@haven/core';
+   import { executeCharacterLifeCommand } from '@haven/simulation';
+   import CharacterProfile from './CharacterProfile.svelte';
+@@ -21,8 +21,7 @@
+   let areas: Record<string, CharacterArea> = {};
+   let drafts: Record<string, string> = {};
+   let assignError: { npcId: string; message: string } | null = null;
+-  $: slots = managerSlotTileIds(session.city);
+-  $: freeSlots = slots.filter(id => freePostPlaces(session,id)>0);
++  let postErrors: Record<string,string> = {};
+   $: roster = [
+     { id: PLAYER_CHARACTER_ID, name: 'You', role: 'Leader of Haven', npc: null },
+     ...session.npcs.map(npc => ({ id: npc.character.id, name: npc.character.name, role: postLabel(npc.postTileId), npc })),
+@@ -36,7 +35,6 @@
+     profile: session.profiles.find(profile => profile.id === npc.character.id)!,
+     role: 'npc', postBuildingName: npc.postTileId ? buildingName(npc.postTileId) : null, wornOutfit: wornOutfitPhrase(session, npc),
+   } : { character: session.player.character, profile: session.player.profile, role: 'player', postBuildingName: null }) satisfies CharacterView;
+-  $: displayedPost = drafts[selectedCharacterId] ?? freeSlots[0] ?? '';
+   $: npcHome = npc ? session.city.tiles.find(tile => tile.id === npc.household.home) : undefined;
+   $: inHall = npcHome?.building?.typeId === 'retainers-hall';
+   $: hallIds = new Set(session.npcs.filter(person => session.city.tiles.some(tile =>
+@@ -92,21 +90,13 @@
+   async function release(npcId: string, reason: string) {
+     if (reason) return;
+     const result = executeCharacterLifeCommand(session, { type: 'RELEASE_NPC', expectedRevision: session.city.revision, npcId });
+-    if (!result.success) { assignError = { npcId, message: result.error.message }; return; }
++    if (!result.success) { postErrors[npcId]=''; assignError = { npcId, message: result.error.message }; return; }
+     assignError = null;
+     requestedCharacterId = PLAYER_CHARACTER_ID;
+     onapply(result.next);
+     await tick();
+     playerButton.focus();
+   }
+-  function run(type: 'ASSIGN_NPC' | 'UNASSIGN_NPC', npcId: string) {
+-    const fields = type === 'ASSIGN_NPC' ? { tileId: displayedPost } : {};
+-    const result = executeCharacterLifeCommand(session, { type, expectedRevision: session.city.revision, npcId, ...fields });
+-    delete drafts[npcId];
+-    drafts = { ...drafts };
+-    assignError = result.success ? null : { npcId, message: result.error.message };
+-    if (result.success) onapply(result.next);
+-  }
+ </script>
+ 
+ <nav class="roster" aria-label="Character roster">
+@@ -169,21 +159,10 @@
+           {#if assignError?.npcId === npc.character.id}<p id="life-assign-error" role="alert">{assignError.message}</p>{/if}
+           {#if !inHall}
+             <p>Only Retainers' Hall residents can hold a city post.</p>
+-          {:else if npc.postTileId}
+-            <button disabled={locked || !!sceneReason} aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
+-              onclick={() => run('UNASSIGN_NPC', npc.character.id)}>Unassign</button>
+-          {:else if freeSlots.length || Object.hasOwn(drafts, npc.character.id)}
+-            <label for={`npc-slot-${npc.character.id}`}>Manager post for {npc.character.name}</label>
+-            <select id={`npc-slot-${npc.character.id}`} value={displayedPost} disabled={locked || !!sceneReason}
+-              aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
+-              onchange={event => { drafts[npc.character.id] = event.currentTarget.value; }}>
+-              {#if !freeSlots.includes(displayedPost)}<option value={displayedPost}>Unavailable — {slotName(displayedPost)}</option>{/if}
+-              {#each freeSlots as id}<option value={id}>{slotName(id)}</option>{/each}
+-            </select>
+-            <button disabled={locked || !!sceneReason} aria-describedby={sceneReason ? 'npc-post-scene-reason' : assignError?.npcId === npc.character.id ? 'life-assign-error' : undefined}
+-              onclick={() => run('ASSIGN_NPC', npc.character.id)}>Assign</button>
++          {:else if visible}
++            <LazyPanel panel={PostTeam} retryable {session} {locked} memory={postErrors} npcId={npc.character.id} draft={drafts[npc.character.id]} {onapply}
++              onpick={(value:string|undefined)=>{ if(value===undefined)delete drafts[selectedCharacterId];else drafts[selectedCharacterId]=value;drafts={...drafts}; }} />
+           {/if}
+-          {#if inHall && !npc.postTileId && !freeSlots.length}<p>No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.</p>{/if}
+           {@const reason = departureReason(session.city, npc, locked, false, session)}
+           <button type="button" data-acquisition-action="RELEASE_NPC" aria-disabled={!!reason}
+             aria-describedby={reason ? 'npc-release-reason' : undefined}
+@@ -199,12 +178,10 @@
+   section, header, .roster, .roster-entry { min-width: 0; overflow-wrap: anywhere; }
+   .roster { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+   h3 { margin: 0; } p { margin: 8px 0; }
+-  select, button { font: inherit; border-radius: 6px; padding: 10px; border: 1px solid var(--border-color); max-width: 100%; }
+-  select { color: var(--text-main); background: var(--bg-tertiary); }
++  button { font: inherit; border-radius: 6px; padding: 10px; border: 1px solid var(--border-color); max-width: 100%; }
+   button { background: var(--accent-green); color: #000; cursor: pointer; margin: 4px 4px 4px 0; }
+   button:disabled { opacity: .5; cursor: default; }
+   [aria-pressed='true'] { border: 3px solid var(--text-main); font-weight: bold; }
+-  label { display: block; margin: 8px 0 4px; }
+   [role='alert'] { padding: 12px; border-left: 3px solid var(--accent-red); }
+   :focus-visible { outline: 3px solid var(--accent-blue); outline-offset: 3px; }
+ </style>
+diff --git a/packages/ui/src/CharacterLifeCity.svelte b/packages/ui/src/CharacterLifeCity.svelte
+index 8a36925d..5adcac6f 100644
+--- a/packages/ui/src/CharacterLifeCity.svelte
++++ b/packages/ui/src/CharacterLifeCity.svelte
+@@ -1,6 +1,7 @@
+ <script lang="ts">
+   import LazyPanel from './LazyPanel.svelte';
+-  import { AcquisitionPanel, MansionPanel, OutingPanel } from './lazy-panel.js';
++  import { team, barracks, tileLock, resume } from './posts-summary-text.json';
++  import { AcquisitionPanel, MansionPanel, OutingPanel, PostTeam, BarracksCard } from './lazy-panel.js';
+   import { WANDER_TEXT } from '@haven/core';
+   import { tick, type Snippet } from 'svelte';
+   import { SCENE_OPEN, sceneOpen, applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
+@@ -37,6 +38,11 @@
+   export let onopenreports: () => void;
+   $: upkeepBps = difficultyProfile(state.society!.difficulty).upkeepBps;
+   let managementHeading: HTMLHeadingElement | undefined;
++  let teamOpen = false;
++  let barracksOpen = false;
++  let barracksAction: {type:string;fields:Record<string,unknown>;opener:HTMLButtonElement}|null=null;
++  let teamTile = '';
++  $: if (teamTile !== selectedId) { teamTile = selectedId; teamOpen = false; barracksOpen=false; barracksAction=null; }
+   let outingOpen = false;
+   let wanderFocusId: string | null = null;
+   let wanderEpoch = -1;
+@@ -92,6 +98,17 @@
+     const message=assignBuildingWorkers(workers,selectedId,oncommand);
+     if(message){workforceError=message;onworkersinvalid();}
+   }
++  function changeBuilding(type:string,fields:Record<string,unknown>,opener:HTMLButtonElement) {
++    if(selected.building?.typeId==='military-barracks'&&state.society!.garrison[selectedId]&&(type==='REPLACE'||type==='SET_ENABLED'&&selected.building.enabled)){
++      barracksAction={type,fields:{...fields,expectedRevision:state.revision},opener};return;
++    }
++    oncommand(type,fields);
++  }
++  async function answerBarracks(confirm:boolean) {
++    const action=barracksAction;barracksAction=null;if(!action)return;
++    if(confirm)oncommand(action.type,action.fields);
++    await tick();(action.opener.isConnected?action.opener:managementHeading)?.focus();
++  }
+   export async function focusManage(fromTile = false): Promise<void> {
+     if (fromTile && selected.building?.enabled && isAcquisitionSource(selected.building.typeId)) {
+       const previousFocus = document.activeElement;
+@@ -140,6 +157,15 @@
+       <h3 bind:this={managementHeading} tabindex="-1">{selected.id} · {selected.terrain}</h3>
+       {#if selected.building && definition}
+         <h3>{definition.name} · Level {selected.building.level}</h3>
++        {#if slots.includes(selectedId)}
++          <details bind:open={teamOpen}><summary>{team}</summary>
++            {#if teamOpen && visible}<LazyPanel panel={PostTeam} retryable {session} {locked} tileId={selectedId} {oncommand} />{/if}
++          </details>
++        {/if}
++        {#if selected.building.typeId==='military-barracks'}
++          <details bind:open={barracksOpen}><summary>{barracks}</summary></details>
++          {#if visible&&(barracksOpen||barracksAction)}<LazyPanel panel={BarracksCard} retryable {session} tileId={selectedId} {workers} showCard={barracksOpen} pending={!!barracksAction} onanswer={answerBarracks} />{/if}
++        {/if}
+         {#if home}
+           <p>Household upkeep: {units(applyDifficulty(definition.upkeepMilli * selected.building.level, upkeepBps))} Gold/week, paid after city operations. Skipped when Gold runs short.</p>
+           <section aria-label="Home residents">
+@@ -215,10 +241,11 @@
+         {#if workforceError}<p id="trial-workers-error" role="alert">{workforceError}</p>{/if}
+         {#if workers !== String(selected.building.workers)}<p id="trial-workers-draft">Unapplied draft. Assigned workforce remains {selected.building.workers} WF. Select Assign workers to apply.</p>{/if}
+         <p>Capacity: {buildingWorkerCap(selected.building.typeId, selected.building.level)} WF.</p>
++        {#if locked}<p id="trial-tile-lock">{tileLock}</p>{:else if !selected.building.enabled}<p id="trial-tile-lock">{resume}</p>{/if}
+         <details><summary>Building limits</summary><p>Maximum level: {definition.maxLevel}.</p></details>
+-        <button disabled={locked || !selected.building.enabled} onclick={assignWorkers}>Assign workers</button>
++        <button disabled={locked || !selected.building.enabled} aria-describedby={locked||!selected.building.enabled?'trial-tile-lock':undefined} onclick={assignWorkers}>Assign workers</button>
+         <button disabled={locked} aria-describedby={managementError?.action === 'SET_ENABLED' ? 'trial-management-error' : undefined}
+-          onclick={() => oncommand('SET_ENABLED', { tileId: selectedId, enabled: !selected.building!.enabled })}>{selected.building.enabled ? 'Pause' : 'Resume'}</button>
++          onclick={event => changeBuilding('SET_ENABLED', { tileId: selectedId, enabled: !selected.building!.enabled },event.currentTarget)}>{selected.building.enabled ? 'Pause' : 'Resume'}</button>
+         {#if managementError?.action === 'SET_ENABLED'}<p id="trial-management-error" role="alert" use:revealManagementError={managementError}>{managementError.message}</p>{/if}
+         {/if}
+         {#if selected.building.level < definition.maxLevel}
+@@ -243,7 +270,7 @@
+       </select>
+       {#if chosen}<p>Requires {chosen.terrain.join(' or ')} terrain. Cost: {units(chosen.cost.gold)} Gold, {units(chosen.cost.wood)} Wood, {units(chosen.cost.iron)} Iron. Upkeep: {units(applyDifficulty(chosen.upkeepMilli, upkeepBps))} Gold/week at level 1.</p>{/if}
+       <button disabled={locked || !!replaceReason || !chosen || !options.some(o=>o.typeId===typeId&&o.available)} aria-describedby={replaceReason ? 'trial-replace-scene-reason' : managementError?.action === 'BUILD' || managementError?.action === 'REPLACE' ? 'trial-management-error' : undefined}
+-        onclick={() => oncommand(selected.building ? 'REPLACE' : 'BUILD', { tileId: selectedId, typeId })}>{selected.building ? 'Replace' : 'Build'}</button>
++        onclick={event => changeBuilding(selected.building ? 'REPLACE' : 'BUILD', { tileId: selectedId, typeId },event.currentTarget)}>{selected.building ? 'Replace' : 'Build'}</button>
+       {#if replaceReason}<p id="trial-replace-scene-reason">{replaceReason}</p>{/if}
+       {/if}
+       {#if managementError?.action === 'BUILD' || managementError?.action === 'REPLACE'}<p id="trial-management-error" role="alert" use:revealManagementError={managementError}>{managementError.message}</p>{/if}
+diff --git a/packages/ui/src/InsideCity.svelte b/packages/ui/src/InsideCity.svelte
+index 2a11edf6..d5ad9e42 100644
+--- a/packages/ui/src/InsideCity.svelte
++++ b/packages/ui/src/InsideCity.svelte
+@@ -3,7 +3,7 @@
+   import { AcquisitionPanel, MarketPanel, WorkshopPanel } from './lazy-panel.js';
+  import PotionPanel from './PotionPanel.svelte';
+  import { TRIAL_BUILDINGS, isAcquisitionSource, societyStaff, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type SocietyGroupKey, type WorldNpc } from '@haven/core';
+- import { insideTiers, wallStatus, TOWN_PLOT_COUNT, buildingColour, effectLine, CLASS_LABELS } from './society-view.js';
++ import { insideTiers, wallStatus, TOWN_PLOT_COUNT, buildingColour, effectLine, CLASS_LABELS, postSummary } from './society-view.js';
+  export let session:CharacterLifeSessionState;
+   export let state:TileTrialState;
+  export let purse:PlayerCharacter['purse'];
+@@ -38,6 +38,7 @@
+   <section aria-label={tier.label}><h4>{tier.label}</h4><div class="plots">
+   {#each tier.plots as plot}
+    {@const b=state.tiles.find(t=>t.id===plot.tileId)?.building}
++   {@const team=postSummary(npcs,plot.tileId)}
+    {#if plot.locked}<div class="card" data-inside-plot={plot.tileId}><strong>{plot.tileId}</strong><p>Locked · opens with Ring {plot.ring}</p></div>
+    {:else}
+     <button class="class-mark" class:selected={selectedId===plot.tileId} style={`--class-colour:var(--class-${b?buildingColour(b.typeId):'none'})`} data-testid={`trial-tile-${plot.tileId}`} aria-label={`Select ${plot.tileId}`} aria-pressed={selectedId===plot.tileId} aria-describedby={b?`trial-building-name-${plot.tileId}`:undefined} onclick={()=>onselect(plot.tileId)}>
+@@ -47,6 +48,7 @@
+       <span id={`trial-building-name-${plot.tileId}`}><span class="class-swatch" aria-hidden="true"></span>{TRIAL_BUILDINGS[b.typeId].name}</span>
+       <span>Level {b.level} · {b.workers} WF · {staff==='basic'?'Basic':staff?CLASS_LABELS[staff]:'No staff'}</span>
+       <span>{b.enabled?'Enabled':'Paused'}</span><span>{effectLine(b.typeId,b.level)}</span>
++      {#if team}<span>{team}</span>{/if}
+      {:else}<span>Empty</span>{/if}
+     </button>
+    {/if}
+diff --git a/packages/ui/src/LazyPanel.svelte b/packages/ui/src/LazyPanel.svelte
+index 16890469..99584258 100644
+--- a/packages/ui/src/LazyPanel.svelte
++++ b/packages/ui/src/LazyPanel.svelte
+@@ -1,17 +1,16 @@
+ <script lang="ts">
+   import type { PanelLoader } from './lazy-panel.js';
++  import { retry } from './posts-summary-text.json';
+   export let panel: PanelLoader;
+-  $: component = panel.current();
++  export let retryable=false;
++  $: request = panel.current() ?? panel.load();
+ </script>
+ 
+-{#if component}
+-  <svelte:component this={component} {...$$restProps} />
+-{:else}
+-  {#await panel.load()}
++  {#await request}
+     <p role="status">Loading…</p>
+   {:then loaded}
+     <svelte:component this={loaded} {...$$restProps} />
+   {:catch}
+     <p role="alert">Could not load this panel.</p>
++    {#if retryable}<button onclick={()=>{request=panel.load();}}>{retry}</button>{/if}
+   {/await}
+-{/if}
+diff --git a/packages/ui/src/OutsideCity.svelte b/packages/ui/src/OutsideCity.svelte
+index 9a3c6476..653e7db1 100644
+--- a/packages/ui/src/OutsideCity.svelte
++++ b/packages/ui/src/OutsideCity.svelte
+@@ -1,7 +1,7 @@
+ <script lang="ts">
+  import {TRIAL_BUILDINGS,type TileTrialState,type WorldNpc} from '@haven/core';
+  import {clearOutsideWorkers,workerDigits} from './clearing-workers.js';
+- import {outsideRings,buildingColour} from './society-view.js';
++ import {outsideRings,buildingColour,postSummary} from './society-view.js';
+  export let state:TileTrialState;export let npcs:WorldNpc[];export let selectedId:string;export let locked:boolean;
+  export let onselect:(id:string)=>void;export let oncommand:(type:string,fields?:Record<string,unknown>)=>boolean;
+  export let managementError:{action:string;message:string}|null;
+@@ -17,13 +17,14 @@
+  <section aria-label={`Outside Ring ${ring.ring}`}><h4>Ring {ring.ring}</h4><div class="tiles">
+  {#each ring.plots as plot}
+  {@const b=state.tiles.find(t=>t.id===plot.tileId)!.building}
++ {@const team=postSummary(npcs,plot.tileId)}
+  <div class="plot" data-outside-plot={plot.tileId}>
+  {#if ring.locked}<strong>{plot.tileId}</strong><p>{plot.terrain}</p><p>Locked · opens with Ring {ring.ring}</p>
+  {:else}
+  <button class:selected={selectedId===plot.tileId} class="class-mark" style={`--class-colour:var(--class-${b?buildingColour(b.typeId):'none'})`} data-testid={`trial-tile-${plot.tileId}`} aria-label={`Select ${plot.tileId}`} aria-pressed={selectedId===plot.tileId} onclick={()=>onselect(plot.tileId)}>
+  <span class="terrain">{plot.terrain}</span><strong>{plot.tileId}</strong>
+  {#if b}<span class="building-name">{TRIAL_BUILDINGS[b.typeId].name}</span><span>Level {b.level} · {b.workers} WF · {b.enabled?'Enabled':'Paused'}</span>{:else}<span>Empty</span>{/if}
+- <span>{b?npcs.find(n=>n.postTileId===plot.tileId)?.character.name??'Unassigned':'No manager post'}</span>
++ <span>{b?team||'Unassigned':'No manager post'}</span>
+  </button>
+  {#if plot.clear}<p>Clearing {plot.clear.progress} / {plot.clear.work}</p><label for={`clear-${plot.tileId}`}>Clearing workers (WF)</label><input id={`clear-${plot.tileId}`} type="text" inputmode="numeric" pattern="[0-9]*" value={drafts[plot.tileId]??String(state.society!.outside[plot.tileId].clearWorkers)} disabled={locked} aria-invalid={clearingErrors[plot.tileId]?'true':undefined} aria-describedby={clearingErrors[plot.tileId]?`clear-error-${plot.tileId}`:undefined} oninput={e=>{e.currentTarget.value=workerDigits(e.currentTarget.value);badInputs={...badInputs,[plot.tileId]:e.currentTarget.validity.badInput};drafts={...drafts,[plot.tileId]:e.currentTarget.value};clearingErrors={...clearingErrors,[plot.tileId]:''};}} /><button disabled={locked} onclick={()=>clear(plot.tileId)}>Clear</button>{#if clearingErrors[plot.tileId]}<p id={`clear-error-${plot.tileId}`} role="alert">{clearingErrors[plot.tileId]}</p>{/if}{/if}
+  {#if plot.deposit}<p>{plot.deposit.good} {plot.deposit.remaining} / {plot.deposit.cap}</p>{/if}
+diff --git a/packages/ui/src/PostTeam.svelte b/packages/ui/src/PostTeam.svelte
+new file mode 100644
+index 00000000..ccab8e9d
+--- /dev/null
++++ b/packages/ui/src/PostTeam.svelte
+@@ -0,0 +1,72 @@
++<script lang="ts">
++  import { tick } from 'svelte';
++  import type { CharacterLifeSessionState } from '@haven/core';
++  import { executeCharacterLifeCommand } from '@haven/simulation';
++  import { postChoices, postTeamView, postText, postSuffix, leadReason, POSTS_TEXT as copy } from './posts-view.js';
++  export let session: CharacterLifeSessionState;
++  export let locked = false;
++  export let tileId = '';
++  export let npcId = '';
++  export let draft: string | undefined = undefined;
++  export let memory: Record<string,string> = {};
++  export let onpick: (value:string|undefined)=>void = () => {};
++  export let onapply: ((next:CharacterLifeSessionState)=>void) | undefined = undefined;
++  export let oncommand: ((type:string,fields:Record<string,unknown>)=>boolean) | undefined = undefined;
++  let heading: HTMLHeadingElement;
++  $: error = memory[npcId]??'';
++  $: npc = session.npcs.find(n=>n.character.id===npcId);
++  $: choices = npc && !npc.postTileId ? postChoices(session,npcId) : [];
++  $: selected = draft ?? choices.find(c=>!c.reason)?.tileId ?? '';
++  $: shownTile = npc?.postTileId ?? tileId;
++  $: team = postTeamView(session,shownTile);
++  $: reason = locked ? copy.proposed.workLock : npc ? leadReason(session,npcId) : '';
++  $: choiceReason = choices.find(choice=>choice.tileId===selected)?.reason??'';
++  async function run(type:string,id:string,fields:Record<string,unknown>={}) {
++    if(oncommand){ if(!oncommand(type,{npcId:id,...fields}))return; }
++    else {
++      const result=executeCharacterLifeCommand(session,{type,npcId:id,...fields,expectedRevision:session.city.revision});
++      if(!result.success){memory[npcId]=result.error.message;onpick(undefined);return;}
++      onapply?.(result.next);
++    }
++    memory[npcId]=''; if(type==='ASSIGN_NPC'||type==='UNASSIGN_NPC')onpick(undefined);
++    await tick(); heading?.focus();
++  }
++</script>
++<section aria-label={copy.proposed.team}>
++  <h4 bind:this={heading} tabindex="-1">{copy.proposed.team}</h4>
++  {#if npc}
++    {#if reason}<p id={`post-lock-${npcId}`}>{reason}</p>{/if}
++    {#if npc.postTileId}
++      <button disabled={!!reason} aria-describedby={reason?`post-lock-${npcId}`:undefined} onclick={()=>run('UNASSIGN_NPC',npcId)}>{copy.proposed.unassign}</button>
++    {:else}
++      <label for={`npc-slot-${npcId}`}>{postText(copy.proposed.postLabel,{name:npc.character.name})}</label>
++      <select id={`npc-slot-${npcId}`} value={selected} disabled={!!reason} aria-describedby={reason?`post-lock-${npcId}`:undefined} onchange={e=>onpick(e.currentTarget.value)}>
++        {#if draft&&!choices.some(c=>c.tileId===draft)}<option value={draft}>{copy.proposed.full}</option>{/if}
++        {#each choices as choice}<option value={choice.tileId} disabled={!!choice.reason}>{choice.label}</option>{/each}
++      </select>
++      {#if choiceReason}<p id={`post-choice-${npcId}`} data-post-choice-reason>{choiceReason}</p>{/if}
++      <button disabled={!!reason||!selected} aria-describedby={reason?`post-lock-${npcId}`:error?'life-assign-error':choiceReason?`post-choice-${npcId}`:!choices.some(c=>!c.reason)?`post-empty-${npcId}`:undefined} onclick={()=>run('ASSIGN_NPC',npcId,{tileId:selected})}>{copy.proposed.assign}</button>
++      {#if !choices.some(c=>!c.reason)}<p id={`post-empty-${npcId}`}>{copy.proposed.none}</p>{/if}
++    {/if}
++  {/if}
++  {#if team.leadWarning}<p role="status">{team.leadWarning}</p>{/if}
++  <ul>
++    {#each team.members as member (member.id)}
++      <li data-post-member={member.id}>
++        <strong>{member.name}</strong> · {member.lead?copy.leads:copy.helps} · {copy.proposed[team.unit]} +{member.part}{postSuffix(team.unit)}
++        <p>{member.reason}</p>
++        {#if !member.lead}
++          <p>{copy.helperPart}</p>
++          <button disabled={!!member.makeLeadReason} aria-describedby={member.makeLeadReason?`lead-reason-${member.id}`:undefined} onclick={()=>run('SET_POST_LEAD',member.id)}>{copy.proposed.makeLead}</button>
++          {#if member.makeLeadReason}<p id={`lead-reason-${member.id}`}>{member.makeLeadReason}</p>{/if}
++        {/if}
++      </li>
++    {/each}
++  </ul>
++  {#if team.members.length}<p><strong>{copy.proposed.total}: {copy.proposed[team.unit]} +{team.total}{postSuffix(team.unit)}</strong></p><p>{copy.proposed.sum}</p>{/if}
++  {#each team.relations as relation}<p>{relation}</p>{/each}
++  {#if error}<p id="life-assign-error" role="alert">{error}</p>{/if}
++</section>
++<style>
++  section,li{min-width:0;overflow-wrap:anywhere}ul{list-style:none;padding:0}li{padding:12px 0;border-bottom:1px solid var(--border-color)}p{margin:8px 0}h4{margin:12px 0}label{display:block}select,button{font:inherit;max-width:100%;padding:10px;margin:8px 4px 8px 0}select{width:100%;background:var(--bg-tertiary);color:var(--text-main)}button:disabled{cursor:default}:focus-visible{outline:3px solid var(--accent-blue);outline-offset:3px}
++</style>
+diff --git a/packages/ui/src/SoloWeekReport.svelte b/packages/ui/src/SoloWeekReport.svelte
+index 6926c5e3..33ea9f70 100644
+--- a/packages/ui/src/SoloWeekReport.svelte
++++ b/packages/ui/src/SoloWeekReport.svelte
+@@ -3,9 +3,10 @@
+   import { ITEM_GOAL_LABELS, craftWork, craftDestination, WORKSHOP_IDLE_COPY } from './items-view.js';
+   import { garrisonReportLine, lawReportLines, crimeReportLine, crisisReportLines, outsideReportLines, orderReportLines, ORDER_GOODS } from './society-view.js';
+   import ReportLetter from './ReportLetter.svelte';
+-  import { interactionReportGroups, interactionTraitLine, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps, wanderReportLines } from './report-letters.js';
++  import { postReportRows, interactionReportGroups, interactionTraitLine, householdReportRows, npcLifeReportRows, purseReportRows, reportLettersWithPosts, reportStamps, wanderReportLines } from './report-letters.js';
+   import type { WeekReportNpcContext, WanderReportContext } from './report-letters.js';
+   import SocietyReport from './SocietyReport.svelte';
++  import copy from './posts-text.json';
+   import { formatFulfillment, formatMilli } from './milli-format.js';
+   import { formatLifeWeek } from './life-calendar.js';
+   import { loadOutingText } from './lazy-panel.js';
+@@ -25,7 +26,7 @@
+ 
+ <section class="card weekly-report" class:crafting-report={!!report?.items.crafted?.length||!!report?.items.workshopsIdle?.length} aria-label="Weekly city report">
+   {#if report}
+-    {@const letters = reportLetters(report)}
++    {@const letters = reportLettersWithPosts(report,npcs)}
+     {@const npcRows = npcLifeReportRows(report, npcs)}
+     {@const householdRows = householdReportRows(report)}
+     {#snippet lawsDetails()}
+@@ -121,6 +122,7 @@
+     </section>
+     {#if report.society}<SocietyReport {report} />{/if}
+             {:else if letter.id === 'captain'}
++    {#if report.garrison?.length||report.newLeads?.length}<section aria-label={copy.proposed.reportRegion}><h3>{copy.proposed.reportTitle}</h3>{#each postReportRows(report,npcs) as row}<p>{row.label}</p>{/each}</section>{/if}
+     {#if report.order}<section aria-label="Order" data-order-soldiers={report.order.soldiers} data-order-garrison-security={report.order.garrisonSecurity}><h3>Order</h3>
+       <p>{garrisonReportLine(report)}</p>
+       {#each orderReportLines(report) as line,i}<p data-order-value={i<3?['security','crime','authority'][i]:undefined}>{line}</p>{/each}
+diff --git a/packages/ui/src/TileManagement.svelte b/packages/ui/src/TileManagement.svelte
+index 523a1fc6..67e54e0a 100644
+--- a/packages/ui/src/TileManagement.svelte
++++ b/packages/ui/src/TileManagement.svelte
+@@ -12,6 +12,7 @@
+   import { SoloWeekReport, type PanelLoader } from './lazy-panel.js';
+   import { homeRobberyReportText } from './report-labels.js';
+   import type { WeekReportNpcContext, WanderReportContext } from './report-letters.js';
++  import { TRIAL_BUILDINGS } from '@haven/core';
+   import type { LifeDestination, LifeWindow, PostDraftEntry } from './character-life-navigation.js';
+   import { WANDER_TEXT, type OutsideWorldState, type NpcWorldSessionState, type WorldNpc, type TileTrialReport, type CharacterLifeSessionState, type CharacterProfile as Profile, type PlayerCharacter } from '@haven/core';
+   import { executeCharacterLifeCommand } from '@haven/simulation';
+@@ -115,7 +116,8 @@
+     if (result.report) {
+       reportWander = player ? { seed: state.world.worldMetadata.worldSeed, rows: structuredClone(player.wander.known), entries: structuredClone(player.actions.entries) } : null;
+       report = result.report;
+-      reportNpcs = [...result.next.npcs, ...(npcs ?? []).filter(npc => !result.next.npcs.some(nextNpc => nextNpc.character.id === npc.character.id))];
++      reportNpcs = [...result.next.npcs, ...(npcs ?? []).filter(npc => !result.next.npcs.some(nextNpc => nextNpc.character.id === npc.character.id))]
++        .map(npc=>({...npc,postBuildingName:TRIAL_BUILDINGS[result.next.city.tiles.find(t=>t.id===npc.postTileId)?.building?.typeId??'']?.name}));
+       const acquisition = state.society?.acquisition;
+       if (acquisition?.week === state.world.week) {
+         for (const { id, name } of acquisition.departures) if (!reportNpcs.some(npc => npc.character.id === id)) reportNpcs.push({ character: { id, name } });
+diff --git a/packages/ui/src/__tests__/barracks-view.test.ts b/packages/ui/src/__tests__/barracks-view.test.ts
+new file mode 100644
+index 00000000..dd1448b1
+--- /dev/null
++++ b/packages/ui/src/__tests__/barracks-view.test.ts
+@@ -0,0 +1,47 @@
++import { expect,it } from 'vitest';
++import { createCharacterLifeSession,DEFAULT_PLAYER_DRAFT,societyPopulation } from '@haven/core';
++import { withNpcs,NPC_TEST_KEYS } from '@haven/core/testing/npcs';
++import { executeCharacterLifeCommand } from '@haven/simulation';
++import { barracksView } from '../posts-view.js';
++import { crimeChanceRow,crimeReportLine,planningOrderCity } from '../society-view.js';
++import { postReportRows } from '../report-letters.js';
++const town=()=>{
++  const r=createCharacterLifeSession(42,{...DEFAULT_PLAYER_DRAFT,currentName:'Keeper'});if(!r.success)throw Error(r.error.message);
++  const s=withNpcs(r.value,NPC_TEST_KEYS.slice(0,1));
++  s.city.society!.classes.free=200;s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count=societyPopulation(s.city.society!);
++  s.city.tiles.find(t=>t.id==='service-1')!.building={typeId:'military-barracks',level:1,workers:4,enabled:true};
++  s.npcs[0].postTileId='service-1';s.npcs[0].postLead=true;s.npcs[0].character.skills.combat=70;
++  s.city.society!.garrison['service-1']={soldiers:2,recruits:[1,0,0,0]};
++  s.city.world.settlements[s.city.world.activeSettlementId!].inventory.gold=10000000;return s;
++};
++it('shows guards, groups by weeks left, soldiers and the exact next-week volunteer count without mutation',()=>{
++  const s=town(),before=JSON.stringify(s),view=barracksView(s,'service-1');
++  expect(view).toMatchObject({guards:1,soldiers:2,recruits:[{count:1,weeksLeft:3}]});
++  const r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});expect(r.success).toBe(true);
++  if(!r.success)throw Error(r.error.message);
++  expect(view.nextVolunteers).toBe(r.report!.garrison![0].volunteers);expect(JSON.stringify(s)).toBe(before);
++});
++it('previews guards then recruits leaving when eight workers become three',()=>{
++  const s=town();s.city.society!.wallRing=2;s.city.tiles.find(t=>t.id==='service-1')!.building!.level=2;s.city.tiles.find(t=>t.id==='service-1')!.building!.workers=8;
++  s.city.society!.garrison['service-1']={soldiers:3,recruits:[1,1,1,0]};
++  expect(barracksView(s,'service-1',3).losses).toEqual({guards:2,recruits:3,soldiers:0});
++});
++it('names a missing working lead before End Week',()=>{
++  const s=town();s.npcs[0].interaction.orderedRest=true;
++  expect(barracksView(s,'service-1').reason).toBe('The recruits wait in the yard. Nobody is there to drill them.');
++  expect(barracksView(s,'service-1').nextVolunteers).toBe(0);
++});
++it('uses the NPC guard and the resolved upkeep in the crime preview',()=>{
++  const s=town();s.city.society!.garrison={};s.city.tiles.find(t=>t.id==='service-1')!.building={typeId:'watch-house',level:1,workers:0,enabled:true};
++  const r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});if(!r.success)throw Error(r.error.message);
++  expect(crimeChanceRow(planningOrderCity(s))).toBe(`Crime events: ${r.report!.crimeEvent!.chancePercent}% a week`);
++});
++it.each([[2,1,'A gang attacked the garrison. 2 died; trained soldiers saved 1.'],[0,3,'A gang attacked the garrison and ran into trained soldiers. Nobody died.']] as const)('names %i dead and %i saved', (dead,saved,line)=>{
++  const s=town(),r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});if(!r.success)throw Error(r.error.message);
++  const report=structuredClone(r.report!);report.crimeEvent!.event={kind:'raid',severity:'severe',soldiersKilled:dead,soldiersSaved:saved};
++  expect(crimeReportLine(report)).toBe(line);
++});
++it('letters name volunteers, graduates, paused recruits and the newly promoted lead',()=>{
++  const rows=postReportRows({garrison:[{tileId:'service-1',volunteers:2,guardsSigned:1,soldiers:1,paused:false},{tileId:'service-2',volunteers:0,guardsSigned:0,soldiers:0,paused:true}],newLeads:[{tileId:'ore-1',npcId:'mira'}]},[{character:{id:'mira',name:'Mira'},postBuildingName:'Mine'}]);
++  expect(rows.map(r=>r.label)).toEqual(['2 volunteered at the Barracks.','1 finished training and took the oath.','The recruits wait in the yard. Nobody is there to drill them.','Mira leads the Mine now.']);
++});
+diff --git a/packages/ui/src/__tests__/posts-view.test.ts b/packages/ui/src/__tests__/posts-view.test.ts
+new file mode 100644
+index 00000000..842a173f
+--- /dev/null
++++ b/packages/ui/src/__tests__/posts-view.test.ts
+@@ -0,0 +1,65 @@
++import { expect, it } from 'vitest';
++import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, NPC_POSTS, type CharacterLifeSessionState } from '@haven/core';
++import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
++import { postChoices, postTeamView } from '../posts-view.js';
++import { postSummary } from '../society-view.js';
++function town(): CharacterLifeSessionState {
++  const r=createCharacterLifeSession(42,{...DEFAULT_PLAYER_DRAFT,currentName:'Keeper'});
++  if(!r.success)throw Error(r.error.message);
++  const s=withNpcs(r.value,NPC_TEST_KEYS);
++  s.city.tiles.find(t=>t.id==='field-1')!.building={typeId:'mine',level:2,workers:0,enabled:true};
++  for(const [i,n] of s.npcs.entries()) {
++    n.postTileId='field-1';n.postLead=i===0;
++    for(const skill of Object.keys(n.character.skills) as (keyof typeof n.character.skills)[])n.character.skills[skill]=[100,80,60][i];
++  }
++  return s;
++}
++const expected:Record<string,number>={farm:14,processor:14,'sheep-pasture':14,'herb-garden':14,logging:14,mine:14,quarry:14,workshop:14,weaver:14,smithy:3,'town-market':14,'town-hall':7,'watch-house':7,'military-barracks':7,hospital:3,'drug-store':3};
++it('names the actual lead and every helper, including zero, in both map summaries',()=>{
++  const s=town();s.npcs[0].postLead=false;s.npcs[2].postLead=true;
++  expect(postSummary(s.npcs,'field-1')).toBe(`${s.npcs[2].character.name} · 2 helping`);
++  expect(postSummary([s.npcs[2]],'field-1')).toBe(`${s.npcs[2].character.name} · 0 helping`);
++  expect(postSummary(s.npcs,'forest-1')).toBe('');
++});
++it.each(Object.keys(NPC_POSTS.skills))('shows the shared weekly sum for %s',typeId=>{
++  const s=town();s.city.tiles.find(t=>t.id==='field-1')!.building!.typeId=typeId;
++  const view=postTeamView(s,'field-1');expect(view.total).toBe(expected[typeId]);
++  expect(view.members.map(m=>m.part)).toEqual(typeId==='smithy'||typeId==='hospital'||typeId==='drug-store'?[2,1,0.5]:['watch-house','military-barracks','town-hall'].includes(typeId)?[5,1.5,0.5]:[10,3,1]);
++});
++it('shows free places, role and marginal output; puts full buildings last with their reason',()=>{
++  const s=town();s.npcs[2].postTileId=null;s.npcs[2].postLead=false;
++  s.city.tiles.find(t=>t.id==='service-1')!.building={typeId:'watch-house',level:1,workers:0,enabled:true};
++  s.npcs[1].postTileId='service-1';s.npcs[1].postLead=true;
++  const rows=postChoices(s,s.npcs[2].character.id),mine=rows.find(r=>r.tileId==='field-1')!;
++  expect(mine).toMatchObject({free:2,places:3,role:'helps',addition:1,reason:''});
++  expect(mine.label).toContain('Mine · 2 of 3 places free · helps · output +1 %');
++  expect(rows.at(-1)).toMatchObject({tileId:'service-1',free:0,reason:'Every place there is taken.'});
++});
++it('names the absent lead, keeps helpers at half and names the working restriction',()=>{
++  const s=town();s.npcs[0].interaction.orderedRest=true;
++  const view=postTeamView(s,'field-1');
++  expect(view.total).toBe(4);expect(view.members[0]).toMatchObject({working:false,part:0,reason:'Resting by order.'});
++  expect(view.leadWarning).toBe(`${s.npcs[0].character.name} leads but does not work this week. Her helpers stay at half.`);
++});
++it('names friends and the excluded rival with a zero part',()=>{
++  const s=town(),[a,b]=s.npcs.map(n=>n.character.id);
++  s.bonds.push({a,b,closeness:60,rivalry:60,lovers:false,since:1});
++  const view=postTeamView(s,'field-1');
++  expect(view.total).toBe(11);expect(view.members[1].part).toBe(0);
++  expect(view.relations).toContain(`${s.npcs[0].character.name} and ${s.npcs[1].character.name} are rivals. ${s.npcs[1].character.name} adds nothing while they share this post.`);
++  expect(view.relations).toContain(`${s.npcs[0].character.name} and ${s.npcs[1].character.name} are close friends. The work wears them down half as fast.`);
++});
++it('previews posting without mutating the session and blocks Make lead before a refusal is answered',()=>{
++  const s=town(),before=JSON.stringify(s);postChoices(s,s.npcs[2].character.id);expect(JSON.stringify(s)).toBe(before);
++  s.city.phase='report';expect(postTeamView(s,'field-1').members[1].makeLeadReason).toBe('Plan next week to change the lead.');
++});
++it('names the excluded higher-id helper when two rivals both have zero natural parts',()=>{
++  const s=town();s.npcs[1].character.skills.technical=50;s.npcs[2].character.skills.technical=49;
++  s.bonds.push({a:s.npcs[1].character.id,b:s.npcs[2].character.id,closeness:0,rivalry:60,lovers:false,since:1});
++  expect(postTeamView(s,'field-1').relations).toContain(`${s.npcs[1].character.name} and ${s.npcs[2].character.name} are rivals. ${s.npcs[2].character.name} adds nothing while they share this post.`);
++});
++it('keeps a paused post assignable with a free place, warns before assignment and forecasts zero current-week output',()=>{
++  const s=town();s.npcs[2].postTileId=null;s.npcs[2].postLead=false;s.city.tiles.find(t=>t.id==='field-1')!.building!.enabled=false;
++  const choice=postChoices(s,s.npcs[2].character.id).find(r=>r.tileId==='field-1')!;
++  expect(choice.reason).toBe('');expect(choice.addition).toBe(0);expect(choice.label).toContain('This building is paused.');
++});
+diff --git a/packages/ui/src/items-view.ts b/packages/ui/src/items-view.ts
+index ee7c20bd..4713ac0d 100644
+--- a/packages/ui/src/items-view.ts
++++ b/packages/ui/src/items-view.ts
+@@ -5,6 +5,7 @@ import { BASIC_PIECES, gearWeek, wornGear, takeOffPercent, NPC_BONDS, NPC_CONDIT
+ import { resolveWorkshopOperation } from '@haven/simulation';
+ import { forecastWorkshopOperation } from './society-view.js';
+ import { projectMansionWeek } from './mansion-projection.js';
++import { postPart } from '@haven/core';
+ 
+ export const itemTitle = (s: string) => s.replace(/(^|[-_ ])\w/g, part => part.replace(/[-_]/g,' ').toUpperCase());
+ const everyday: Slot[] = ['earrings','necklace','top','bottom','shoes','ring','weapon','hand'];
+@@ -204,7 +205,7 @@ export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],t
+       return {capacity:0,reason};
+     }
+ 
+-    return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+teamBonus(ctx.posts[tileId],skills=>CRAFT_TRIAL.skillSteps.filter(step=>skills[b.typeId==='smithy'?'technical':'medical']>=step).length),reason:null};
++    return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+teamBonus(ctx.posts[tileId],skills=>postPart(b.typeId,skills)),reason:null};
+   } catch {
+     // Imported checkpoints can exceed safe arithmetic in the weekly projection.
+     return undefined;
+diff --git a/packages/ui/src/lazy-panel.ts b/packages/ui/src/lazy-panel.ts
+index 6fe72a6e..23c9246c 100644
+--- a/packages/ui/src/lazy-panel.ts
++++ b/packages/ui/src/lazy-panel.ts
+@@ -50,6 +50,8 @@ export const AcquisitionPanel = lazyPanel('AcquisitionPanel', () => import('./Ac
+ export const DrugStorePanel = lazyPanel('DrugStorePanel', () => import('./DrugStorePanel.svelte'));
+ export const NpcGiftPanel = lazyPanel('NpcGiftPanel', () => import('./NpcGiftPanel.svelte'));
+ export const SoloWeekReport = lazyPanel('SoloWeekReport', () => import('./SoloWeekReport.svelte'));
++export const PostTeam = lazyPanel('PostTeam', () => import('./PostTeam.svelte'));
++export const BarracksCard = lazyPanel('BarracksCard', () => import('./BarracksCard.svelte'));
+ 
+ export const LordPrints = lazyPanel('LordPrints', () => import('./LordPrints.svelte'));
+ export const SceneCard = lazyPanel('SceneCard', () => import('./SceneCard.svelte'));
+diff --git a/packages/ui/src/posts-summary-text.json b/packages/ui/src/posts-summary-text.json
+new file mode 100644
+index 00000000..1c650053
+--- /dev/null
++++ b/packages/ui/src/posts-summary-text.json
+@@ -0,0 +1,8 @@
++{
++  "team": "Building team",
++  "barracks": "Barracks training",
++  "tileLock": "Plan next week to manage this building.",
++  "resume": "Resume this building before assigning workers.",
++  "helping": "helping",
++  "retry": "Try again"
++}
+diff --git a/packages/ui/src/posts-text.json b/packages/ui/src/posts-text.json
+new file mode 100644
+index 00000000..b349b507
+--- /dev/null
++++ b/packages/ui/src/posts-text.json
+@@ -0,0 +1,33 @@
++{
++  "leads": "Leads",
++  "helps": "Helps",
++  "helperPart": "Half of what she would give as lead.",
++  "leadNotWorking": "{name} leads but does not work this week. Her helpers stay at half.",
++  "friends": "{a} and {b} are close friends. The work wears them down half as fast.",
++  "rivals": "{a} and {b} are rivals. {b} adds nothing while they share this post.",
++  "newLead": "{name} leads the {building} now.",
++  "trainingNeeds": "An NPC must lead here and be fit to work before anyone volunteers.",
++  "paused": "The recruits wait in the yard. Nobody is there to drill them.",
++  "volunteers": "{count} volunteered at the Barracks.",
++  "newSoldiers": "{count} finished training and took the oath.",
++  "close": "Everyone goes home. {soldiers} soldiers and {recruits} recruits lose their training.",
++  "proposed": {
++    "team": "Building team", "makeLead": "Make lead", "total": "Team total",
++    "working": "Working this week.", "exhausted": "Exhausted.", "resting": "Resting by order.",
++    "training": "In training this week.", "surgery": "In surgery this week.", "away": "Away this week.",
++    "full": "Every place there is taken.", "planning": "Plan next week to change the lead.",
++    "workLock": "Plan next week to change posts.", "refusal": "Answer the pending refusal first.",
++    "disabled": "This building is paused.", "upkeep": "Upkeep is unfunded this week.",
++    "assign": "Assign", "unassign": "Unassign", "postLabel": "Manager post for {name}",
++    "none": "No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.",
++    "sum": "The team sum is rounded down once.", "output": "output", "discount": "item discount",
++    "security": "Security", "authority": "Authority", "orders": "orders",
++    "places": "{building} · {free} of {places} places free · {role} · {unit} +{addition}{suffix}",
++    "fullPost": "{building} · {reason}", "retry": "Try again",
++    "barracks": "Barracks training", "guards": "Guards", "soldiers": "Soldiers", "recruits": "Recruits",
++    "weeksLeft": "{count} recruits · {weeks} weeks left", "nextVolunteers": "Next volunteers: {count}",
++    "ready": "Training can advance this week.", "losses": "Fewer workers sends home {guards} guards, {recruits} recruits and {soldiers} soldiers.",
++    "question": "Close the Barracks?", "cancel": "Cancel", "confirm": "Confirm",
++    "reportTitle": "Barracks", "reportRegion": "Barracks report"
++  }
++}
+diff --git a/packages/ui/src/posts-view.ts b/packages/ui/src/posts-view.ts
+new file mode 100644
+index 00000000..d4633248
+--- /dev/null
++++ b/packages/ui/src/posts-view.ts
+@@ -0,0 +1,71 @@
++import { buildItemWeekContext, managerSlotTileIds, freePostPlaces, postPlaces, postPart, teamBonus, teamContributions, NPC_POSTS, npcTrainingSkill, sceneOpen, SCENE_OPEN, TRIAL_BUILDINGS, type CharacterLifeSessionState, type WorldNpc } from '@haven/core';
++import { forecastWorkshopOperation } from './society-view.js';
++import text from './posts-text.json';
++import { barracksCounts, garrisonTrainingTerms, trainingWeeksLeft, trimGarrison } from '@haven/core';
++import { executeCharacterLifeCommand } from '@haven/simulation';
++export { text as POSTS_TEXT };
++export function postText(pattern:string, values:Record<string,string|number>):string {
++  return pattern.replace(/\{(\w+)\}/g,(_,key:string)=>String(values[key]??`{${key}}`));
++}
++export type PostUnit='output'|'discount'|'security'|'authority'|'orders';
++export function postUnit(typeId:string):PostUnit {
++  return typeId==='town-market'?'discount':typeId==='town-hall'?'authority':['military-barracks','watch-house'].includes(typeId)?'security':['smithy','hospital','drug-store'].includes(typeId)?'orders':'output';
++}
++export const postSuffix=(unit:string)=>unit==='output'||unit==='discount'?' %':'';
++export function barracksView(session:CharacterLifeSessionState,tileId:string,workers?:number) {
++  const counts=barracksCounts(session.city,tileId),ctx=buildItemWeekContext(session),terms=garrisonTrainingTerms(ctx.posts[tileId]);
++  const b=session.city.tiles.find(t=>t.id===tileId)?.building,operation=forecastWorkshopOperation(session.city,session);
++  let reason=!b?.enabled?text.proposed.disabled:!operation?.operatingIds.has(tileId)?text.proposed.upkeep:!terms.hasLead?counts.recruits.some(n=>n>0)?text.paused:text.trainingNeeds:'';
++  const preview=executeCharacterLifeCommand(session,{type:'END_WEEK',expectedRevision:session.city.revision,expectedWeek:session.city.world.week});
++  if(!preview.success&&!reason)reason=preview.error.message;
++  const nextVolunteers=preview.success?preview.report?.garrison?.find(r=>r.tileId===tileId)?.volunteers??0:0;
++  const copy=structuredClone(session.city);
++  if(workers!==undefined&&Number.isSafeInteger(workers)&&workers>=0&&workers<(b?.workers??0)){
++    copy.tiles.find(t=>t.id===tileId)!.building!.workers=workers;trimGarrison(copy.society!,tileId,workers);
++  }
++  const after=barracksCounts(copy,tileId);
++  return {guards:counts.guards,soldiers:counts.soldiers,recruits:counts.recruits.flatMap((count,learned)=>count?[{count,weeksLeft:trainingWeeksLeft(learned,terms)}]:[]),nextVolunteers,reason,
++    losses:{guards:counts.guards-after.guards,recruits:counts.recruits.reduce((a,n)=>a+n,0)-after.recruits.reduce((a,n)=>a+n,0),soldiers:counts.soldiers-after.soldiers}};
++}
++function absentReason(session:CharacterLifeSessionState,npc:WorldNpc):string {
++  return !npc.life.working?text.proposed.exhausted:npc.interaction.orderedRest?text.proposed.resting:npcTrainingSkill(npc)?text.proposed.training:npc.condition.surgeryWeek===session.city.world.week?text.proposed.surgery:text.proposed.away;
++}
++export function leadReason(session:CharacterLifeSessionState,npcId:string):string {
++  return session.city.phase==='report'?text.proposed.planning:session.player.actions.pending?.npcId===npcId?text.proposed.refusal:sceneOpen(session,npcId)?SCENE_OPEN.message:'';
++}
++export function postTeamView(session:CharacterLifeSessionState,tileId:string) {
++  const b=session.city.tiles.find(t=>t.id===tileId)?.building,typeId=b?.typeId??'',ctx=buildItemWeekContext(session),team=ctx.posts[tileId];
++  const operation=forecastWorkshopOperation(session.city,session),operates=b?.enabled&&operation?.operatingIds.has(tileId);
++  const effective=operates?team:undefined,parts=teamContributions(effective,s=>postPart(typeId,s));
++  const people=session.npcs.filter(n=>n.postTileId===tileId).sort((a,b)=>a.character.id<b.character.id?-1:1);
++  const members=people.map(n=>{
++    const working=!!effective?.members.some(m=>m.id===n.character.id);
++    return {id:n.character.id,name:n.character.name,lead:n.postLead,part:(parts.find(p=>p.id===n.character.id)?.numerator??0)/NPC_POSTS.helperDivisor,working,
++      reason:working?text.proposed.working:!b?.enabled?text.proposed.disabled:!operates?text.proposed.upkeep:absentReason(session,n),makeLeadReason:leadReason(session,n.character.id)};
++  });
++  const relations:string[]=[];
++  for(const bond of session.bonds){
++    const a=members.find(n=>n.id===bond.a),b=members.find(n=>n.id===bond.b);
++    if(!a||!b)continue;
++    if(bond.closeness>=NPC_POSTS.friendMin)relations.push(postText(text.friends,{a:a.name,b:b.name}));
++    if(bond.rivalry>=NPC_POSTS.rivalMin&&a.working&&b.working){
++      const excluded=parts.find(p=>p.id===a.id)?.counted===false?a:b;
++      relations.push(postText(text.rivals,{a:excluded===a?b.name:a.name,b:excluded.name}));
++    }
++  }
++  const lead=members.find(n=>n.lead);
++  return {members,total:teamBonus(effective,s=>postPart(typeId,s)),unit:postUnit(typeId),relations,leadWarning:lead&&!lead.working?postText(text.leadNotWorking,{name:lead.name}):''};
++}
++export function postChoices(session:CharacterLifeSessionState,npcId:string) {
++  const npc=session.npcs.find(n=>n.character.id===npcId);if(!npc)return [];
++  const ctx=buildItemWeekContext(session),operation=forecastWorkshopOperation(session.city,session);
++  return managerSlotTileIds(session.city).map(tileId=>{
++    const b=session.city.tiles.find(t=>t.id===tileId)!.building!,free=freePostPlaces(session,tileId),places=postPlaces(b.typeId,b.level);
++    const hasTeam=session.npcs.some(n=>n.postTileId===tileId),role=hasTeam?text.helps.toLowerCase():text.leads.toLowerCase();
++    const preview={...session,npcs:session.npcs.map(n=>n.character.id===npcId?{...n,postTileId:tileId,postLead:!hasTeam}:n)},team=buildItemWeekContext(preview).posts[tileId];
++    const addition=operation?.operatingIds.has(tileId)?teamBonus(team,s=>postPart(b.typeId,s))-teamBonus(ctx.posts[tileId],s=>postPart(b.typeId,s)):0;
++    const reason=free===0?text.proposed.full:'',note=!b.enabled?text.proposed.disabled:!operation?.operatingIds.has(tileId)?text.proposed.upkeep:'';
++    const unit=postUnit(b.typeId),building=TRIAL_BUILDINGS[b.typeId].name;
++    return {tileId,free,places,role,addition,reason,label:postText(reason?text.proposed.fullPost:text.proposed.places,{building,free,places,role,unit:text.proposed[unit],addition,suffix:postSuffix(unit),reason})+(!reason&&note?` · ${note}`:'')};
++  }).sort((a,b)=>Number(!!a.reason)-Number(!!b.reason));
++}
+diff --git a/packages/ui/src/raid-text.json b/packages/ui/src/raid-text.json
+new file mode 100644
+index 00000000..6727f272
+--- /dev/null
++++ b/packages/ui/src/raid-text.json
+@@ -0,0 +1,4 @@
++{
++  "saved": "A gang attacked the garrison. {dead} died; trained soldiers saved {saved}.",
++  "none": "A gang attacked the garrison and ran into trained soldiers. Nobody died."
++}
+diff --git a/packages/ui/src/report-letters.ts b/packages/ui/src/report-letters.ts
+index dbac6709..ea3ca541 100644
+--- a/packages/ui/src/report-letters.ts
++++ b/packages/ui/src/report-letters.ts
+@@ -3,6 +3,7 @@ import type { CrisisStage, LawWeekReport, TileTrialReport } from '@haven/core';
+ import { formatFulfillment, formatMilli } from './milli-format.js';
+ import { homeRobberyReportText, INTERACTION_LABELS, INTERACTION_OUTCOMES, signedMilli } from './report-labels.js';
+ import { CLASS_LABELS, crimeReportLine, crisisReportLines, garrisonReportLine, lawReportLines, orderReportLines, type ClassId } from './society-view.js';
++import { POSTS_TEXT,postText } from './posts-view.js';
+ 
+ export type LetterId = 'steward' | 'quartermaster' | 'census' | 'captain' | 'council' | 'streets';
+ export type Seal = 'Bad' | 'Watch' | 'News';
+@@ -189,14 +190,16 @@ function letterRows(report: Readonly<TileTrialReport>, id: LetterId): LetterRow[
+   return rows;
+ }
+ 
+-export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterView[] {
++export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterView[] { return lettersFor(report,[]); }
++export function reportLettersWithPosts(report:Readonly<TileTrialReport>,npcs:readonly WeekReportNpcContext[]):ReportLetterView[] { return lettersFor(report,npcs); }
++function lettersFor(report: Readonly<TileTrialReport>,npcs:readonly WeekReportNpcContext[]): ReportLetterView[] {
+   const letters = [
+     letter('steward', 'Your steward', stewardHeadline(report)),
+     letter('quartermaster', 'Quartermaster', quartermasterHeadline(report)),
+     // Happiness is required report data and belongs to Census Details.
+     letter('census', 'Census clerk', censusHeadline(report)),
+   ];
+-  if (report.order || report.crimeEvent) letters.push(letter('captain', 'Captain of the watch', captainHeadline(report)));
++  if (report.order || report.crimeEvent || report.garrison?.length || report.newLeads?.length) letters.push(letter('captain', 'Captain of the watch', captainHeadline(report)));
+   const laws = report.laws;
+   if (laws && (laws.inForce.length > 0 || laws.unfunded.length > 0 || laws.promise)) {
+     letters.push(letter('council', 'Clerk of the Council', councilHeadline(laws)));
+@@ -207,6 +210,10 @@ export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterVi
+     // Spec §6.1 four-row amendment: reserve actual crime events, then prioritise city-relative tone.
+     const selected = new Set<number>();
+     if (item.id === 'captain' && report.crimeEvent?.event) selected.add(report.order ? 4 : 0);
++    if(item.id==='captain'){
++      const offset=candidates.length,news=postReportRows(report,npcs);candidates.push(...news);
++      for(let i=0;i<news.length&&selected.size<4;i++)selected.add(offset+i);
++    }
+     if (item.id === 'steward') {
+       candidates.forEach((row, index) => {
+         if (row.label === 'Household upkeep' || row.label === 'Mansion' || row.label === 'Needs') selected.add(index);
+@@ -275,11 +282,23 @@ export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: Di
+ }
+ 
+ export interface WeekReportNpcContext {
++  postBuildingName?: string;
+   character: { id: string; name: string };
+   household?: { status: NpcStatus };
+   secret?: Pick<NpcSecret, 'id'> | null;
+   intent?: Pick<NpcIntent, 'id' | 'week' | 'hobby' | 'factors'> | null;
+ }
++export function postReportRows(report:Readonly<Pick<TileTrialReport,'garrison'|'newLeads'>>,npcs:readonly WeekReportNpcContext[]=[]):LetterRow[] {
++  const rows:LetterRow[]=[];
++  const add=(label:string,tone:LetterRow['tone'])=>rows.push({label,value:'',tone});
++  for(const row of report.garrison??[]){
++    if(row.volunteers)add(postText(POSTS_TEXT.volunteers,{count:row.volunteers}),'gain');
++    if(row.soldiers)add(postText(POSTS_TEXT.newSoldiers,{count:row.soldiers}),'gain');
++    if(row.paused)add(POSTS_TEXT.paused,'loss');
++  }
++  for(const row of report.newLeads??[]){const npc=npcs.find(n=>n.character.id===row.npcId);add(postText(POSTS_TEXT.newLead,{name:npc?.character.name??row.npcId,building:npc?.postBuildingName??row.tileId}),'gain');}
++  return rows;
++}
+ 
+ export interface WanderReportContext {
+   seed: number;
+diff --git a/packages/ui/src/society-view.ts b/packages/ui/src/society-view.ts
+index 63b8a50f..d24fa0af 100644
+--- a/packages/ui/src/society-view.ts
++++ b/packages/ui/src/society-view.ts
+@@ -1,5 +1,11 @@
+ import { applyDifficulty, difficultyProfile, buildingWorkerCap, societySoldiers, garrisonSecurity, idleWatchHouse, SOCIETY_BUILDINGS, SOCIETY_PLOT_IDS, societyPlot, societyStaff, TRIAL_BUILDINGS, GOODS_STOCK_TRIAL, type TileTrialState, RING4_TRIAL, RETAINERS_HALL_TRIAL, npcBeds, type SocietyTier, type SocietyWallRing, type DifficultyId } from '@haven/core';
+ import { societyWorkforce, SOCIETY_WEEK_TRIAL as T, type SocietyNote } from '@haven/simulation';
++import raidCopy from './raid-text.json';
++import { helping } from './posts-summary-text.json';
++export function postSummary(npcs: readonly import('@haven/core').WorldNpc[], tileId:string):string {
++ const team=npcs.filter(n=>n.postTileId===tileId),lead=team.find(n=>n.postLead);
++ return lead?`${lead.character.name} · ${team.length-1} ${helping}`:'';
++}
+ export type ClassId = 'free' | 'makers' | 'luminaries' | 'merchants' | 'bound';
+ export type ColourKey = ClassId | 'none';
+ export const CLASS_LABELS: Record<ClassId,string> = {free:'Free residents',makers:'Makers',luminaries:'Luminaries',merchants:'Merchants',bound:'The Bound'};
+@@ -150,7 +156,7 @@ import { securityTarget, crimeTarget, authorityTarget, orderBand, stressPenalty,
+ import {orderFacts, executeCharacterLifeCommand} from '@haven/simulation';
+ export const RESEARCH_LABELS:Record<ResearchTopic,string>={'deep-mining':'Deep Mining','watch-patrols':'Watch Patrols','barracks-drill':'Barracks Drill'};
+ const planningOrderTargets = Symbol('planning Order targets');
+-type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets'] };
++type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets'] & { chancePercent?: number } };
+ 
+ export function planningOrderCity(session: CharacterLifeSessionState): PlanningOrderCity {
+   const { city, player } = session;
+@@ -172,7 +178,7 @@ export function planningOrderCity(session: CharacterLifeSessionState): PlanningO
+     const report = runTileTrialWeek(draft, buildItemWeekContext(opening), levySatisfactionCost(levyPercent, donation),
+       { terms, stressPenalty: penalty });
+     // Keep projected targets on the view copy. Commands and checkpoints use the original city.
+-    return report.order ? { ...city, [planningOrderTargets]: report.order.targets } : city;
++    return report.order ? { ...city, [planningOrderTargets]: { ...report.order.targets, chancePercent: report.crimeEvent?.chancePercent } } : city;
+   } catch {
+     // Match the other planning forecasts when a week exceeds safe arithmetic.
+     return city;
+@@ -229,8 +235,9 @@ import { crimeChancePercent } from '@haven/core';
+ export function standingRow(city:TileTrialState):string {
+  const n=city.society!.standing;return `Standing ${n} · ${orderBand(n)}`;
+ }
+-export function crimeChanceRow(city:TileTrialState):string {
+- return `Crime events: ${crimeChancePercent(city.society!.order.crime,idleWatchHouse(city))}% a week`;
++export function crimeChanceRow(city:PlanningOrderCity):string {
++ const chance=city[planningOrderTargets]?.chancePercent??crimeChancePercent(city.society!.order.crime,idleWatchHouse(city,forecastWorkshopOperation(city)?.operatingIds));
++ return `Crime events: ${chance}% a week`;
+ }
+ export const END_SCREEN_COPY:Record<'rebellion'|'assassination'|'wounds',{title:string;text:string}>={
+  wounds:{title:'Your Lord Has Died',text:'Your wounds proved fatal.'},
+@@ -246,7 +253,7 @@ export function crimeReportLine(report:Readonly<TileTrialReport>):string {
+   if(e.lossMilli===0)return `A gang tried to rob the ${e.target==='gold'?'treasury':'stores'} but took nothing.`;
+   return `A gang robbed the ${e.target==='gold'?'treasury':'stores'}: −${formatMilli(e.lossMilli!)} ${e.target![0].toUpperCase()+e.target!.slice(1)}.`;
+  case 'smear':return `Rumours spread about the Lord: Standing −${e.standingLoss}.`;
+- case 'raid':return `A gang attacked the garrison: ${e.soldiersKilled} soldier${e.soldiersKilled===1?'':'s'} died.`;
++ case 'raid':return e.soldiersKilled===0?raidCopy.none:e.soldiersSaved?raidCopy.saved.replace('{dead}',String(e.soldiersKilled)).replace('{saved}',String(e.soldiersSaved)):`A gang attacked the garrison: ${e.soldiersKilled} soldier${e.soldiersKilled===1?'':'s'} died.`;
+  case 'assassination':return e.outcome==='foiled'?'Guards stopped an assassin.':e.outcome==='wounded'?`An assassin wounded you: health −${c!.lordHealthLoss}, Standing −${e.standingLoss}, Authority −${e.authorityLoss}.`:END_SCREEN_COPY.assassination.text;
+  }
+ }
+diff --git a/tests/e2e/character-life-navigation.spec.ts b/tests/e2e/character-life-navigation.spec.ts
+index 80648522..9e6d4ad1 100644
+--- a/tests/e2e/character-life-navigation.spec.ts
++++ b/tests/e2e/character-life-navigation.spec.ts
+@@ -537,13 +537,13 @@ test('NPC Work uses the displayed post and reports stale choices locally', async
+   await expect(window.getByTestId(`npc-post-${BROWSER_NPC_IDS[1]}`)).toHaveText('Post: Manager — Food Processor (plain-1)');
+   await selectPerson(page, BROWSER_NPC_IDS[0]);
+   await expect(slots).toHaveValue('plain-1');
+-  await expect(slots.locator('option:checked')).toContainText('Unavailable');
++  await expect(slots.locator('option:checked')).toHaveText('Food Processor · Every place there is taken.');
+   const revision = await page.getByTestId('life-shell').getAttribute('data-revision');
+   await window.getByRole('button', { name: 'Assign', exact: true }).click();
+   await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
+   await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', revision!);
+   await expect(slots).toHaveValue('field-1');
+-  await expect(slots.locator('option')).toHaveText(['Manager — Farm (field-1)']);
++  await expect(slots.locator('option')).toHaveText(['Farm · 1 of 2 places free · helps · output +0 %', 'Food Processor · Every place there is taken.']);
+   await go(page, 'help'); await go(page, 'characters');
+   await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
+   await selectPerson(page, BROWSER_NPC_IDS[1]);
+@@ -560,12 +560,14 @@ test('NPC Work uses the displayed post and reports stale choices locally', async
+   await selectArea(page, 'Description');
+   await expect(window.getByTestId(`profile-${BROWSER_NPC_IDS[0]}-long`)).toContainText('currently manages the Farm.');
+   await go(page, 'city');
+-  await expect(page.getByTestId('trial-tile-field-1')).toContainText(session.npcs[0].character.name);
++  await expect(page.getByTestId('trial-tile-field-1')).toContainText('Resident field-1 · 1 helping');
+   await expect(page.getByLabel('Assigned workers (WF)', { exact: true })).toHaveValue('999');
+   await expect(page.locator('#trial-workers-error')).toBeVisible();
+   await selectPerson(page, BROWSER_NPC_IDS[2]); await selectArea(page, 'Work');
+   await expect(window.getByText('No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.', { exact: true })).toBeVisible();
+-  await expect(window.getByRole('combobox')).toHaveCount(0);
++  await expect(window.getByRole('combobox')).toHaveCount(1);
++  await expect(window.getByRole('combobox').locator('option')).toHaveText(['Farm · Every place there is taken.', 'Food Processor · Every place there is taken.']);
++  for(const option of await window.getByRole('combobox').locator('option').all())await expect(option).toBeDisabled();
+   await selectPerson(page, BROWSER_NPC_IDS[0]); await selectArea(page, 'Work');
+   await page.getByTestId('life-end-week').click(); await go(page, 'characters');
+   await expect(window.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();
+@@ -861,7 +863,7 @@ test('unapplied drafts survive navigation with committed-only resolution', async
+   expect(actualReport).toEqual(expectedBase);
+   expect(Number(await shell.getAttribute('data-revision'))).toBe(beforeWeekRevision + 1);
+   await expect(workersInput(page)).toHaveValue(String(committedWorkers));
+-  await expect(postSelect(page)).toHaveValue(draftedPost);
++  await expect(postSelect(page)).toHaveCount(0); // Work loads when opened; its retained draft is checked below.
+   await expect(shell.getByText('Unapplied changes (1)', { exact: true })).toBeVisible();
+   await go(page, 'city');
+   await shell.getByRole('button', { name: `Post · ${before.npcs[0].character.name}`, exact: true }).click();
+@@ -1300,7 +1302,9 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 812
+       await keyActivate(page, win.getByRole('button', { name: 'Assign', exact: true }));
+       await person(BROWSER_NPC_IDS[2]); await work();
+       await expect(win.getByText('No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.', { exact: true })).toBeVisible();
+-      await expect(win.getByRole('combobox')).toHaveCount(0);
++      await expect(win.getByRole('combobox')).toHaveCount(1);
++      await expect(win.getByRole('combobox').locator('option')).toHaveText(['Farm · Every place there is taken.', 'Food Processor · Every place there is taken.']);
++      for(const option of await win.getByRole('combobox').locator('option').all())await expect(option).toBeDisabled();
+       await person('player'); await work();
+       await expect(win.getByRole('tabpanel').locator('p')).toHaveText(['Leader of Haven.', 'Player work is not available yet.']);
+       await expect(win.getByRole('tabpanel').locator('button,input,select')).toHaveCount(0);
+diff --git a/tests/e2e/crime.spec.ts b/tests/e2e/crime.spec.ts
+index 369bb329..7290221d 100644
+--- a/tests/e2e/crime.spec.ts
++++ b/tests/e2e/crime.spec.ts
+@@ -25,5 +25,5 @@ test('assassination clears checkpoint, Continue refuses and New Game works',asyn
+  const s=await fixture('crime-death');await page.goto('/?mode=world-life');await importLife(page,s);await go(page,'session');await button(page,'Save locally').click();
+  await expect(page.locator('[aria-label="Planning checkpoints"] [role="status"]')).toContainText('Saved in this browser.');
+  expect(await storedSaveText(page)).not.toBeNull();await go(page,'city');await page.getByTestId('life-end-week').click();await expect(page.getByRole('heading',{name:'The Lord Is Dead',exact:true})).toBeVisible();await expect(page.getByText(`An assassin's blade ended your rule. You ruled for ${s.city.world.week} weeks.`,{exact:true})).toBeVisible();await expect(page.getByRole('button')).toHaveText(['New Game']);expect(await storedSaveText(page)).toBeNull();await fit(page);
+- await button(page,'New Game').click();await expect(page.getByRole('heading',{name:'Character Creation',exact:true})).toBeVisible();await page.reload();await expect(button(page,'Continue')).toBeDisabled();await expect(page.getByText('No local checkpoint',{exact:true})).toHaveText('No local checkpoint');await button(page,'New Game').click();await page.getByLabel('Name',{exact:true}).fill('New Keeper');await page.getByRole('tab',{name:'Review',exact:true}).click();await button(page,'Create character').click();await expect(page.getByTestId('life-shell')).toBeVisible();await page.locator('#life-nav-information').click();await expect(page.getByTestId('trial-standing')).toHaveText('Standing 50 · Fair');await expect(page.getByTestId('trial-crime-chance')).toHaveText('Crime events: 10% a week');await fit(page);
++ await button(page,'New Game').click();await expect(page.getByRole('heading',{name:'Character Creation',exact:true})).toBeVisible();await page.reload();await expect(button(page,'Continue')).toBeDisabled();await expect(page.getByText('No local checkpoint',{exact:true})).toHaveText('No local checkpoint');await button(page,'New Game').click();await page.getByLabel('Name',{exact:true}).fill('New Keeper');await page.getByRole('tab',{name:'Review',exact:true}).click();await button(page,'Create character').click();await expect(page.getByTestId('life-shell')).toBeVisible();await page.locator('#life-nav-information').click();await expect(page.getByTestId('trial-standing')).toHaveText('Standing 50 · Fair');await expect(page.getByTestId('trial-crime-chance')).toHaveText('Crime events: 7% a week');await fit(page);
+ });
+diff --git a/tests/e2e/work-slots.spec.ts b/tests/e2e/work-slots.spec.ts
+new file mode 100644
+index 00000000..2b833372
+--- /dev/null
++++ b/tests/e2e/work-slots.spec.ts
+@@ -0,0 +1,102 @@
++import { expect, test, type Page } from '@playwright/test';
++import { isCharacterLifeSessionState, societyPopulation, generateNpc } from '../../packages/core/src/index.ts';
++import { join } from 'node:path';
++import { makeLifeWithNpcs, withOnePlaceLeft, importLife, exportLife, go, selectPerson, selectArea } from './character-life-navigation.helpers.ts';
++function town() {
++  const s=makeLifeWithNpcs(42),soc=s.city.society!;
++  soc.wallRing=2;soc.classes.free=500;
++  s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count=societyPopulation(soc);
++  Object.assign(s.city.world.settlements[s.city.world.activeSettlementId!].inventory,{gold:10000000,food:10000000,wood:10000000,iron:10000000});
++  s.city.tiles.find(t=>t.id==='forest-1')!.building={typeId:'logging',level:2,workers:2,enabled:true};
++  s.city.tiles.find(t=>t.id==='service-1')!.building={typeId:'military-barracks',level:2,workers:8,enabled:true};
++  for(const [i,n] of s.npcs.entries()) {n.postTileId='forest-1';n.postLead=i===0; n.character.skills.technical=[100,80,60][i];}
++  expect(isCharacterLifeSessionState(s)).toBe(true);return s;
++}
++async function start(page:Page,s=town()) {await page.setViewportSize({width:1280,height:900});await page.goto('/');await importLife(page,s);return s;}
++async function picture(page:Page,name:string,selector:string) {if(process.env.P7F_PICTURES)await page.locator(selector).screenshot({path:join(process.env.P7F_PICTURES,name+'.png')});}
++function barrackTown(count=3) {
++  const s=town();s.npcs[0].postTileId='service-1';s.npcs[0].character.skills.combat=70;s.npcs[1].postLead=true;
++  s.city.society!.garrison['service-1']={soldiers:3,recruits:[1,1,1,0]};
++  if(count===100){
++    s.city.society!.wallRing=3;
++    for(const id of ['estate-2','house-5'])s.city.tiles.find(t=>t.id===id)!.building={typeId:'retainers-hall',level:2,workers:0,enabled:true};
++    for(let i=3;i<count;i++) {
++      const {npc,profile}=generateNpc(42,1,'guild',i%4,i%8);npc.character.id=profile.id=`trial-${i}`;npc.character.name+=` ${i}`;
++      npc.household.home=i<50?'estate-2':'house-5';s.npcs.push(npc);s.profiles.push(profile);
++    }
++  }
++  expect(isCharacterLifeSessionState(s)).toBe(true);return s;
++}
++test('Work tab lists free places with the marginal part and full posts last',async({page})=>{
++  const s=town();s.npcs[2].postTileId=null;s.npcs[2].postLead=false;
++  await start(page,s);await selectPerson(page,s.npcs[2].character.id);await selectArea(page,'Work');
++  const picker=page.locator(`#npc-slot-${s.npcs[2].character.id}`);
++  await expect(picker.locator('option[value="forest-1"]')).toContainText('1 of 3 places free · helps · output +1 %');
++  await expect(page.getByRole('region',{name:'Building team',exact:true})).toBeVisible();
++  await picture(page,'01-work-free-1280','[aria-label="Building team"]');
++});
++test('the building team names rivals, changes the lead and retains keyboard focus',async({page})=>{
++  const s=town(),[a,b]=s.npcs.map(n=>n.character.id);
++  s.bonds.push({a,b,closeness:60,rivalry:60,lovers:false,since:1});
++  await start(page,s);await go(page,'city');await page.getByTestId('trial-tile-forest-1').click();
++  await expect(page.getByText('Building team',{exact:true}).first()).toBeVisible();
++  await page.getByText('Building team',{exact:true}).first().click();
++  const team=page.getByRole('region',{name:'Building team',exact:true});
++  await expect(team).toContainText(`${s.npcs[0].character.name} and ${s.npcs[1].character.name} are rivals.`);
++  await expect(team).toContainText('Team total: output +11 %');
++  await picture(page,'02-team-rivals-1280','[aria-label="Building team"]');
++  const lead=team.locator(`[data-post-member="${b}"]`).getByRole('button',{name:'Make lead',exact:true});
++  await lead.focus();await page.keyboard.press('Enter');
++  await expect(team.getByRole('heading',{name:'Building team',exact:true})).toBeFocused();
++  const after=await exportLife(page);expect(after.npcs.find(n=>n.character.id===b)!.postLead).toBe(true);
++  expect(after.npcs.filter(n=>n.postLead)).toHaveLength(1);
++});
++test('Barracks card previews training; close and replace ask once, cancel changes nothing and focus returns',async({page})=>{
++  const s=await start(page,barrackTown());await go(page,'city');await page.getByTestId('trial-tile-service-1').click();
++  const open=page.getByText('Barracks training',{exact:true}).first();await expect(open).toBeVisible();await open.click();
++  const card=page.getByRole('region',{name:'Barracks training',exact:true});await expect(card).toContainText('Guards: 2');await expect(card).toContainText('Soldiers: 3');
++  await picture(page,'03-barracks-training-1280','[aria-label="Barracks training"]');
++  const pause=page.getByRole('region',{name:'Manage tile',exact:true}).getByRole('button',{name:'Pause',exact:true});
++  await pause.click();const question=page.getByRole('dialog',{name:'Close the Barracks?',exact:true});await expect(question).toBeVisible();
++  await expect(question).toContainText('Everyone goes home. 3 soldiers and 3 recruits lose their training.');
++  await picture(page,'04-close-question-1280','dialog[open]');
++  await question.getByRole('button',{name:'Cancel',exact:true}).click();await expect(pause).toBeFocused();
++  expect(await exportLife(page)).toEqual(s);
++  await go(page,'city');await page.locator('#trial-type').selectOption('hospital');
++  const replace=page.getByRole('region',{name:'Manage tile',exact:true}).getByRole('button',{name:'Replace',exact:true});await replace.click();
++  await expect(question).toBeVisible();await question.getByRole('button',{name:'Confirm',exact:true}).click();await expect(replace).toBeFocused();
++  const after=await exportLife(page);expect(after.city.society!.garrison).toEqual({});expect(after.npcs[0].postTileId).toBeNull();
++});
++test('375 px keeps a three-NPC team and Barracks readable with 100 NPCs',async({page})=>{
++  const s=barrackTown(100);s.npcs[2].postTileId='service-1';s.npcs[3].postTileId='service-1';s.npcs[3].postLead=false;
++  await start(page,s);await page.setViewportSize({width:375,height:900});await go(page,'city');await page.getByTestId('trial-tile-service-1').click();
++  const open=page.getByText('Building team',{exact:true}).first();await expect(open).toBeVisible();await open.click();
++  const team=page.getByRole('region',{name:'Building team',exact:true});await expect(team.locator('[data-post-member]')).toHaveCount(3);
++  await picture(page,'05-team-375','[aria-label="Building team"]');
++  const training=page.getByText('Barracks training',{exact:true}).first();await expect(training).toBeVisible();await training.click();
++  await expect(page.getByRole('region',{name:'Barracks training',exact:true})).toBeVisible();
++  await picture(page,'06-barracks-375','[aria-label="Barracks training"]');
++  expect(await page.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth)).toBe(true);
++  console.log('P7F_LAYOUT',JSON.stringify(await page.evaluate(()=>({viewport:innerWidth,width:document.documentElement.scrollWidth,members:document.querySelectorAll('[data-post-member]').length}))));
++});
++test('the resolved Captain letter and details show volunteers and new soldiers',async({page})=>{
++  await start(page,barrackTown());await go(page,'city');await page.getByTestId('life-end-week').click();
++  await expect(page.getByText('2 volunteered at the Barracks.',{exact:true}).first()).toBeVisible();
++  await expect(page.getByText('1 finished training and took the oath.',{exact:true}).first()).toBeVisible();
++});
++test('a stale full-post draft names its reason before the press and retains the refusal across Work tab remounts',async({page})=>{
++  let s=town();for(const n of s.npcs){n.postTileId=null;n.postLead=false;}s.city.tiles.find(t=>t.id==='forest-1')!.building!.level=1;s=withOnePlaceLeft(s,'forest-1');
++  await start(page,s);await selectPerson(page,s.npcs[0].character.id);await selectArea(page,'Work');await page.locator(`#npc-slot-${s.npcs[0].character.id}`).selectOption('forest-1');
++  await selectPerson(page,s.npcs[1].character.id);await selectArea(page,'Work');await page.locator(`#npc-slot-${s.npcs[1].character.id}`).selectOption('forest-1');await page.getByRole('button',{name:'Assign',exact:true}).click();
++  await selectPerson(page,s.npcs[0].character.id);const revision=await page.getByTestId('life-shell').getAttribute('data-revision');
++  await expect(page.locator('[data-post-choice-reason]')).toHaveText('Every place there is taken.');await page.getByRole('button',{name:'Assign',exact:true}).click();
++  await expect(page.locator('#life-assign-error')).toHaveText('Every place there is taken.');await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision',revision!);
++  await selectArea(page,'Description');await selectArea(page,'Work');await expect(page.locator('#life-assign-error')).toHaveText('Every place there is taken.');
++});
++test('new cards load on opening and a failed card can be retried',async({page})=>{
++  let requests=0,blocked=true;await page.route('**/assets/BarracksCard-*.js*',route=>{requests++;return blocked?route.abort():route.continue();});
++  await start(page,barrackTown());expect(requests).toBe(0);await go(page,'city');await page.getByTestId('trial-tile-service-1').click();expect(requests).toBe(0);
++  const open=page.getByText('Barracks training',{exact:true}).first();await expect(open).toBeVisible();await open.click();
++  await expect(page.getByText('Could not load this panel.',{exact:true})).toBeVisible();const failedRequests=requests;blocked=false;await page.getByRole('button',{name:'Try again',exact:true}).click();
++  await expect(page.getByRole('region',{name:'Barracks training',exact:true})).toBeVisible();expect(requests).toBe(failedRequests+1);
++});
+diff --git a/tests/e2e/world-npc-session.spec.ts b/tests/e2e/world-npc-session.spec.ts
+index 81b81955..28892963 100644
+--- a/tests/e2e/world-npc-session.spec.ts
++++ b/tests/e2e/world-npc-session.spec.ts
+@@ -25,7 +25,13 @@ test('same pinned seed reproduces names; clicks never reroll them',async({page})
+  await page.addInitScript(()=>{Object.defineProperty(crypto,'getRandomValues',{value:(array:Uint32Array)=>{array[0]=12345;return array;}});});await fresh(page);await seedBrowserNpcs(page);const first=await names(page);await page.reload();await fresh(page);await seedBrowserNpcs(page);expect(await names(page)).toEqual(first);await assign(page,IDS[0],'field-1');await characterWindow(page).getByRole('button',{name:'Unassign',exact:true}).click();await go(page,'city');await page.getByTestId('trial-tile-plain-1').click();expect(await names(page)).toEqual(first);
+ });
+ test('only built manager tiles are offered; a low-stat Hall resident can take the Farm slot',async({page})=>{
+- const s=makeLifeWithNpcs();s.npcs[2].character.skills={management:50,technical:15,medical:20,combat:35,negotiation:60};await boot(page,s);await selectPerson(page,IDS[2]);await selectArea(page,'Work');await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Manager — Farm (field-1)','Manager — Food Processor (plain-1)','Manager — Market (spec-1)']);await assign(page,IDS[2],'field-1');await expect(await post(page,IDS[2])).toHaveText('Post: Manager — Farm (field-1)');await selectPerson(page,IDS[0]);await selectArea(page,'Work');await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Manager — Farm (field-1)','Manager — Food Processor (plain-1)','Manager — Market (spec-1)']);for(const id of IDS.slice(0,2))await expect(await post(page,id)).toHaveText('Post: Unassigned');
++ const s=makeLifeWithNpcs();s.npcs[2].character.skills={management:50,technical:15,medical:20,combat:35,negotiation:60};
++ await boot(page,s);await selectPerson(page,IDS[2]);await selectArea(page,'Work');
++ await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Farm · 2 of 2 places free · leads · output +0 %','Food Processor · 2 of 2 places free · leads · output +0 %','Market · 2 of 2 places free · leads · item discount +2 %']);
++ await assign(page,IDS[2],'field-1');await expect(await post(page,IDS[2])).toHaveText('Post: Manager — Farm (field-1)');
++ await selectPerson(page,IDS[0]);await selectArea(page,'Work');
++ await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Farm · 1 of 2 places free · helps · output +0 %','Food Processor · 2 of 2 places free · leads · output +0 %','Market · 2 of 2 places free · leads · item discount +0 %']);
++ for(const id of IDS.slice(0,2))await expect(await post(page,id)).toHaveText('Post: Unassigned');
+ });
+ test('pause keeps the post; replacing the building clears it',async({page})=>{
+  await boot(page,makeLifeWithNpcs());await assign(page,IDS[1],'spec-1');let s=await exportLife(page);s=await act(page,s,'SET_ENABLED',{tileId:'spec-1',enabled:false});await expect(await post(page,IDS[1])).toHaveText('Post: Manager — Market (spec-1)');await act(page,s,'REPLACE',{tileId:'spec-1',typeId:'counting-house'});await expect(page.getByTestId('trial-tile-spec-1')).toContainText('Counting House');await expect(await post(page,IDS[1])).toHaveText('Post: Unassigned');

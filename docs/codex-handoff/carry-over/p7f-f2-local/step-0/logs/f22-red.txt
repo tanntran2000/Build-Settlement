@@ -1,0 +1,120 @@
+UTC 2026-12-29T08:51:14.911Z
+Command: npm test -- packages/ui/src/__tests__/barracks-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/barracks-view.test.ts
+
+
+ RUN  v4.1.12 <local-path>
+
+ ❯ packages/ui/src/__tests__/barracks-view.test.ts (6 tests | 6 failed) 85ms
+   × shows guards, groups by weeks left, soldiers and the exact next-week volunteer count without mutation 26ms
+   × previews guards then recruits leaving when eight workers become three 6ms
+   × names a missing working lead before End Week 6ms
+   × uses the NPC guard and the resolved upkeep in the crime preview 34ms
+   × names 2 dead and 1 saved 6ms
+   × names 0 dead and 3 saved 5ms
+
+ Test Files  1 failed (1)
+      Tests  6 failed (6)
+   Start at  15:51:15
+   Duration  1.47s (transform 916ms, setup 0ms, import 1.18s, tests 85ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 6 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > shows guards, groups by weeks left, soldiers and the exact next-week volunteer count without mutation
+AssertionError: expected { guards: +0, soldiers: +0, …(4) } to match object { guards: 1, soldiers: 2, …(1) }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "guards": 1,
+-   "recruits": [
+-     {
+-       "count": 1,
+-       "weeksLeft": 3,
+-     },
+-   ],
+-   "soldiers": 2,
++   "guards": 0,
++   "recruits": [],
++   "soldiers": 0,
+  }
+
+ ❯ packages/ui/src/__tests__/barracks-view.test.ts:17:16
+     15| it('shows guards, groups by weeks left, soldiers and the exact next-we…
+     16|   const s=town(),before=JSON.stringify(s),view=barracksView(s,'service…
+     17|   expect(view).toMatchObject({guards:1,soldiers:2,recruits:[{count:1,w…
+       |                ^
+     18|   const r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevis…
+     19|   if(!r.success)throw Error(r.error.message);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/6]⎯
+
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > previews guards then recruits leaving when eight workers become three
+AssertionError: expected { guards: +0, recruits: +0, …(1) } to deeply equal { Object (guards, recruits, ...) }
+
+- Expected
++ Received
+
+  {
+-   "guards": 2,
+-   "recruits": 3,
++   "guards": 0,
++   "recruits": 0,
+    "soldiers": 0,
+  }
+
+ ❯ packages/ui/src/__tests__/barracks-view.test.ts:25:48
+     23|   const s=town();s.city.society!.wallRing=2;s.city.tiles.find(t=>t.id=…
+     24|   s.city.society!.garrison['service-1']={soldiers:3,recruits:[1,1,1,0]…
+     25|   expect(barracksView(s,'service-1',3).losses).toEqual({guards:2,recru…
+       |                                                ^
+     26| });
+     27| it('names a missing working lead before End Week',()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/6]⎯
+
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > names a missing working lead before End Week
+AssertionError: expected '' to be 'The recruits wait in the yard. Nobody…' // Object.is equality
+
+- Expected
++ Received
+
+- The recruits wait in the yard. Nobody is there to drill them.
+
+ ❯ packages/ui/src/__tests__/barracks-view.test.ts:29:46
+     27| it('names a missing working lead before End Week',()=>{
+     28|   const s=town();s.npcs[0].interaction.orderedRest=true;
+     29|   expect(barracksView(s,'service-1').reason).toBe('The recruits wait i…
+       |                                              ^
+     30|   expect(barracksView(s,'service-1').nextVolunteers).toBe(0);
+     31| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/6]⎯
+
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > uses the NPC guard and the resolved upkeep in the crime preview
+AssertionError: expected 'Crime events: 12% a week' to be 'Crime events: 7% a week' // Object.is equality
+
+Expected: "Crime events: 7% a week"
+Received: "Crime events: 12% a week"
+
+ ❯ packages/ui/src/__tests__/barracks-view.test.ts:35:48
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/6]⎯
+
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > names 2 dead and 1 saved
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > names 0 dead and 3 saved
+Error: World session is invalid; nothing was changed.
+ ❯ packages/ui/src/__tests__/barracks-view.test.ts:38:119
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/6]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T08:51:17.145Z

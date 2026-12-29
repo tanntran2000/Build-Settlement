@@ -1,0 +1,50 @@
+UTC 2026-12-29T08:37:03.668Z
+Command: npm test -- packages/simulation/src/__tests__/garrison-training.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/garrison-training.test.ts
+
+
+ RUN  v4.1.12 <local-path>
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts (18 tests | 1 failed) 48ms
+   × loses guards across the whole city before its youngest recruits and soldiers 7ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 17 passed (18)
+   Start at  15:37:04
+   Duration  1.09s (transform 678ms, setup 0ms, import 876ms, tests 48ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > loses guards across the whole city before its youngest recruits and soldiers
+AssertionError: expected { soldiers: 3, recruits: [ +0, …(3) ] } to deeply equal { soldiers: 3, recruits: [ +0, …(3) ] }
+
+- Expected
++ Received
+
+  {
+    "recruits": [
+      0,
+-     1,
++     0,
+      0,
+      0,
+    ],
+    "soldiers": 3,
+  }
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:97:47
+     95|   s.city.society!.order.crime = 100;
+     96|   const draws = [0, 0.85]; resolveCrimeWeek(s.city, new Set(), () => d…
+     97|   expect(s.city.society!.garrison[s.tile.id]).toEqual({ soldiers: 3, r…
+       |                                               ^
+     98|   expect(s.city.tiles.find(t => t.id === 'service-2')!.building!.worke…
+     99|   expect(s.city.society!.garrison['service-2']).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T08:37:05.522Z

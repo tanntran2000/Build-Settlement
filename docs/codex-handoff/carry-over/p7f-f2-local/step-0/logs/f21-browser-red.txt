@@ -1,0 +1,68 @@
+UTC 2026-12-29T08:45:23.998Z
+Command: node node_modules/@playwright/test/cli.js test tests/e2e/work-slots.spec.ts --trace off
+
+Running 2 tests using 1 worker
+
+  x  1 [chromium] › tests\e2e\work-slots.spec.ts:15:1 › Work tab lists free places with the marginal part and full posts last (14.3s)
+  x  2 [chromium] › tests\e2e\work-slots.spec.ts:22:1 › the building team names rivals, changes the lead and retains keyboard focus (360ms)
+
+
+  1) [chromium] › tests\e2e\work-slots.spec.ts:15:1 › Work tab lists free places with the marginal part and full posts last 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('#npc-slot-npc_w1_guild_2').locator('option[value="forest-1"]')
+    Expected substring: "1 of 3 places free · helps · output +1 %"
+    Received string:    "Manager — Logging Camp (forest-1)"
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('#npc-slot-npc_w1_guild_2').locator('option[value="forest-1"]') with timeout 5000ms
+      - waiting for locator('#npc-slot-npc_w1_guild_2').locator('option[value="forest-1"]')
+        14 × locator resolved to <option value="forest-1" class="svelte-1s9p84">Manager — Logging Camp (forest-1)</option>
+           - unexpected value "Manager — Logging Camp (forest-1)"
+
+
+      17 |   await start(page,s);await selectPerson(page,s.npcs[2].character.id);await selectArea(page,'Work');
+      18 |   const picker=page.locator(`#npc-slot-${s.npcs[2].character.id}`);
+    > 19 |   await expect(picker.locator('option[value="forest-1"]')).toContainText('1 of 3 places free · helps · output +1 %');
+         |                                                            ^
+      20 |   await expect(page.getByRole('region',{name:'Building team',exact:true})).toBeVisible();
+      21 | });
+      22 | test('the building team names rivals, changes the lead and retains keyboard focus',async({page})=>{
+        at <local-path>\tests\e2e\work-slots.spec.ts:19:60
+
+    Error Context: test-results\work-slots-Work-tab-lists--3c586-al-part-and-full-posts-last-chromium\error-context.md
+
+  2) [chromium] › tests\e2e\work-slots.spec.ts:22:1 › the building team names rivals, changes the lead and retains keyboard focus 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: true
+    Received: false
+
+       at character-life-navigation.helpers.ts:167
+
+      165 | export async function importLife(page: Page, session: CharacterLifeSessionState): Promise<void> {
+      166 |   const encoded = serializeCharacterLifeSave(session);
+    > 167 |   expect(encoded.success).toBe(true);
+          |                           ^
+      168 |   if (!encoded.success) throw new Error(encoded.error.message);
+      169 |   const inGame = await page.getByTestId('life-shell').count() > 0;
+      170 |   if (inGame) await go(page, 'session');
+        at importLife (<local-path>\tests\e2e\character-life-navigation.helpers.ts:167:27)
+        at start (<local-path>\tests\e2e\work-slots.spec.ts:14:70)
+        at <local-path>\tests\e2e\work-slots.spec.ts:25:3
+
+    Error Context: test-results\work-slots-the-building-te-dec9f--and-retains-keyboard-focus-chromium\error-context.md
+
+  2 failed
+    [chromium] › tests\e2e\work-slots.spec.ts:15:1 › Work tab lists free places with the marginal part and full posts last 
+    [chromium] › tests\e2e\work-slots.spec.ts:22:1 › the building team names rivals, changes the lead and retains keyboard focus 
+(node:8692) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:30436) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit: 1
+End UTC 2026-12-29T08:45:45.986Z

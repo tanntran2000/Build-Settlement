@@ -1,0 +1,51 @@
+UTC 2026-12-29T09:23:36.375Z
+HEAD 1378d9ec9687c90cf8a89bba508dd1b7cce9b5b4
+Tree 19013dbb424ea676aa91e42da69239ab9ba94d63
+Command: node node_modules/@playwright/test/cli.js test tests/e2e/work-slots.spec.ts tests/e2e/character-life-navigation.spec.ts --grep stale full-post|pending load error is visible|NPC Work uses the displayed post --trace off
+
+Running 5 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\character-life-navigation.spec.ts:317:3 › pending load error is visible in active window: Information (3.1s)
+  ok 2 [chromium] › tests\e2e\character-life-navigation.spec.ts:317:3 › pending load error is visible in active window: Player (3.0s)
+  ok 3 [chromium] › tests\e2e\character-life-navigation.spec.ts:317:3 › pending load error is visible in active window: Population (3.3s)
+  x  4 [chromium] › tests\e2e\character-life-navigation.spec.ts:521:1 › NPC Work uses the displayed post and reports stale choices locally (5.9s)
+  ok 5 [chromium] › tests\e2e\work-slots.spec.ts:87:1 › a stale full-post draft names its reason before the press and retains the refusal across Work tab remounts (1.3s)
+
+
+  1) [chromium] › tests\e2e\character-life-navigation.spec.ts:521:1 › NPC Work uses the displayed post and reports stale choices locally 
+
+    Error: expect(locator).toContainText(expected) failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('combobox').locator('option:checked')
+    Expected substring: "Unavailable"
+    Received string:    "Food Processor · Every place there is taken."
+    Timeout: 5000ms
+
+    Call log:
+      - Expect "toContainText" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('combobox').locator('option:checked') with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByRole('combobox').locator('option:checked')
+        14 × locator resolved to <option disabled value="plain-1" class="svelte-1ald1m4">Food Processor · Every place there is taken.</option>
+           - unexpected value "Food Processor · Every place there is taken."
+
+
+      538 |   await selectPerson(page, BROWSER_NPC_IDS[0]);
+      539 |   await expect(slots).toHaveValue('plain-1');
+    > 540 |   await expect(slots.locator('option:checked')).toContainText('Unavailable');
+          |                                                 ^
+      541 |   const revision = await page.getByTestId('life-shell').getAttribute('data-revision');
+      542 |   await window.getByRole('button', { name: 'Assign', exact: true }).click();
+      543 |   await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
+        at <local-path>\tests\e2e\character-life-navigation.spec.ts:540:49
+
+    Error Context: test-results\character-life-navigation--772b8-ports-stale-choices-locally-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\character-life-navigation.spec.ts:521:1 › NPC Work uses the displayed post and reports stale choices locally 
+  4 passed (24.1s)
+(node:9044) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27060) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit: 1
+End UTC 2026-12-29T09:24:01.067Z

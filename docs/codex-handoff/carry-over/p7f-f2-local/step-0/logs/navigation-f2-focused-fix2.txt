@@ -1,0 +1,56 @@
+UTC 2026-12-29T09:32:47.848Z
+HEAD 1378d9ec9687c90cf8a89bba508dd1b7cce9b5b4
+Tree 19013dbb424ea676aa91e42da69239ab9ba94d63
+Command: node node_modules/@playwright/test/cli.js test tests/e2e/character-life-navigation.spec.ts tests/e2e/world-npc-session.spec.ts --grep NPC Work uses the displayed post|F2 manager assignment|only built manager --trace off
+
+Running 4 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\character-life-navigation.spec.ts:521:1 › NPC Work uses the displayed post and reports stale choices locally (2.5s)
+  ok 2 [chromium] › tests\e2e\character-life-navigation.spec.ts:1269:5 › player flows at 1280px › F2 manager assignment — keyboard (2.6s)
+  ok 3 [chromium] › tests\e2e\character-life-navigation.spec.ts:1269:5 › player flows at 375px › F2 manager assignment — keyboard (2.5s)
+  x  4 [chromium] › tests\e2e\world-npc-session.spec.ts:27:1 › only built manager tiles are offered; a low-stat Hall resident can take the Farm slot (5.5s)
+
+
+  1) [chromium] › tests\e2e\world-npc-session.spec.ts:27:1 › only built manager tiles are offered; a low-stat Hall resident can take the Farm slot 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator: locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByLabel('Manager post').locator('option')
+    Timeout: 5000ms
+    - Expected  - 3
+    + Received  + 3
+
+      Array [
+    -   "Manager — Farm (field-1)",
+    -   "Manager — Food Processor (plain-1)",
+    -   "Manager — Market (spec-1)",
+    +   "Farm · 2 of 2 places free · leads · output +0 %",
+    +   "Food Processor · 2 of 2 places free · leads · output +0 %",
+    +   "Market · 2 of 2 places free · leads · item discount +2 %",
+      ]
+
+    Call log:
+      - Expect "toHaveText" locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByLabel('Manager post').locator('option') with timeout 5000ms
+      - waiting for locator('[data-life-view="characters"]').getByRole('region', { name: 'Character window', exact: true }).getByLabel('Manager post').locator('option')
+        14 × locator resolved to 3 elements
+
+
+      26 | });
+      27 | test('only built manager tiles are offered; a low-stat Hall resident can take the Farm slot',async({page})=>{
+    > 28 |  const s=makeLifeWithNpcs();s.npcs[2].character.skills={management:50,technical:15,medical:20,combat:35,negotiation:60};await boot(page,s);await selectPerson(page,IDS[2]);await selectArea(page,'Work');await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Manager — Farm (field-1)','Manager — Food Processor (plain-1)','Manager — Market (spec-1)']);await assign(page,IDS[2],'field-1');await expect(await post(page,IDS[2])).toHaveText('Post: Manager — Farm (field-1)');await selectPerson(page,IDS[0]);await selectArea(page,'Work');await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Manager — Farm (field-1)','Manager — Food Processor (plain-1)','Manager — Market (spec-1)']);for(const id of IDS.slice(0,2))await expect(await post(page,id)).toHaveText('Post: Unassigned');
+         |                                                                                                                                                                                                                                                                                                         ^
+      29 | });
+      30 | test('pause keeps the post; replacing the building clears it',async({page})=>{
+      31 |  await boot(page,makeLifeWithNpcs());await assign(page,IDS[1],'spec-1');let s=await exportLife(page);s=await act(page,s,'SET_ENABLED',{tileId:'spec-1',enabled:false});await expect(await post(page,IDS[1])).toHaveText('Post: Manager — Market (spec-1)');await act(page,s,'REPLACE',{tileId:'spec-1',typeId:'counting-house'});await expect(page.getByTestId('trial-tile-spec-1')).toContainText('Counting House');await expect(await post(page,IDS[1])).toHaveText('Post: Unassigned');
+        at <local-path>\tests\e2e\world-npc-session.spec.ts:28:297
+
+    Error Context: test-results\world-npc-session-only-bui-41512-dent-can-take-the-Farm-slot-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\world-npc-session.spec.ts:27:1 › only built manager tiles are offered; a low-stat Hall resident can take the Farm slot 
+  3 passed (19.0s)
+(node:18376) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit: 1
+End UTC 2026-12-29T09:33:07.386Z

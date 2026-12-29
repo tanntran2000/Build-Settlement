@@ -1,0 +1,59 @@
+UTC 2026-12-29T09:40:42.978Z
+HEAD 3e7a240706849121ad1434e20d952c0d9fe76d28
+Tree 65905c687ebcb3d61118efa8a9013781f1b0b306
+Command: npm run test:smoke -- tests/e2e/work-slots.spec.ts tests/e2e/character-life-navigation.spec.ts tests/e2e/character-life-navigation-accessibility.spec.ts tests/e2e/character-life.spec.ts tests/e2e/world-npc-session.spec.ts tests/e2e/society.spec.ts tests/e2e/outside.spec.ts tests/e2e/garrison.spec.ts tests/e2e/crime.spec.ts tests/e2e/first-download.spec.ts --trace off
+
+[Compact excerpt; complete raw output retained privately, original hash in execution-inventory.csv]
+  ok 165 [chromium] › tests\e2e\work-slots.spec.ts:96:1 › new cards load on opening and a failed card can be retried (656ms)
+    Error: expect(locator).toHaveText(expected) failed
+    Expected: "Crime events: 10% a week"
+    Received: "Crime events: 7% a week"
+           - unexpected value "Crime events: 7% a week"
+  1 failed
+  ok 169 [chromium] › tests\e2e\world-npc-session.spec.ts:36:1 › pause keeps the post; replacing the building clears it (1.6s)
+  ok 170 [chromium] › tests\e2e\world-npc-session.spec.ts:39:1 › assignment is refused in Report and kept through the week (1.3s)
+  ok 171 [chromium] › tests\e2e\world-npc-session.spec.ts:42:1 › save, continue, export and import preserve posts and resolved names; slots stay separate (2.3s)
+  ok 172 [chromium] › tests\e2e\world-npc-session.spec.ts:47:1 › non-Life world files are refused without changing the game or either older slot (681ms)
+
+
+  1) [chromium] › tests\e2e\crime.spec.ts:24:1 › assassination clears checkpoint, Continue refuses and New Game works 
+
+    Error: expect(locator).toHaveText(expected) failed
+
+    Locator:  getByTestId('trial-crime-chance')
+    Expected: "Crime events: 10% a week"
+    Received: "Crime events: 7% a week"
+    Timeout:  5000ms
+
+    Call log:
+      - Expect "toHaveText" getByTestId('trial-crime-chance') with timeout 5000ms
+      - waiting for getByTestId('trial-crime-chance')
+        14 × locator resolved to <p class="svelte-w9sbey" data-testid="trial-crime-chance">Crime events: 7% a week</p>
+           - unexpected value "Crime events: 7% a week"
+
+
+      26 |  await expect(page.locator('[aria-label="Planning checkpoints"] [role="status"]')).toContainText('Saved in this browser.');
+      27 |  expect(await storedSaveText(page)).not.toBeNull();await go(page,'city');await page.getByTestId('life-end-week').click();await expect(page.getByRole('heading',{name:'The Lord Is Dead',exact:true})).toBeVisible();await expect(page.getByText(`An assassin's blade ended your rule. You ruled for ${s.city.world.week} weeks.`,{exact:true})).toBeVisible();await expect(page.getByRole('button')).toHaveText(['New Game']);expect(await storedSaveText(page)).toBeNull();await fit(page);
+    > 28 |  await button(page,'New Game').click();await expect(page.getByRole('heading',{name:'Character Creation',exact:true})).toBeVisible();await page.reload();await expect(button(page,'Continue')).toBeDisabled();await expect(page.getByText('No local checkpoint',{exact:true})).toHaveText('No local checkpoint');await button(page,'New Game').click();await page.getByLabel('Name',{exact:true}).fill('New Keeper');await page.getByRole('tab',{name:'Review',exact:true}).click();await button(page,'Create character').click();await expect(page.getByTestId('life-shell')).toBeVisible();await page.locator('#life-nav-information').click();await expect(page.getByTestId('trial-standing')).toHaveText('Standing 50 · Fair');await expect(page.getByTestId('trial-crime-chance')).toHaveText('Crime events: 10% a week');await fit(page);
+         |                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ^
+      29 | });
+      30 |
+        at <local-path>\tests\e2e\crime.spec.ts:28:760
+
+    Error Context: test-results\crime-assassination-clears-e10bc--refuses-and-New-Game-works-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\crime.spec.ts:24:1 › assassination clears checkpoint, Continue refuses and New Game works 
+  171 passed (7.4m)
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+(node:15860) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:27492) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit: 1
+End UTC 2026-12-29T09:48:13.708Z

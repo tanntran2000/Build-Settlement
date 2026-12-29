@@ -1,0 +1,51 @@
+UTC 2026-12-29T09:34:23.296Z
+HEAD 1378d9ec9687c90cf8a89bba508dd1b7cce9b5b4
+Tree 19013dbb424ea676aa91e42da69239ab9ba94d63
+Command: node node_modules/@playwright/test/cli.js test tests/e2e/world-npc-session.spec.ts tests/e2e/character-life-navigation.spec.ts --grep only built manager|unapplied drafts survive|same-id load resets|pending load error is visible --trace off
+
+Running 7 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\character-life-navigation.spec.ts:317:3 › pending load error is visible in active window: Information (3.4s)
+  ok 2 [chromium] › tests\e2e\character-life-navigation.spec.ts:317:3 › pending load error is visible in active window: Player (3.1s)
+  ok 3 [chromium] › tests\e2e\character-life-navigation.spec.ts:317:3 › pending load error is visible in active window: Population (3.0s)
+  x  4 [chromium] › tests\e2e\character-life-navigation.spec.ts:829:1 › unapplied drafts survive navigation with committed-only resolution (7.6s)
+  ok 5 [chromium] › tests\e2e\character-life-navigation.spec.ts:945:3 › same-id load resets UI only after publication: Continue (2.3s)
+  ok 6 [chromium] › tests\e2e\character-life-navigation.spec.ts:945:3 › same-id load resets UI only after publication: Import (2.1s)
+  ok 7 [chromium] › tests\e2e\world-npc-session.spec.ts:27:1 › only built manager tiles are offered; a low-stat Hall resident can take the Farm slot (1.2s)
+
+
+  1) [chromium] › tests\e2e\character-life-navigation.spec.ts:829:1 › unapplied drafts survive navigation with committed-only resolution 
+
+    Error: expect(locator).toHaveValue(expected) failed
+
+    Locator: locator('#npc-slot-npc_w1_guild_0')
+    Expected: "plain-1"
+    Timeout: 5000ms
+    Error: element(s) not found
+
+    Call log:
+      - Expect "toHaveValue" locator('#npc-slot-npc_w1_guild_0') with timeout 5000ms
+      - waiting for locator('#npc-slot-npc_w1_guild_0')
+
+
+      864 |   expect(Number(await shell.getAttribute('data-revision'))).toBe(beforeWeekRevision + 1);
+      865 |   await expect(workersInput(page)).toHaveValue(String(committedWorkers));
+    > 866 |   await expect(postSelect(page)).toHaveValue(draftedPost);
+          |                                  ^
+      867 |   await expect(shell.getByText('Unapplied changes (1)', { exact: true })).toBeVisible();
+      868 |   await go(page, 'city');
+      869 |   await shell.getByRole('button', { name: `Post · ${before.npcs[0].character.name}`, exact: true }).click();
+        at <local-path>\tests\e2e\character-life-navigation.spec.ts:866:34
+
+    Error Context: test-results\character-life-navigation--b96b1-h-committed-only-resolution-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\character-life-navigation.spec.ts:829:1 › unapplied drafts survive navigation with committed-only resolution 
+  6 passed (31.3s)
+(node:16608) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:15644) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit: 1
+End UTC 2026-12-29T09:34:55.218Z

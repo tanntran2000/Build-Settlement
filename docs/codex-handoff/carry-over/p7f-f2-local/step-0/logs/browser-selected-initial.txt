@@ -1,0 +1,58 @@
+UTC 2026-12-29T09:12:55.323Z
+HEAD 905fcd12918009824825486d3ca780ad8ee96a14
+Tree 79a3bb777fa47b5088cc6c7eb363d1d9cc45a9c0
+Command: npm run test:smoke -- tests/e2e/work-slots.spec.ts tests/e2e/character-life-navigation.spec.ts tests/e2e/character-life-navigation-accessibility.spec.ts tests/e2e/character-life.spec.ts tests/e2e/world-npc-session.spec.ts tests/e2e/society.spec.ts tests/e2e/outside.spec.ts tests/e2e/garrison.spec.ts tests/e2e/crime.spec.ts tests/e2e/first-download.spec.ts --trace off
+
+[Compact excerpt; complete raw output retained privately, original hash in execution-inventory.csv]
+[WebServer] npm error Lifecycle script `preview:regression` failed with error:
+[WebServer] npm error command failed
+[WebServer] npm error Lifecycle script `preview` failed with error:
+[WebServer] npm error command failed
+RUN KILLED: stopped owned test descendants after the shared stale-full-post precondition blocked existing navigation cases. This run is incomplete and is not a pass. No timeout was changed.
+  ok  42 [chromium] › tests\e2e\character-life-navigation.spec.ts:723:1 › unavailable Life Plan next week is visibly inactive (1.7s)
+  ok  43 [chromium] › tests\e2e\character-life-navigation.spec.ts:760:1 › report oracle formatter preserves grouped exact milli values (285ms)
+  ok  44 [chromium] › tests\e2e\character-life-navigation.spec.ts:766:1 › report oracle parser preserves grouped exact milli integers (200ms)
+  ok  45 [chromium] › tests\e2e\character-life-navigation.spec.ts:772:1 › report oracle parser rejects malformed grouping and sub-milli precision (247ms)
+  ok  46 [chromium] › tests\e2e\character-life-navigation.spec.ts:776:1 › UI snapshots retain ErrorLog history, counts and diagnostic feedback (2.3s)
+  ok  47 [chromium] › tests\e2e\character-life-navigation.spec.ts:797:1 › checkpoint feedback normalization rejects unrelated diagnostic changes (2.6s)
+  x   48 [chromium] › tests\e2e\character-life-navigation.spec.ts:827:1 › unapplied drafts survive navigation with committed-only resolution (13.6s)
+  ok  49 [chromium] › tests\e2e\character-life-navigation.spec.ts:885:1 › unapplied drafts follow distinct workforce and post lifetimes (2.3s)
+  x   50 [chromium] › tests\e2e\character-life-navigation.spec.ts:943:3 › same-id load resets UI only after publication: Continue (29.6s)
+
+(!) Some chunks are larger than 500 kB after minification. Consider:
+- Using dynamic import() to code-split the application
+- Use build.rollupOptions.output.manualChunks to improve chunking: https://rollupjs.org/configuration-options/#output-manualchunks
+- Adjust chunk size limit for this warning via build.chunkSizeWarningLimit.
+(node:14652) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:2660) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:6776) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:16304) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:29944) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+(node:9084) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+[WebServer] npm error Lifecycle script `preview:regression` failed with error:
+[WebServer] npm error code 4294967295
+[WebServer] npm error path <local-path>\packages\ui
+[WebServer] npm error workspace @haven/ui@0.1.0
+[WebServer] npm error location <local-path>\packages\ui
+[WebServer] npm error command failed
+[WebServer] npm error command <local-path> /d /s /c vite preview regression --config vite.config.ts --outDir dist --port 4174 --strictPort
+[WebServer] npm error Lifecycle script `preview` failed with error:
+[WebServer] npm error code 4294967295
+[WebServer] npm error path <local-path>\packages\ui
+[WebServer] npm error workspace @haven/ui@0.1.0
+[WebServer] npm error location <local-path>\packages\ui
+[WebServer] npm error command failed
+[WebServer] npm error command <local-path> /d /s /c vite preview --port 4173 --strictPort
+(node:26072) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+Exit: 4294967295
+End UTC 2026-12-29T09:22:07.961Z
+
+RUN KILLED: stopped owned test descendants after the shared stale-full-post precondition blocked existing navigation cases. This run is incomplete and is not a pass. No timeout was changed.

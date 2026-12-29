@@ -1,0 +1,43 @@
+UTC 2026-12-29T09:17:43.171Z
+HEAD 905fcd12918009824825486d3ca780ad8ee96a14
+Tree 79a3bb777fa47b5088cc6c7eb363d1d9cc45a9c0
+Command: npm test -- packages/ui/src/__tests__/posts-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/posts-view.test.ts
+
+
+ RUN  v4.1.12 <local-path>
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts (22 tests | 1 failed) 145ms
+   × keeps a paused post assignable with a free place, warns before assignment and forecasts zero current-week output 9ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 21 passed (22)
+   Start at  16:17:43
+   Duration  1.76s (transform 1.10s, setup 0ms, import 1.42s, tests 145ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > keeps a paused post assignable with a free place, warns before assignment and forecasts zero current-week output
+AssertionError: expected 'This building is paused.' to be '' // Object.is equality
+
+- Expected
++ Received
+
++ This building is paused.
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts:57:25
+     55|   const s=town();s.npcs[2].postTileId=null;s.npcs[2].postLead=false;s.…
+     56|   const choice=postChoices(s,s.npcs[2].character.id).find(r=>r.tileId=…
+     57|   expect(choice.reason).toBe('');expect(choice.addition).toBe(0);expec…
+       |                         ^
+     58| });
+     59|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T09:17:45.822Z

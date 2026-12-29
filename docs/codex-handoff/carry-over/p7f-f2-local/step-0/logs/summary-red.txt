@@ -1,0 +1,43 @@
+UTC 2026-12-29T09:52:29.338Z
+HEAD b83b902e6e0aa52d9e7edc0ce2c6132cb5b0f3bb
+Tree b32eda66c306b3c1c085812e0f0a59985cfc0937
+Command: npm test -- packages/ui/src/__tests__/posts-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/posts-view.test.ts
+
+
+ RUN  v4.1.12 <local-path>
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts (23 tests | 1 failed) 145ms
+   × names the actual lead and every helper, including zero, in both map summaries 25ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  16:52:30
+   Duration  1.75s (transform 1.08s, setup 0ms, import 1.41s, tests 145ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > names the actual lead and every helper, including zero, in both map summaries
+AssertionError: expected '' to be 'Lethra Pearlreach · 2 helping' // Object.is equality
+
+- Expected
++ Received
+
+- Lethra Pearlreach · 2 helping
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts:20:41
+     18| it('names the actual lead and every helper, including zero, in both ma…
+     19|   const s=town();s.npcs[0].postLead=false;s.npcs[2].postLead=true;
+     20|   expect(postSummary(s.npcs,'field-1')).toBe(`${s.npcs[2].character.na…
+       |                                         ^
+     21|   expect(postSummary([s.npcs[2]],'field-1')).toBe(`${s.npcs[2].charact…
+     22|   expect(postSummary(s.npcs,'forest-1')).toBe('');
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T09:52:31.966Z

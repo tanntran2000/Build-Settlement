@@ -1,0 +1,13 @@
+const fs=require('node:fs'),path=require('node:path'),{spawnSync}=require('node:child_process');
+const r=spawnSync('git',['show','eae47dcff9cb8abbda554b73312e632430d06b51:docs/verification/p7f-f1-pr170/tester/balance/balance-fed-town.cjs'],{shell:false,encoding:'utf8'});
+if(r.status!==0)throw Error('Cannot read approved fed-town source');
+fs.writeFileSync(path.join(__dirname,'balance-fed-town-source.cjs'),r.stdout);
+let source=r.stdout.replace(/const main = require[^\n]+\n/,"const main=require('./f1-engine.cjs'),f1=require('./f2-engine.cjs');\n");
+source=source.replace(/function upgrade\(s\) \{[\s\S]*?\n\}/,"function upgrade(s) { return structuredClone(s); }");
+source=source.replace('function workingTown(count, full) {','function workingTown(count, full, seed=42) {').replace('const s=upgrade(town(main,42,count))','const s=upgrade(town(main,seed,count))');
+if(source===r.stdout||source.includes('upgradeV22Session(s'))throw Error('Source adaptation did not match');
+fs.writeFileSync(path.join(__dirname,'balance-fed-town.cjs'),source);
+fs.writeFileSync(path.join(__dirname,'balance-f1.cjs'),source.replace("f1=require('./f2-engine.cjs')","f1=require('./f1-engine.cjs')"));
+const split=source.indexOf('// A city that feeds itself:');if(split<0)throw Error('Factory boundary missing');
+fs.writeFileSync(path.join(__dirname,'towns.cjs'),source.slice(0,split)+'\nmodule.exports={town,workingTown,cityTown,nextCommand,stock,stats,timed};\n');
+console.log('Prepared exact source and F1-to-F2 adapters. Changes: engine bindings; ruleset-23 input needs no v22 upgrade. Exit 0.');

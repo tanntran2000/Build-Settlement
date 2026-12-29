@@ -1,0 +1,56 @@
+UTC 2026-12-29T08:55:21.865Z
+Command: npm test -- packages/ui/src/__tests__/barracks-view.test.ts packages/ui/src/__tests__/posts-view.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/ui/src/__tests__/barracks-view.test.ts packages/ui/src/__tests__/posts-view.test.ts
+
+
+ RUN  v4.1.12 <local-path>
+
+ ❯ packages/ui/src/__tests__/posts-view.test.ts (21 tests | 1 failed) 130ms
+   × names the excluded higher-id helper when two rivals both have zero natural parts 8ms
+ ❯ packages/ui/src/__tests__/barracks-view.test.ts (7 tests | 1 failed) 131ms
+   × letters name volunteers, graduates, paused recruits and the newly promoted lead 5ms
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 26 passed (28)
+   Start at  15:55:22
+   Duration  1.60s (transform 1.89s, setup 0ms, import 2.50s, tests 261ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > letters name volunteers, graduates, paused recruits and the newly promoted lead
+AssertionError: expected [] to deeply equal [ …(4) ]
+
+- Expected
++ Received
+
+- [
+-   "2 volunteered at the Barracks.",
+-   "1 finished training and took the oath.",
+-   "The recruits wait in the yard. Nobody is there to drill them.",
+-   "Mira leads the Mine now.",
+- ]
++ []
+
+ ❯ packages/ui/src/__tests__/barracks-view.test.ts:46:32
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > names the excluded higher-id helper when two rivals both have zero natural parts
+AssertionError: expected [ Array(1) ] to include 'Tesrin Emberloom and Lethra Pearlreac…'
+ ❯ packages/ui/src/__tests__/posts-view.test.ts:52:47
+     50|   const s=town();s.npcs[1].character.skills.technical=50;s.npcs[2].cha…
+     51|   s.bonds.push({a:s.npcs[1].character.id,b:s.npcs[2].character.id,clos…
+     52|   expect(postTeamView(s,'field-1').relations).toContain(`${s.npcs[1].c…
+       |                                               ^
+     53| });
+     54|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T08:55:24.237Z
