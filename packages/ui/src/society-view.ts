@@ -1,6 +1,11 @@
 import { applyDifficulty, difficultyProfile, buildingWorkerCap, societySoldiers, garrisonSecurity, idleWatchHouse, SOCIETY_BUILDINGS, SOCIETY_PLOT_IDS, societyPlot, societyStaff, TRIAL_BUILDINGS, GOODS_STOCK_TRIAL, type TileTrialState, RING4_TRIAL, RETAINERS_HALL_TRIAL, npcBeds, type SocietyTier, type SocietyWallRing, type DifficultyId } from '@haven/core';
 import { societyWorkforce, SOCIETY_WEEK_TRIAL as T, type SocietyNote } from '@haven/simulation';
 import raidCopy from './raid-text.json';
+import { helping } from './posts-summary-text.json';
+export function postSummary(npcs: readonly import('@haven/core').WorldNpc[], tileId:string):string {
+ const team=npcs.filter(n=>n.postTileId===tileId),lead=team.find(n=>n.postLead);
+ return lead?`${lead.character.name} · ${team.length-1} ${helping}`:'';
+}
 export type ClassId = 'free' | 'makers' | 'luminaries' | 'merchants' | 'bound';
 export type ColourKey = ClassId | 'none';
 export const CLASS_LABELS: Record<ClassId,string> = {free:'Free residents',makers:'Makers',luminaries:'Luminaries',merchants:'Merchants',bound:'The Bound'};

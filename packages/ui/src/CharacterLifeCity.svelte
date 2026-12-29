@@ -1,5 +1,6 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
+  import { team, barracks, tileLock, resume } from './posts-summary-text.json';
   import { AcquisitionPanel, MansionPanel, OutingPanel, PostTeam, BarracksCard } from './lazy-panel.js';
   import { WANDER_TEXT } from '@haven/core';
   import { tick, type Snippet } from 'svelte';
@@ -157,12 +158,12 @@
       {#if selected.building && definition}
         <h3>{definition.name} · Level {selected.building.level}</h3>
         {#if slots.includes(selectedId)}
-          <details bind:open={teamOpen}><summary>Building team</summary>
+          <details bind:open={teamOpen}><summary>{team}</summary>
             {#if teamOpen && visible}<LazyPanel panel={PostTeam} retryable {session} {locked} tileId={selectedId} {oncommand} />{/if}
           </details>
         {/if}
         {#if selected.building.typeId==='military-barracks'}
-          <details bind:open={barracksOpen}><summary>Barracks training</summary></details>
+          <details bind:open={barracksOpen}><summary>{barracks}</summary></details>
           {#if visible&&(barracksOpen||barracksAction)}<LazyPanel panel={BarracksCard} retryable {session} tileId={selectedId} {workers} showCard={barracksOpen} pending={!!barracksAction} onanswer={answerBarracks} />{/if}
         {/if}
         {#if home}
@@ -240,7 +241,7 @@
         {#if workforceError}<p id="trial-workers-error" role="alert">{workforceError}</p>{/if}
         {#if workers !== String(selected.building.workers)}<p id="trial-workers-draft">Unapplied draft. Assigned workforce remains {selected.building.workers} WF. Select Assign workers to apply.</p>{/if}
         <p>Capacity: {buildingWorkerCap(selected.building.typeId, selected.building.level)} WF.</p>
-        {#if locked}<p id="trial-tile-lock">Plan next week to manage this building.</p>{:else if !selected.building.enabled}<p id="trial-tile-lock">Resume this building before assigning workers.</p>{/if}
+        {#if locked}<p id="trial-tile-lock">{tileLock}</p>{:else if !selected.building.enabled}<p id="trial-tile-lock">{resume}</p>{/if}
         <details><summary>Building limits</summary><p>Maximum level: {definition.maxLevel}.</p></details>
         <button disabled={locked || !selected.building.enabled} aria-describedby={locked||!selected.building.enabled?'trial-tile-lock':undefined} onclick={assignWorkers}>Assign workers</button>
         <button disabled={locked} aria-describedby={managementError?.action === 'SET_ENABLED' ? 'trial-management-error' : undefined}

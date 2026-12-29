@@ -2,6 +2,7 @@ import { expect, it } from 'vitest';
 import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, NPC_POSTS, type CharacterLifeSessionState } from '@haven/core';
 import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
 import { postChoices, postTeamView } from '../posts-view.js';
+import { postSummary } from '../society-view.js';
 function town(): CharacterLifeSessionState {
   const r=createCharacterLifeSession(42,{...DEFAULT_PLAYER_DRAFT,currentName:'Keeper'});
   if(!r.success)throw Error(r.error.message);
@@ -14,6 +15,12 @@ function town(): CharacterLifeSessionState {
   return s;
 }
 const expected:Record<string,number>={farm:14,processor:14,'sheep-pasture':14,'herb-garden':14,logging:14,mine:14,quarry:14,workshop:14,weaver:14,smithy:3,'town-market':14,'town-hall':7,'watch-house':7,'military-barracks':7,hospital:3,'drug-store':3};
+it('names the actual lead and every helper, including zero, in both map summaries',()=>{
+  const s=town();s.npcs[0].postLead=false;s.npcs[2].postLead=true;
+  expect(postSummary(s.npcs,'field-1')).toBe(`${s.npcs[2].character.name} · 2 helping`);
+  expect(postSummary([s.npcs[2]],'field-1')).toBe(`${s.npcs[2].character.name} · 0 helping`);
+  expect(postSummary(s.npcs,'forest-1')).toBe('');
+});
 it.each(Object.keys(NPC_POSTS.skills))('shows the shared weekly sum for %s',typeId=>{
   const s=town();s.city.tiles.find(t=>t.id==='field-1')!.building!.typeId=typeId;
   const view=postTeamView(s,'field-1');expect(view.total).toBe(expected[typeId]);
