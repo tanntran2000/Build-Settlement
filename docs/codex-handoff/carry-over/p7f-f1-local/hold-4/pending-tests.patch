@@ -1,0 +1,296 @@
+diff --git a/packages/persistence/src/__tests__/upgrade-v22.test.ts b/packages/persistence/src/__tests__/upgrade-v22.test.ts
+index 702bc67b..41df130e 100644
+--- a/packages/persistence/src/__tests__/upgrade-v22.test.ts
++++ b/packages/persistence/src/__tests__/upgrade-v22.test.ts
+@@ -1,8 +1,9 @@
+-import { expect, it } from 'vitest';
++import { expect, it, vi } from 'vitest';
+ import { readFileSync, readdirSync } from 'node:fs';
+ import * as core from '@haven/core';
+ import * as saves from '../index.js';
+ import { NPC_TEST_KEYS, withNpcs, withoutV23 } from '@haven/core/testing/npcs';
++import type { StoredRecord } from '../game-store.js';
+ const root = new URL('./fixtures/society-v22/', import.meta.url);
+ const upgrade = () => {
+   const fn = Reflect.get(saves, 'upgradeV22Session');
+@@ -66,3 +67,168 @@ it('refuses duplicate old posts rather than repairing them into a team', () => {
+   expect(upgrade()(s, 1)).toBeNull();
+   expect(JSON.stringify(s)).toBe(before);
+ });
++
++function currentPosted() {
++  const next = saves.upgradeV22Session(oldPosted(), 1);
++  if (!next) throw Error('Valid v22 fixture failed to upgrade');
++  return next;
++}
++
++function versioned(session: core.CharacterLifeSessionState, version: string) {
++  const copy = structuredClone(session);
++  if (version === 'v22') {
++    withoutV23(copy);
++    Reflect.set(copy.city.society!, 'rulesetId', 'tile-society-22');
++  }
++  return copy;
++}
++
++function storedNpc(rows: StoredRecord[], id: string): core.WorldNpc {
++  const row = rows.find(row => row.table === 'characters' && row.id === id);
++  if (!row) throw Error('Missing fixture row');
++  return (row.value as { npc: core.WorldNpc }).npc;
++}
++
++it.each(['file', 'records'])('recovers a v22 wrong-kind known part through %s without changing source', format => {
++  const state = oldPosted();
++  state.npcs[1].ntr.strayed = true;
++  state.npcs[1].ntr.planned = {
++    week: 1, kind: 'harassment', laneId: 'strangers', venue: 'tavern', part: 'hand', absent: false,
++  };
++  state.npcs[1].ntr.choice = 'peek';
++  const rows = saves.sessionToRecords('recover', state);
++  const text = JSON.stringify({
++    format: saves.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-22', state,
++  });
++  const before = JSON.stringify(rows);
++  const result = format === 'file' ? saves.deserializeCharacterLifeSave(text)
++    : { success: true, state: saves.recordsToSession(rows) };
++  expect(result.success).toBe(true);
++  if (!result.success) throw Error('Recoverable checkpoint was refused');
++  expect(result.state.npcs[1].ntr.planned).toBeNull();
++  expect(result.state.npcs[1].ntr.choice).toBeNull();
++  expect(JSON.stringify(rows)).toBe(before);
++  expect(JSON.parse(text).state).toEqual(state);
++});
++
++it.each(['file', 'records'])('does not recover a second malformed field through %s', format => {
++  const state = oldPosted();
++  state.npcs[1].ntr.strayed = true;
++  state.npcs[1].ntr.planned = {
++    week: 1, kind: 'harassment', laneId: 'strangers', venue: 'tavern', part: 'hand', absent: false,
++  };
++  state.npcs[1].ntr.choice = 'peek';
++  state.npcs[1].character.health = -1;
++  const rows = saves.sessionToRecords('recover', state), before = JSON.stringify(rows);
++  if (format === 'file') {
++    const text = JSON.stringify({
++      format: saves.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-22', state,
++    });
++    expect(saves.deserializeCharacterLifeSave(text)).toMatchObject({
++      success: false, error: { code: 'INCOMPATIBLE_SAVE' },
++    });
++  } else expectBadRow(rows, state.npcs[1].character.id);
++  expect(JSON.stringify(rows)).toBe(before);
++  expect(state.npcs[1].ntr.planned?.part).toBe('hand');
++  expect(state.npcs[1].ntr.choice).toBe('peek');
++});
++
++function expectBadRow(rows: StoredRecord[], id: string) {
++  const before = JSON.stringify(rows);
++  let failure: unknown;
++  try { saves.recordsToSession(rows); } catch (error) { failure = error; }
++  expect(failure).toBeInstanceOf(saves.StoreRecordError);
++  expect((failure as saves.StoreRecordError).ref).toBe('characters:' + id);
++  expect(JSON.stringify(rows)).toBe(before);
++}
++
++function largeRoster(count: number) {
++  const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Load Keeper' });
++  if (!made.success) throw Error(made.error.message);
++  const state = made.value;
++  state.city.society!.wallRing = 3;
++  for (const id of ['estate-2', 'house-5']) {
++    state.city.tiles.find(tile => tile.id === id)!.building = {
++      typeId: 'retainers-hall', level: 2, workers: 0, enabled: true,
++    };
++  }
++  for (let i = 0; i < count; i++) {
++    const { npc, profile } = core.generateNpc(42, 1, 'guild', i % 4, i % 8);
++    npc.character.id = profile.id = 'load-resident-' + i;
++    npc.character.name += ' ' + i;
++    npc.household.home = i < 50 ? 'estate-2' : 'house-5';
++    state.npcs.push(npc);
++    state.profiles.push(profile);
++  }
++  expect(core.isCharacterLifeSessionState(state)).toBe(true);
++  return state;
++}
++
++for (const version of ['current', 'v22']) {
++  it.each(['room', 'name', 'home', 'bed', 'post'])('%s refusal names the first bad later row in ' + version, kind => {
++    const state = kind === 'home' ? largeRoster(51) : currentPosted();
++    if (kind === 'room' || kind === 'bed') {
++      state.city.society!.mansion.rooms.push({ id: 'room-3', typeId: 'bedroom', level: 1, furniture: [] });
++      state.city.society!.mansion.nextRoomSeq = 4;
++      Object.assign(state.npcs[1].household, { home: 'estate-1', room: 'room-3' });
++      state.npcs[1].postTileId = null;
++      state.npcs[1].postLead = false;
++    }
++    expect(core.isCharacterLifeSessionState(state)).toBe(true);
++    const rows = saves.sessionToRecords('bad-row', versioned(state, version));
++    const index = kind === 'home' ? 50 : kind === 'room' || kind === 'post' && version === 'v22' ? 1 : 2;
++    const id = state.npcs[index].character.id, npc = storedNpc(rows, id);
++    if (kind === 'room') npc.household.room = 'room-999';
++    if (kind === 'name') npc.character.name = state.npcs[0].character.name;
++    if (kind === 'home') npc.household.home = 'estate-2';
++    if (kind === 'bed') {
++      Object.assign(npc.household, { home: 'estate-1', room: 'room-3' });
++      npc.postTileId = null;
++      if (version === 'current') npc.postLead = false;
++    }
++    if (kind === 'post') {
++      storedNpc(rows, state.npcs[1].character.id).postTileId = 'field-1';
++      if (version === 'current') {
++        storedNpc(rows, state.npcs[1].character.id).postLead = false;
++        npc.postTileId = 'field-1';
++        npc.postLead = false;
++      }
++    }
++    expectBadRow(rows, id);
++  });
++
++  it('builds one shared city index for 100 ' + version + ' NPC rows', () => {
++    const state = versioned(largeRoster(100), version);
++    const rows = saves.sessionToRecords('index', state);
++    const build = vi.spyOn(core, 'createNpcValidationIndex');
++    try {
++      expect(saves.recordsToSession(rows).npcs).toHaveLength(100);
++      expect(build).toHaveBeenCalledTimes(1);
++    } finally { build.mockRestore(); }
++  });
++}
++
++it.each([0, 2])('names the affected later team when it has %i leads', leads => {
++  const state = currentPosted();
++  state.npcs[0].postTileId = 'plain-1';
++  state.npcs[1].postTileId = state.npcs[2].postTileId = 'field-1';
++  state.npcs[2].postLead = false;
++  const rows = saves.sessionToRecords('leads', state);
++  storedNpc(rows, state.npcs[1].character.id).postLead = leads !== 0;
++  storedNpc(rows, state.npcs[2].character.id).postLead = leads === 2;
++  expectBadRow(rows, state.npcs[1].character.id);
++});
++
++it('loads a helper row before her lead and attributes duplicate names in record order', () => {
++  const state = currentPosted();
++  state.npcs[0].postTileId = 'plain-1';
++  state.npcs[1].postTileId = state.npcs[2].postTileId = 'field-1';
++  state.npcs[2].postLead = false;
++  const rows = saves.sessionToRecords('order', state);
++  const helper = rows.findIndex(row => row.id === state.npcs[2].character.id);
++  const lead = rows.findIndex(row => row.id === state.npcs[1].character.id);
++  [rows[helper], rows[lead]] = [rows[lead], rows[helper]];
++  expect(saves.recordsToSession(rows)).toEqual(state);
++  storedNpc(rows, state.npcs[2].character.id).character.name = state.npcs[1].character.name;
++  expectBadRow(rows, state.npcs[1].character.id);
++});
+diff --git a/packages/simulation/src/__tests__/post-teams.test.ts b/packages/simulation/src/__tests__/post-teams.test.ts
+index 6938df22..ba141d59 100644
+--- a/packages/simulation/src/__tests__/post-teams.test.ts
++++ b/packages/simulation/src/__tests__/post-teams.test.ts
+@@ -1,4 +1,4 @@
+-import { expect, it } from 'vitest';
++import { expect, it, vi } from 'vitest';
+ import * as core from '@haven/core';
+ import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+ import { itemOutput, resolveWorkshopOperation } from '../workshop-operation.js';
+@@ -6,6 +6,7 @@ import { runNpcLifeWeek } from '../npc-life-week.js';
+ import { runBondStep } from '../npc-bonds-week.js';
+ import { runTileTrialWeek } from '../tile-trial-week.js';
+ import { resolveOrderWeek } from '../order-week.js';
++import { executeCharacterLifeCommand } from '../character-life-command.js';
+ const skills = (value: number): core.Skills => ({ management: value, technical: value, medical: value, combat: value, negotiation: value });
+ type Team = {
+   members: {
+@@ -25,8 +26,8 @@ const bonus = (t: Team | undefined, part = (s: core.Skills) => Math.max(0, Math.
+   expect(fn, 'F1 shared bonus').toBeTypeOf('function');
+   return fn(t, part);
+ };
+-function fixture() {
+-  const r = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Team Keeper' });
++function fixture(seed = 42) {
++  const r = core.createCharacterLifeSession(seed, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Team Keeper' });
+   if (!r.success)
+     throw Error(r.error.message);
+   const s = withNpcs(r.value, NPC_TEST_KEYS);
+@@ -100,7 +101,7 @@ it.each(['rest', 'training', 'surgery', 'away'])('excludes a helper during %s wi
+   expect(posts['field-1'].members).toHaveLength(1);
+   expect(n.postTileId).toBe('field-1');
+ });
+-it('shares raw and prepared team output, counts materials per building and keeps helper traits inactive', () => {
++it('shares raw and prepared team output and keeps helper traits inactive', () => {
+   const s = fixture();
+   s.npcs = s.npcs.slice(0, 2);
+   s.profiles = s.profiles.slice(0, 2);
+@@ -112,11 +113,69 @@ it('shares raw and prepared team output, counts materials per building and keeps
+   expect(posts['field-1'].leadTraits).toEqual([]);
+   expect(resolveWorkshopOperation(s.city, s.npcs)).toEqual(resolveWorkshopOperation(s.city, ctx));
+   expect(itemOutput(1000, 'field-1', 'management', ctx)).toBe(1150);
+-  const one = structuredClone(ctx);
+-  Reflect.get(one, 'posts')['field-1'].members = posts['field-1'].members.slice(0, 1);
+-  const many = runTileTrialWeek(structuredClone(s.city), ctx), single = runTileTrialWeek(structuredClone(s.city), one);
+-  expect(many.items.materials).toEqual(single.items.materials);
+ });
++it('rolls Mine materials once per building and pins the next material draw', () => {
++  const s = fixture(1);
++  s.city.tiles.find(tile => tile.id === 'field-1')!.building!.level = 1;
++  s.city.tiles.find(tile => tile.id === 'ore-1')!.building = {
++    typeId: 'mine', level: 2, workers: 0, enabled: true,
++  };
++  for (const npc of s.npcs) npc.postTileId = 'ore-1';
++  expect(core.isCharacterLifeSessionState(s)).toBe(true);
++  const many = core.buildItemWeekContext(s), one = structuredClone(many);
++  one.posts['ore-1'].members = many.posts['ore-1'].members.slice(0, 1);
++  const streams: (() => number)[] = [], original = core.itemRandom;
++  const random = vi.spyOn(core, 'itemRandom').mockImplementation((seed, week, stream) => {
++    const next = original(seed, week, stream);
++    if (stream === 'material') streams.push(next);
++    return next;
++  });
++  try {
++    const teamReport = runTileTrialWeek(structuredClone(s.city), many);
++    const afterTeam = streams[0]();
++    const singleReport = runTileTrialWeek(structuredClone(s.city), one);
++    const afterSingle = streams[1]();
++    const iron = [{ tileId: 'ore-1', materialId: 'iron', lost: false }];
++    expect(teamReport.items.materials).toEqual(iron);
++    expect(singleReport.items.materials).toEqual(iron);
++    expect(afterTeam).toBe(0.7006645577494055);
++    expect(afterSingle).toBe(afterTeam);
++  } finally { random.mockRestore(); }
++});
++
++it.each([[60, 0, 2], [0, 60, 5], [60, 60, 3]])(
++  'passes same-post neighbour flags through End Week: closeness=%i rivalry=%i',
++  (closeness, rivalry, stress) => {
++    const s = fixture();
++    s.city.society!.wallRing = 3;
++    s.city.tiles.find(tile => tile.id === 'field-1')!.building!.level = 1;
++    s.npcs[2].postTileId = null;
++    s.npcs[2].postLead = false;
++    s.city.tiles.find(tile => tile.id === 'house-5')!.building = {
++      typeId: 'retainers-hall', level: 1, workers: 0, enabled: true,
++    };
++    s.npcs[1].household.home = 'house-5';
++    const inventory = s.city.world.settlements[s.city.world.activeSettlementId!].inventory;
++    for (const resource of Object.keys(inventory)) Reflect.set(inventory, resource, 100_000_000);
++    for (const npc of s.npcs) {
++      npc.life.stress = 0;
++      npc.character.relationshipToPlayer.affection = 0;
++      npc.household.will = {
++        preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 },
++      };
++    }
++    const [a, b] = s.npcs.map(npc => npc.character.id);
++    s.bonds = [{ a, b, closeness, rivalry, lovers: false, since: 1 }];
++    expect(core.isCharacterLifeSessionState(s)).toBe(true);
++    const result = executeCharacterLifeCommand(s, {
++      type: 'END_WEEK', expectedRevision: s.city.revision, expectedWeek: s.city.world.week,
++    });
++    expect(result.success).toBe(true);
++    if (!result.success) throw Error(result.error.message);
++    expect(result.next.npcs.find(npc => npc.character.id === a)!.life.stress).toBe(stress);
++    expect(result.next.npcs.find(npc => npc.character.id === b)!.life.stress).toBe(stress);
++  },
++);
+ it('uses the best market team once and applies post Authority and Security through the same rule', () => {
+   const s = fixture(), ctx = core.buildItemWeekContext(s);
+   expect(Reflect.get(ctx, 'posts')).toBeDefined();
