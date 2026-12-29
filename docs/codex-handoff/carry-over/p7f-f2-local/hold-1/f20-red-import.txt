@@ -1,0 +1,34 @@
+UTC 2026-12-29T08:30:09.869Z
+Command: npm test -- packages/simulation/src/__tests__/garrison-training.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/garrison-training.test.ts
+
+
+ RUN  v4.1.12 <local-path>
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts (0 test)
+
+ Test Files  1 failed (1)
+      Tests  no tests
+   Start at  15:30:10
+   Duration  1.18s (transform 636ms, setup 0ms, import 0ms, tests 0ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Suites 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts [ packages/simulation/src/__tests__/garrison-training.test.ts ]
+Error: Cannot find module '../garrison-week.js' imported from <local-path>
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:4:1
+      2| import * as core from '@haven/core';
+      3| import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+      4| import * as weekly from '../garrison-week.js';
+       | ^
+      5| import { resolveCrimeWeek } from '../crime-week.js';
+      6| import { orderFacts } from '../order-week.js';
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T08:30:12.108Z

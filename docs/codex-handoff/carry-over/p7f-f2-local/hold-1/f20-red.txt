@@ -1,0 +1,309 @@
+UTC 2026-12-29T08:30:19.734Z
+Command: npm test -- packages/simulation/src/__tests__/garrison-training.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/garrison-training.test.ts
+
+
+ RUN  v4.1.12 <local-path>
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts (18 tests | 16 failed) 44ms
+   × trains level 1 at combat 50 in 8 weeks from empty and full 7ms
+   × trains level 1 at combat 70 in 5 weeks from empty and full 1ms
+   × trains level 2 at combat 50 in 12 weeks from empty and full 1ms
+   × trains level 2 at combat 70 in 7 weeks from empty and full 1ms
+   × pauses without losing progress: no lead 2ms
+   × pauses without losing progress: helper only 1ms
+   × pauses without losing progress: unpaid 1ms
+   × pauses without losing progress: closed 1ms
+   × uses this week combat after a rise or fall, with graduation before volunteers 1ms
+   × takes idle Free workers before guards, then signs existing guards without population changes 1ms
+   × adds four trained soldiers to the 11 / 15 worker contribution, before the clamp 1ms
+   × 4 soldiers reduce severe raid deaths to 2 with 1 saved even unpaid 0ms
+   × 12 soldiers reduce severe raid deaths to 0 with 3 saved even unpaid 0ms
+   × loses guards across the whole city before its youngest recruits and soldiers 1ms
+   × keeps a paid working NPC Watch House staffed with no workers; pauses exhausted, unpaid and closed 0ms
+   × starts an F1 guard-filled Barracks at End Week and reports the two guards signing up 22ms
+
+ Test Files  1 failed (1)
+      Tests  16 failed | 2 passed (18)
+   Start at  15:30:20
+   Duration  1.22s (transform 717ms, setup 0ms, import 927ms, tests 44ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > trains level 1 at combat 50 in 8 weeks from empty and full
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > trains level 1 at combat 70 in 5 weeks from empty and full
+AssertionError: expected undefined to deeply equal { soldiers: 4, recruits: [ +0, …(3) ] }
+
+- Expected:
+{
+  "recruits": [
+    0,
+    0,
+    0,
+    0,
+  ],
+  "soldiers": 4,
+}
+
++ Received:
+undefined
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:31:49
+     29|       if (week < weeks) expect(s.city.society!.garrison[s.tile.id]?.so…
+     30|     }
+     31|     expect(s.city.society!.garrison[s.tile.id]).toEqual({ soldiers: ca…
+       |                                                 ^
+     32|     expect(s.tile.building!.workers).toBe(cap);
+     33|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > trains level 2 at combat 50 in 12 weeks from empty and full
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > trains level 2 at combat 70 in 7 weeks from empty and full
+AssertionError: expected undefined to deeply equal { soldiers: 8, recruits: [ +0, …(3) ] }
+
+- Expected:
+{
+  "recruits": [
+    0,
+    0,
+    0,
+    0,
+  ],
+  "soldiers": 8,
+}
+
++ Received:
+undefined
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:31:49
+     29|       if (week < weeks) expect(s.city.society!.garrison[s.tile.id]?.so…
+     30|     }
+     31|     expect(s.city.society!.garrison[s.tile.id]).toEqual({ soldiers: ca…
+       |                                                 ^
+     32|     expect(s.tile.building!.workers).toBe(cap);
+     33|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > pauses without losing progress: no lead
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > pauses without losing progress: helper only
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > pauses without losing progress: unpaid
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > pauses without losing progress: closed
+AssertionError: expected [] to deeply equal [ { tileId: 'service-1', …(4) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "guardsSigned": 0,
+-     "paused": true,
+-     "soldiers": 0,
+-     "tileId": "service-1",
+-     "volunteers": 0,
+-   },
+- ]
++ []
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:49:20
+     47|   // Closing is handled by SET_ENABLED; a disabled preview must still …
+     48|   if (why === 'closed') s.tile.building!.enabled = false;
+     49|   expect(train(s)).toEqual([{ tileId: s.tile.id, volunteers: 0, guards…
+       |                    ^
+     50|   expect(s.city.society!.garrison[s.tile.id]).toEqual({ soldiers: 1, r…
+     51| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > uses this week combat after a rise or fall, with graduation before volunteers
+AssertionError: expected { soldiers: 3, recruits: [ +0, …(3) ] } to deeply equal { soldiers: 3, recruits: [ +0, …(3) ] }
+
+- Expected
++ Received
+
+  {
+    "recruits": [
+      0,
+      0,
+-     0,
+      1,
++     0,
+    ],
+    "soldiers": 3,
+  }
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:55:57
+     53|   const s = town(1, 4, 69);
+     54|   s.city.society!.garrison[s.tile.id] = { soldiers: 3, recruits: [0, 0…
+     55|   train(s); expect(s.city.society!.garrison[s.tile.id]).toEqual({ sold…
+       |                                                         ^
+     56|   train(s); expect(s.city.society!.garrison[s.tile.id].soldiers).toBe(…
+     57|   s.city.society!.garrison[s.tile.id] = { soldiers: 3, recruits: [0, 0…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > takes idle Free workers before guards, then signs existing guards without population changes
+AssertionError: expected [] to deeply equal [ { tileId: 'service-1', …(4) } ]
+
+- Expected
++ Received
+
+- [
+-   {
+-     "guardsSigned": 0,
+-     "paused": false,
+-     "soldiers": 0,
+-     "tileId": "service-1",
+-     "volunteers": 2,
+-   },
+- ]
++ []
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:63:20
+     61| it('takes idle Free workers before guards, then signs existing guards …
+     62|   const s = town(1, 2, 70), people = core.societyPopulation(s.city.soc…
+     63|   expect(train(s)).toEqual([{ tileId: s.tile.id, volunteers: 2, guards…
+       |                    ^
+     64|   expect(s.tile.building!.workers).toBe(4);
+     65|   expect(train(s)[0]).toMatchObject({ volunteers: 2, guardsSigned: 2 }…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > adds four trained soldiers to the 11 / 15 worker contribution, before the clamp
+AssertionError: expected 26 to be 30 // Object.is equality
+
+- Expected
++ Received
+
+- 30
++ 26
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:71:38
+     69|   const s = town(1, 4); s.city.society!.garrison[s.tile.id] = { soldie…
+     70|   const facts = orderFacts(s.city, s.operating); facts.population = 0;
+     71|   expect(core.securityTarget(facts)).toBe(30);
+       |                                      ^
+     72|   expect(core.securityTarget({ ...facts, drill: true })).toBe(34);
+     73|   expect(core.securityTarget(orderFacts(s.city, new Set()))).toBe(core…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > 4 soldiers reduce severe raid deaths to 2 with 1 saved even unpaid
+AssertionError: expected 3 to be 2 // Object.is equality
+
+- Expected
++ Received
+
+- 2
++ 3
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:85:32
+     83|   const before = core.societyPopulation(s.city.society!), draws = [0, …
+     84|   const event = resolveCrimeWeek(s.city, new Set(), () => draws.shift(…
+     85|   expect(event.soldiersKilled).toBe(dead);
+       |                                ^
+     86|   expect(event.soldiersSaved ?? 0).toBe(saved);
+     87|   expect(core.societyPopulation(s.city.society!)).toBe(before - dead);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > 12 soldiers reduce severe raid deaths to 0 with 3 saved even unpaid
+AssertionError: expected 3 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 3
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:85:32
+     83|   const before = core.societyPopulation(s.city.society!), draws = [0, …
+     84|   const event = resolveCrimeWeek(s.city, new Set(), () => draws.shift(…
+     85|   expect(event.soldiersKilled).toBe(dead);
+       |                                ^
+     86|   expect(event.soldiersSaved ?? 0).toBe(saved);
+     87|   expect(core.societyPopulation(s.city.society!)).toBe(before - dead);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > loses guards across the whole city before its youngest recruits and soldiers
+AssertionError: expected { soldiers: 1, recruits: [ +0, …(3) ] } to deeply equal { soldiers: 3, recruits: [ +0, …(3) ] }
+
+- Expected
++ Received
+
+  {
+    "recruits": [
+      0,
+-     1,
++     0,
+      0,
+      0,
+    ],
+-   "soldiers": 3,
++   "soldiers": 1,
+  }
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:97:47
+     95|   s.city.society!.order.crime = 100;
+     96|   const draws = [0, 0.85]; resolveCrimeWeek(s.city, new Set(), () => d…
+     97|   expect(s.city.society!.garrison[s.tile.id]).toEqual({ soldiers: 3, r…
+       |                                               ^
+     98|   expect(s.city.tiles.find(t => t.id === 'service-2')!.building!.worke…
+     99|   expect(s.city.society!.garrison['service-2']).toBeUndefined();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > keeps a paid working NPC Watch House staffed with no workers; pauses exhausted, unpaid and closed
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:103:61
+    101| it('keeps a paid working NPC Watch House staffed with no workers; paus…
+    102|   const s = town(); s.tile.building!.typeId = 'watch-house';
+    103|   expect(core.idleWatchHouse(s.city, s.operating, s.posts)).toBe(false…
+       |                                                             ^
+    104|   expect(core.idleWatchHouse(s.city, new Set(), s.posts)).toBe(true);
+    105|   expect(core.idleWatchHouse(s.city, s.operating, {})).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/garrison-training.test.ts > starts an F1 guard-filled Barracks at End Week and reports the two guards signing up
+AssertionError: expected undefined to deeply equal [ { tileId: 'service-1', …(4) } ]
+
+- Expected:
+[
+  {
+    "guardsSigned": 2,
+    "paused": false,
+    "soldiers": 0,
+    "tileId": "service-1",
+    "volunteers": 2,
+  },
+]
+
++ Received:
+undefined
+
+ ❯ packages/simulation/src/__tests__/garrison-training.test.ts:117:27
+    115|   s.city.world.settlements[s.city.world.activeSettlementId!].inventory…
+    116|   const ctx = core.buildItemWeekContext(s), report = runTileTrialWeek(…
+    117|   expect(report.garrison).toEqual([{ tileId: 'service-1', volunteers: …
+       |                           ^
+    118|   expect(s.city.society!.garrison['service-1']).toEqual({ soldiers: 0,…
+    119| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/16]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T08:30:21.726Z
