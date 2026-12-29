@@ -302,7 +302,7 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
       !isLipPrints(player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])]))) throw new StoreRecordError('characters:player');
   // Keep the remaining strict v22 file-boundary checks without checking its
   // complete roster a second time. Current rows retain their existing path.
-  const condom = player.actions.pending?.condom;
+  const condom = v22 ? player.actions.pending?.condom : undefined;
   if (v22 && (!isWorldSessionState({ city, outside }) ||
       !validTrainingCount(city, roster, player.needs.trainingSkill) ||
       condom !== undefined && condom >= (city.society?.items.nextItemId ?? 1) ||
