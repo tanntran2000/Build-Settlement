@@ -95,6 +95,15 @@ test('a stale full-post draft names its reason before the press and retains the 
   await expect(page.locator('#life-assign-error')).toHaveText('Every place there is taken.');await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision',revision!);
   await selectArea(page,'Description');await selectArea(page,'Work');await expect(page.locator('#life-assign-error')).toHaveText('Every place there is taken.');
 });
+test('a draft for a post that is gone names its tile in the list and below it',async({page})=>{
+  const s=town();for(const n of s.npcs){n.postTileId=null;n.postLead=false;}const id=s.npcs[0].character.id;
+  await start(page,s);await selectPerson(page,id);await selectArea(page,'Work');await page.locator(`#npc-slot-${id}`).selectOption('service-1');
+  await go(page,'city');await page.getByTestId('trial-tile-service-1').click();await page.locator('#trial-type').selectOption('tavern');
+  await page.getByRole('region',{name:'Manage tile',exact:true}).getByRole('button',{name:'Replace',exact:true}).click();
+  await selectPerson(page,id);await selectArea(page,'Work');
+  await expect(page.locator(`#npc-slot-${id} option:checked`)).toHaveText('Unavailable — Tavern (service-1)');
+  await expect(page.locator('[data-post-selected]')).toHaveText('Unavailable — Tavern (service-1)');
+});
 test('new cards load on opening and a failed card can be retried',async({page})=>{
   let requests=0,blocked=true;await page.route('**/assets/BarracksCard-*.js*',route=>{requests++;return blocked?route.abort():route.continue();});
   await start(page,barrackTown());expect(requests).toBe(0);await go(page,'city');await page.getByTestId('trial-tile-service-1').click();expect(requests).toBe(0);

@@ -1,9 +1,9 @@
 import { expect,it,vi } from 'vitest';
-import { createCharacterLifeSession,DEFAULT_PLAYER_DRAFT,societyPopulation } from '@haven/core';
+import { createCharacterLifeSession,DEFAULT_PLAYER_DRAFT,isLiveCharacterLifeSessionState,societyPopulation } from '@haven/core';
 import { withNpcs,NPC_TEST_KEYS } from '@haven/core/testing/npcs';
 import { executeCharacterLifeCommand } from '@haven/simulation';
 import * as simulation from '@haven/simulation';
-import { barracksView,POSTS_TEXT } from '../posts-view.js';
+import { barracksView,postTeamView,POSTS_TEXT } from '../posts-view.js';
 import { crimeChanceRow,crimeReportLine,planningOrderCity } from '../society-view.js';
 import { postReportRows,reportLettersWithPosts } from '../report-letters.js';
 const town=()=>{
@@ -62,4 +62,24 @@ it('runs the weekly preview once across three worker drafts, and again for a new
 });
 it('uses every newly approved Barracks and team sentence exactly',()=>{
   expect(POSTS_TEXT).toMatchObject({paused:'Training is paused. The recruits keep what they learned.',close:'Everyone goes home and the training is lost. Soldiers: {soldiers}. Recruits: {recruits}.',proposed:{weeksLeft:'Recruits: {count} · Weeks left: {weeks}',ready:'Training goes on this week.',losses:'Fewer workers. These go home: guards {guards}, recruits {recruits}, soldiers {soldiers}.',sum:'The sum is rounded down.',upkeep:'Its upkeep is not paid this week.',pause:'Pause the Barracks?',replace:'Replace the Barracks?'}});
+});
+
+// Her bond holds only by the Love Potion. End Week settles the potion first, so she does not go away and works.
+const potionTown=(typeId:'watch-house'|'military-barracks')=>{
+  const s=town(),n=s.npcs[0],week=s.city.world.week;s.city.society!.garrison=typeId==='watch-house'?{}:{'service-1':{soldiers:0,recruits:[1,0,0,0]}};
+  s.city.tiles.find(t=>t.id==='service-1')!.building={typeId,level:1,workers:typeId==='watch-house'?0:2,enabled:true};
+  n.character.relationshipToPlayer.affection=45;n.character.relationshipToPlayer.attraction=35;n.condition.loveGain=10;n.condition.doses.love=week;
+  n.ntr.planned={week,kind:'encounter',laneId:'strangers',venue:'slum',part:'mouth',absent:true};
+  expect(isLiveCharacterLifeSessionState(s)).toBe(true);return s;
+};
+const endWeek=(s:ReturnType<typeof town>)=>{const r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});if(!r.success)throw Error(r.error.message);return r;};
+it('counts the guard who works after the Love Potion is settled in the crime preview',()=>{
+  const s=potionTown('watch-house'),before=JSON.stringify(s),row=crimeChanceRow(planningOrderCity(s));
+  expect(row).toBe(`Crime events: ${endWeek(s).report!.crimeEvent!.chancePercent}% a week`);expect(JSON.stringify(s)).toBe(before);
+  expect(postTeamView(s,'service-1')).toMatchObject({total:2,leadWarning:'',members:[{working:true,reason:'Working this week.'}]});
+});
+it('shows the training that End Week does after the Love Potion is settled',()=>{
+  const s=potionTown('military-barracks'),view=barracksView(s,'service-1'),row=endWeek(s).report!.garrison![0];
+  expect(row).toMatchObject({volunteers:2,guardsSigned:0,paused:false});
+  expect(view).toMatchObject({nextVolunteers:row.volunteers,reason:'',recruits:[{count:1,weeksLeft:3}]});
 });

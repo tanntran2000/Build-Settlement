@@ -1,8 +1,10 @@
 import { expect, it } from 'vitest';
-import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, NPC_POSTS, type CharacterLifeSessionState } from '@haven/core';
+import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, NPC_POSTS, CRAFT_TRIAL, buildingWorkerCap, societyPopulation, type CharacterLifeSessionState } from '@haven/core';
 import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
 import { postChoices, postTeamView } from '../posts-view.js';
 import { postSummary } from '../society-view.js';
+import { workshopForecast } from '../items-view.js';
+import { executeCharacterLifeCommand } from '@haven/simulation';
 function town(): CharacterLifeSessionState {
   const r=createCharacterLifeSession(42,{...DEFAULT_PLAYER_DRAFT,currentName:'Keeper'});
   if(!r.success)throw Error(r.error.message);
@@ -22,7 +24,9 @@ it('names the actual lead and adds a helping count only when helpers exist on ei
   expect(postSummary(s.npcs,'forest-1')).toBe('');
 });
 it.each(Object.keys(NPC_POSTS.skills))('shows the shared weekly sum for %s',typeId=>{
-  const s=town();s.city.tiles.find(t=>t.id==='field-1')!.building!.typeId=typeId;
+  const s=town(),b=s.city.tiles.find(t=>t.id==='field-1')!.building!;b.typeId=typeId;
+  // A Smithy and a Hospital work only with their workers, a Hospital also with Herbs.
+  if(typeId==='smithy'||typeId==='hospital')b.workers=buildingWorkerCap(typeId,b.level);s.city.society!.stocksMilli.herbs=9000000;
   const view=postTeamView(s,'field-1');expect(view.total).toBe(expected[typeId]);
   expect(view.members.map(m=>m.part)).toEqual(typeId==='smithy'||typeId==='hospital'||typeId==='drug-store'?[2,1,0.5]:['watch-house','military-barracks','town-hall'].includes(typeId)?[5,1.5,0.5]:[10,3,1]);
 });
@@ -62,4 +66,45 @@ it('keeps a paused post assignable with a free place, warns before assignment an
   const s=town();s.npcs[2].postTileId=null;s.npcs[2].postLead=false;s.city.tiles.find(t=>t.id==='field-1')!.building!.enabled=false;
   const choice=postChoices(s,s.npcs[2].character.id).find(r=>r.tileId==='field-1')!;
   expect(choice.reason).toBe('');expect(choice.addition).toBe(0);expect(choice.label).toContain('This building is paused.');
+});
+
+// Every line below must agree with what End Week then does.
+function craftTown(typeId:'smithy'|'hospital'|'drug-store',workers:number|'full',herbs:number) {
+  const s=town(),tile=s.city.tiles.find(t=>t.id===(typeId==='smithy'?'spec-1':typeId==='hospital'?'service-1':'slum-1'))!;
+  s.city.world.settlements[s.city.world.activeSettlementId!].inventory.gold=10000000;s.city.society!.stocksMilli.herbs=herbs;
+  tile.building={typeId,level:1,workers:workers==='full'?buildingWorkerCap(typeId,1):workers,enabled:true};s.npcs.forEach((n,i)=>{n.postTileId=i===0?tile.id:null;n.postLead=i===0;});
+  return {s,tileId:tile.id};
+}
+it.each([
+  ['smithy',0,0,0,'Idle this week: no workers.'],['smithy',1,0,2,'Working this week.'],
+  ['hospital',0,9000000,0,'Idle this week: no workers.'],['hospital',1,9000000,0,'Idle this week: Hospital is not fully staffed.'],
+  ['hospital','full',0,0,'Idle this week: not enough Herbs.'],['hospital','full',9000000,2,'Working this week.'],['drug-store',0,0,2,'Working this week.'],
+] as const)('a %s with %s workers and %i Herbs gives +%i orders: %s',(typeId,workers,herbs,orders,reason)=>{
+  const {s,tileId}=craftTown(typeId,workers,herbs),view=postTeamView(s,tileId),forecast=workshopForecast(s.city,s.npcs,tileId,s)!;
+  expect(view.total).toBe(orders);expect(view.members[0].reason).toBe(reason);
+  expect(forecast.capacity).toBe(orders?orders+(typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:s.city.tiles.find(t=>t.id===tileId)!.building!.workers):0);
+  s.npcs[0].postTileId=null;s.npcs[0].postLead=false;
+  const choice=postChoices(s,s.npcs[0].character.id).find(row=>row.tileId===tileId)!;
+  expect(choice).toMatchObject({addition:orders,reason:''});expect(choice.label.endsWith(orders?`orders +${orders}`:reason)).toBe(true);
+});
+it('an enabled Market whose upkeep is not paid still lowers the prices, on both views as in End Week',()=>{
+  const prices=(skill:number)=>{
+    const s=town(),soc=s.city.society!;s.city.tiles.find(t=>t.id==='field-1')!.building=null;for(const t of s.city.tiles)if(t.building)t.building.workers=0;
+    soc.classes.free=5;for(const key of ['makers','luminaries','merchants'] as const)soc.classes[key].common=0;
+    const place=s.city.world.settlements[s.city.world.activeSettlementId!];place.inventory.gold=0;place.cohorts[0].count=societyPopulation(soc);
+    s.npcs.forEach((n,i)=>{n.postTileId=i===0?'spec-1':null;n.postLead=i===0;});s.npcs[0].character.skills.negotiation=skill;
+    const view=postTeamView(s,'spec-1'),r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});
+    if(!r.success)throw Error(r.error.message);
+    const free=structuredClone(s);free.npcs[0].postTileId=null;free.npcs[0].postLead=false;
+    return {view,choice:postChoices(free,free.npcs[0].character.id).find(row=>row.tileId==='spec-1')!,price:r.next.city.society!.items.market[0].priceMilli};
+  };
+  const none=prices(50),full=prices(100);
+  expect(full.view.total).toBe(10);expect(full.view.members[0].reason).toBe('Working this week.');expect(full.choice.addition).toBe(10);
+  expect(none.view.total).toBe(0);expect(full.price).toBe(Math.floor(none.price*90/100));
+});
+it('only the best Market counts for what she would add',()=>{
+  const s=town();s.city.society!.wallRing=2;for(const id of ['spec-1','spec-2'])s.city.tiles.find(t=>t.id===id)!.building={typeId:'town-market',level:1,workers:0,enabled:true};
+  s.npcs.forEach((n,i)=>{n.postTileId=i===0?'spec-1':null;n.postLead=i===0;});
+  expect(postChoices(s,s.npcs[1].character.id).find(row=>row.tileId==='spec-2')).toMatchObject({role:'leads',addition:0});
+  s.npcs[0].postTileId='spec-2';expect(postChoices(s,s.npcs[1].character.id).find(row=>row.tileId==='spec-2')).toMatchObject({role:'helps',addition:3});
 });
