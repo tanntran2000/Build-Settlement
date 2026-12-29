@@ -5,7 +5,7 @@
 - **Tested tree:** `b663f270ddfc650578e0fbfafd20ab5d15965c59`
 - **Base:** `main` `c1b2e54464e4045b6ee85da7afe7b9322218353f` (P7-F F1 #170 merged). The PR is 0 behind and 17 ahead: 44 files, +1,060 / −156.
 - **Scope:** Barracks training (guards, recruits, soldiers), its part in Security and raids, and the screens for teams, posts and training. Ruleset stays `tile-society-23`; no new save field, dependency or CI change.
-- **Plan:** `docs/superpowers/plans/2026-12-28-p7f-work-slots-barracks.md` at `f46b6510`, section "PR F2", points 18 to 28 and "Fix-1 after TASK-70".
+- **Plan:** `docs/superpowers/plans/2026-12-28-p7f-work-slots-barracks.md` at `47d6dab8`, section "PR F2", points 18 to 28, "Fix-1 after TASK-70" and "Before G5 of F2".
 - **Tester:** Claude (Orchestrator + Tester, cloud). Auxiliary worktree `/home/user/haven-c15`, detached at the head, clean before and after.
 - **Builder:** gpt-6.1-sol xhigh on the TUF PC. The Builder wrote all product code.
 - **Date:** 2026-12-29 (UTC)
@@ -33,12 +33,14 @@ The cloud smoke differs from the repo config in a Chromium override (`tester/pw-
 | Plan | Result | Source |
 |---|---|---|
 | Guard bot, 500 seeds × 2 difficulties × 104 weeks | 1,000 games, 91,038 weeks, 0 violations; 294 cities fell, a normal end of a game | `builder/logs/guard-aggregate.txt`, `builder/tables/` |
-| The same bot from a town with a Barracks and a team, 250 seeds × 2 | 500 games, 49,387 weeks, 0 violations; training in 498 games, 5,020 changes of the lead | same |
+| The same bot with Barracks in training, 500 seeds × 2 | 1,000 games, 98,883 weeks, 0 violations; training in 995 games, 9,785 changes of the lead; 169 cities fell. Seeds 1 to 250 on TUF, 251 to 500 in the cloud | `builder/tables/guard-posts-all.csv`, `tester/guard-posts-251-500/` |
 | Without an NPC in a Barracks or Watch House equal to `main`, 40 seeds × 30 weeks | 1,200 / 1,200 equal | `builder/logs/same.txt` |
 | End Week median below 50 ms on TUF, 100 NPCs in full teams, three training Barracks | 26.059 ms (`main` 26.371) | `builder/logs/timing.txt`, `builder/tables/timing.csv` |
-| In the cloud not slower than `main` | **slightly slower in two of three towns.** Two runs, medians against `main`: guild town −0.4 and −0.3 %; city town +2.7 and +3.1 %; full teams +2.3 and +1.7 % (0.6 to 1.1 ms) | `tester/timing/` |
+| In the cloud not slower than `main` | **slightly slower in two of three towns.** Two runs, medians against `main`: guild town −0.4 and −0.3 %; city town +2.7 and +3.1 %; full teams +2.3 and +1.7 % (0.6 to 1.1 ms). Accepted by the owner: "Nhận mức 3% cloud" | `tester/timing/` |
 | 100-NPC save at most 1,048,576 B | 398,721 B | `builder/packet.md` |
 | First download below 250,000 B gzip, at most +2,000 B over F1 | 239,244 B, +1,422 B, the same on TUF and in the cloud | `builder/final-size.txt`, `tester/first-download-90eeca49.txt` |
+
+Seeds 251 to 500 were added after dot held the merge: the plan asks for 500 seeds with Barracks in training, and the F2 brief of the Orchestrator had asked for 250. The cloud worker is the Builder's own with another range and an engine bundled from this head; seeds 1 and 2 give the same command hashes as on TUF (`check-seed-*-against-tuf.csv`).
 
 ## Checked by the Tester
 
@@ -88,6 +90,7 @@ Eight existing test files change labels and texts, and one expected number: the 
 - "A. Trưởng và phụ"; "A. Tân binh lên lính"
 - "Duyệt khung P7-F"; "Duyệt spec P7-F"; "Duyệt kế hoạch P7-F"
 - "Duyệt file và test F2" (2026-12-29: the existing tests that change, the files outside the first list, the texts, one PR)
+- "Nhận mức 3% cloud" (2026-12-29 UTC, for this PR: End Week in the cloud 1.7 to 3.1 % slower than `main` in two of three towns)
 - Standing approval, used for fix-1 and fix-2: "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy" and "Ưu tiên tự động vận hành có lỗi hoặc cần brainstorming quan trọng để tạo tính năng mới thì kêu tôi / Hoặc những lỗi nghiêm trọng cần tôi quyết định"
 
 ## Merge
