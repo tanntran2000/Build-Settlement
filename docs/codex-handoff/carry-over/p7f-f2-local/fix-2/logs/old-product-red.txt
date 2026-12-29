@@ -1,0 +1,35 @@
+Short excerpt; raw SHA256 0e05bfbde4eede53ff408b499bdbdd702a7a3052cfa797717b0cb1420aea3375.
+UTC 2026-12-29T13:42:35.093Z
+HEAD 90eeca4987533ac10a1927a2631072fd5c8755bf
+Tree b663f270ddfc650578e0fbfafd20ab5d15965c59
+Command: npm test -- --config <local-path>
+
+ ❯ packages/ui/src/__tests__/barracks-view.test.ts (12 tests | 2 failed) 224ms
+ ❯ packages/ui/src/__tests__/posts-view.test.ts (32 tests | 6 failed) 258ms
+ Test Files  2 failed (2)
+      Tests  8 failed | 36 passed (44)
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 8 ⎯⎯⎯⎯⎯⎯⎯
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > counts the guard who works after the Love Potion is settled in the crime preview
+ FAIL  packages/ui/src/__tests__/barracks-view.test.ts > shows the training that End Week does after the Love Potion is settled
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > a smithy with 0 workers and 0 Herbs gives +0 orders: Idle this week: no workers.
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > a hospital with 0 workers and 9000000 Herbs gives +0 orders: Idle this week: no workers.
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > a hospital with 1 workers and 9000000 Herbs gives +0 orders: Idle this week: Hospital is not fully staffed.
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > a hospital with full workers and 0 Herbs gives +0 orders: Idle this week: not enough Herbs.
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > an enabled Market whose upkeep is not paid still lowers the prices, on both views as in End Week
+ FAIL  packages/ui/src/__tests__/posts-view.test.ts > only the best Market counts for what she would add
+    111|   s.npcs[0].postTileId='spec-2';expect(postChoices(s,s.npcs[1].charact…
+    112| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/8]⎯
+
+
+Exit: 1
+End UTC 2026-12-29T13:42:38.379Z
+
+
+Observed product source overrides from the same raw log:
+OLD_PRODUCT 43dfb620c3aff27c9b2b1299ff56af4525931fea packages/ui/src/posts-view.ts
+OLD_PRODUCT 43dfb620c3aff27c9b2b1299ff56af4525931fea packages/ui/src/society-view.ts
+OLD_PRODUCT 43dfb620c3aff27c9b2b1299ff56af4525931fea packages/simulation/src/character-life-command.ts
+OLD_PRODUCT 43dfb620c3aff27c9b2b1299ff56af4525931fea packages/ui/src/items-view.ts
+OLD_PRODUCT 43dfb620c3aff27c9b2b1299ff56af4525931fea packages/ui/src/posts-text.json

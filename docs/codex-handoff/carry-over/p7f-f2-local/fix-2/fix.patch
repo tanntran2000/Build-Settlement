@@ -1,0 +1,26 @@
+diff --git a/packages/ui/src/__tests__/posts-view.test.ts b/packages/ui/src/__tests__/posts-view.test.ts
+index 4719b83f..f5040482 100644
+--- a/packages/ui/src/__tests__/posts-view.test.ts
++++ b/packages/ui/src/__tests__/posts-view.test.ts
+@@ -2,7 +2,7 @@ import { expect, it } from 'vitest';
+ import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, NPC_POSTS, CRAFT_TRIAL, buildingWorkerCap, societyPopulation, type CharacterLifeSessionState } from '@haven/core';
+ import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+ import { postChoices, postTeamView } from '../posts-view.js';
+-import { postSummary } from '../society-view.js';
++import { forecastWorkshopOperation, postSummary } from '../society-view.js';
+ import { workshopForecast } from '../items-view.js';
+ import { executeCharacterLifeCommand } from '@haven/simulation';
+ function town(): CharacterLifeSessionState {
+@@ -90,9 +90,11 @@ it.each([
+ it('an enabled Market whose upkeep is not paid still lowers the prices, on both views as in End Week',()=>{
+   const prices=(skill:number)=>{
+     const s=town(),soc=s.city.society!;s.city.tiles.find(t=>t.id==='field-1')!.building=null;for(const t of s.city.tiles)if(t.building)t.building.workers=0;
+-    soc.classes.free=5;for(const key of ['makers','luminaries','merchants'] as const)soc.classes[key].common=0;
++    // One resident: the tax of this week does not cover the Market either.
++    soc.classes.free=1;for(const key of ['makers','luminaries','merchants'] as const)soc.classes[key].common=0;
+     const place=s.city.world.settlements[s.city.world.activeSettlementId!];place.inventory.gold=0;place.cohorts[0].count=societyPopulation(soc);
+     s.npcs.forEach((n,i)=>{n.postTileId=i===0?'spec-1':null;n.postLead=i===0;});s.npcs[0].character.skills.negotiation=skill;
++    expect(forecastWorkshopOperation(s.city,s)!.byTile['spec-1']).toEqual({operating:false,reason:'upkeep'});
+     const view=postTeamView(s,'spec-1'),r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});
+     if(!r.success)throw Error(r.error.message);
+     const free=structuredClone(s);free.npcs[0].postTileId=null;free.npcs[0].postLead=false;
