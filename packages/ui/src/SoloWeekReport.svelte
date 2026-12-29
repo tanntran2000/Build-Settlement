@@ -6,6 +6,7 @@
   import { postReportRows, interactionReportGroups, interactionTraitLine, householdReportRows, npcLifeReportRows, purseReportRows, reportLettersWithPosts, reportStamps, wanderReportLines } from './report-letters.js';
   import type { WeekReportNpcContext, WanderReportContext } from './report-letters.js';
   import SocietyReport from './SocietyReport.svelte';
+  import copy from './posts-text.json';
   import { formatFulfillment, formatMilli } from './milli-format.js';
   import { formatLifeWeek } from './life-calendar.js';
   import { loadOutingText } from './lazy-panel.js';
@@ -121,7 +122,7 @@
     </section>
     {#if report.society}<SocietyReport {report} />{/if}
             {:else if letter.id === 'captain'}
-    {#if report.garrison?.length||report.newLeads?.length}<section aria-label="Barracks report"><h3>Barracks</h3>{#each postReportRows(report,npcs) as row}<p>{row.label}</p>{/each}</section>{/if}
+    {#if report.garrison?.length||report.newLeads?.length}<section aria-label={copy.proposed.reportRegion}><h3>{copy.proposed.reportTitle}</h3>{#each postReportRows(report,npcs) as row}<p>{row.label}</p>{/each}</section>{/if}
     {#if report.order}<section aria-label="Order" data-order-soldiers={report.order.soldiers} data-order-garrison-security={report.order.garrisonSecurity}><h3>Order</h3>
       <p>{garrisonReportLine(report)}</p>
       {#each orderReportLines(report) as line,i}<p data-order-value={i<3?['security','crime','authority'][i]:undefined}>{line}</p>{/each}
