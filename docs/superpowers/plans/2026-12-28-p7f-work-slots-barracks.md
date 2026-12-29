@@ -144,6 +144,12 @@ Step 0 of F2 was a complete local trial (packet `carry-over/p7f-f2-local/step-0/
 27. **Files outside the F2 list:** `craft-week.ts`, `workshop-operation.ts` (simulation), `items-view.ts`, `LazyPanel.svelte`, `posts-text.json`, `posts-summary-text.json`, `raid-text.json` (ui); new `posts-view.test.ts`, `barracks-view.test.ts`; `guard-bot/{commands,run,types}.ts` and `guard-bot.test.ts`; the tests of 26.
 28. **Size:** 832 changed lines without JSON in the trial. One PR, no split.
 
+**Fix-1 after TASK-70.** The first review of PR #171 failed on three wrong numbers or reasons on the new screens and one empty line; the rules of End Week are right. Fixed in scope under the standing approval, as in `docs/codex-handoff/carry-over/briefs/p7f-f2-fix1-tuf.md`. It settles:
+- every forecast starts from the state in which End Week finds the posts: open scene closed, Love Potion settled, wages paid;
+- a Smithy, a Hospital and a Drug Store show orders only when they can work, with the sentences of the crafting forecast;
+- an enabled Market lowers prices even when its upkeep is not paid (the rule of `main`), and what an NPC would add counts against the best Market in the city;
+- a draft for a post that is gone reads "Unavailable — {building}", as on `main`.
+
 ## File allowlist
 
 ```
