@@ -1,0 +1,565 @@
+diff --git a/packages/core/src/world/npc.ts b/packages/core/src/world/npc.ts
+index 0f536a91..c72a7b90 100644
+--- a/packages/core/src/world/npc.ts
++++ b/packages/core/src/world/npc.ts
+@@ -7,11 +7,12 @@ import type { NpcInteraction } from '../interaction/types.js';
+ import { isMansionState } from '../mansion/invariants.js';
+ import type { NamedCharacter } from '../domain/character.js';
+ import { REQUIRED_EMOTIONS,REQUIRED_NEEDS,REQUIRED_RELATIONSHIP,REQUIRED_SKILLS } from '../domain/gamestate.js';
+-import type { TileTrialState } from '../trial/types.js';
++import type { TileTrialState, TrialBuilding } from '../trial/types.js';
++import { npcBeds } from '../trial/catalog.js';
+ import { readDenseArray } from './arrays.js';
+ import { NPC_MANAGER_BUILDING_TYPES,WORLD_TRAITS } from './npc-content.js';
+ import { isNpcLife, npcAge, type NpcLife } from './npc-life.js';
+-import { homeBeds, isHistoricalNpcHousehold, isNpcHousehold, type NpcHousehold } from './npc-household.js';
++import { isHistoricalNpcHousehold, isNpcHousehold, type NpcHousehold } from './npc-household.js';
+ import { P7B_TRIAL } from './npc-generator.js';
+ import { CHARACTER_LIMITS } from '../character/catalog.js';
+ import { createWorldSession,isWorldSessionState } from './session.js';
+@@ -43,6 +44,25 @@ export function managerSlotTileIds(city: TileTrialState): string[] {
+   return city.tiles.filter(t => t.building && NPC_MANAGER_BUILDING_TYPES.includes(t.building.typeId)).map(t => t.id);
+ }
+ 
++export interface NpcValidationIndex {
++  slots: ReadonlySet<string>;
++  buildings: ReadonlyMap<string, TrialBuilding | null>;
++  beds: ReadonlyMap<string, number>;
++}
++
++// A load owns one city snapshot; its row and roster checks share these lookups.
++export function createNpcValidationIndex(city: TileTrialState): NpcValidationIndex {
++  const slots = new Set<string>(), buildings = new Map<string, TrialBuilding | null>();
++  const beds = new Map<string, number>();
++  for (const tile of city.tiles) {
++    const building = tile.building;
++    buildings.set(tile.id, building);
++    beds.set(tile.id, building ? npcBeds(building.typeId, building.level) : 0);
++    if (building && NPC_MANAGER_BUILDING_TYPES.includes(building.typeId)) slots.add(tile.id);
++  }
++  return { slots, buildings, beds };
++}
++
+ // Validates one untrusted character record; list rules (unique ids, traits, posts) stay with the caller.
+ export function isNamedCharacterRecord(c: unknown): c is NamedCharacter {
+   try {
+@@ -57,23 +77,46 @@ export function isNamedCharacterRecord(c: unknown): c is NamedCharacter {
+ }
+ 
+ // Validates untrusted data; `city` must already be a valid tile state.
+-export function isWorldNpcList(raw: unknown, city: TileTrialState): raw is WorldNpc[] {
+-  return validNpcList(raw, city, false);
++export function isWorldNpcList(raw: unknown, city: TileTrialState, index?: NpcValidationIndex): raw is WorldNpc[] {
++  return validNpcList(raw, city, false, true, index);
+ }
+ 
+ export function isHistoricalHouseholdNpcList(raw: unknown, city: TileTrialState): boolean {
+   return validNpcList(raw, city, true);
+ }
+ 
+-export function isWorldNpcRecord(raw: unknown, city: TileTrialState): raw is WorldNpc { return validNpcList([raw], city, false, false); }
++export function isWorldNpcRecord(raw: unknown, city: TileTrialState, index?: NpcValidationIndex): raw is WorldNpc {
++  return validNpcList([raw], city, false, false, index);
++}
++
++// Called only after a refused complete roster. Prefixes omit the lead requirement:
++// a helper may be stored before her lead, while capacities and rooms still apply.
++export function firstInvalidWorldNpcId(npcs: readonly WorldNpc[], city: TileTrialState,
++  index: NpcValidationIndex): string | undefined {
++  const prefix: WorldNpc[] = [];
++  for (const npc of npcs) {
++    prefix.push(npc);
++    if (!validNpcList(prefix, city, false, true, index, false)) return npc.character.id;
++  }
++  const teams = new Map<string, { first: string; leads: number }>();
++  for (const npc of npcs) {
++    if (npc.postTileId === null) continue;
++    const team = teams.get(npc.postTileId) ?? { first: npc.character.id, leads: 0 };
++    team.leads += Number(npc.postLead);
++    teams.set(npc.postTileId, team);
++  }
++  return [...teams.values()].find(team => team.leads !== 1)?.first ?? npcs[0]?.character.id;
++}
+ 
+-function validNpcList(raw: unknown, city: TileTrialState, historical: boolean, complete = true): boolean {
++function validNpcList(raw: unknown, city: TileTrialState, historical: boolean, complete = true,
++  index?: NpcValidationIndex, requireLeads = true): boolean {
+   try {
+     const list = readDenseArray(raw);
+     if (!list || list.length > P7B_TRIAL.npcCap) return false;
+-    const slots = managerSlotTileIds(city), traitIds = WORLD_TRAITS.map(t => t.id), ids = new Set<string>(), posts = new Set<string>();
++    const context = index ?? createNpcValidationIndex(city);
++    const { slots, buildings, beds } = context;
++    const traitIds = WORLD_TRAITS.map(t => t.id), ids = new Set<string>(), posts = new Set<string>();
+     const names = new Set<string>(), residents = new Map<string, number>(), counts = new Map<string, number>(), leads = new Map<string, number>();
+-    const buildings = new Map(city.tiles.map(t => [t.id, t.building]));
+     for (const npc of list) {
+       const keys = ['character', 'traits', 'postTileId', 'life', 'household'];
+       if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead']) || !isNpcLife(npc.life)) return false;
+@@ -96,19 +139,19 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean, c
+           !ntr.strayed && Math.floor((c.relationshipToPlayer.affection + c.relationshipToPlayer.attraction) / 2) < NPC_NTR.gate.bondMin)) return false;
+       if (c.legalStatus !== (household.status === 'slave' ? 'enslaved' : 'contract_bound') || household.boughtWeek > city.world.week) return false;
+       if (!traits || !traits.every(t => oneOf(t, traitIds)) || new Set(traits).size !== traits.length) return false;
+-      const capacity = homeBeds(city, household.home);
++      const capacity = beds.get(household.home) ?? 0;
+       const used = (residents.get(household.home) ?? 0) + 1;
+       if (used > capacity) return false;
+       residents.set(household.home, used);
+       const post = npc.postTileId;
+       if (!historical && (typeof npc.postLead !== 'boolean' || post === null && npc.postLead)) return false;
+-      if (post !== null && (household.home === 'estate-1' || typeof post !== 'string' || !slots.includes(post) || historical && posts.has(post))) return false;
++      if (post !== null && (household.home === 'estate-1' || typeof post !== 'string' || !slots.has(post) || historical && posts.has(post))) return false;
+       ids.add(c.id); names.add(c.name); if (post !== null) {
+         posts.add(post); const used = (counts.get(post) ?? 0) + 1; counts.set(post, used); leads.set(post, (leads.get(post) ?? 0) + Number(npc.postLead));
+         const b = buildings.get(post); if (!historical && complete && (!b || used > postPlaces(b.typeId, b.level))) return false;
+       }
+     }
+-    if (!historical && complete && [...posts].some(id => leads.get(id) !== 1)) return false;
++    if (!historical && complete && requireLeads && [...posts].some(id => leads.get(id) !== 1)) return false;
+     return historical || !complete || isMansionState(city.society?.mansion, city, list as WorldNpc[]);
+   } catch { return false; }
+ }
+diff --git a/packages/persistence/src/__tests__/upgrade-v22.test.ts b/packages/persistence/src/__tests__/upgrade-v22.test.ts
+index 702bc67b..41df130e 100644
+--- a/packages/persistence/src/__tests__/upgrade-v22.test.ts
++++ b/packages/persistence/src/__tests__/upgrade-v22.test.ts
+@@ -1,8 +1,9 @@
+-import { expect, it } from 'vitest';
++import { expect, it, vi } from 'vitest';
+ import { readFileSync, readdirSync } from 'node:fs';
+ import * as core from '@haven/core';
+ import * as saves from '../index.js';
+ import { NPC_TEST_KEYS, withNpcs, withoutV23 } from '@haven/core/testing/npcs';
++import type { StoredRecord } from '../game-store.js';
+ const root = new URL('./fixtures/society-v22/', import.meta.url);
+ const upgrade = () => {
+   const fn = Reflect.get(saves, 'upgradeV22Session');
+@@ -66,3 +67,168 @@ it('refuses duplicate old posts rather than repairing them into a team', () => {
+   expect(upgrade()(s, 1)).toBeNull();
+   expect(JSON.stringify(s)).toBe(before);
+ });
++
++function currentPosted() {
++  const next = saves.upgradeV22Session(oldPosted(), 1);
++  if (!next) throw Error('Valid v22 fixture failed to upgrade');
++  return next;
++}
++
++function versioned(session: core.CharacterLifeSessionState, version: string) {
++  const copy = structuredClone(session);
++  if (version === 'v22') {
++    withoutV23(copy);
++    Reflect.set(copy.city.society!, 'rulesetId', 'tile-society-22');
++  }
++  return copy;
++}
++
++function storedNpc(rows: StoredRecord[], id: string): core.WorldNpc {
++  const row = rows.find(row => row.table === 'characters' && row.id === id);
++  if (!row) throw Error('Missing fixture row');
++  return (row.value as { npc: core.WorldNpc }).npc;
++}
++
++it.each(['file', 'records'])('recovers a v22 wrong-kind known part through %s without changing source', format => {
++  const state = oldPosted();
++  state.npcs[1].ntr.strayed = true;
++  state.npcs[1].ntr.planned = {
++    week: 1, kind: 'harassment', laneId: 'strangers', venue: 'tavern', part: 'hand', absent: false,
++  };
++  state.npcs[1].ntr.choice = 'peek';
++  const rows = saves.sessionToRecords('recover', state);
++  const text = JSON.stringify({
++    format: saves.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-22', state,
++  });
++  const before = JSON.stringify(rows);
++  const result = format === 'file' ? saves.deserializeCharacterLifeSave(text)
++    : { success: true, state: saves.recordsToSession(rows) };
++  expect(result.success).toBe(true);
++  if (!result.success) throw Error('Recoverable checkpoint was refused');
++  expect(result.state.npcs[1].ntr.planned).toBeNull();
++  expect(result.state.npcs[1].ntr.choice).toBeNull();
++  expect(JSON.stringify(rows)).toBe(before);
++  expect(JSON.parse(text).state).toEqual(state);
++});
++
++it.each(['file', 'records'])('does not recover a second malformed field through %s', format => {
++  const state = oldPosted();
++  state.npcs[1].ntr.strayed = true;
++  state.npcs[1].ntr.planned = {
++    week: 1, kind: 'harassment', laneId: 'strangers', venue: 'tavern', part: 'hand', absent: false,
++  };
++  state.npcs[1].ntr.choice = 'peek';
++  state.npcs[1].character.health = -1;
++  const rows = saves.sessionToRecords('recover', state), before = JSON.stringify(rows);
++  if (format === 'file') {
++    const text = JSON.stringify({
++      format: saves.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-22', state,
++    });
++    expect(saves.deserializeCharacterLifeSave(text)).toMatchObject({
++      success: false, error: { code: 'INCOMPATIBLE_SAVE' },
++    });
++  } else expectBadRow(rows, state.npcs[1].character.id);
++  expect(JSON.stringify(rows)).toBe(before);
++  expect(state.npcs[1].ntr.planned?.part).toBe('hand');
++  expect(state.npcs[1].ntr.choice).toBe('peek');
++});
++
++function expectBadRow(rows: StoredRecord[], id: string) {
++  const before = JSON.stringify(rows);
++  let failure: unknown;
++  try { saves.recordsToSession(rows); } catch (error) { failure = error; }
++  expect(failure).toBeInstanceOf(saves.StoreRecordError);
++  expect((failure as saves.StoreRecordError).ref).toBe('characters:' + id);
++  expect(JSON.stringify(rows)).toBe(before);
++}
++
++function largeRoster(count: number) {
++  const made = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Load Keeper' });
++  if (!made.success) throw Error(made.error.message);
++  const state = made.value;
++  state.city.society!.wallRing = 3;
++  for (const id of ['estate-2', 'house-5']) {
++    state.city.tiles.find(tile => tile.id === id)!.building = {
++      typeId: 'retainers-hall', level: 2, workers: 0, enabled: true,
++    };
++  }
++  for (let i = 0; i < count; i++) {
++    const { npc, profile } = core.generateNpc(42, 1, 'guild', i % 4, i % 8);
++    npc.character.id = profile.id = 'load-resident-' + i;
++    npc.character.name += ' ' + i;
++    npc.household.home = i < 50 ? 'estate-2' : 'house-5';
++    state.npcs.push(npc);
++    state.profiles.push(profile);
++  }
++  expect(core.isCharacterLifeSessionState(state)).toBe(true);
++  return state;
++}
++
++for (const version of ['current', 'v22']) {
++  it.each(['room', 'name', 'home', 'bed', 'post'])('%s refusal names the first bad later row in ' + version, kind => {
++    const state = kind === 'home' ? largeRoster(51) : currentPosted();
++    if (kind === 'room' || kind === 'bed') {
++      state.city.society!.mansion.rooms.push({ id: 'room-3', typeId: 'bedroom', level: 1, furniture: [] });
++      state.city.society!.mansion.nextRoomSeq = 4;
++      Object.assign(state.npcs[1].household, { home: 'estate-1', room: 'room-3' });
++      state.npcs[1].postTileId = null;
++      state.npcs[1].postLead = false;
++    }
++    expect(core.isCharacterLifeSessionState(state)).toBe(true);
++    const rows = saves.sessionToRecords('bad-row', versioned(state, version));
++    const index = kind === 'home' ? 50 : kind === 'room' || kind === 'post' && version === 'v22' ? 1 : 2;
++    const id = state.npcs[index].character.id, npc = storedNpc(rows, id);
++    if (kind === 'room') npc.household.room = 'room-999';
++    if (kind === 'name') npc.character.name = state.npcs[0].character.name;
++    if (kind === 'home') npc.household.home = 'estate-2';
++    if (kind === 'bed') {
++      Object.assign(npc.household, { home: 'estate-1', room: 'room-3' });
++      npc.postTileId = null;
++      if (version === 'current') npc.postLead = false;
++    }
++    if (kind === 'post') {
++      storedNpc(rows, state.npcs[1].character.id).postTileId = 'field-1';
++      if (version === 'current') {
++        storedNpc(rows, state.npcs[1].character.id).postLead = false;
++        npc.postTileId = 'field-1';
++        npc.postLead = false;
++      }
++    }
++    expectBadRow(rows, id);
++  });
++
++  it('builds one shared city index for 100 ' + version + ' NPC rows', () => {
++    const state = versioned(largeRoster(100), version);
++    const rows = saves.sessionToRecords('index', state);
++    const build = vi.spyOn(core, 'createNpcValidationIndex');
++    try {
++      expect(saves.recordsToSession(rows).npcs).toHaveLength(100);
++      expect(build).toHaveBeenCalledTimes(1);
++    } finally { build.mockRestore(); }
++  });
++}
++
++it.each([0, 2])('names the affected later team when it has %i leads', leads => {
++  const state = currentPosted();
++  state.npcs[0].postTileId = 'plain-1';
++  state.npcs[1].postTileId = state.npcs[2].postTileId = 'field-1';
++  state.npcs[2].postLead = false;
++  const rows = saves.sessionToRecords('leads', state);
++  storedNpc(rows, state.npcs[1].character.id).postLead = leads !== 0;
++  storedNpc(rows, state.npcs[2].character.id).postLead = leads === 2;
++  expectBadRow(rows, state.npcs[1].character.id);
++});
++
++it('loads a helper row before her lead and attributes duplicate names in record order', () => {
++  const state = currentPosted();
++  state.npcs[0].postTileId = 'plain-1';
++  state.npcs[1].postTileId = state.npcs[2].postTileId = 'field-1';
++  state.npcs[2].postLead = false;
++  const rows = saves.sessionToRecords('order', state);
++  const helper = rows.findIndex(row => row.id === state.npcs[2].character.id);
++  const lead = rows.findIndex(row => row.id === state.npcs[1].character.id);
++  [rows[helper], rows[lead]] = [rows[lead], rows[helper]];
++  expect(saves.recordsToSession(rows)).toEqual(state);
++  storedNpc(rows, state.npcs[2].character.id).character.name = state.npcs[1].character.name;
++  expectBadRow(rows, state.npcs[1].character.id);
++});
+diff --git a/packages/persistence/src/session-records.ts b/packages/persistence/src/session-records.ts
+index c380cdb6..e694e3a9 100644
+--- a/packages/persistence/src/session-records.ts
++++ b/packages/persistence/src/session-records.ts
+@@ -1,5 +1,7 @@
+-import { V22_RULESET, upgradeV22City, upgradeV22NpcWorldSession, upgradeV22Session } from './upgrade-v22.js';
+-import { isWorldNpcRecord } from '@haven/core';
++import { V22_RULESET, upgradeV22City, upgradeV22NpcRows } from './upgrade-v22.js';
++import {
++  createNpcValidationIndex, firstInvalidWorldNpcId, isWorldNpcRecord, validTrainingCount, CHARACTER_LIMITS,
++} from '@haven/core';
+ ﻿import type { CharacterLifeSessionState, CharacterProfile, WorldNpc, PlayerCharacter, TileTrialState } from '@haven/core';
+ import { CHARACTER_LIFE_SAVE_FORMAT, recoverV18NtrPlans } from './character-life-save.js';
+ import { captureSaveData } from './world-session-save.js';
+@@ -216,8 +218,16 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+   const v22 = meta.rulesetId === V22_RULESET;
+   if (!isStoredCity(city)) throw new StoreRecordError('city:city');
+   if (meta.rulesetId !== city.society?.rulesetId || meta.revision !== city.revision || meta.phase !== city.phase) throw new StoreRecordError('meta:session');
++  if (v22) {
++    const upgraded = upgradeV22City(city);
++    if (!upgraded) throw new StoreRecordError('city:city');
++    Object.assign(city, upgraded);
++  }
+   const outside = get('world','outside');
+   if (!isWorldSessionState({ city: createSocietyState(), outside })) throw new StoreRecordError('world:outside');
++  const modern = current || v22;
++  const npcIndex = modern ? createNpcValidationIndex(city) : undefined;
++  const oldPosts = new Set<string>();
+   let player: PlayerCharacter | undefined;
+   const npcs: { npc: WorldNpc; order: number }[] = [], profiles: { profile: CharacterProfile; order: number }[] = [];
+   const validPlayer = current || v22 ? isPlayerCharacter : v21 ? isV21PlayerCharacter : v20 || v19 || v18 || v17 ? isV20PlayerCharacter : v16 ? isV16PlayerCharacter : v15 ? isV15PlayerCharacter : (raw: unknown) => isHistoricalPlayerCharacter(raw, v14);
+@@ -228,9 +238,10 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+     else if (v.kind === 'npc') {
+       // Recover only on an owned plain-data NPC, never on the source store row.
+       const npc = (current || v22 || v21 || v20 || v19 || v18 ? captureSaveData(v.npc) : v.npc) as WorldNpc;
+-      const candidate = current ? [npc] : [...npcs.map(n => n.npc), npc];
+-      const validNpcList = current ? recoverV18NtrPlans(candidate, (raw): raw is WorldNpc[] => Array.isArray(raw) && raw.every(npc => isWorldNpcRecord(npc, city)))
+-        : v22 ? upgradeV22NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
++      if (v22 && !upgradeV22NpcRows([npc])) bad(r);
++      const candidate = modern ? [npc] : [...npcs.map(n => n.npc), npc];
++      const validNpcList = modern ? recoverV18NtrPlans(candidate, (raw): raw is WorldNpc[] =>
++        Array.isArray(raw) && raw.every(npc => isWorldNpcRecord(npc, city, npcIndex)))
+         : v21 ? upgradeV21NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+         : v20 ? upgradeV20NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+         : v19 ? upgradeV19NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+@@ -242,20 +253,27 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+           : historicalSocietyRuleset.test(meta.rulesetId) && isHistoricalNpcList(candidate, city, historicalNpcLifeRuleset.test(meta.rulesetId));
+       if (!validNpcList || npc.character.id !== r.id || !isCharacterProfile(v.profile, npc.character) ||
+           !Number.isInteger(v.order) || v.order < 0 || !Number.isInteger(v.profileOrder) || v.profileOrder < 0) bad(r);
++      if (v22 && npc.postTileId !== null) {
++        if (oldPosts.has(npc.postTileId)) bad(r);
++        oldPosts.add(npc.postTileId);
++      }
+       npcs.push({ npc, order: v.order });
+     }
+     else bad(r);
+     if (v.kind === 'npc') profiles.push({ profile: v.profile,order: v.profileOrder });
+   }
+   if (!player) throw new StoreRecordError('characters:player');
+-  if (meta.rulesetId === SOCIETY_RULESET && city.phase === 'planning') {
++  const recordOrder = npcs.map(entry => entry.npc);
++  const roster = npcs.sort((a,b) => a.order-b.order).map(v => v.npc);
++  if (modern && !isWorldNpcList(roster, city, npcIndex)) {
++    const id = firstInvalidWorldNpcId(recordOrder, city, npcIndex!) ?? 'npc';
++    throw new StoreRecordError('characters:' + id);
++  }
++  if (modern && city.phase === 'planning') {
+     if (!isAcquisitionReplay(city) || !hasAcquisitionRosterProof(city, npcs.map(entry => entry.npc))) {
+       throw new StoreRecordError('city:city');
+     }
+   }
+-  const roster = npcs.sort((a,b) => a.order-b.order).map(v => v.npc);
+-  const firstNpcId = roster[0]?.character.id ?? 'npc';
+-  if (current && !isWorldNpcList(roster, city)) throw new StoreRecordError('characters:' + firstNpcId);
+   const readBonds = () => {
+     try {
+       const valid = (value: unknown) => isNpcBondList(value, roster) && value.every(bond => bond.since <= city.world.week);
+@@ -268,14 +286,28 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
+   };
+   const state = { city,outside,npcs: roster,
+     ...(current || v22 || v21 || v20 || v19 || v18 || v17 ? { bonds: readBonds() } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
+-  if (v14 || v15 || v16 || v17 || v18 || v19 || v20 || v21 || v22) {
+-    const upgraded = v14 ? upgradeV14Session(state, city.world.week) : v15 ? upgradeV15Session(state, city.world.week) : v16 ? upgradeV16Session(state, city.world.week) : v17 ? upgradeV17Session(state, city.world.week) : v18 ? upgradeV18Session(state, city.world.week) : v19 ? upgradeV19Session(state, city.world.week) : v20 ? upgradeV20Session(state, city.world.week) : v21 ? upgradeV21Session(state, city.world.week) : upgradeV22Session(state, city.world.week);
++  if (v14 || v15 || v16 || v17 || v18 || v19 || v20 || v21) {
++    const upgraded = v14 ? upgradeV14Session(state, city.world.week)
++      : v15 ? upgradeV15Session(state, city.world.week)
++      : v16 ? upgradeV16Session(state, city.world.week)
++      : v17 ? upgradeV17Session(state, city.world.week)
++      : v18 ? upgradeV18Session(state, city.world.week)
++      : v19 ? upgradeV19Session(state, city.world.week)
++      : v20 ? upgradeV20Session(state, city.world.week) : upgradeV21Session(state, city.world.week);
+     if (!upgraded) throw new StoreRecordError('city:city');
+     return upgraded;
+   }
+-  if (current && (!isWanderState(player.wander, {city, npcs: roster}) ||
++  if (modern && (!isWanderState(player.wander, {city, npcs: roster}) ||
+       !hasWanderLogProof(player.wander, { city, npcs: roster, actions: player.actions }) || !isClueScene(player.scene, { city, npcs: roster }) ||
+       !isLipPrints(player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])]))) throw new StoreRecordError('characters:player');
++  // Keep the remaining strict v22 file-boundary checks without checking its
++  // complete roster a second time. Current rows retain their existing path.
++  const condom = player.actions.pending?.condom;
++  if (v22 && (!isWorldSessionState({ city, outside }) ||
++      !validTrainingCount(city, roster, player.needs.trainingSkill) ||
++      condom !== undefined && condom >= (city.society?.items.nextItemId ?? 1) ||
++      !roster.every((npc, i) => npc.character.age <= CHARACTER_LIMITS.ageMax &&
++        isCharacterProfile(state.profiles[i], npc.character)))) throw new StoreRecordError('city:city');
+   return structuredClone(state) as CharacterLifeSessionState;
+ }
+ 
+diff --git a/packages/persistence/src/upgrade-v22.ts b/packages/persistence/src/upgrade-v22.ts
+index f1ec724a..f536697a 100644
+--- a/packages/persistence/src/upgrade-v22.ts
++++ b/packages/persistence/src/upgrade-v22.ts
+@@ -1,5 +1,6 @@
+ import { hasWeeklyKeys, isTileTrialState, isWorldSessionState, isNpcWorldSessionState, isCharacterLifeSessionState, SOCIETY_RULESET, type TileTrialState, type WorldSessionState, type NpcWorldSessionState, type CharacterLifeSessionState } from '@haven/core';
+ import { captureSaveData } from './world-session-save.js';
++import { recoverV18NtrPlans } from './character-life-save.js';
+ export const V22_RULESET = 'tile-society-22';
+ type Data = Record<string, unknown>;
+ const record = (raw: unknown): raw is Data => !!raw && typeof raw === 'object' && !Array.isArray(raw);
+@@ -10,7 +11,7 @@ function city(raw: unknown): boolean {
+   raw.society.garrison = {};
+   return true;
+ }
+-function roster(raw: unknown): boolean {
++export function upgradeV22NpcRows(raw: unknown): boolean {
+   if (!Array.isArray(raw))
+     return false;
+   for (const npc of raw) {
+@@ -36,10 +37,13 @@ export function upgradeV22WorldSession(raw: unknown): WorldSessionState | null {
+   return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside']) && city(copy.city), isWorldSessionState);
+ }
+ export function upgradeV22NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
+-  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds']) && city(copy.city) && roster(copy.npcs), isNpcWorldSessionState);
++  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds']) && city(copy.city) && upgradeV22NpcRows(copy.npcs), isNpcWorldSessionState);
+ }
+ export function upgradeV22Session(raw: unknown, week: number): CharacterLifeSessionState | null {
+   if (!Number.isSafeInteger(week) || week < 1)
+     return null;
+-  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) && record(copy.city) && record(copy.city.world) && copy.city.world.week === week && city(copy.city) && roster(copy.npcs), isCharacterLifeSessionState);
++  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) &&
++    record(copy.city) && record(copy.city.world) && copy.city.world.week === week &&
++    city(copy.city) && upgradeV22NpcRows(copy.npcs),
++    (copy): copy is CharacterLifeSessionState => recoverV18NtrPlans(copy, isCharacterLifeSessionState));
+ }
+diff --git a/packages/simulation/src/__tests__/post-teams.test.ts b/packages/simulation/src/__tests__/post-teams.test.ts
+index 6938df22..ba6df1b2 100644
+--- a/packages/simulation/src/__tests__/post-teams.test.ts
++++ b/packages/simulation/src/__tests__/post-teams.test.ts
+@@ -1,4 +1,4 @@
+-import { expect, it } from 'vitest';
++import { expect, it, vi } from 'vitest';
+ import * as core from '@haven/core';
+ import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+ import { itemOutput, resolveWorkshopOperation } from '../workshop-operation.js';
+@@ -6,6 +6,7 @@ import { runNpcLifeWeek } from '../npc-life-week.js';
+ import { runBondStep } from '../npc-bonds-week.js';
+ import { runTileTrialWeek } from '../tile-trial-week.js';
+ import { resolveOrderWeek } from '../order-week.js';
++import { executeCharacterLifeCommand } from '../character-life-command.js';
+ const skills = (value: number): core.Skills => ({ management: value, technical: value, medical: value, combat: value, negotiation: value });
+ type Team = {
+   members: {
+@@ -25,8 +26,8 @@ const bonus = (t: Team | undefined, part = (s: core.Skills) => Math.max(0, Math.
+   expect(fn, 'F1 shared bonus').toBeTypeOf('function');
+   return fn(t, part);
+ };
+-function fixture() {
+-  const r = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Team Keeper' });
++function fixture(seed = 42) {
++  const r = core.createCharacterLifeSession(seed, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Team Keeper' });
+   if (!r.success)
+     throw Error(r.error.message);
+   const s = withNpcs(r.value, NPC_TEST_KEYS);
+@@ -100,7 +101,7 @@ it.each(['rest', 'training', 'surgery', 'away'])('excludes a helper during %s wi
+   expect(posts['field-1'].members).toHaveLength(1);
+   expect(n.postTileId).toBe('field-1');
+ });
+-it('shares raw and prepared team output, counts materials per building and keeps helper traits inactive', () => {
++it('shares raw and prepared team output and keeps helper traits inactive', () => {
+   const s = fixture();
+   s.npcs = s.npcs.slice(0, 2);
+   s.profiles = s.profiles.slice(0, 2);
+@@ -112,11 +113,72 @@ it('shares raw and prepared team output, counts materials per building and keeps
+   expect(posts['field-1'].leadTraits).toEqual([]);
+   expect(resolveWorkshopOperation(s.city, s.npcs)).toEqual(resolveWorkshopOperation(s.city, ctx));
+   expect(itemOutput(1000, 'field-1', 'management', ctx)).toBe(1150);
+-  const one = structuredClone(ctx);
+-  Reflect.get(one, 'posts')['field-1'].members = posts['field-1'].members.slice(0, 1);
+-  const many = runTileTrialWeek(structuredClone(s.city), ctx), single = runTileTrialWeek(structuredClone(s.city), one);
+-  expect(many.items.materials).toEqual(single.items.materials);
+ });
++it('rolls Mine materials once per building and pins the next material draw', () => {
++  const s = fixture(1);
++  s.city.tiles.find(tile => tile.id === 'field-1')!.building!.level = 1;
++  s.city.tiles.find(tile => tile.id === 'ore-1')!.building = {
++    typeId: 'mine', level: 2, workers: 0, enabled: true,
++  };
++  for (const npc of s.npcs) npc.postTileId = 'ore-1';
++  expect(core.isCharacterLifeSessionState(s)).toBe(true);
++  const many = core.buildItemWeekContext(s), one = structuredClone(many);
++  one.posts['ore-1'].members = many.posts['ore-1'].members.slice(0, 1);
++  const streams: (() => number)[] = [], original = core.itemRandom;
++  const random = vi.spyOn(core, 'itemRandom').mockImplementation((seed, week, stream) => {
++    const next = original(seed, week, stream);
++    if (stream === 'material') streams.push(next);
++    return next;
++  });
++  try {
++    const teamReport = runTileTrialWeek(structuredClone(s.city), many);
++    const afterTeam = streams[0]();
++    const singleReport = runTileTrialWeek(structuredClone(s.city), one);
++    const afterSingle = streams[1]();
++    const iron = [{ tileId: 'ore-1', materialId: 'iron', lost: false }];
++    expect(teamReport.items.materials).toEqual(iron);
++    expect(singleReport.items.materials).toEqual(iron);
++    expect(afterTeam).toBe(0.7006645577494055);
++    expect(afterSingle).toBe(afterTeam);
++  } finally { random.mockRestore(); }
++});
++
++it.each([[60, 0, -2], [0, 60, 1], [60, 60, -1]])(
++  'passes same-post neighbour flags through End Week: closeness=%i rivalry=%i',
++  (closeness, rivalry, change) => {
++    const s = fixture();
++    s.city.society!.wallRing = 3;
++    s.city.tiles.find(tile => tile.id === 'field-1')!.building!.level = 1;
++    s.npcs[2].postTileId = null;
++    s.npcs[2].postLead = false;
++    s.city.tiles.find(tile => tile.id === 'house-5')!.building = {
++      typeId: 'retainers-hall', level: 1, workers: 0, enabled: true,
++    };
++    s.npcs[1].household.home = 'house-5';
++    const inventory = s.city.world.settlements[s.city.world.activeSettlementId!].inventory;
++    for (const resource of Object.keys(inventory)) Reflect.set(inventory, resource, 100_000_000);
++    for (const npc of s.npcs) {
++      npc.life.stress = 40;
++      npc.character.relationshipToPlayer.affection = 0;
++      npc.household.will = {
++        preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 },
++      };
++    }
++    const [a, b] = s.npcs.map(npc => npc.character.id);
++    s.bonds = [{ a, b, closeness, rivalry, lovers: false, since: 1 }];
++    expect(core.isCharacterLifeSessionState(s)).toBe(true);
++    const week = (state: core.CharacterLifeSessionState) => {
++      const result = executeCharacterLifeCommand(state, {
++        type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week,
++      });
++      if (!result.success) throw Error(result.error.message);
++      return [a, b].map(id => result.next.npcs.find(npc => npc.character.id === id)!.life.stress);
++    };
++    const control = week({ ...structuredClone(s), bonds: [] });
++    expect(control.every(value => value > 10 && value < 90)).toBe(true);
++    expect(week(s)).toEqual(control.map(value => value + change));
++  },
++);
+ it('uses the best market team once and applies post Authority and Security through the same rule', () => {
+   const s = fixture(), ctx = core.buildItemWeekContext(s);
+   expect(Reflect.get(ctx, 'posts')).toBeDefined();
