@@ -2,6 +2,7 @@ import { expect,type Locator,type Page } from '@playwright/test';
 import { readFile } from 'node:fs/promises';
 import { createCharacterLifeSession,DEFAULT_PLAYER_DRAFT,ITEM_CATALOG,RECIPES,isCharacterLifeSessionState,TRIAL_BUILDINGS,WEEKLY_RESOURCE_KEYS,type CharacterLifeSessionState,type DifficultyId,type TileTrialReport } from '../../packages/core/src/index.ts';
 import { withNpcs } from '../../packages/core/src/__tests__/helpers/npcs.ts';
+import { generateNpc } from '../../packages/core/src/world/npc-generator.ts';
 import { serializeCharacterLifeSave } from '../../packages/persistence/src/character-life-save.ts';
 import { observeCharacterLife } from '../../packages/simulation/src/character-life-observation.ts';
 import type { LifeDestination } from '../../packages/ui/src/character-life-navigation.ts';
@@ -27,6 +28,24 @@ export function withBrowserNpcs(session: CharacterLifeSessionState): CharacterLi
 
 export function makeLifeWithNpcs(seed = 12345): CharacterLifeSessionState {
   return withBrowserNpcs(makeLife(seed));
+}
+
+export function withOnePlaceLeft(session: CharacterLifeSessionState, ...tileIds: string[]): CharacterLifeSessionState {
+  const next = structuredClone(session);
+  for (const [index, tileId] of tileIds.entries()) {
+    const resident = generateNpc(next.outside.seed, next.city.world.week, 'guild', index, 3);
+    const id = `browser-resident-${tileId}`;
+    resident.npc.character.id = id;
+    resident.npc.character.name = `Resident ${tileId}`;
+    resident.profile.id = id;
+    resident.npc.household.home = 'estate-2';
+    resident.npc.postTileId = tileId;
+    resident.npc.postLead = true;
+    next.npcs.push(resident.npc);
+    next.profiles.push(resident.profile);
+  }
+  expect(isCharacterLifeSessionState(next)).toBe(true);
+  return next;
 }
 
 export async function seedBrowserNpcs(page: Page, prepare: (session: CharacterLifeSessionState) => void = () => {}): Promise<void> {
