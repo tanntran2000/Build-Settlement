@@ -49,7 +49,7 @@ function profileFixture() {
 function reportFixture() {
   const state = profileFixture();
   const [worker, resting, birthday] = state.npcs;
-  worker.postTileId = 'field-1';
+  (worker.postTileId = 'field-1', Reflect.set(worker, 'postLead', worker.postTileId !== null), worker.postTileId);
   worker.life.stress = 96;
   worker.character.relationshipToPlayer.affection = 0;
   worker.life.birthWeek = 1 - worker.character.age * 40;
@@ -117,7 +117,7 @@ for (const viewport of desktops) test.describe('NPC sheet at ' + viewport.width 
 
   test('Skills shows the five scores and independent Not working status', async ({ page }) => {
     const state = makeLifeWithNpcs();
-    state.npcs[0].postTileId = 'field-1';
+    (state.npcs[0].postTileId = 'field-1', Reflect.set(state.npcs[0], 'postLead', state.npcs[0].postTileId !== null), state.npcs[0].postTileId);
     state.npcs[0].character.skills = { management: 40, technical: 65, medical: 15, combat: 30, negotiation: 25 };
     state.npcs[0].life.stress = 80;
     state.npcs[0].life.working = false;
@@ -427,12 +427,12 @@ for (const viewport of desktops) test.describe('D2a Letters at ' + viewport.widt
     const inventory = state.city.world.settlements[state.city.world.activeSettlementId!].inventory;
     Object.assign(inventory, { gold: 1_000_000, food: 1_000_000, wheat: 1_000_000, wood: 1_000_000, iron: 1_000_000 });
     for (const n of state.npcs) {
-      n.condition = core.freshCondition(); n.postTileId = null; n.ntr = core.emptyNtr();
+      n.condition = core.freshCondition(); (n.postTileId = null, Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId); n.ntr = core.emptyNtr();
       n.character.relationshipToPlayer.affection = 39; n.character.relationshipToPlayer.attraction = 39;
       n.life.stress = 0; n.life.working = true;
       if (n.household.contract) n.household.contract.weeksLeft = 100;
     }
-    npc.postTileId = 'field-1'; state.city.society!.corruption = 0;
+    (npc.postTileId = 'field-1', Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId); state.city.society!.corruption = 0;
     expect(core.npcLifeRandom(4, 'harass:1:' + npc.character.id)()).toBeLessThan(0.1);
     const sentence = 'Men bothered ' + npc.character.name + ' at work this week.';
     await boot(page, state); await go(page, 'city'); await page.getByTestId('life-end-week').click();

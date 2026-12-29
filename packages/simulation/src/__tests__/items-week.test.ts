@@ -1,3 +1,4 @@
+import { singlePost } from '@haven/core/testing/npcs';
 import { createHash } from 'node:crypto';
 import { expect, it, vi } from 'vitest';
 import { createSocietyState, ITEM_CATALOG, ITEM_TRIAL, itemRandom, isItemsState, RESEARCH_TOPICS, type ItemWeekContext, type TileTrialState } from '@haven/core';
@@ -15,7 +16,7 @@ vi.mock('../../../core/src/data/buildings.json', async load => {
 
 const skills = { management: 50, technical: 50, medical: 50, combat: 50, negotiation: 50 };
 function context(ids: string[] = []): ItemWeekContext {
-  return { postSkills: Object.fromEntries(ids.map(id => [id, { ...skills }])), postTraits: {}, playerSkills: { ...skills }, playerTraits: [], playerRegen: 0 };
+  return { posts: Object.fromEntries(ids.map(id => [id, singlePost(id, { ...skills })])), playerSkills: { ...skills }, playerTraits: [], playerRegen: 0 };
 }
 function city(seed = 42, week = 1) {
   const s = createSocietyState();

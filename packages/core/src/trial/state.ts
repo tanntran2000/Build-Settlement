@@ -1,3 +1,4 @@
+import { isGarrison } from '../posts/invariants.js';
 import { buildingWorkerCap, RETAINERS_HALL_TRIAL } from "./catalog.js";
 import { readDenseArray } from '../world/arrays.js';
 import { OUTSIDE_PLOTS, outsidePlot } from './outside.js';
@@ -69,7 +70,7 @@ export function isTileTrialState(raw: unknown): raw is TileTrialState {
       workers += b.workers; if (!Number.isSafeInteger(workers)) return false;
     }
     if (s.society) {
-      if (!isMansionState(s.society.mansion, s, [])) return false;
+      if (!isGarrison(s.society.garrison, s) || !isMansionState(s.society.mansion, s, [])) return false;
       const c = s.society.classes;
       const bound = Object.values(c.bound).reduce((a,b)=>a+b,0);
       return assigned.basic <= Math.floor(c.free/10)+Math.floor(bound/10) && (['makers','luminaries','merchants'] as const).every(k=>assigned[k]<=Math.floor(c[k].common/10));

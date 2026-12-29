@@ -1,4 +1,4 @@
-import { addRecent, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
+import { addRecent, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type PostNeighbours, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
 
 export type NpcLifeWeekReport = NonNullable<TileTrialReport['npcLife']>;
 type EventKind = 'post-assigned' | 'post-cleared' | 'exhausted' | 'recovered' | 'birthday';
@@ -14,10 +14,16 @@ export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind,
   addRecent(life, week, kind, closing ? week - 1 : week);
 }
 
-export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[] }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
+export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[]; workedAt?: ReadonlyMap<string,string>; neighbours?: PostNeighbours }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
   const next = npcs.map(npc => ({ ...npc, life: structuredClone(npc.life) }));
   const report: NpcLifeWeekReport = { exhausted: [], recovered: [], birthdays: [] };
   const residents = new Map(npcs.map(npc => [npc.character.id, npc]));
+  const neighbours = input.neighbours ?? new Map(npcs.map(npc => [npc.character.id, {friend:false,rival:false}]));
+  if (!input.neighbours) for (const bond of input.bonds ?? []) {
+    const a=residents.get(bond.a), b=residents.get(bond.b);
+    if (!a || !b || !(a.household.home===b.household.home || input.workedAt?.has(bond.a) && input.workedAt.get(bond.a)===input.workedAt.get(bond.b))) continue;
+    for (const id of [bond.a,bond.b]) { const flags=neighbours.get(id)!; flags.friend ||= bond.closeness>=NPC_BONDS.bonds.home.friendMin; flags.rival ||= bond.rivalry>=NPC_BONDS.bonds.home.rivalMin; }
+  }
   for (const npc of next) {
     const life = npc.life, wasWorking = life.working;
     const halved = input.authority >= P7A_TRIAL.stressHalveAuthority &&
@@ -31,12 +37,9 @@ export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authorit
         denominator *= 10000;
       }
       const home = NPC_BONDS.bonds.home;
-      const neighbours = (input.bonds ?? []).filter(bond => {
-        const other = bond.a === npc.character.id ? bond.b : bond.b === npc.character.id ? bond.a : null;
-        return other !== null && residents.get(other)?.household.home === npc.household.home;
-      });
-      if (neighbours.some(bond => bond.closeness >= home.friendMin)) denominator *= home.friendDivisor;
-      if (neighbours.some(bond => bond.rivalry >= home.rivalMin)) numerator += home.rivalAdd * denominator;
+      const flags = neighbours.get(npc.character.id);
+      if (flags?.friend) denominator *= home.friendDivisor;
+      if (flags?.rival) numerator += home.rivalAdd * denominator;
       delta = numerator / denominator;
     }
     life.stress = Math.max(0, Math.min(100, Math.trunc(life.stress + delta)));

@@ -1,4 +1,4 @@
-import { societySoldiers, garrisonSecurity, lawTerms, type LawTerms, ORDER_TRIAL as O, SOCIETY_BUILDINGS, societyPlot, societyPopulation, buildingWorkerCap,trialBuilding, securityTarget, crimeTarget, authorityTarget, driftToward, ITEM_TRIAL, type ItemWeekContext, type OrderFacts, type OrderReport, type TileTrialState } from '@haven/core';
+import { teamBonus, societySoldiers, garrisonSecurity, lawTerms, type LawTerms, ORDER_TRIAL as O, SOCIETY_BUILDINGS, societyPlot, societyPopulation, buildingWorkerCap,trialBuilding, securityTarget, crimeTarget, authorityTarget, driftToward, ITEM_TRIAL, type ItemWeekContext, type OrderFacts, type OrderReport, type TileTrialState } from '@haven/core';
 
 const classes=['free','makers','luminaries','merchants'] as const;
 export function orderFacts(s:TileTrialState,fundedTileIds:ReadonlySet<string>,terms:LawTerms=lawTerms([])):OrderFacts {
@@ -27,11 +27,11 @@ export function resolveOrderWeek(s:TileTrialState,fundedTileIds:ReadonlySet<stri
  const effects=ITEM_TRIAL.effects;
  let postCombatSecurity=0,wardenSecurity=0,townHallNegotiationAuthority=0;
  for(const tile of s.tiles){
-  const b=tile.building,skills=ctx?.postSkills[tile.id];
-  if(!b?.enabled||!fundedTileIds.has(tile.id)||!skills)continue;
-  if(b.typeId==='watch-house'||b.typeId==='military-barracks')postCombatSecurity+=Math.min(effects.securityCap,Math.floor(Math.max(0,skills.combat-effects.threshold)/effects.securityStep));
-  if(b.typeId==='watch-house'&&ctx?.postTraits[tile.id]?.includes('warden'))wardenSecurity+=effects.wardenSecurity;
-  if(b.typeId==='town-hall')townHallNegotiationAuthority+=Math.floor(Math.max(0,skills.negotiation-effects.threshold)/effects.authorityStep);
+  const b=tile.building,team=ctx?.posts[tile.id];
+  if(!b?.enabled||!fundedTileIds.has(tile.id)||!team)continue;
+  if(b.typeId==='watch-house'||b.typeId==='military-barracks')postCombatSecurity+=teamBonus(team,skills=>Math.min(effects.securityCap,Math.floor(Math.max(0,skills.combat-effects.threshold)/effects.securityStep)));
+  if(b.typeId==='watch-house'&&team.leadTraits.includes('warden'))wardenSecurity+=effects.wardenSecurity;
+  if(b.typeId==='town-hall')townHallNegotiationAuthority+=teamBonus(team,skills=>Math.floor(Math.max(0,skills.negotiation-effects.threshold)/effects.authorityStep));
  }
  const playerManagementAuthority=ctx?Math.floor(Math.max(0,ctx.playerSkills.management-effects.threshold)/effects.authorityStep):0;
  const crownAuthority=ctx?.playerTraits.includes('crown')?effects.crownAuthority:0;

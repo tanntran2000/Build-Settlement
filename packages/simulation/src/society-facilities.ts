@@ -1,4 +1,4 @@
-import { OUTSIDE_PLOTS, SOCIETY_BUILDINGS, societyStaff, buildingWorkerCap,trialBuilding, type TileTrialState } from '@haven/core';
+import { trimGarrison, OUTSIDE_PLOTS, SOCIETY_BUILDINGS, societyStaff, buildingWorkerCap,trialBuilding, type TileTrialState } from '@haven/core';
 import { societyWorkforce, type SocietyFacilities, type SocietyEmployment } from './society-week.js';
 
 const add = (a: number, b: number): number => {
@@ -54,6 +54,7 @@ export function releaseSocietyWorkers(city: TileTrialState): string[] {
   const released=Math.min(b.workers,excess[pool]);
   if(released===0) continue;
   b.workers-=released; excess[pool]-=released;
+  trimGarrison(city.society!, tile.id, b.workers);
   activities.push(`${tile.id}: released ${released} ${pool} worker(s) after society population changes.`);
  }
  for(let i=OUTSIDE_PLOTS.length-1;i>=0&&excess.basic>0;i--){

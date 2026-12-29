@@ -1,3 +1,7 @@
+import { V22_RULESET, upgradeV22City, upgradeV22NpcRows } from './upgrade-v22.js';
+import {
+  createNpcValidationIndex, firstInvalidWorldNpcId, isWorldNpcRecord, validTrainingCount, CHARACTER_LIMITS,
+} from '@haven/core';
 ﻿import type { CharacterLifeSessionState, CharacterProfile, WorldNpc, PlayerCharacter, TileTrialState } from '@haven/core';
 import { CHARACTER_LIFE_SAVE_FORMAT, recoverV18NtrPlans } from './character-life-save.js';
 import { captureSaveData } from './world-session-save.js';
@@ -36,6 +40,7 @@ function isStoredCity(raw: unknown): raw is CharacterLifeSessionState['city'] {
     if (ruleset === V19_RULESET) return upgradeV19City(raw) !== null;
     if (ruleset === V20_RULESET) return upgradeV20City(raw) !== null;
     if (ruleset === V21_RULESET) return upgradeV21City(raw) !== null;
+    if (ruleset === V22_RULESET) return upgradeV22City(raw) !== null;
     const version = typeof ruleset === 'string' ? historicalSocietyRuleset.exec(ruleset) : null;
     if (!version || !isCanonicalGameState(raw.world) || !raw.world.activeSettlementId || !count(raw.revision) ||
         !['planning','report'].includes(raw.phase as string) || typeof raw.happiness !== 'number' ||
@@ -91,7 +96,7 @@ function withDrugShelf(raw: unknown): unknown {
   const { workshops, ...rest } = raw;
   return { ...rest, drugShelf: [], ...(Object.hasOwn(raw, 'workshops') ? { workshops } : {}) };
 }
-const usesDetachedItems = (ruleset: string) => ruleset === SOCIETY_RULESET || ruleset === V14_RULESET || ruleset === V15_RULESET || ruleset === V16_RULESET || ruleset === V17_RULESET || ruleset === V18_RULESET || ruleset === V19_RULESET || ruleset === V20_RULESET || ruleset === V21_RULESET;
+const usesDetachedItems = (ruleset: string) => ruleset === SOCIETY_RULESET || ruleset === V14_RULESET || ruleset === V15_RULESET || ruleset === V16_RULESET || ruleset === V17_RULESET || ruleset === V18_RULESET || ruleset === V19_RULESET || ruleset === V20_RULESET || ruleset === V21_RULESET || ruleset === V22_RULESET;
 
 export function sessionToRecords(slotId: string, session: CharacterLifeSessionState): StoredRecord[] {
   const record = (table: TableName, id: string, value: unknown): StoredRecord => ({ slotId,id,table,schemaVersion: 1,value });
@@ -116,7 +121,7 @@ export function sessionToRecords(slotId: string, session: CharacterLifeSessionSt
   return structuredClone([
     record('meta','session',{ saveFormat: CHARACTER_LIFE_SAVE_FORMAT, rulesetId: session.city.society?.rulesetId, revision: session.city.revision, phase: session.city.phase }),
     record('city','city',city),record('world','outside',session.outside),
-    ...(session.city.society?.rulesetId === SOCIETY_RULESET || session.city.society?.rulesetId === V17_RULESET || session.city.society?.rulesetId === V18_RULESET || session.city.society?.rulesetId === V19_RULESET || session.city.society?.rulesetId === V20_RULESET || session.city.society?.rulesetId === V21_RULESET ? [record('world','bonds',session.bonds)] : []),
+    ...(session.city.society?.rulesetId === SOCIETY_RULESET || session.city.society?.rulesetId === V17_RULESET || session.city.society?.rulesetId === V18_RULESET || session.city.society?.rulesetId === V19_RULESET || session.city.society?.rulesetId === V20_RULESET || session.city.society?.rulesetId === V21_RULESET || session.city.society?.rulesetId === V22_RULESET ? [record('world','bonds',session.bonds)] : []),
     record('characters',session.player.character.id,{ kind: 'player', player: session.player, profile: session.player.profile }),
     ...session.npcs.map((npc,order) => record('characters',npc.character.id,{ kind: 'npc',npc,order,...profile(npc.character.id) })),
     ...itemRecords,
@@ -138,7 +143,7 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
   if(typeof storedRuleset==='string'&&storedRuleset!==meta.rulesetId)throw new StoreRecordError('meta:session');
   const itemRows=records.filter(r=>r.table==='items');
   const storedItems = storedSociety && typeof storedSociety === 'object' ? Object.getOwnPropertyDescriptor(storedSociety,'items')?.value : undefined;
-  const hasShelf = meta.rulesetId === SOCIETY_RULESET || meta.rulesetId === V20_RULESET || meta.rulesetId === V21_RULESET, itemKeys = ['nextItemId','materials','market','goals',...(hasShelf ? ['drugShelf'] : [])];
+  const hasShelf = meta.rulesetId === SOCIETY_RULESET || meta.rulesetId === V20_RULESET || meta.rulesetId === V21_RULESET || meta.rulesetId === V22_RULESET, itemKeys = ['nextItemId','materials','market','goals',...(hasShelf ? ['drugShelf'] : [])];
   const detachedItems = hasWeeklyKeys(storedItems,itemKeys) || hasWeeklyKeys(storedItems,[...itemKeys,'workshops']);
   if (usesDetachedItems(meta.rulesetId) || (historicalNpcLifeRuleset.test(meta.rulesetId) && detachedItems)) {
     const society=Object.getOwnPropertyDescriptor(city,'society')?.value;
@@ -210,45 +215,73 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
   const v19 = meta.rulesetId === V19_RULESET;
   const v20 = meta.rulesetId === V20_RULESET;
   const v21 = meta.rulesetId === V21_RULESET;
+  const v22 = meta.rulesetId === V22_RULESET;
   if (!isStoredCity(city)) throw new StoreRecordError('city:city');
   if (meta.rulesetId !== city.society?.rulesetId || meta.revision !== city.revision || meta.phase !== city.phase) throw new StoreRecordError('meta:session');
+  if (v22) {
+    const upgraded = upgradeV22City(city);
+    if (!upgraded) throw new StoreRecordError('city:city');
+    Object.assign(city, upgraded);
+  }
   const outside = get('world','outside');
   if (!isWorldSessionState({ city: createSocietyState(), outside })) throw new StoreRecordError('world:outside');
+  const modern = current || v22;
+  const npcIndex = modern ? createNpcValidationIndex(city) : undefined;
+  const oldPosts = new Set<string>();
   let player: PlayerCharacter | undefined;
   const npcs: { npc: WorldNpc; order: number }[] = [], profiles: { profile: CharacterProfile; order: number }[] = [];
-  const validPlayer = current ? isPlayerCharacter : v21 ? isV21PlayerCharacter : v20 || v19 || v18 || v17 ? isV20PlayerCharacter : v16 ? isV16PlayerCharacter : v15 ? isV15PlayerCharacter : (raw: unknown) => isHistoricalPlayerCharacter(raw, v14);
+  const validPlayer = current || v22 ? isPlayerCharacter : v21 ? isV21PlayerCharacter : v20 || v19 || v18 || v17 ? isV20PlayerCharacter : v16 ? isV16PlayerCharacter : v15 ? isV15PlayerCharacter : (raw: unknown) => isHistoricalPlayerCharacter(raw, v14);
   for (const r of records.filter(r => r.table === 'characters')) {
-    const v = r.value as { kind: string; player: PlayerCharacter; npc: WorldNpc; order: number; profile: CharacterProfile; profileOrder: number };
-    if (!v || !v.profile || v.profile.id !== r.id) bad(r);
-    if (v.kind === 'player') { if (player || !validPlayer(v.player) || v.player.character.id !== r.id || !isCharacterProfile(v.profile,v.player.character)) bad(r); player = v.player; }
-    else if (v.kind === 'npc') {
-      // Recover only on an owned plain-data NPC, never on the source store row.
-      const npc = (current || v21 || v20 || v19 || v18 ? captureSaveData(v.npc) : v.npc) as WorldNpc;
-      const candidate = [...npcs.map(n => n.npc), npc];
-      const validNpcList = current ? recoverV18NtrPlans(candidate, (raw): raw is WorldNpc[] => isWorldNpcList(raw, city))
-        : v21 ? upgradeV21NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
-        : v20 ? upgradeV20NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
-        : v19 ? upgradeV19NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
-        : v18 ? upgradeV18NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
-        : v17 ? upgradeV17NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
-        : v16 ? upgradeV16NpcWorldSession({ city, outside, npcs: candidate }) !== null
-        : v15 ? upgradeV15NpcWorldSession({ city, outside, npcs: candidate }) !== null
-        : historicalHouseholdRuleset.test(meta.rulesetId) ? isHistoricalHouseholdNpcList(candidate, city)
-          : historicalSocietyRuleset.test(meta.rulesetId) && isHistoricalNpcList(candidate, city, historicalNpcLifeRuleset.test(meta.rulesetId));
-      if (!validNpcList || npc.character.id !== r.id || !isCharacterProfile(v.profile, npc.character) ||
-          !Number.isInteger(v.order) || v.order < 0 || !Number.isInteger(v.profileOrder) || v.profileOrder < 0) bad(r);
-      npcs.push({ npc, order: v.order });
+    try {
+      const v = r.value as { kind: string; player: PlayerCharacter; npc: WorldNpc; order: number; profile: CharacterProfile; profileOrder: number };
+      if (!v || !v.profile || v.profile.id !== r.id) bad(r);
+      if (v.kind === 'player') { if (player || !validPlayer(v.player) || v.player.character.id !== r.id || !isCharacterProfile(v.profile,v.player.character)) bad(r); player = v.player; }
+      else if (v.kind === 'npc') {
+        // Recover only on an owned plain-data NPC, never on the source store row.
+        const npc = (current || v22 || v21 || v20 || v19 || v18 ? captureSaveData(v.npc) : v.npc) as WorldNpc;
+        if (v22 && !upgradeV22NpcRows([npc])) bad(r);
+        const candidate = modern ? [npc] : [...npcs.map(n => n.npc), npc];
+        const validNpcList = modern ? recoverV18NtrPlans(candidate, (raw): raw is WorldNpc[] =>
+          Array.isArray(raw) && raw.every(npc => isWorldNpcRecord(npc, city, npcIndex)))
+          : v21 ? upgradeV21NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+          : v20 ? upgradeV20NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+          : v19 ? upgradeV19NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+          : v18 ? upgradeV18NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+          : v17 ? upgradeV17NpcWorldSession({ city, outside, npcs: candidate, bonds: [] }) !== null
+          : v16 ? upgradeV16NpcWorldSession({ city, outside, npcs: candidate }) !== null
+          : v15 ? upgradeV15NpcWorldSession({ city, outside, npcs: candidate }) !== null
+          : historicalHouseholdRuleset.test(meta.rulesetId) ? isHistoricalHouseholdNpcList(candidate, city)
+            : historicalSocietyRuleset.test(meta.rulesetId) && isHistoricalNpcList(candidate, city, historicalNpcLifeRuleset.test(meta.rulesetId));
+        if (!validNpcList || npc.character.id !== r.id || !isCharacterProfile(v.profile, npc.character) ||
+            !Number.isInteger(v.order) || v.order < 0 || !Number.isInteger(v.profileOrder) || v.profileOrder < 0) bad(r);
+        if (v22 && npc.postTileId !== null) {
+          if (oldPosts.has(npc.postTileId)) bad(r);
+          oldPosts.add(npc.postTileId);
+        }
+        npcs.push({ npc, order: v.order });
+      }
+      else bad(r);
+      if (v.kind === 'npc') profiles.push({ profile: v.profile,order: v.profileOrder });
+    } catch (error) {
+      if (modern) {
+        const earlier = firstInvalidWorldNpcId(npcs.map(entry => entry.npc), city, npcIndex!, false);
+        if (earlier) throw new StoreRecordError('characters:' + earlier);
+      }
+      throw error;
     }
-    else bad(r);
-    if (v.kind === 'npc') profiles.push({ profile: v.profile,order: v.profileOrder });
+  }
+  const recordOrder = npcs.map(entry => entry.npc);
+  const roster = npcs.sort((a,b) => a.order-b.order).map(v => v.npc);
+  if (modern && !isWorldNpcList(roster, city, npcIndex)) {
+    const id = firstInvalidWorldNpcId(recordOrder, city, npcIndex!) ?? 'npc';
+    throw new StoreRecordError('characters:' + id);
   }
   if (!player) throw new StoreRecordError('characters:player');
-  if (meta.rulesetId === SOCIETY_RULESET && city.phase === 'planning') {
+  if (modern && city.phase === 'planning') {
     if (!isAcquisitionReplay(city) || !hasAcquisitionRosterProof(city, npcs.map(entry => entry.npc))) {
       throw new StoreRecordError('city:city');
     }
   }
-  const roster = npcs.sort((a,b) => a.order-b.order).map(v => v.npc);
   const readBonds = () => {
     try {
       const valid = (value: unknown) => isNpcBondList(value, roster) && value.every(bond => bond.since <= city.world.week);
@@ -260,15 +293,29 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
     } catch { throw new StoreRecordError('world:bonds'); }
   };
   const state = { city,outside,npcs: roster,
-    ...(current || v21 || v20 || v19 || v18 || v17 ? { bonds: readBonds() } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
+    ...(current || v22 || v21 || v20 || v19 || v18 || v17 ? { bonds: readBonds() } : {}),player,profiles: profiles.sort((a,b) => a.order-b.order).map(v => v.profile) };
   if (v14 || v15 || v16 || v17 || v18 || v19 || v20 || v21) {
-    const upgraded = v14 ? upgradeV14Session(state, city.world.week) : v15 ? upgradeV15Session(state, city.world.week) : v16 ? upgradeV16Session(state, city.world.week) : v17 ? upgradeV17Session(state, city.world.week) : v18 ? upgradeV18Session(state, city.world.week) : v19 ? upgradeV19Session(state, city.world.week) : v20 ? upgradeV20Session(state, city.world.week) : upgradeV21Session(state, city.world.week);
+    const upgraded = v14 ? upgradeV14Session(state, city.world.week)
+      : v15 ? upgradeV15Session(state, city.world.week)
+      : v16 ? upgradeV16Session(state, city.world.week)
+      : v17 ? upgradeV17Session(state, city.world.week)
+      : v18 ? upgradeV18Session(state, city.world.week)
+      : v19 ? upgradeV19Session(state, city.world.week)
+      : v20 ? upgradeV20Session(state, city.world.week) : upgradeV21Session(state, city.world.week);
     if (!upgraded) throw new StoreRecordError('city:city');
     return upgraded;
   }
-  if (current && (!isWanderState(player.wander, {city, npcs: roster}) ||
+  if (modern && (!isWanderState(player.wander, {city, npcs: roster}) ||
       !hasWanderLogProof(player.wander, { city, npcs: roster, actions: player.actions }) || !isClueScene(player.scene, { city, npcs: roster }) ||
       !isLipPrints(player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])]))) throw new StoreRecordError('characters:player');
+  // Keep the remaining strict v22 file-boundary checks without checking its
+  // complete roster a second time. Current rows retain their existing path.
+  const condom = v22 ? player.actions.pending?.condom : undefined;
+  if (v22 && (!isWorldSessionState({ city, outside }) ||
+      !validTrainingCount(city, roster, player.needs.trainingSkill) ||
+      condom !== undefined && condom >= (city.society?.items.nextItemId ?? 1) ||
+      !roster.every((npc, i) => npc.character.age <= CHARACTER_LIMITS.ageMax &&
+        isCharacterProfile(state.profiles[i], npc.character)))) throw new StoreRecordError('city:city');
   return structuredClone(state) as CharacterLifeSessionState;
 }
 

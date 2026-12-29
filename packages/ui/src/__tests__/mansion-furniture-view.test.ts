@@ -80,7 +80,7 @@ it('removes a Hall trainee skill from the workshop capacity quote just as from t
   s=succeeded(s,'SET_WORKERS',{tileId:'plain-1',workers:0}).next;
   s=succeeded(s,'SET_WORKERS',{tileId:'spec-2',workers:1}).next;
   s=succeeded(s,'ASSIGN_NPC',{npcId:id,tileId:'spec-2'}).next;s.npcs[0].character.skills.technical=100;
-  const control=structuredClone(s);control.npcs[0].postTileId=null;
+  const control=structuredClone(s);(control.npcs[0].postTileId=null, Reflect.set(control.npcs[0], 'postLead', control.npcs[0].postTileId !== null), control.npcs[0].postTileId);
   s=succeeded(s,'SET_TRAINING',{npcId:id,skill:'technical'}).next;
   expect(workshopForecast(control.city,control.npcs,'spec-2')).toStrictEqual({capacity:1,reason:null});
   expect(workshopForecast(s.city,s.npcs,'spec-2')).toStrictEqual({capacity:1,reason:null});

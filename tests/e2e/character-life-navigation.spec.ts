@@ -4,7 +4,7 @@ import { serializeCharacterLifeSave } from '../../packages/persistence/src/chara
 import { executeCharacterLifeCommand } from '../../packages/simulation/src/character-life-command.ts';
 import { writeFile } from 'node:fs/promises';
 import { npcAgeTitle } from '../../packages/core/src/index.ts';
-import { BROWSER_NPC_IDS, makeLifeWithNpcs, keyActivate, keyGo, keyPost, keyText, tabTo, turnStatuses, watchTurnStatus } from './character-life-navigation.helpers.ts';
+import { BROWSER_NPC_IDS, makeLifeWithNpcs, withOnePlaceLeft, keyActivate, keyGo, keyPost, keyText, tabTo, turnStatuses, watchTurnStatus } from './character-life-navigation.helpers.ts';
 import { characterPanel, characterTabs, characterWindow, charactersView, expectCheckpointRejectionPreservesUi, expectOneCharacterWindow, openReportDetails,expectReport, expectRequirements, exportLife, go, importLife, lifeUiSnapshot, makeLife, observeSheetLife, reportFixture, reportRegion, reportUnits, reportMilli, reportWeek, requirementsRegion, selectArea, selectNpcSheetTab, selectPerson } from './character-life-navigation.helpers.ts';
 test.beforeEach(async ({ page }) => { await page.addInitScript(() => localStorage.setItem('haven.options.v1', JSON.stringify({ textSize: 'normal', reduceMotion: null, autosave: false }))); });
 
@@ -331,7 +331,7 @@ for (const name of cityWindowNames) {
       await openCityWindow(page, name); await page.keyboard.press('Escape');
       await expect(page.locator('aside [role="alert"]')).toHaveText('Could not read the checkpoint file. Your game was preserved.');
       await go(page, 'characters'); await expect(postSelect(page)).toHaveValue('field-1');
-      await expect(characterWindow(page).getByRole('alert')).toContainText('already');
+      await expect(characterWindow(page).getByRole('alert')).toHaveText('Every place there is taken.');
       await go(page, 'city'); await expect(workersInput(page)).toHaveValue('1'); await expect(page.locator('#trial-management-error')).toBeVisible();
       // A later successful pending read closes synchronously; City must win after the native close event.
       await go(page, 'session'); await putFile(page, encodedLife(saved)); await openCityWindow(page, name);
@@ -520,7 +520,7 @@ test('inventory shows equipment and player unavailable areas stay honest', async
 
 test('NPC Work uses the displayed post and reports stale choices locally', async ({ page }) => {
   await page.goto('/?mode=world-life');
-  const session = makeLifeWithNpcs();
+  const session = withOnePlaceLeft(makeLifeWithNpcs(), 'field-1', 'plain-1');
   session.city.tiles.find(t=>t.id==='spec-1')!.building=null;
   await importLife(page, session);
   await page.getByRole('button', { name: 'Select field-1', exact: true }).click();
@@ -540,12 +540,12 @@ test('NPC Work uses the displayed post and reports stale choices locally', async
   await expect(slots.locator('option:checked')).toContainText('Unavailable');
   const revision = await page.getByTestId('life-shell').getAttribute('data-revision');
   await window.getByRole('button', { name: 'Assign', exact: true }).click();
-  await expect(window.getByRole('alert')).toContainText('already');
+  await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
   await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', revision!);
   await expect(slots).toHaveValue('field-1');
   await expect(slots.locator('option')).toHaveText(['Manager — Farm (field-1)']);
   await go(page, 'help'); await go(page, 'characters');
-  await expect(window.getByRole('alert')).toContainText('already');
+  await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
   await selectPerson(page, BROWSER_NPC_IDS[1]);
   await expect(window.getByRole('alert')).toHaveCount(0);
   await window.getByRole('button', { name: 'Unassign', exact: true }).click();
@@ -579,7 +579,10 @@ test('NPC Work uses the displayed post and reports stale choices locally', async
   await expect(charactersView(page).getByTestId(`character-${BROWSER_NPC_IDS[0]}`)).toContainText('Unassigned');
   await selectArea(page, 'Description');
   await expect(window.getByTestId(`profile-${BROWSER_NPC_IDS[0]}-long`)).toContainText('currently holds no post.');
-  await go(page, 'city'); await expect(page.getByTestId('trial-tile-field-1')).toContainText('Unassigned');
+  await go(page, 'city');
+  await expect(page.getByTestId('trial-tile-field-1')).toContainText(
+    session.npcs.find(npc => npc.postTileId === 'field-1')!.character.name,
+  );
   await page.getByTestId('life-end-week').click();
   await selectPerson(page, BROWSER_NPC_IDS[0]); await selectArea(page, 'Work');
   await expect(slots).toBeDisabled();
@@ -908,7 +911,7 @@ test('unapplied drafts follow distinct workforce and post lifetimes', async ({ p
 // Exact F4 setup: retained report, NPC Description/private, Work error, post draft AFTER error, workforce draft.
 async function prepareLoadIntent(page: Page) {
   await page.goto('/?mode=world-life');
-  const session = makeLifeWithNpcs();
+  const session = withOnePlaceLeft(makeLifeWithNpcs(), 'plain-1');
   for (const npc of session.npcs) npc.character.age = 30;
   await importLife(page, session);
   await page.getByTestId('life-end-week').click();
@@ -1075,7 +1078,7 @@ for (const kind of ['invalid JSON', 'incompatible schema', 'oversize', 'invalid 
         await expect(characterWindow(page)).toHaveAttribute('data-character-id', BROWSER_NPC_IDS[0]);
         await expect(characterWindow(page).getByRole('tab', { name: 'Work', exact: true })).toHaveAttribute('aria-selected', 'true');
         await expect(postSelect(page)).toHaveValue('field-1');
-        await expect(characterWindow(page).getByRole('alert')).toContainText('already');
+        await expect(characterWindow(page).getByRole('alert')).toHaveText('Every place there is taken.');
       }
     } finally { await restoreReads(page); }
   });
@@ -1282,14 +1285,16 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 812 
       await expect(win.locator('header > p')).toHaveText('Unassigned');
       await expect(chars.getByTestId(`character-${BROWSER_NPC_IDS[0]}`)).toHaveText(session.npcs[0].character.name + ' · Unassigned');
       await keyGo(page, 'city'); await expect(page.getByTestId('trial-tile-plain-1')).toContainText('Unassigned');
-      await person(BROWSER_NPC_IDS[0]); await keyPost(page, postSelect(page), 'plain-1');
+      await importLife(page, withOnePlaceLeft(session, 'field-1', 'plain-1'));
+      await person(BROWSER_NPC_IDS[0]); await work();
+      await keyPost(page, postSelect(page), 'plain-1');
       await person(BROWSER_NPC_IDS[1]); await work(); await keyPost(page, win.getByRole('combobox'), 'plain-1');
       await keyActivate(page, win.getByRole('button', { name: 'Assign', exact: true }));
       await person(BROWSER_NPC_IDS[0]);
       const revision = await page.getByTestId('life-shell').getAttribute('data-revision');
       await expect(postSelect(page)).toHaveValue('plain-1');
       await keyActivate(page, win.getByRole('button', { name: 'Assign', exact: true }));
-      await expect(win.getByRole('alert')).toContainText('already');
+      await expect(win.getByRole('alert')).toHaveText('Every place there is taken.');
       await expect(win.getByRole('button', { name: 'Assign', exact: true })).toHaveAttribute('aria-describedby', 'life-assign-error');
       await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', revision!);
       await keyActivate(page, win.getByRole('button', { name: 'Assign', exact: true }));

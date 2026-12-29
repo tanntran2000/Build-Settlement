@@ -1,5 +1,5 @@
 import {
-  TRIAL_BUILDINGS, SOCIETY_BUILDINGS, societyPlot, outsidePlot, buildingWorkerCap, managerSlotTileIds,
+  freePostPlaces, sceneOpen, TRIAL_BUILDINGS, SOCIETY_BUILDINGS, societyPlot, outsidePlot, buildingWorkerCap, managerSlotTileIds,
   ITEM_CATALOG, RECIPES, MANSION_CATALOG, MANSION_ROLES, LAW_IDS, RESEARCH_TOPICS, PURSE_TRIAL,
   crisisOptions, societyPopulation, societyStaff, npcBeds, RETAINERS_HALL_TRIAL, OUTSIDE_TRIAL, RING4_TRIAL,
   actionPointsLeft, npcLevel, previewLawVote, canMoveToMansionRoom, mansionRoleRefusal, canSpendMoney, CRAFT_TRIAL, NPC_CONDITION,
@@ -13,7 +13,7 @@ export const ALL_COMMAND_TYPES = [
   'GO_OUT', 'ANSWER_MEETING', 'VISIT', 'ANSWER_HUSBAND', 'PERSUADE',
   'NTR_CHOOSE', 'NTR_CONFRONT', 'NTR_BOUNDARY', 'NTR_LET_GO',
   'SET_WORKERS', 'SET_ENABLED', 'END_WEEK', 'NEXT_WEEK', 'ENACT_LAW', 'REPEAL_LAW',
-  'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
+  'CHOOSE_CARD_OPTION', 'ASSIGN_NPC', 'UNASSIGN_NPC', 'SET_POST_LEAD', 'MOVE_NPC_HOME', 'ANSWER_NOTICE',
   'EXTEND_WALL', 'SET_TRAINING', 'CLEAR', 'SET_RESEARCH', 'BUILD_DEEP_SHAFT',
   'BUY_ITEM', 'SELL_ITEM', 'SELL_MATERIAL', 'DESTROY_ITEM', 'EQUIP_ITEM', 'UNEQUIP_ITEM',
   'USE_CONSUMABLE', 'BUY_POTION', 'BUY_CARE', 'APPLY_CARE', 'SURGERY', 'BUY_DRUG', 'BUY_SHELF', 'GIVE_ITEM', 'CLAIM_STORED_ITEM', 'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER',
@@ -42,7 +42,7 @@ function context(s: S) {
   const buildings = available.filter(tile => tile.building !== null);
   const homes = city.tiles.filter(tile => tile.building && ['mansion', 'retainers-hall'].includes(tile.building.typeId));
   const rooms = society.mansion.rooms;
-  const slots = managerSlotTileIds(city).filter(id => !s.npcs.some(npc => npc.postTileId === id));
+  const slots = managerSlotTileIds(city).filter(id => freePostPlaces(s, id) > 0);
   const worn = Object.entries(items.equipped).flatMap(([characterId, equipment]) =>
     Object.keys(equipment).map(slot => ({ characterId, slot })));
   const workshops = Object.entries(items.workshops ?? {}).filter(([, row]) => row.orders.length > 0);
@@ -305,7 +305,10 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
   const roomId = room?.id ?? 'missing-room';
   const held = [...c.items.inventory, ...c.items.consumables];
   const itemId = pick(held, random, held[0])?.id ?? 0;
-  const posted = pick(s.npcs.filter(n => n.household.home !== 'estate-1'), random, anyNpc);
+  const emptyPosts = c.slots.filter(id => !s.npcs.some(npc => npc.postTileId === id));
+  const residents = s.npcs.filter(n => n.household.home !== 'estate-1' &&
+    (emptyPosts.length > 0 || n.postTileId === null));
+  const posted = pick(residents, random, anyNpc);
   const home = pick(c.homes.filter(t => t.id !== 'estate-1'), random, c.homes[0]);
   switch (type) {
     case 'BUILD': case 'REPLACE': {
@@ -359,8 +362,14 @@ function fields(s: S, c: Context, type: CommandType, random: Random): Record<str
         : { lawId: pick(LAW_IDS.filter(id => !c.society.laws.active.includes(id)), random, LAW_IDS[0]), lobby: {} };
     }
     case 'REPEAL_LAW': return { lawId: pick(c.society.laws.active, random, LAW_IDS[0]) };
-    case 'ASSIGN_NPC': return { npcId: posted?.character.id ?? npcId, tileId: pick(c.slots, random, 'field-1') };
+    case 'ASSIGN_NPC': return { npcId: posted?.character.id ?? npcId,
+      tileId: pick(emptyPosts.length ? emptyPosts : c.slots, random, 'field-1') };
     case 'UNASSIGN_NPC': return { npcId };
+    case 'SET_POST_LEAD': {
+      const helpers = s.npcs.filter(n => n.postTileId !== null && !n.postLead &&
+        s.player.actions.pending?.npcId !== n.character.id && !sceneOpen(s, n.character.id));
+      return { npcId: pick(helpers, random, anyNpc)?.character.id ?? npcId };
+    }
     case 'MOVE_NPC_HOME': {
       const legal = mansionMoves(s, c, false);
       if (legal.length) return pick(legal, random, legal[0]);
@@ -489,6 +498,8 @@ function ready(s: S, c: Context, type: CommandType): boolean {
     case 'NTR_BOUNDARY': return !s.player.actions.pending && s.npcs.some(n => !n.ntr.letGo && n.household.notice === null);
     case 'NTR_LET_GO': return s.npcs.some(n => !n.ntr.letGo && npcLevel(n.ntr).tier === 'corrupted' && s.player.actions.pending?.npcId !== n.character.id);
     case 'ANSWER_NOTICE': return s.npcs.some(n => n.household.notice !== null);
+    case 'SET_POST_LEAD': return s.npcs.some(n => n.postTileId !== null && !n.postLead &&
+      s.player.actions.pending?.npcId !== n.character.id && !sceneOpen(s, n.character.id));
     case 'ASSIGN_NPC': return c.slots.length > 0 && s.npcs.some(n => n.household.home !== 'estate-1' && n.postTileId === null);
     case 'NPC_ACTION': case 'SET_BASIC': case 'UNASSIGN_NPC': case 'RELEASE_NPC': return npc;
     case 'MOVE_NPC_HOME': return mansionMoves(s, c, false).length > 0;
@@ -525,10 +536,14 @@ function ready(s: S, c: Context, type: CommandType): boolean {
 }
 
 function plausible(s: S, random: Random): Record<string, unknown> {
-  const c = context(s), weights = ALL_COMMAND_TYPES.map(type => ready(s, c, type) ? 3 : 1);
+  const c = context(s);
+  // A lead can only change once a helper exists. Keep earlier command draws
+  // unchanged until the new action can actually be used.
+  const types = ALL_COMMAND_TYPES.filter(type => type !== 'SET_POST_LEAD' || ready(s, c, type));
+  const weights = types.map(type => ready(s, c, type) ? 3 : 1);
   let ticket = random() * weights.reduce((sum, weight) => sum + weight, 0), index = 0;
   while (index < weights.length - 1 && ticket >= weights[index]) { ticket -= weights[index]; index++; }
-  const type = ALL_COMMAND_TYPES[index];
+  const type = types[index];
   return { type, expectedRevision: s.city.revision, ...fields(s, c, type, random) };
 }
 

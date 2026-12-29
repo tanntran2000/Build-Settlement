@@ -4,7 +4,7 @@
   import HouseholdNotice from './HouseholdNotice.svelte';
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
-  import { SCENE_OPEN, sceneOpen, homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
+  import { freePostPlaces, SCENE_OPEN, sceneOpen, homeBeds, managerSlotTileIds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
     type CharacterLifeSessionState, type CharacterView, type MansionRole, type SexPart } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
   import CharacterProfile from './CharacterProfile.svelte';
@@ -22,8 +22,7 @@
   let drafts: Record<string, string> = {};
   let assignError: { npcId: string; message: string } | null = null;
   $: slots = managerSlotTileIds(session.city);
-  $: held = new Set(session.npcs.map(npc => npc.postTileId));
-  $: freeSlots = slots.filter(id => !held.has(id));
+  $: freeSlots = slots.filter(id => freePostPlaces(session,id)>0);
   $: roster = [
     { id: PLAYER_CHARACTER_ID, name: 'You', role: 'Leader of Haven', npc: null },
     ...session.npcs.map(npc => ({ id: npc.character.id, name: npc.character.name, role: postLabel(npc.postTileId), npc })),

@@ -1,6 +1,5 @@
 import { NPC_CONDITION, type NpcConditionCatalog } from '../condition/catalog.js';
-import { npcCityPostActive } from '../mansion/rules.js';
-import { ntrPostSkills } from '../ntr/rules.js';
+import { buildPostWork, type PostTeam, type PostNeighbours } from '../posts/rules.js';
 import type { WorldNpc } from '../world/npc.js';
 import json from '../data/items.json' with { type: 'json' };
 import { deepFreeze, shipped } from '../data/freeze.js';
@@ -57,7 +56,7 @@ export interface ItemsState {
   drugShelf:{defId:string;priceMilli:number}[];
   workshops?:Record<string,Workshop>;
 }
-export interface ItemWeekContext { postSkills:Record<string,Skills>;postTraits:Record<string,string[]>;playerSkills:Skills;playerTraits:string[];playerRegen:number }
+export interface ItemWeekContext { posts:Record<string,PostTeam>;workedAt?:ReadonlyMap<string,string>;neighbours?:PostNeighbours;playerSkills:Skills;playerTraits:string[];playerRegen:number }
 export const ITEM_STREAM_SALT = Object.freeze({market:0x49544d31,find:0x49544631,material:0x49544d32,legendary:0x49544c31,steel:0x49545331,drug:0x49544431});
 export function itemRandom(seed:number,week:number,stream:keyof typeof ITEM_STREAM_SALT):()=>number {
   return createSeededRandom(mixSeed(mixSeed(seed,week),ITEM_STREAM_SALT[stream]));
@@ -251,13 +250,8 @@ export function npcSkills(npc: WorldNpc): Skills {
 export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeekContext {
   const equipped=session.city.society!.items.equipped;
   const definitions=(id:string)=>Object.values(Object.hasOwn(equipped,id)?equipped[id]:{}).map(i=>ITEM_CATALOG[i.defId]);
-  const player=definitions(session.player.character.id),postSkills:Record<string,Skills>={},postTraits:Record<string,string[]>={};
+  const player=definitions(session.player.character.id),work=buildPostWork(session.city,session.npcs,session.bonds);
   const traits=(defs:ItemDefinition[],socialClass:string|null)=>defs.filter(d=>applies(d,socialClass)&&d.trait).map(d=>d.trait!);
-  for(const npc of session.npcs)if(npc.postTileId&&npcCityPostActive(npc)&&npc.life.working){
-    const worn=definitions(npc.character.id),socialClass=npc.character.socialClass;
-    const skills=ntrPostSkills(session.city,npc,effectiveSkills(npcSkills(npc),worn,socialClass,session.city.tiles.find(tile=>tile.id===npc.postTileId)?.building?.typeId));
-    if(skills){postSkills[npc.postTileId]=skills;postTraits[npc.postTileId]=traits(worn,socialClass);}
-  }
-  return {postSkills,postTraits,playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),
+  return {...work,playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),
     playerRegen:player.filter(d=>d.kind==='player'&&applies(d,null)).reduce((n,d)=>n+(d.regen??0)*(d.slot==='set'?ITEM_TRIAL.setMultiplier:1),0)};
 }

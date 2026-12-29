@@ -34,7 +34,7 @@ function npc(stress = 0, posted = false, working = true) {
   value.life.stress = stress; value.life.working = working;
   value.life.lust = 30; value.life.arousal = 0;
   value.character.relationshipToPlayer.affection = 0;
-  value.postTileId = posted ? 'field-1' : null;
+  (value.postTileId = posted ? 'field-1' : null, Reflect.set(value, 'postLead', value.postTileId !== null), value.postTileId);
   return value;
 }
 function freeze<T>(value: T): T {
@@ -134,13 +134,13 @@ describe('Arousal, birthdays and bounded history', () => {
 
 describe('item context and Character Life integration', () => {
   it('excludes exhausted post skills and worn traits, preserving Player context and the assigned post', () => {
-    const s = session(); s.npcs[0].postTileId = 'field-1';
+    const s = session(); (s.npcs[0].postTileId = 'field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId);
     s.city.society!.items.equipped.npc_w1_guild_0 = { weapon: { id: 1, defId: 'wardens-oath' } };
     s.city.society!.items.nextItemId = 2;
-    const active = buildItemWeekContext(s); expect(active.postTraits['field-1']).toEqual(['warden']);
+    const active = buildItemWeekContext(s); expect(active.posts['field-1'].leadTraits).toEqual(['warden']);
     s.npcs[0].life.working = false;
     const before = structuredClone(s), exhausted = buildItemWeekContext(s);
-    expect(exhausted.postSkills).toEqual({}); expect(exhausted.postTraits).toEqual({});
+    expect(exhausted.posts).toEqual({}); expect(exhausted.posts).toEqual({});
     expect(exhausted.playerSkills).toEqual(active.playerSkills); expect(exhausted.playerTraits).toEqual(active.playerTraits);
     expect(exhausted.playerRegen).toBe(active.playerRegen); expect(s).toEqual(before);
   });
@@ -168,7 +168,7 @@ describe('item context and Character Life integration', () => {
     expect(s.npcs[0].life.history.recent.at(-1)?.kind).toBe('post-assigned');
   });
   it.each([[70, 0], [100, 0]])('uses post-tile Authority after starting at %i', (authority, want) => {
-    const s = session(); s.city.society!.order.authority = authority; s.npcs[0].postTileId = 'field-1';
+    const s = session(); s.city.society!.order.authority = authority; (s.npcs[0].postTileId = 'field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId);
     s.npcs[0].character.relationshipToPlayer.affection = 70;
     const r = end(s);
     expect(r.next.city.society!.order.authority >= 70).toBe(authority === 100);
@@ -177,7 +177,7 @@ describe('item context and Character Life integration', () => {
   it('AstraR1 weekly work uses closing Authority above the Stress floor', () => {
     const s = session();
     s.city.society!.order.authority = 70;
-    s.npcs[0].postTileId = 'field-1';
+    (s.npcs[0].postTileId = 'field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId);
     s.npcs[0].life.stress = 20;
     s.npcs[0].character.relationshipToPlayer.affection = 70;
     const before = structuredClone(s), result = end(s);
@@ -190,7 +190,7 @@ describe('item context and Character Life integration', () => {
     expect(s).toStrictEqual(before);
   });
   it('updates a disabled assigned post and preserves NPC health', () => {
-    let s = session(); s.npcs[0].postTileId = 'field-1'; s.npcs[0].life.stress = 96;
+    let s = session(); (s.npcs[0].postTileId = 'field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId); s.npcs[0].life.stress = 96;
     s = action(s, 'SET_ENABLED', { tileId: 'field-1', enabled: false }).next;
     const health = s.npcs.map(n => n.character.health), r = end(s);
     expect(r.next.npcs[0].life).toMatchObject({ stress: 92, working: false }); expect(r.next.npcs[0].postTileId).toBe('field-1');
@@ -198,11 +198,11 @@ describe('item context and Character Life integration', () => {
     expect(r.report).toMatchObject({ npcLife: { exhausted: ['npc_w1_guild_0'], recovered: [], birthdays: [] } });
   });
   it('reloads a v12 NPC at false/95, rests only after clearing the post, and resumes at 80', () => {
-    let s = session(); s.npcs[0].life.working = false; s.npcs[0].life.stress = 95; s.npcs[0].postTileId = 'field-1';
+    let s = session(); s.npcs[0].life.working = false; s.npcs[0].life.stress = 95; (s.npcs[0].postTileId = 'field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId);
     const encoded = serializeCharacterLifeSave(s); if (!encoded.success) throw Error(encoded.error.message);
     const loaded = deserializeCharacterLifeSave(encoded.text); if (!loaded.success) throw Error(loaded.error.message);
     expect(loaded.state.npcs[0].life).toMatchObject({ stress: 95, working: false });
-    expect(buildItemWeekContext(loaded.state).postSkills).toEqual({});
+    expect(buildItemWeekContext(loaded.state).posts).toEqual({});
     s = action(loaded.state, 'UNASSIGN_NPC', { npcId: 'npc_w1_guild_0' }).next;
     for (const [stress, working] of [[82, false], [69, true], [56, true]] as const) {
       const r = end(s); expect(r.next.npcs[0].life).toMatchObject({ stress, working });
@@ -211,7 +211,7 @@ describe('item context and Character Life integration', () => {
       s = action(r.next, 'NEXT_WEEK').next;
     }
     s = action(s, 'ASSIGN_NPC', { npcId: 'npc_w1_guild_0', tileId: 'field-1' }).next;
-    expect(buildItemWeekContext(s).postSkills['field-1']).toBeDefined();
+    expect(buildItemWeekContext(s).posts['field-1'].members[0].skills).toBeDefined();
   });
   it('birthdays use the new clock, are frozen, and do not repeat after save/load', () => {
     const s = session(); s.city.world.week = 40;
@@ -251,7 +251,7 @@ describe('item context and Character Life integration', () => {
     expect(JSON.stringify(actual)).toBe(JSON.stringify(expected)); expect(run([]).report).toEqual(empty);
   });
   it('history overflow preserves the complete original command input', () => {
-    const s = session(); s.npcs[0].postTileId = 'field-1'; s.npcs[0].life.stress = 96;
+    const s = session(); (s.npcs[0].postTileId = 'field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId); s.npcs[0].life.stress = 96;
     s.npcs[0].life.history.counters.exhausted = Number.MAX_SAFE_INTEGER;
     const before = structuredClone(s), r = executeCharacterLifeCommand(freeze(s), { type: 'END_WEEK', expectedRevision: 0, expectedWeek: 1 });
     expect(r).toMatchObject({ success: false, error: { code: 'EXECUTION_ERROR' } }); expect(s).toEqual(before);

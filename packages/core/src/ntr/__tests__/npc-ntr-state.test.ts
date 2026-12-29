@@ -1,3 +1,4 @@
+import { withoutV23 } from '@haven/core/testing/npcs';
 import { withoutV21 } from '@haven/core/testing/npcs';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
@@ -26,7 +27,7 @@ const ZERO: Ntr = {
   pleas: 0, caught: 0, lastView: null, planned: null, choice: null, discovered: [],
   confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure', strayed: false,
  lastSceneWeek: null, doorstep: null };
-const NPC_KEYS = ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition'];
+const NPC_KEYS = ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead'];
 function required<T>(name: string): T {
   const value: unknown = Reflect.get(core, name);
   expect(typeof value, 'Missing core export ' + name).toBe('function');
@@ -68,7 +69,7 @@ it('S002 preserves all main generator fields for fifty seeds and three sources',
     expect(augmented.body).toStrictEqual(expectedBody);
     const { ntr, body, condition, ...oldNpc } = augmented;
     expect([ntr, body]).toStrictEqual([ZERO, expectedBody]);
-    expect(condition).toBeDefined(); withoutV21({ npcs: [oldNpc] });
+    expect(condition).toBeDefined(); withoutV23(withoutV21({ npcs: [oldNpc] }));
     expect(JSON.stringify({ npc: oldNpc, profile: { ...made.profile, appearance: row.result.profile.appearance } })).toBe(JSON.stringify(row.result));
     const again = core.generateNpc(row.seed, row.week, row.source, row.slot, row.nameSalt).npc as typeof augmented;
     augmented.ntr.lanes[0].live = 1;

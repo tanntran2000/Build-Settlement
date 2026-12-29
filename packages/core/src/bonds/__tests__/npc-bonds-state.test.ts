@@ -1,3 +1,4 @@
+import { withoutV23 } from '@haven/core/testing/npcs';
 import { withoutV21 } from '@haven/core/testing/npcs';
 import { readFileSync } from 'node:fs';
 import { expect, it } from 'vitest';
@@ -11,7 +12,7 @@ type SecretFor = (seed: number, id: string) => Secret | null;
 type Bond = { a: string; b: string; closeness: number; rivalry: number; lovers: boolean; since: number };
 type BondCheck = (raw: unknown, npcs: readonly core.WorldNpc[]) => boolean;
 const ZERO_ROAD = { light: 0, dark: 0, trait: null };
-const NPC_KEYS = ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition'];
+const NPC_KEYS = ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead'];
 function required<T>(name: string): T {
   const value: unknown = Reflect.get(core, name);
   expect(typeof value, `Missing core export ${name}`).toBe('function');
@@ -70,8 +71,8 @@ it('preserves all v16 generator fields for fifty seeds and three sources', () =>
     expect(Reflect.get(made.npc, 'arc')).toStrictEqual({ stage: 0, stageWeek: 7, road: null });
     expect(Reflect.get(made.npc.interaction, 'lastRefusedWeek')).toBe(null);
     expect(Reflect.get(made.npc, 'secret')).toStrictEqual(id === null ? null : { id, sinceWeek: 7, revealed: false, answer: null });
-    const legacy = structuredClone(made); withoutV21({ npcs: [legacy.npc] });
-    for (const key of ['intent', 'arc', 'secret', 'ntr', 'body', 'condition']) Reflect.deleteProperty(legacy.npc, key);
+    const legacy = structuredClone(made); withoutV23(withoutV21({ npcs: [legacy.npc] }));
+    for (const key of ['intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead']) Reflect.deleteProperty(legacy.npc, key);
     Reflect.deleteProperty(legacy.npc.interaction, 'lastRefusedWeek');
     legacy.profile.appearance = row.result.profile.appearance;
     expect(JSON.stringify(legacy)).toBe(JSON.stringify(row.result));

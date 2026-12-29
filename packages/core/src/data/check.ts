@@ -1,3 +1,4 @@
+import npcPosts from './npc-posts.json' with { type: 'json' };
 import * as validators from './validate.js';
 import validateBuildingsJson from './buildings.json' with { type: 'json' };
 import validateLawsJson from './laws.json' with { type: 'json' };
@@ -18,6 +19,7 @@ import validateNpcWanderJson from './npc-wander.json' with { type: 'json' };
 
 // One registry is used by the build and checked against all validator exports.
 export const SHIPPED_CHECKS = {
+  validateNpcPosts: { file: 'npc-posts.json', json: npcPosts, check: validators.validateNpcPosts },
   validateBuildings: { file: 'buildings.json', json: validateBuildingsJson, check: validators.validateBuildings },
   validateLaws: { file: 'laws.json', json: validateLawsJson, check: validators.validateLaws },
   validateResearch: { file: 'research.json', json: validateResearchJson, check: validators.validateResearch },

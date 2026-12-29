@@ -1,5 +1,5 @@
 import {
-  actionPointsLeft, canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
+  settlePostLeads, actionPointsLeft, canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
   isSkillKey, trainingRefusal, TRAINING_REFUSALS, furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, FURNITURE_REFUSALS,
   MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_TILE_ID, SUITE_MOVE_REFUSAL,
   type CharacterLifeSessionState, type NpcWorldSessionState, type RoomLevel, type WorldNpc,
@@ -134,6 +134,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
         mansion.nextRoomSeq = trialSafe(mansion.nextRoomSeq + 1);
       }
     }
+    settlePostLeads(next.npcs, city);
     city.revision = trialSafe(city.revision + 1);
     return { success: true, next };
   } catch { return fail('EXECUTION_ERROR', 'The Mansion action failed; the original session was preserved.'); }

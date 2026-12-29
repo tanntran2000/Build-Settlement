@@ -153,25 +153,25 @@ describe('C1 crafting recipe projection', () => {
 
 describe('C1 workshop capacity and errors', () => {
   it.each([[0, 100, 0], [1, 59, 1], [1, 60, 2], [1, 79, 2], [1, 80, 3]])('Smithy workers %i, technical %i gives %i capacity', (workers, skill, expected) => {
-    const s = life(), npc = s.npcs[0]; npc.postTileId = 'spec-2'; npc.character.skills.technical = skill;
+    const s = life(), npc = s.npcs[0]; (npc.postTileId = 'spec-2', Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId); npc.character.skills.technical = skill;
     s.city.tiles.find(t => t.id === 'spec-2')!.building!.workers = workers;
     expect(view.workshopCapacity(s.city, s.npcs, 'spec-2')).toBe(expected);
   });
   it('counts effective posted skill including worn gear and never another NPC or the Player', () => {
-    const s = life(), npc = s.npcs[0]; npc.postTileId = 'spec-2'; npc.character.skills.technical = 59;
+    const s = life(), npc = s.npcs[0]; (npc.postTileId = 'spec-2', Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId); npc.character.skills.technical = 59;
     const gear = Object.entries(ITEM_CATALOG).find(([, d]) => d.kind === 'npc' && d.rarity === 'common' && d.mainStat === 'technical')!;
     items(s).equipped[npc.character.id] = { [gear[1].slot!]: { id: 1, defId: gear[0] } };
     const before = JSON.stringify(s);
     expect(view.workshopCapacity(s.city, s.npcs, 'spec-2')).toBe(2); expect(JSON.stringify(s)).toBe(before);
-    npc.postTileId = null; expect(view.workshopCapacity(s.city, s.npcs, 'spec-2')).toBe(1);
+    (npc.postTileId = null, Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId); expect(view.workshopCapacity(s.city, s.npcs, 'spec-2')).toBe(1);
   });
   it('requires full Hospital staffing, uses medical steps, and gives worker-free Drug Store base one', () => {
-    const s = life(), npc = s.npcs[0]; npc.postTileId = 'service-1'; npc.character.skills.medical = 80;
+    const s = life(), npc = s.npcs[0]; (npc.postTileId = 'service-1', Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId); npc.character.skills.medical = 80;
     expect(view.workshopCapacity(s.city, s.npcs, 'service-1')).toBe(4);
     s.city.tiles.find(t => t.id === 'service-1')!.building!.workers = 1;
     expect(view.workshopCapacity(s.city, s.npcs, 'service-1')).toBe(0);
     expect(view.workshopCapacity(s.city, s.npcs, 'slum-1')).toBe(1);
-    npc.postTileId = 'slum-1'; expect(view.workshopCapacity(s.city, s.npcs, 'slum-1')).toBe(3);
+    (npc.postTileId = 'slum-1', Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId); expect(view.workshopCapacity(s.city, s.npcs, 'slum-1')).toBe(3);
     s.city.tiles.find(t => t.id === 'slum-1')!.building!.enabled = false;
     expect(view.workshopCapacity(s.city, s.npcs, 'slum-1')).toBe(0);
     expect(view.workshopCapacity(s.city, s.npcs, 'missing')).toBe(0);
@@ -249,7 +249,7 @@ describe('F1 weekly workshop operation forecast', () => {
   });
   it('uses workers and effective medical steps when the Hospital is funded and supplied', () => {
     const s = operatingLife(); s.city.society!.stocksMilli.herbs = 1000;
-    const npc = s.npcs[0]; npc.postTileId = 'service-1'; npc.character.skills.medical = 80;
+    const npc = s.npcs[0]; (npc.postTileId = 'service-1', Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId); npc.character.skills.medical = 80;
     expect(view.workshopForecast(s.city, s.npcs, 'service-1')).toEqual({ capacity: 4, reason: null });
   });
   it('gives funded worker-free Drug Store base one', () => {

@@ -1,3 +1,4 @@
+import { singlePost } from '@haven/core/testing/npcs';
 import { afterEach, expect, it, vi } from 'vitest';
 import * as core from '@haven/core';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '@haven/persistence';
@@ -104,7 +105,7 @@ it('C3_S03 a refused purchase keeps the Money, the shelf and the state', () => {
 it('C3_S04 Steel falls in 5 to 7 % of the weeks at a Mine with a working NPC, and Silver stays exactly as common', () => {
   // Main's own rule for the other materials, from the stream that Steel must not touch.
   const metal = (seed: number, week: number) => ({ common: 'iron', rare: 'silver', epic: 'gold', legendary: 'ruby' })[core.drawItemRarity(core.ITEM_TRIAL.materialOddsBps, core.itemRandom(seed, week, 'material'))!];
-  const context = { postSkills: { 'ore-1': { management: 0, technical: 0, medical: 0, combat: 0, negotiation: 0 } }, postTraits: {}, playerSkills: { management: 0, technical: 0, medical: 0, combat: 0, negotiation: 0 }, playerTraits: [], playerRegen: 0 };
+  const context = { posts: { 'ore-1': singlePost('ore-1', { management: 0, technical: 0, medical: 0, combat: 0, negotiation: 0 }) }, playerSkills: { management: 0, technical: 0, medical: 0, combat: 0, negotiation: 0 }, playerTraits: [], playerRegen: 0 };
   const start = town(42).city; start.tiles.find(row => row.id === 'ore-1')!.building = { typeId: 'mine', level: 1, workers: 0, enabled: true }; let steel = 0;
   for (let seed = 1; seed <= 5000; seed++) {
     if (core.itemRandom(seed, 1, 'steel')() * 10000 < drugStore.steelBps) steel++;
@@ -149,7 +150,7 @@ it('C3_P04 70 with a Love Potion never raises the question of lifelong service',
 });
 it('C3_P05 the Berserker Potion adds 10 combat for two closed weeks, at most 100, then costs 15 Stress and one line', () => {
   const make = (combat: number) => edit(clinic(), next => { hold(next, 'berserker-potion'); her(next).character.skills.combat = combat; tile(next, 'service-2').building = { typeId: 'watch-house', level: 1, workers: 0, enabled: true }; });
-  const post = (s: S) => core.buildItemWeekContext(s).postSkills['service-2']?.combat, drinkAt = (combat: number) => { const s = ok(make(combat), 'ASSIGN_NPC', { npcId: id(make(combat)), tileId: 'service-2' }); return ok(s, 'GIVE_ITEM', { itemId: items(s).consumables[0].id, npcId: id(s) }); };
+  const post = (s: S) => core.buildItemWeekContext(s).posts['service-2'].members[0].skills?.combat, drinkAt = (combat: number) => { const s = ok(make(combat), 'ASSIGN_NPC', { npcId: id(make(combat)), tileId: 'service-2' }); return ok(s, 'GIVE_ITEM', { itemId: items(s).consumables[0].id, npcId: id(s) }); };
   expect(post(drinkAt(95))).toBe(100); const first = drinkAt(60), one = end(first), two = end(one.next);
   expect([post(first), post(one.next), post(two.next)]).toStrictEqual([70, 70, 60]); expect([lines(one, 'potion'), lines(two, 'potion')]).toStrictEqual([[], [`${her(first).character.name}: the Berserker Potion wore off.`]]);
   const calm = end(edit(one.next, next => { her(next).condition.berserkUntil = null; })); expect(her(two.closed).life.stress - her(calm.closed).life.stress).toBe(15); expect(her(first).character.skills.combat).toBe(60);
@@ -333,7 +334,7 @@ const once = <T,>(raw: T): T => {
     getOwnPropertyDescriptor: (target, key) => look(key, () => { const field = Reflect.getOwnPropertyDescriptor(target, key); return field && 'value' in field ? { ...field, value: Array.isArray(field.value) ? field.value : once(field.value as unknown) } : field; }) });
 };
 it('C3_F11 a post with an open refusal stays when the command names another tile the second time', () => {
-  const s = edit(clinic(), next => { her(next).postTileId = 'field-1'; tile(next, 'field-1').building = { typeId: 'farm', level: 1, workers: 2, enabled: true };
+  const s = edit(clinic(), next => { (her(next).postTileId = 'field-1', Reflect.set(her(next), 'postLead', her(next).postTileId !== null), her(next).postTileId); tile(next, 'field-1').building = { typeId: 'farm', level: 1, workers: 2, enabled: true };
     next.player.actions = { ...core.createPlayerActionLog(next.city.world.week, false), entries: [{ seq: 0, action: 'date', npcId: id(next), outcome: 'refused' }], pending: { seq: 0, npcId: id(next), action: 'date', part: null } }; });
   const go = (tileId: string, later = tileId) => { const r = executeCharacterLifeCommand(s, new Proxy({ type: 'REPLACE', expectedRevision: s.city.revision, tileId, typeId: 'processor' }, { get: (raw, key) => key === 'tileId' ? later : Reflect.get(raw, key) }));
     return r.success ? [r.next.city.tiles.find(row => row.id === 'field-1')!.building!.typeId, r.next.city.tiles.find(row => row.id === 'plain-1')!.building!.typeId] : r.error.code; };

@@ -1,3 +1,4 @@
+import { isGarrisonShape, type Garrison } from '../posts/invariants.js';
 import tuningJson from '../data/tuning.json' with { type: 'json' };
 import { deepFreeze, shipped } from '../data/freeze.js';
 import type { validateTuning } from '../data/validate.js';
@@ -18,10 +19,11 @@ import { isMansionStructure } from '../mansion/invariants.js';
 import { createMansionState } from '../mansion/rules.js';
 import type { MansionState } from '../mansion/types.js';
 
-export const SOCIETY_RULESET = 'tile-society-22';
+export const SOCIETY_RULESET = 'tile-society-23';
 export type SocietyGroupKey = 'makers' | 'luminaries' | 'merchants';
 export type SocietyClassKey = 'free' | SocietyGroupKey;
 export interface SocietyState {
+  garrison: Record<string, Garrison>;
   items: ItemsState;
   acquisition: AcquisitionState;
   mansion: MansionState;
@@ -59,21 +61,21 @@ export function createSocietyState(difficulty: DifficultyId = 'normal'): TileTri
     tiles: [{"id":"field-1","terrain":"fertile","building":{"typeId":"farm","level":1,"workers":2,"enabled":true}},{"id":"plain-1","terrain":"plain","building":{"typeId":"processor","level":1,"workers":2,"enabled":true}},{"id":"forest-1","terrain":"forest","building":null},{"id":"ore-1","terrain":"ore","building":null},{"id":"plain-2","terrain":"plain","building":null},{"id":"plain-3","terrain":"plain","building":null},{"id":"forest-2","terrain":"forest","building":null},{"id":"ore-2","terrain":"ore","building":null},{"id":"field-2","terrain":"fertile","building":null},{"id":"plain-4","terrain":"plain","building":null},{"id":"house-1","terrain":"town","building":{"typeId":"common-housing","level":3,"workers":0,"enabled":true}},{"id":"house-2","terrain":"town","building":{"typeId":"makers-rowhouses","level":2,"workers":0,"enabled":true}},{"id":"house-3","terrain":"town","building":{"typeId":"scholars-quarters","level":2,"workers":0,"enabled":true}},{"id":"house-4","terrain":"town","building":{"typeId":"merchant-townhouses","level":1,"workers":0,"enabled":true}},{"id":"house-5","terrain":"town","building":null},{"id":"house-6","terrain":"town","building":null},{"id":"house-7","terrain":"town","building":null},{"id":"house-8","terrain":"town","building":null},{"id":"house-9","terrain":"town","building":null},{"id":"house-10","terrain":"town","building":null},{"id":"house-11","terrain":"town","building":null},{"id":"service-1","terrain":"town","building":null},{"id":"service-2","terrain":"town","building":null},{"id":"service-3","terrain":"town","building":null},{"id":"service-4","terrain":"town","building":null},{"id":"service-5","terrain":"town","building":null},{"id":"service-6","terrain":"town","building":null},{"id":"spec-1","terrain":"town","building":{"typeId":"town-market","level":1,"workers":0,"enabled":true}},{"id":"spec-2","terrain":"town","building":null},{"id":"spec-3","terrain":"town","building":null},{"id":"spec-4","terrain":"town","building":null},{"id":"spec-5","terrain":"town","building":null},{"id":"spec-6","terrain":"town","building":null},{"id":"spec-7","terrain":"town","building":null},{"id":"spec-8","terrain":"town","building":null},{"id":"spec-9","terrain":"town","building":null},{"id":"spec-10","terrain":"town","building":null},{"id":"slum-1","terrain":"town","building":null},{"id":"slum-2","terrain":"town","building":null},{"id":"slum-3","terrain":"town","building":null},{"id":"slum-4","terrain":"town","building":null},{"id":"slum-5","terrain":"town","building":null},{"id":"slum-6","terrain":"town","building":null},{"id":"house-12","terrain":"town","building":null},{"id":"house-13","terrain":"town","building":null},{"id":"house-14","terrain":"town","building":null},{"id":"service-7","terrain":"town","building":null},{"id":"service-8","terrain":"town","building":null},{"id":"spec-11","terrain":"town","building":null},{"id":"spec-12","terrain":"town","building":null},{"id":"slum-7","terrain":"town","building":null},{"id":"slum-8","terrain":"town","building":null},{"id":"slum-9","terrain":"town","building":null},{"id":"estate-1","terrain":"town","building":{"typeId":"mansion","level":1,"workers":0,"enabled":true}},{"id":"estate-2","terrain":"town","building":{"typeId":"retainers-hall","level":1,"workers":0,"enabled":true}}],
     happiness: B.initialHappiness,
     goodsStock: { rulesetId: GOODS_STOCK_RULESET, amountMilli: GOODS_STOCK_TRIAL.initialGoodsMilli },
-    society: { ...structuredClone(SOCIETY_TRIAL), items:createItemsState(2026), acquisition:emptyAcquisition(), difficulty, mansion:createMansionState() },
+    society: { ...structuredClone(SOCIETY_TRIAL), items:createItemsState(2026), acquisition:emptyAcquisition(), difficulty, mansion:createMansionState(), garrison:{} },
   };
   state.tiles.splice(10,0,...OUTSIDE_PLOTS.slice(10).map(p=>({id:p.id,terrain:p.terrain,building:null})));
   return state;
 }
 export function isSocietyState(raw: unknown): raw is SocietyState {
   try {
-    if (!hasWeeklyKeys(raw, ['rulesetId', 'difficulty', 'standing', 'laws', 'crisis', 'pendingCard', 'order', 'classes', 'satisfaction', 'desperation', 'tension', 'debtPressure', 'corruption', 'luxuryStockMilli', 'training', 'wallRing', 'stocksMilli', 'outside', 'research','items','acquisition','mansion']) || (raw.difficulty !== 'normal' && raw.difficulty !== 'easy') || !isAcquisitionState(raw.acquisition) || raw.rulesetId !== SOCIETY_RULESET || !isLawsState(raw.laws) ||
+    if (!hasWeeklyKeys(raw, ['rulesetId', 'difficulty', 'standing', 'laws', 'crisis', 'pendingCard', 'order', 'classes', 'satisfaction', 'desperation', 'tension', 'debtPressure', 'corruption', 'luxuryStockMilli', 'training', 'wallRing', 'stocksMilli', 'outside', 'research','items','acquisition','mansion','garrison']) || (raw.difficulty !== 'normal' && raw.difficulty !== 'easy') || !isAcquisitionState(raw.acquisition) || raw.rulesetId !== SOCIETY_RULESET || !isLawsState(raw.laws) ||
         !hasWeeklyKeys(raw.classes, [...classes, 'bound']) || !count(raw.classes.free) ||
         !hasWeeklyKeys(raw.classes.bound, classes) || !Object.values(raw.classes.bound).every(count)) return false;
     for (const group of groups) {
       const tier = raw.classes[group];
       if (!hasWeeklyKeys(tier, ['common', 'elite']) || !count(tier.common) || !count(tier.elite)) return false;
     }
-    return isMansionStructure(raw.mansion) && (hasWeeklyKeys(raw.items,['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf']) || hasWeeklyKeys(raw.items,['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf','workshops'])) &&
+    return isGarrisonShape(raw.garrison) && isMansionStructure(raw.mansion) && (hasWeeklyKeys(raw.items,['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf']) || hasWeeklyKeys(raw.items,['nextItemId','inventory','consumables','materials','storage','equipped','market','goals','drugShelf','workshops'])) &&
       raw.items.equipped!==null && typeof raw.items.equipped==='object' && isItemsState(raw.items,['player',...Object.keys(raw.items.equipped)]) &&
       hasWeeklyKeys(raw.stocksMilli,['stone','wool','cloth','herbs']) && Object.values(raw.stocksMilli).every(count) &&
       isCrisisState(raw.crisis, raw.pendingCard) && isOrderState(raw.order) && isOutsideState(raw.outside) && isOutsideResearch(raw.research) &&

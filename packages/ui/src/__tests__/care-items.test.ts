@@ -44,7 +44,7 @@ it('D4_V02 sells care items apart from potions and offers the Player no Use for 
   expect(view['Care for NPCs'].blocked).toBe(0); expect(sections([], true)['Care for NPCs'].blocked).toBe(5); // Money held by an open robbery
 });
 it('D4_V03 the workshop forecast leaves out a manager who is in surgery this week', () => {
-  const s = shop([]), npc = s.npcs[0]; stock(s).gold = 1_000_000; npc.character.skills.medical = 85; npc.postTileId = 'slum-1'; npc.life.working = true;
+  const s = shop([]), npc = s.npcs[0]; stock(s).gold = 1_000_000; npc.character.skills.medical = 85; (npc.postTileId = 'slum-1', Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId); npc.life.working = true;
   const forecast = () => itemsView.workshopForecast(s.city, s.npcs, 'slum-1')!.capacity;
   expect(forecast()).toBe(3); npc.condition.surgeryWeek = s.city.world.week; expect(forecast()).toBe(1);
   s.city.world.week++; expect(forecast()).toBe(3);

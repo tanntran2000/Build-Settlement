@@ -17,7 +17,7 @@ function fixture(ids: readonly string[] = [], life: Partial<core.NpcLife> = {}, 
   Object.assign(stock(s), { gold: 1_000_000_000, food: 1_000_000_000, wheat: 1_000_000_000, wood: 1_000_000_000, iron: 1_000_000_000 });
   s.player.actions = core.createPlayerActionLog(s.city.world.week, false); s.player.purse.moneyMilli = 0;
   for (const n of s.npcs) {
-    n.body = {}; n.ntr = core.emptyNtr(); n.interaction = core.createNpcInteraction(); n.postTileId = null; n.household.notice = null; n.household.obedience = 50;
+    n.body = {}; n.ntr = core.emptyNtr(); n.interaction = core.createNpcInteraction(); (n.postTileId = null, Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId); n.household.notice = null; n.household.obedience = 50;
     if (n.household.contract) n.household.contract.weeksLeft = 1000;
     Object.assign(n.character.relationshipToPlayer, { affection: 39, attraction: 39, trust: 80, resentment: 0 });
     Object.assign(n.life, { stress: 20, mind: 50, working: true, arousal: 0, lust: 30, lustBase: 30, ...life });

@@ -1,3 +1,4 @@
+import { withoutV23, withV23 } from '@haven/core/testing/npcs';
 import { readFileSync, readdirSync } from 'node:fs';
 import { expect, it } from 'vitest';
 import * as core from '@haven/core';
@@ -30,18 +31,18 @@ function upgrader(): Upgrade {
   return value as Upgrade;
 }
 function v15(state: core.CharacterLifeSessionState): Session {
-  const old = withoutV20(withoutV21(structuredClone(state))) as Session;
+  const old = withoutV20(withoutV23(withoutV21(structuredClone(state)))) as Session;
   (old.city.society! as { rulesetId: string }).rulesetId = 'tile-society-15';
   Reflect.deleteProperty(old.player, 'actions'); Reflect.deleteProperty(old.player, 'road'); Reflect.deleteProperty(old, 'bonds');
-  for (const npc of old.npcs) { Reflect.deleteProperty(npc, 'interaction'); for (const key of ['intent', 'arc', 'secret', 'ntr', 'body', 'condition']) Reflect.deleteProperty(npc, key); }
-  return withoutV21(old);
+  for (const npc of old.npcs) { Reflect.deleteProperty(npc, 'interaction'); for (const key of ['intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead']) Reflect.deleteProperty(npc, key); }
+  return withoutV23(withoutV21(old));
 }
 function expectedV17(old: core.CharacterLifeSessionState): Session {
   const next = structuredClone(old) as Session, week = next.city.world.week;
-  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-22');
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-23');
   next.player.actions = { week, entries: next.player.needs.trainingSkill ? [{ seq: 0, action: 'training', npcId: null, outcome: 'done' }] : [], pending: null }; Reflect.set(next.player, 'road', { light: 0, dark: 0, trait: null });
   for (const npc of next.npcs) { npc.interaction = structuredClone(EMPTY); Reflect.set(npc, 'intent', null); Reflect.set(npc, 'arc', { stage: 0, stageWeek: week, road: null }); const random = core.npcLifeRandom(next.city.world.worldMetadata.worldSeed, npc.character.id + ':secret'); const id = random() < 15 / 100 ? ['spy', 'debtor', 'noble', 'thief'][Math.floor(random() * 4)] : null; Reflect.set(npc, 'secret', id === null ? null : { id, sinceWeek: week, revealed: false, answer: null }); }
-  return withV21(withV20({ city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles } as Session));
+  return withV23(withV21(withV20({ city: next.city, outside: next.outside, npcs: next.npcs, bonds: [], player: next.player, profiles: next.profiles } as Session)));
 }
 function exportText(state: unknown): string {
   const encoded = persistence.serializeCharacterLifeSave(state);
@@ -62,7 +63,7 @@ function occupiedV14(level: number, residents: number) {
   });
   Reflect.deleteProperty(old.player, 'needs'); Reflect.deleteProperty(old.city.society!, 'mansion');
   (old.city.society! as { rulesetId: string }).rulesetId = 'tile-society-14';
-  return withoutV21(old);
+  return withoutV23(withoutV21(old));
 }
 
 const INVALID_SAVE = INVALID;
@@ -117,7 +118,7 @@ it('chains v14 Mansion conversion into v15 interaction conversion for portable a
     const bytes = source(name, 14), old = parse(bytes).state;
     const decoded = persistence.deserializeCharacterLifeSave(bytes);
     expect(decoded.success, name).toBe(true); if (!decoded.success) throw Error(decoded.error.message);
-    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-22');
+    expect(decoded.state.city.society!.rulesetId, name).toBe('tile-society-23');
     expect(decoded.state.player.needs.graceEndsWeek).toBe(old.city.world.week + 8);
     expect(Reflect.get(decoded.state.player, 'actions')).toStrictEqual({ week: old.city.world.week, entries: [], pending: null });
     const rows = persistence.sessionToRecords('v14', old), before = JSON.stringify(rows);
@@ -128,12 +129,12 @@ it('chains v14 Mansion conversion into v15 interaction conversion for portable a
     const old = occupiedV14(level, residents), before = JSON.stringify(old);
     const actual = persistence.upgradeV14Session(old, 35) as Session | null;
     expect(actual).not.toBeNull(); if (!actual) throw Error('Occupied v14 source must upgrade');
-    expect(actual.city.society!.rulesetId).toBe('tile-society-22');
+    expect(actual.city.society!.rulesetId).toBe('tile-society-23');
     expect(actual.city.society!.mansion.rooms.slice(2).map(room => actual.npcs.filter(npc => npc.household.room === room.id).length)).toStrictEqual(counts);
     expect(actual.npcs[0].household.room).toBeNull();
     for (const npc of actual.npcs) {
       expect(npc.interaction).toStrictEqual({ ...EMPTY, tsundere: core.drawTsundere(actual.city.world.worldMetadata.worldSeed, npc.character.id) });
-      expect(Object.keys(npc)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition']);
+      expect(Object.keys(npc)).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead']);
     }
     expect(actual.player.actions).toStrictEqual({ week: 35, entries: [], pending: null });
     const restored = v15(actual); (restored.city.society! as { rulesetId: string }).rulesetId = 'tile-society-14';
@@ -157,7 +158,7 @@ it('refuses forged v15 fields and invalid current logs without repairing or refi
     { week: 1, entries: [entries[0]], pending: { seq: 0, npcId: 'npc_w1_guild_0', action: 'date', part: null } },
   ]) {
     const candidate = structuredClone(current); candidate.player.actions = log as core.PlayerActionLog;
-    const bytes = envelope(candidate, 22), before = JSON.stringify(candidate);
+    const bytes = envelope(candidate, 23), before = JSON.stringify(candidate);
     expect(persistence.deserializeCharacterLifeSave(bytes)).toStrictEqual(INVALID);
     expect(JSON.stringify(candidate)).toBe(before);
     const rows = persistence.sessionToRecords('invalid-log', candidate), rowBytes = JSON.stringify(rows);
@@ -197,7 +198,7 @@ it('round-trips 100 NPCs with full histories and interaction state within one Mi
     }
     const current = state as Session;
     for (const npc of current.npcs) {
-      const oldNpc = withoutV21({ npcs: [structuredClone(npc)] }).npcs[0];
+      const oldNpc = withoutV23(withoutV21({ npcs: [structuredClone(npc)] })).npcs[0];
       const before = JSON.stringify(oldNpc), projected = structuredClone(oldNpc); Reflect.deleteProperty(projected, 'interaction');
       expect(Buffer.byteLength(before, 'utf8') - Buffer.byteLength(JSON.stringify(projected), 'utf8')).toBe(139);
       npc.interaction = { weeksNeglected: 12, consentLocked: false, forcedThisTerm: 2, orderedRest: false, lastActionWeek: { talk: 1, gift: 2, date: 3, intimacy: 4, praise: 5, discipline: 6, orderRest: 7 }, lastRefusedWeek: null , tsundere: false, noticed: null };

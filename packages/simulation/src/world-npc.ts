@@ -1,10 +1,10 @@
-import { isNpcBondList, createSocietyState, hasWeeklyKeys, homeBeds, homeResidents, isNpcWorldSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState, managerSlotTileIds, MANSION_TILE_ID, type NpcWorldSessionState, type TileTrialReport, type ItemWeekContext } from '@haven/core';
+import { freePostPlaces, settlePostLeads, isNpcBondList, createSocietyState, hasWeeklyKeys, homeBeds, homeResidents, isNpcWorldSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState, managerSlotTileIds, MANSION_TILE_ID, type NpcWorldSessionState, type TileTrialReport, type ItemWeekContext } from '@haven/core';
 import { trialSafe } from './tile-trial-week.js';
 import { moveNpcToMansionRoom, type RoomMoveErrorCode } from './mansion-command.js';
 import type { MansionWeekCharge } from './mansion-week.js';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
 
-export type WorldNpcErrorCode = "INVALID_STATE" | "INVALID_COMMAND" | "STALE_COMMAND" | "FORBIDDEN" | "UNKNOWN_NPC" | "LOCKED_POST" | "POST_OCCUPIED" | "ALREADY_ASSIGNED" | "UNSUPPORTED_RULESET" | "NO_BED" | "NOT_A_HOME" | "NOT_IN_HALL" | "NPC_CAP" | "REFUSAL_OPEN" | RoomMoveErrorCode;
+export type WorldNpcErrorCode = "INVALID_STATE" | "INVALID_COMMAND" | "STALE_COMMAND" | "FORBIDDEN" | "UNKNOWN_NPC" | "LOCKED_POST" | "POST_OCCUPIED" | "ALREADY_ASSIGNED" | "UNSUPPORTED_RULESET" | "NO_CITY_POST" | "ALREADY_LEAD" | "NO_BED" | "NOT_A_HOME" | "NOT_IN_HALL" | "NPC_CAP" | "REFUSAL_OPEN" | RoomMoveErrorCode;
 export type WorldNpcResult = { success: true; next: NpcWorldSessionState } | { success: false; error: { code: WorldNpcErrorCode; message: string } };
 export type WorldNpcCityResult = { success: true; next: NpcWorldSessionState; report?: Readonly<TileTrialReport> } | { success: false; error: { code: string; message: string } };
 
@@ -13,7 +13,7 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
   const fail = (code: WorldNpcErrorCode, message: string): WorldNpcResult => ({ success: false, error: { code, message } });
   try {
     if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
-    const keys: Record<string, string[]> = { ASSIGN_NPC: ["npcId", "tileId"], UNASSIGN_NPC: ["npcId"], MOVE_NPC_HOME: ["npcId", "homeTileId"] };
+    const keys: Record<string, string[]> = { ASSIGN_NPC: ["npcId", "tileId"], UNASSIGN_NPC: ["npcId"], SET_POST_LEAD: ["npcId"], MOVE_NPC_HOME: ["npcId", "homeTileId"] };
     if (!raw || typeof raw !== "object" || !hasWeeklyKeys(raw, Object.keys(raw)) || typeof raw.type !== "string" || !Object.hasOwn(keys, raw.type)) {
       return fail("INVALID_COMMAND", "Unknown NPC command or fields.");
     }
@@ -33,7 +33,11 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
     const npc = next.npcs.find(n => n.character.id === c.npcId);
     if (!npc) return fail("UNKNOWN_NPC", "Select a known NPC.");
     if (npc.character.id === pendingNpcId) return fail("REFUSAL_OPEN", "Answer the pending refusal first.");
-    if (c.type === "MOVE_NPC_HOME") {
+    if (c.type === "SET_POST_LEAD") {
+      if (npc.postTileId === null) return fail("NO_CITY_POST", "Select an NPC with a city post.");
+      if (npc.postLead) return fail("ALREADY_LEAD", "She already leads that team.");
+      for (const member of next.npcs) if (member.postTileId === npc.postTileId) member.postLead = member === npc;
+    } else if (c.type === "MOVE_NPC_HOME") {
       const home = c.homeTileId!, capacity = homeBeds(next.city, home);
       if (!capacity) return fail("NOT_A_HOME", "Select the Mansion or a Retainers' Hall.");
       if (mansion) {
@@ -50,10 +54,11 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
       if (!managerSlotTileIds(next.city).includes(c.tileId!)) return fail("LOCKED_POST", "That post is not unlocked. Build a supported building there first.");
       if (npc.postTileId !== c.tileId) {
         if (npc.postTileId !== null) return fail("ALREADY_ASSIGNED", `${npc.character.name} already holds a post. Unassign her first.`);
-        if (next.npcs.some(n => n.postTileId === c.tileId)) return fail("POST_OCCUPIED", "Another NPC already manages that building.");
+        if (freePostPlaces(next, c.tileId!) === 0) return fail("POST_OCCUPIED", "Every place there is taken.");
         npc.postTileId = c.tileId!;
       }
     } else npc.postTileId = null;
+    settlePostLeads(next.npcs, next.city);
     next.city.revision = trialSafe(next.city.revision + 1);
     return { success: true, next };
   } catch { return fail("INVALID_STATE", "The NPC action failed validation; the original session was preserved."); }

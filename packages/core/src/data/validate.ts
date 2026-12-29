@@ -1,3 +1,5 @@
+import npcBondsJson from './npc-bonds.json' with { type: 'json' };
+import type { NpcPostsCatalog } from '../posts/catalog.js';
 import type { NpcConditionCatalog } from '../condition/catalog.js';
 import { LIPSTICK_COLOURS, type NpcLipstickCatalog } from '../lipstick/types.js';
 import type { NpcBondsCatalog } from '../bonds/types.js';
@@ -327,7 +329,7 @@ type GOODS_STOCK_TRIALData = Readonly<{
     goldPerGoodsMilli: number;
 }>;
 type SOCIETY_TRIALData = Readonly<{
-    readonly rulesetId: "tile-society-22";
+    readonly rulesetId: "tile-society-23";
     readonly standing: 50;
     readonly laws: Readonly<{
         active: never[];
@@ -738,7 +740,7 @@ const tuningSchemas: Record<string, Rule> = {
             "tension": nonnegative
         })
     }), "SOCIETY_TRIAL": object({
-        "rulesetId": literal("tile-society-22"), "standing": nonnegative, "laws": object({
+        "rulesetId": literal("tile-society-23"), "standing": nonnegative, "laws": object({
             "active": tuple([]), "votedWeek": literal(null), "repealedUntil": object({}), "promise": literal(null)
         }), "order": object({
             "security": nonnegative, "crime": nonnegative, "authority": nonnegative
@@ -1814,4 +1816,24 @@ export function validateNpcCondition(value: unknown): NpcConditionCatalog {
         if (error instanceof CatalogError && error.ref === ref) error.message = error.message.replace(ref + '.', ref);
         throw error;
     }
+}
+
+export function validateNpcPosts(value: unknown): NpcPostsCatalog {
+  const ref = 'npc-posts.json#', stat = integerInRange(0,100);
+  const fields = (keys: string[], rule: Rule) => ntrObject(Object.fromEntries(keys.map(key=>[key,rule])));
+  const denseTuple = (rules: Rule[]): Rule => (raw,file,field) => {
+    const values=readDenseArray(raw); if(!values || values.length!==rules.length) return fail(file,field,'expected dense tuple');
+    rules.forEach((rule,i)=>rule(values[i],file,child(field,String(i))));
+  };
+  try {
+    ntrObject({marker: literal('TRIAL'), places: ntrObject({byLevel: denseTuple([positive,positive,positive]), 'watch-house': positive}),
+      skills: fields([...NPC_MANAGER_BUILDING_TYPES], oneOf('management','technical','medical','combat','negotiation')),
+      helperDivisor: positive, rivalMin: stat, friendMin: stat,
+      training: ntrObject({weeks:positive,volunteers:positive,goodCombat:stat,goodWeeks:positive,goodVolunteers:positive,soldierSecurity:positive,soldiersPerLifeSaved:positive})})(value,ref,'');
+    const data=value as NpcPostsCatalog;
+    if(data.friendMin!==npcBondsJson.bonds.home.friendMin)fail(ref,'friendMin','expected NPC_BONDS.bonds.home.friendMin');
+    if(data.rivalMin!==npcBondsJson.bonds.home.rivalMin)fail(ref,'rivalMin','expected NPC_BONDS.bonds.home.rivalMin');
+    if(data.training.goodWeeks>data.training.weeks)fail(ref,'training.goodWeeks','expected no more than training.weeks');
+    return data;
+  } catch(error) { if(error instanceof CatalogError)error.message=error.message.replace(ref+'.',ref); throw error; }
 }

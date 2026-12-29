@@ -10,7 +10,7 @@ const cases: [string, (s: S) => Record<string, unknown>][] = [
   ['APPLY_CARE', () => ({ itemId: 1, part: 'hand' })], ['SURGERY', () => ({ tileId: 'service-1', part: 'hand' })], ['GIVE_ITEM', () => ({ itemId: 1 })],
   ['NTR_CHOOSE', () => ({ choice: 'peek' })], ['NTR_CONFRONT', () => ({ confrontationId: 'old', answer: 'plead' })], ['NTR_BOUNDARY', () => ({ laneId: 'strangers', kind: 'encounter', allowed: true })], ['NTR_LET_GO', () => ({})],
   ['SET_TRAINING', () => ({ skill: null })], ['SET_ROLE', () => ({ role: null })], ['MOVE_TO_ROOM', () => ({ roomId: 'room-3' })],
-  ['SELL_NPC', () => ({})], ['RELEASE_NPC', () => ({})], ['ASSIGN_NPC', () => ({ tileId: 'field-1' })], ['UNASSIGN_NPC', () => ({})], ['MOVE_NPC_HOME', () => ({ homeTileId: 'house-5' })],
+  ['SELL_NPC', () => ({})], ['RELEASE_NPC', () => ({})], ['ASSIGN_NPC', () => ({ tileId: 'field-1' })], ['UNASSIGN_NPC', () => ({})], ['SET_POST_LEAD', () => ({})], ['MOVE_NPC_HOME', () => ({ homeTileId: 'house-5' })],
 ];
 it.each(cases)('L2.3 %s blocks only the scene NPC with the fixed sentence', (type, fields) => {
   const s = open(), values = fields(s); denied(s, type, { npcId: npc(s).character.id, ...values }, 'SCENE_OPEN');
@@ -24,7 +24,7 @@ it.each(['EQUIP_ITEM', 'UNEQUIP_ITEM'])('L2.3 %s checks the NPC characterId, not
 });
 it('L2.3 ANSWER_NOTICE and REPLACE cannot remove or alter her while the scene is open', () => {
   const s = open(); npc(s).household.notice = 'renewal'; denied(s, 'ANSWER_NOTICE', { npcId: npc(s).character.id, choice: 'release' }, 'SCENE_OPEN');
-  npc(s).postTileId = 'field-1'; denied(s, 'REPLACE', { tileId: 'field-1', typeId: 'ranch' }, 'SCENE_OPEN');
+  (npc(s).postTileId = 'field-1', Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); denied(s, 'REPLACE', { tileId: 'field-1', typeId: 'ranch' }, 'SCENE_OPEN');
   expect(ok(s, 'NPC_ACTION', { npcId: npc(s, 1).character.id, action: 'talk' }).next.player.scene).toStrictEqual(s.player.scene);
 });
 it('L2.3 shipped switch is on and explicitly switching it off prevents new scenes', async () => {

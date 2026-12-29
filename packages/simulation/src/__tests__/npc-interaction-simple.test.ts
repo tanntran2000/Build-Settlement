@@ -71,7 +71,7 @@ function bytes(state: Session): string {
   return encoded.text;
 }
 function imported(state: Session): Session {
-  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-22', state });
+  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-23', state });
   const decoded = deserializeCharacterLifeSave(text);
   expect(decoded.success, 'Valid v17 hand-authored fixture must import through the real codec').toBe(true);
   if (!decoded.success) throw Error(decoded.error.message);
@@ -80,7 +80,7 @@ function imported(state: Session): Session {
 }
 function handAuthoredV17(state: Session): Session {
   const next = structuredClone(state);
-  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-22');
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-23');
   if (!next.player.actions) next.player.actions = { week: next.city.world.week, entries: [], pending: null };
   for (const npc of next.npcs) if (!npc.interaction) npc.interaction = structuredClone(EMPTY);
   return next;
@@ -259,18 +259,18 @@ it('Order rest suppresses post once and applies rest5 plus scaled extra15 at End
     let state = fixture(); const npcId = state.npcs[0].character.id;
     state.npcs[0].household.will.flaw = { id: 'lazy', strength };
     state = ok(state, 'ASSIGN_NPC', { npcId, tileId: 'field-1' }).next;
-    expect(core.buildItemWeekContext(state).postSkills['field-1']).toStrictEqual(state.npcs[0].character.skills);
+    expect(core.buildItemWeekContext(state).posts['field-1'].members[0].skills).toStrictEqual(state.npcs[0].character.skills);
     const resting = act(state, 'orderRest');
     expect(resting).toStrictEqual(expectedDone(state, 'orderRest', expected => { expected.npcs[0].interaction.orderedRest = true; }));
     expect([resting.npcs[0].life.stress, resting.npcs[0].postTileId, points(resting)]).toStrictEqual([50, 'field-1', 4]);
-    expect(core.buildItemWeekContext(resting).postSkills).toStrictEqual({});
-    expect(core.buildItemWeekContext(resting).postTraits).toStrictEqual({});
+    expect(core.buildItemWeekContext(resting).posts).toStrictEqual({});
+    expect(core.buildItemWeekContext(resting).posts).toStrictEqual({});
     refuse(resting, 'NPC_ACTION', { npcId, action: 'orderRest' }, 'REST_USED');
     const closed = end(resting);
     expect([closed.next.npcs[0].life.stress, closed.next.npcs[0].interaction.orderedRest, closed.next.npcs[0].postTileId]).toStrictEqual([stress, false, 'field-1']);
     expect(closed.next.player.actions).toStrictEqual({ week: state.city.world.week + 1, entries: [], pending: null });
     expect(points(closed.next)).toBe(5);
-    expect(core.buildItemWeekContext(closed.next).postSkills['field-1']).toStrictEqual(closed.next.npcs[0].character.skills);
+    expect(core.buildItemWeekContext(closed.next).posts['field-1'].members[0].skills).toStrictEqual(closed.next.npcs[0].character.skills);
     if (strength === 0) expect(end(ok(closed.next, 'NEXT_WEEK').next).next.npcs[0].life.stress).toBe(26);
   }
   const unposted = fixture(); refuse(unposted, 'NPC_ACTION', { npcId: unposted.npcs[0].character.id, action: 'orderRest' }, 'NO_CITY_POST');
@@ -518,7 +518,7 @@ it('AstraP1: Order rest recovers an exhausted posted NPC exactly once', () => {
     expect(Object.isFrozen(closed.report!.npcLife!.recovered)).toBe(true);
     expect(npc.interaction.orderedRest).toBe(false);
     expect(npc.postTileId).toBe('field-1');
-    expect(core.buildItemWeekContext(closed.next).postSkills['field-1']).toStrictEqual(npc.character.skills);
+    expect(core.buildItemWeekContext(closed.next).posts['field-1'].members[0].skills).toStrictEqual(npc.character.skills);
   }
 });
 

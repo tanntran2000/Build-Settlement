@@ -117,15 +117,15 @@ describe('isNpcWorldSessionState', () => {
     ['unknown trait', (n: Mutable[]) => { n[0].traits = ['brave']; }],
     ['duplicate trait', (n: Mutable[]) => { n[0].traits = ['frugal', 'frugal']; }],
     ['non-empty memories', (n: Mutable[]) => { n[0].character.memories = [{ id: 'm', description: 'x', emotionalImpact: 1, tags: [], week: 1 }]; }],
-    ['post on unknown tile', (n: Mutable[]) => { n[0].postTileId = 'nowhere'; }],
-    ['post on empty tile', (n: Mutable[]) => { n[0].postTileId = 'plain-2'; }],
-    ['two npcs on one tile', (n: Mutable[]) => { n[0].postTileId = 'field-1'; n[1].postTileId = 'field-1'; }],
+    ['post on unknown tile', (n: Mutable[]) => { (n[0].postTileId = 'nowhere', Reflect.set(n[0], 'postLead', n[0].postTileId !== null), n[0].postTileId); }],
+    ['post on empty tile', (n: Mutable[]) => { (n[0].postTileId = 'plain-2', Reflect.set(n[0], 'postLead', n[0].postTileId !== null), n[0].postTileId); }],
+    ['two npcs on one tile', (n: Mutable[]) => { (n[0].postTileId = 'field-1', Reflect.set(n[0], 'postLead', n[0].postTileId !== null), n[0].postTileId); (n[1].postTileId = 'field-1', Reflect.set(n[1], 'postLead', n[1].postTileId !== null), n[1].postTileId); }],
     ['sparse list', (n: Mutable[]) => { delete n[2]; }],
   ] as const)('rejects %s', (_, mutate) => {
     expect(isNpcWorldSessionState(mutated(mutate))).toBe(false);
   });
   it('accepts posts on distinct manager tiles and an empty list', () => {
-    expect(isNpcWorldSessionState(mutated(n => { n[0].postTileId = 'field-1'; n[1].postTileId = 'plain-1'; }))).toBe(true);
+    expect(isNpcWorldSessionState(mutated(n => { (n[0].postTileId = 'field-1', Reflect.set(n[0], 'postLead', n[0].postTileId !== null), n[0].postTileId); (n[1].postTileId = 'plain-1', Reflect.set(n[1], 'postLead', n[1].postTileId !== null), n[1].postTileId); }))).toBe(true);
     expect(isNpcWorldSessionState({ ...session(), npcs: [] })).toBe(true);
   });
   it('rejects missing npcs, extra keys, an invalid world part, and accessor fields', () => {

@@ -1,4 +1,4 @@
-import { societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
+import { trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
 import { releaseSocietyWorkers } from './society-facilities.js';
 
 interface PreparedCrime {
@@ -63,7 +63,7 @@ export function resolveCrimeWeek(
  }else if(kind==='raid'){
   const barracks=soldierTiles(s),soldiers=societySoldiers(s);
   const deaths=Math.min(soldiers,C.raidDeaths[severity]);let left=deaths;
-  for(const tile of barracks){const count=Math.min(left,tile.building!.workers);tile.building!.workers-=count;left-=count;}
+  for(const tile of barracks){const count=Math.min(left,tile.building!.workers);tile.building!.workers-=count;left-=count;trimGarrison(society,tile.id,tile.building!.workers);}
   left=deaths;const free=Math.min(left,society.classes.free);society.classes.free-=free;left-=free;
   for(const key of ['free','makers','luminaries','merchants'] as const){const count=Math.min(left,society.classes.bound[key]);society.classes.bound[key]-=count;left-=count;}
   s.world.settlements[s.world.activeSettlementId!].cohorts.find(c=>c.id==='weekly_middle')!.count=societyPopulation(society);

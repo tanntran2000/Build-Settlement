@@ -95,7 +95,7 @@ for (const width of [1280, 375]) test.describe('Live scene focus at ' + width + 
     n.ntr.lastSceneWeek = null; n.ntr.discovered = []; n.ntr.lanes[0].live = 75;
     if (action !== 'date') n.ntr.doorstep = { week: s.city.world.week - 1, laneId: 'strangers', colour: 'cherry' };
     const gift = { id: items.nextItemId++, defId: 'common-ring' }; items.inventory = [gift]; items.storage = [];
-    if (action === 'orderRest') { s.city.tiles.find(t => t.id === 'field-1')!.building = { typeId: 'farm', level: 1, workers: 0, enabled: true }; n.postTileId = 'field-1'; }
+    if (action === 'orderRest') { s.city.tiles.find(t => t.id === 'field-1')!.building = { typeId: 'farm', level: 1, workers: 0, enabled: true }; (n.postTileId = 'field-1', Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId); }
     const fields = { npcId: n.character.id, action, ...(action === 'gift' ? { itemId: gift.id } : {}), ...(action === 'date' ? { venue: 'tavern' } : {}) };
     let found = false;
     for (let seed = 0; seed < 1000; seed++) { s.city.world.worldMetadata.worldSeed = seed; const r = executeCharacterLifeCommand(s, { type: 'NPC_ACTION', expectedRevision: s.city.revision, ...fields }); if (r.success && r.next.player.scene) { found = true; break; } }
@@ -249,7 +249,7 @@ for (const width of [1280, 375]) for (const input of ['keyboard', 'touch'] as co
 for (const width of [1280, 375]) test.describe('TASK-58 other controls at ' + width + 'px', () => {
   test.use({ viewport: { width, height: 900 }, hasTouch: true });
   test('L3_F02 Unassign and her building Replace say why; other building controls stay usable', async ({ page }) => {
-    const initial = controlFixture(), n = initial.npcs[0]; n.postTileId = 'plain-1'; initial.city.tiles.find(row => row.id === 'plain-1')!.building = { typeId: 'processor', level: 1, workers: 0, enabled: true };
+    const initial = controlFixture(), n = initial.npcs[0]; (n.postTileId = 'plain-1', Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId); initial.city.tiles.find(row => row.id === 'plain-1')!.building = { typeId: 'processor', level: 1, workers: 0, enabled: true };
     const s = await openNtr(page, ntrCodec(initial)); await selectArea(page, 'Work');
     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();
     await expect(page.getByRole('button', { name: 'Unassign', exact: true })).toHaveAccessibleDescription(core.SCENE_OPEN.message);

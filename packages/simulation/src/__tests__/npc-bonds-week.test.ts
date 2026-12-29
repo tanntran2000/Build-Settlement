@@ -21,7 +21,7 @@ function fixture(count=2,seed=42):S{const s=town(seed);populate(s,Array<string>(
 function bytes(s:S){const r=serializeCharacterLifeSave(s);expect(r.success,'Fixture exports through real codec').toBe(true);if(!r.success)throw Error(r.error.message);return r.text;}
 function imported(s:S):S{const r=deserializeCharacterLifeSave(bytes(s));expect(r.success,'Fixture imports through real codec').toBe(true);if(!r.success)throw Error(r.error.message);expect(r.state).toStrictEqual(s);return r.state;}
 function pair(s:S,i=0,j=1,closeness=10,rivalry=0,lovers=false):core.NpcBond{const [a,b]=[s.npcs[i].character.id,s.npcs[j].character.id].sort();return {a,b,closeness,rivalry,lovers,since:1};}
-function home(s:S,index:number){Object.assign(s.npcs[index].household,{home:'estate-1',room:'room-3'});s.npcs[index].postTileId=null;}
+function home(s:S,index:number){Object.assign(s.npcs[index].household,{home:'estate-1',room:'room-3'});(s.npcs[index].postTileId=null, Reflect.set(s.npcs[index], 'postLead', s.npcs[index].postTileId !== null), s.npcs[index].postTileId);}
 function stage(s:S){const a=structuredClone(imported(s));a.city.world.week++;a.city.phase='report';for(const n of a.npcs)if(n.intent)n.intent.week=a.city.world.week;return a;}
 function run(s:S){const fn=api<BondStep>(simulation,'runBondStep','simulation'),next=stage(s);return {next,events:fn(next,{week:next.city.world.week,seed:next.city.world.worldMetadata.worldSeed})};}
 function interaction(s:S){const before=bytes(s),next=stage(s),r=runInteractionWeek(next,{week:next.city.world.week,seed:next.city.world.worldMetadata.worldSeed});expect(bytes(s)).toBe(before);return r;}
@@ -89,14 +89,14 @@ it('aggregates Mind pulls from the start values rather than updated neighbours',
   for(const [center,neighbour,want] of [[1,0,[0,1,1]],[99,100,[100,99,99]]] as const){const a=fixture(3);a.npcs.forEach((n,i)=>{n.life.mind=i===0?center:neighbour;});a.bonds=[pair(a,0,1,60),pair(a,0,2,60)];expect(run(a).next.npcs.map(n=>n.life.mind)).toStrictEqual(want);}
 });
 it('uses last weeks same home friendship and rivalry in work Stress',()=>{ // B019
-  for(const [closeness,rivalry,want] of [[60,0,12],[59,0,14],[0,59,14],[0,60,15],[60,60,13]]){const s=fixture();s.npcs[0].postTileId='field-1';s.npcs[0].life.stress=10;s.bonds=[pair(s,0,1,closeness,rivalry)];const input=imported(s),before=bytes(input),r=(runNpcLifeWeek as unknown as Life)(input.npcs,{week:s.city.world.week+1,authority:0,bonds:input.bonds});const expected=structuredClone(input.npcs[0].life);expected.stress=want;expect(r.npcs[0].life).toStrictEqual(expected);expect(bytes(input)).toBe(before);}
-  const s=fixture();s.npcs[0].life.stress=10;s.bonds=[pair(s,0,1,60,60)];const rest=(runNpcLifeWeek as unknown as Life)(s.npcs,{week:s.city.world.week+1,authority:0,bonds:s.bonds});expect(rest.npcs[0].life.stress).toBe(5);s.npcs[0].postTileId='field-1';home(s,1);expect((runNpcLifeWeek as unknown as Life)(s.npcs,{week:s.city.world.week+1,authority:0,bonds:s.bonds}).npcs[0].life.stress).toBe(14);
+  for(const [closeness,rivalry,want] of [[60,0,12],[59,0,14],[0,59,14],[0,60,15],[60,60,13]]){const s=fixture();(s.npcs[0].postTileId='field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId);s.npcs[0].life.stress=10;s.bonds=[pair(s,0,1,closeness,rivalry)];const input=imported(s),before=bytes(input),r=(runNpcLifeWeek as unknown as Life)(input.npcs,{week:s.city.world.week+1,authority:0,bonds:input.bonds});const expected=structuredClone(input.npcs[0].life);expected.stress=want;expect(r.npcs[0].life).toStrictEqual(expected);expect(bytes(input)).toBe(before);}
+  const s=fixture();s.npcs[0].life.stress=10;s.bonds=[pair(s,0,1,60,60)];const rest=(runNpcLifeWeek as unknown as Life)(s.npcs,{week:s.city.world.week+1,authority:0,bonds:s.bonds});expect(rest.npcs[0].life.stress).toBe(5);(s.npcs[0].postTileId='field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId);home(s,1);expect((runNpcLifeWeek as unknown as Life)(s.npcs,{week:s.city.world.week+1,authority:0,bonds:s.bonds}).npcs[0].life.stress).toBe(14);
 });
 it('rounds work Stress only after Authority lazy and home terms',()=>{ // B020
-  for(const [strength,friend,rival,authority,affection,want] of [[100,true,false,0,0,13],[100,false,false,0,0,16],[50,true,false,0,0,12],[0,true,false,70,70,11],[0,true,true,70,70,12]] as const){const s=fixture(3);s.npcs[0].postTileId='field-1';s.npcs[0].life.stress=10;s.npcs[0].character.relationshipToPlayer.affection=affection;s.npcs[0].household.will.flaw={id:'lazy',strength};if(friend||rival)s.bonds=[pair(s,0,1,friend?60:0,rival?60:0),pair(s,0,2,friend?60:0,rival?60:0)];const input=imported(s),r=(runNpcLifeWeek as unknown as Life)(input.npcs,{week:s.city.world.week+1,authority,bonds:input.bonds});expect(r.npcs[0].life.stress).toBe(want);}
+  for(const [strength,friend,rival,authority,affection,want] of [[100,true,false,0,0,13],[100,false,false,0,0,16],[50,true,false,0,0,12],[0,true,false,70,70,11],[0,true,true,70,70,12]] as const){const s=fixture(3);(s.npcs[0].postTileId='field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId);s.npcs[0].life.stress=10;s.npcs[0].character.relationshipToPlayer.affection=affection;s.npcs[0].household.will.flaw={id:'lazy',strength};if(friend||rival)s.bonds=[pair(s,0,1,friend?60:0,rival?60:0),pair(s,0,2,friend?60:0,rival?60:0)];const input=imported(s),r=(runNpcLifeWeek as unknown as Life)(input.npcs,{week:s.city.world.week+1,authority,bonds:input.bonds});expect(r.npcs[0].life.stress).toBe(want);}
 });
 it('applies a newly crossed friendship to the following weeks work only',()=>{ // B021
-  let s=fixture();s.npcs[0].postTileId='field-1';s.npcs[0].life.stress=40;s.bonds=[pair(s,0,1,59)];const first=end(imported(s));expect(first.next.npcs[0].life.stress).toBe(40);expect(first.next.bonds).toStrictEqual([{...s.bonds[0],closeness:62}]);s=ok(first.next,'NEXT_WEEK').next;const second=end(s);expect([first.next.npcs[0].life.stress,second.next.npcs[0].life.stress]).toStrictEqual([40,38]);expect(second.next.bonds).toStrictEqual([{...s.bonds[0],closeness:65}]);
+  let s=fixture();(s.npcs[0].postTileId='field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId);s.npcs[0].life.stress=40;s.bonds=[pair(s,0,1,59)];const first=end(imported(s));expect(first.next.npcs[0].life.stress).toBe(40);expect(first.next.bonds).toStrictEqual([{...s.bonds[0],closeness:62}]);s=ok(first.next,'NEXT_WEEK').next;const second=end(s);expect([first.next.npcs[0].life.stress,second.next.npcs[0].life.stress]).toStrictEqual([40,38]);expect(second.next.bonds).toStrictEqual([{...s.bonds[0],closeness:65}]);
 });
 it('adds rival jealousy before cap halving and trait scaling',()=>{ // B022
   for(const [rivalry,count,self,strength,want] of [[60,1,false,0,24],[59,1,false,0,22],[60,1,true,0,22],[60,1,false,100,28],[60,5,false,0,30],[60,0,false,0,15]] as const){const s=fixture();s.bonds=[pair(s,0,1,10,rivalry)];s.npcs[0].character.relationshipToPlayer.affection=60;s.npcs[0].character.emotions.jealousy=20;s.npcs[0].household.will.flaw={id:'jealous',strength};for(let seq=0;seq<count;seq++)s.player.actions.entries.push({seq,action:'talk',npcId:s.npcs[1].character.id,outcome:'done'});if(self)s.player.actions.entries.push({seq:s.player.actions.entries.length,action:'talk',npcId:s.npcs[0].character.id,outcome:'done'});const r=interaction(s);expect(r.session.npcs[0].character.emotions.jealousy).toBe(want);expect(r.session.bonds[0].rivalry).toBe(Math.max(0,rivalry-1));}
@@ -214,7 +214,7 @@ it('AstraR1 declining a request owns only the answered NPC drive records', () =>
 it('AstraR1 exhaustion and recovery ids are ordinal without reordering the roster', () => {
   const input = fixture();
   for (const [index, npc] of input.npcs.entries()) {
-    npc.postTileId = index === 0 ? 'field-1' : 'plain-1';
+    (npc.postTileId = index === 0 ? 'field-1' : 'plain-1', Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId);
     npc.life.stress = 95;
   }
   input.city.society!.order.authority = 0;
@@ -231,7 +231,7 @@ it('AstraR1 exhaustion and recovery ids are ordinal without reordering the roste
   expect(a.next.npcs.map(n => n.character.id)).toStrictEqual(ids);
   expect(b.next.npcs.map(n => n.character.id)).toStrictEqual([...ids].reverse());
   for (const state of [ordered, reversed]) for (const npc of state.npcs) {
-    npc.postTileId = null; npc.life.stress = 85; npc.life.working = false;
+    (npc.postTileId = null, Reflect.set(npc, 'postLead', npc.postTileId !== null), npc.postTileId); npc.life.stress = 85; npc.life.working = false;
   }
   const recovered = end(ordered), recoveredReversed = end(reversed);
   expect(recovered.report!.npcLife).toStrictEqual({ exhausted: [], recovered: ids, birthdays: [] });

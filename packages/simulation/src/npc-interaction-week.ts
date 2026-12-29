@@ -12,7 +12,7 @@ import { runWanderWeek } from './npc-wander-week.js';
 
 // The dispatcher owns this detached closing session, just as runMansionWeek
 // owns its Player/NPC inputs. No extra full-session clone is needed here.
-export function runInteractionWeek(session: CharacterLifeSessionState, input: { week: number; seed: number; worked?: ReadonlySet<string> }): {
+export function runInteractionWeek(session: CharacterLifeSessionState, input: { week: number; seed: number; worked?: ReadonlySet<string>; workedAt?: ReadonlyMap<string,string> }): {
   session: CharacterLifeSessionState; report: InteractionReport | undefined; recovered: string[];
 } {
   const wander = runWanderWeek(session, input);

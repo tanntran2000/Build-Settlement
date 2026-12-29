@@ -54,7 +54,7 @@ function bytes(state: Session): string {
 }
 
 function imported(state: Session): Session {
-  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-22', state });
+  const text = JSON.stringify({ format: 'haven.character-life-session.save', schemaVersion: 1, cityRulesetId: 'tile-society-23', state });
   const decoded = deserializeCharacterLifeSave(text);
   expect(decoded.success, 'Valid v17 hand-authored fixture must import through the real codec').toBe(true);
   if (!decoded.success) throw Error(decoded.error.message);
@@ -64,7 +64,7 @@ function imported(state: Session): Session {
 
 function handAuthoredV17(state: Session): Session {
   const next = structuredClone(state);
-  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-22');
+  Reflect.set(next.city.society!, 'rulesetId', 'tile-society-23');
   if (!next.player.actions) next.player.actions = { week: next.city.world.week, entries: [], pending: null };
   for (const npc of next.npcs) if (!npc.interaction) npc.interaction = structuredClone(EMPTY);
   return next;
@@ -100,7 +100,7 @@ it('ordered rest forecasts use the same paid-wage opening as End Week', () => {
     const candidate = handAuthoredV17(template); candidate.npcs[0].interaction.orderedRest = true; stock(candidate).gold = gold;
     const state = imported(candidate), before = bytes(state), opening = payNpcWages(state).session;
     const context = core.buildItemWeekContext(opening);
-    expect({ postSkills: context.postSkills, postTraits: context.postTraits }).toStrictEqual({ postSkills: {}, postTraits: {} });
+    expect({ posts: context.posts }).toStrictEqual({ posts: {} });
     expect(resolveWorkshopOperation(opening.city, opening.npcs)).toStrictEqual(resolveWorkshopOperation(opening.city, context));
     expect(forecastWorkshopOperation(state.city, state)).toStrictEqual(resolveWorkshopOperation(opening.city, context));
     expect(workshopForecast(state.city, state.npcs, 'spec-2', state)).toStrictEqual({ capacity, reason: capacity ? null : 'Idle this week: upkeep unpaid.' });

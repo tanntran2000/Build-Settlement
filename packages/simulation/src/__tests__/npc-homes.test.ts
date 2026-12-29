@@ -115,7 +115,7 @@ describe('NPC homes and v16 saves', () => {
     }
     expect([homeBeds(session.city, 'estate-1'), homeBeds(session.city, 'estate-2')]).toStrictEqual([10, 25]);
     const loaded = roundTrip(session);
-    expect([JSON.parse(loaded.text).cityRulesetId, loaded.state.city.society!.rulesetId]).toStrictEqual(['tile-society-22', 'tile-society-22']);
+    expect([JSON.parse(loaded.text).cityRulesetId, loaded.state.city.society!.rulesetId]).toStrictEqual(['tile-society-23', 'tile-society-23']);
   });
 
   it('rejects 45000 in generator data once the live tuning is 120000', () => {
@@ -149,7 +149,7 @@ describe('NPC homes and v16 saves', () => {
       (session: Populated) => { session.npcs[1].character.name = session.npcs[0].character.name; },
       (session: Populated) => { session.npcs[0].character.legalStatus = 'citizen'; },
       (session: Populated) => { session.npcs[0].household.obedience = -1; },
-      (session: Populated) => { session.npcs[0].household.home = 'estate-1'; session.npcs[0].household.room = 'room-3'; session.npcs[0].postTileId = 'field-1'; },
+      (session: Populated) => { session.npcs[0].household.home = 'estate-1'; session.npcs[0].household.room = 'room-3'; (session.npcs[0].postTileId = 'field-1', Reflect.set(session.npcs[0], 'postLead', session.npcs[0].postTileId !== null), session.npcs[0].postTileId); },
     ]) {
       const session = structuredClone(valid);
       mutate(session);

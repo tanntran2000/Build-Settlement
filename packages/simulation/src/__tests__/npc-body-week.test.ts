@@ -23,7 +23,7 @@ function fixture(seed = 42, count = 1): S {
   s.city.society!.stocksMilli = { stone: 1_000_000, wool: 1_000_000, cloth: 1_000_000, herbs: 1_000_000 };
   for (const n of s.npcs) {
     n.condition = core.freshCondition(); n.body = {}; n.ntr = core.emptyNtr(); n.interaction = core.createNpcInteraction();
-    n.postTileId = null; n.household.notice = null; n.household.obedience = 100;
+    (n.postTileId = null, Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId); n.household.notice = null; n.household.obedience = 100;
     if (n.household.contract) n.household.contract.weeksLeft = 1000;
     Object.assign(n.character.relationshipToPlayer, { affection: 39, attraction: 39, trust: 80, resentment: 0 });
     Object.assign(n.life, { stress: 20, mind: 39, working: true, arousal: 0, lust: 0 });
@@ -192,7 +192,7 @@ it.each([0, 1, 42, 2026])('D2_W09 seed %s replays real commands through both per
   const s = fixture(seed), id = s.npcs[0].character.id;
   rolls(salt => salt.endsWith(':consent') ? [0] : undefined);
   const acted = ok(s, 'NPC_ACTION', { npcId: id, action: 'intimacy', part: 'mouth' }).next;
-  acted.npcs[0].postTileId = 'field-1'; const before = saved(acted), a = end(acted), b = end(loaded(acted));
+  (acted.npcs[0].postTileId = 'field-1', Reflect.set(acted.npcs[0], 'postLead', acted.npcs[0].postTileId !== null), acted.npcs[0].postTileId); const before = saved(acted), a = end(acted), b = end(loaded(acted));
   const c = end(recordsToSession(structuredClone(sessionToRecords('d2a', acted))));
   expect(b).toStrictEqual(a); expect(c).toStrictEqual(a); expect(saved(acted)).toBe(before);
   const planning = (r: ReturnType<typeof end>) => saved(ok(r.next, 'NEXT_WEEK').next);
@@ -279,13 +279,13 @@ it('D2_H04 omitted worked, no worked, Mansion and resolved NTR harassment never 
 });
 it.each(['enabled', 'staff-short', 'materials-short', 'paused', 'demolished', 'no-post', 'not-working', 'rest', 'training', 'encounter', 'skip', 'exhausts', 'recovers'] as const)(
   'D2_H04 real END_WEEK captures opening worked for %s and reuses absence context', mode => {
-    let s = fixture(), n = s.npcs[0]; n.postTileId = 'field-1';
+    let s = fixture(), n = s.npcs[0]; (n.postTileId = 'field-1', Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId);
     if (mode === 'training') { s = ok(s, 'BUILD_ROOM', { typeId: 'training-yard' }).next; s = ok(s, 'SET_TRAINING', { npcId: n.character.id, skill: 'technical' }).next; n = s.npcs[0]; }
     const tile = (id: string) => s.city.tiles.find(t => t.id === id)!;
     if (mode === 'staff-short') tile('field-1').building!.workers = 0;
     if (mode === 'materials-short') {
       // A staffed processor with no wheat in stock and no farm to bring any this week.
-      s = ok(s, 'REPLACE', { tileId: 'plain-1', typeId: 'processor' }).next; n = s.npcs[0]; n.postTileId = 'plain-1';
+      s = ok(s, 'REPLACE', { tileId: 'plain-1', typeId: 'processor' }).next; n = s.npcs[0]; (n.postTileId = 'plain-1', Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId);
       for (const t of s.city.tiles) if (t.building?.typeId === 'farm') t.building = null;
       Object.assign(tile('plain-1').building!, { workers: 1, enabled: true }); stock(s).wheat = 0;
     }
@@ -294,7 +294,7 @@ it.each(['enabled', 'staff-short', 'materials-short', 'paused', 'demolished', 'n
       s = ok(s, 'REPLACE', { tileId: 'field-1', typeId: 'farm' }).next; n = s.npcs[0]; expect(n.postTileId).toBeNull();
     }
     expect(core.isLiveCharacterLifeSessionState(s), mode + ' opening fixture').toBe(true);
-    if (mode === 'no-post') n.postTileId = null;
+    if (mode === 'no-post') (n.postTileId = null, Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId);
     if (mode === 'not-working' || mode === 'recovers') { n.life.working = false; n.life.stress = mode === 'recovers' ? 0 : 100; }
     if (mode === 'rest') n.interaction.orderedRest = true;
     if (mode === 'encounter') due(s, 'encounter', 'hand');

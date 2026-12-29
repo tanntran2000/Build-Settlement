@@ -39,7 +39,7 @@ export function ntrFixture(): NtrSession {
   n.household.contract = { weeksLeft: 100, wageMilli: 1000, unpaidWeeks: 0, stressHits: 0 };
   n.household.will = { preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 } };
   Object.assign(n.life, { mind: 80, stress: 20, working: true, lust: 0, arousal: 0 });
-  n.life.history = { counters: {}, recent: [] }; n.postTileId = null;
+  n.life.history = { counters: {}, recent: [] }; (n.postTileId = null, Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId);
   n.interaction = core.createNpcInteraction(); n.intent = null; n.arc = { stage: 0, stageWeek: 1, road: null }; n.secret = null;
   n.ntr = { ...core.emptyNtr(), regulars: [{ id: 'r1', name: 'Aldric', socialClass: 'makers' },
     { id: 'r2', name: 'Bram', socialClass: 'free' }, { id: 'r3', name: 'Corwin', socialClass: 'merchants' }],

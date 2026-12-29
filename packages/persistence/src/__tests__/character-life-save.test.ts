@@ -13,11 +13,11 @@ const INCOMPATIBLE = 'Not a Character Life checkpoint of a supported version. No
 const INVALID_STATE = 'Checkpoint must contain a valid complete Character Life session in Planning.';
 
 it('round-trips a valid session as detached data in its own format', () => {
-  const s = session(); s.npcs[0].postTileId = 'field-1';
+  const s = session(); (s.npcs[0].postTileId = 'field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId);
   const before = structuredClone(s), text = encode(s);
   expect(CHARACTER_LIFE_SAVE_FORMAT).toBe('haven.character-life-session.save');
   const { format, schemaVersion, cityRulesetId } = JSON.parse(text);
-  expect({ format, schemaVersion, cityRulesetId }).toEqual({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-22' });
+  expect({ format, schemaVersion, cityRulesetId }).toEqual({ format: CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-23' });
   expect(Object.keys(JSON.parse(text))).toEqual(['format', 'schemaVersion', 'cityRulesetId', 'state']);
   const loaded = deserializeCharacterLifeSave(text);
   expect(loaded).toEqual({ success: true, state: before });
@@ -91,6 +91,6 @@ it('gives identical results on repeated operations', () => {
 
 it('keeps the generic incompatible message for a v3 envelope with the wrong format', () => {
  const value=envelope();value.format='wrong.format';
- expect(value.cityRulesetId).toBe('tile-society-22');
+ expect(value.cityRulesetId).toBe('tile-society-23');
  expect(deserializeCharacterLifeSave(JSON.stringify(value))).toEqual({success:false,error:{code:'INCOMPATIBLE_SAVE',message:INCOMPATIBLE}});
 });

@@ -23,7 +23,7 @@ function fixture(count = 1, seed = 42): S {
   s.player.actions = core.createPlayerActionLog(s.city.world.week, false); s.player.purse.moneyMilli = 1_000_000;
   for (const n of s.npcs) {
     n.condition = core.freshCondition(); n.body = {}; n.ntr = core.emptyNtr(); n.interaction = core.createNpcInteraction();
-    n.postTileId = null; n.household.notice = null; n.household.obedience = 100;
+    (n.postTileId = null, Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId); n.household.notice = null; n.household.obedience = 100;
     n.household.contract = { weeksLeft: 1000, wageMilli: 1000, unpaidWeeks: 0, stressHits: 0 };
     n.household.will = { preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 } };
     for (const key of core.REQUIRED_RELATIONSHIP) n.character.relationshipToPlayer[key] = 20;
@@ -181,7 +181,7 @@ it('D2_Y08 preserves the same-End-Week next plan and warning after a stray', () 
   expect(r.report!.body).toBeUndefined(); expect(r.report!.ntr!.some(row => /Went looking/.test(row.text))).toBe(false);
 });
 it('D2_Y08 stray leaves full production and absence reports byte-identical', () => {
-  const s = fixture(); Object.assign(s.npcs[0].life, { working: true, stress: 0 }); s.npcs[0].postTileId = 'field-1'; s.npcs[0].interaction.weeksNeglected = 6;
+  const s = fixture(); Object.assign(s.npcs[0].life, { working: true, stress: 0 }); (s.npcs[0].postTileId = 'field-1', Reflect.set(s.npcs[0], 'postLead', s.npcs[0].postTileId !== null), s.npcs[0].postTileId); s.npcs[0].interaction.weeksNeglected = 6;
   const reports: string[] = [];
   for (const hit of [false, true]) {
     rolls(salt => salt.startsWith('stray:') ? [hit ? 0 : 0.999999, 0, 0, 0] : salt.startsWith('harass:') ? [0.999999] : undefined);

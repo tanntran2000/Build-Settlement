@@ -40,7 +40,7 @@ function fixture(count = 1): S {
     for (const key of core.REQUIRED_RELATIONSHIP) n.character.relationshipToPlayer[key] = 50;
     for (const key of core.REQUIRED_EMOTIONS) n.character.emotions[key] = 0;
     Object.assign(n.character.needs, { intimacy: 100, recognition: 100 }); Object.assign(n.life, { mind: 50, stress: 20, working: true, lust: 0, arousal: 0 });
-    n.life.history = { counters: {}, recent: [] }; n.postTileId = null; n.interaction = core.createNpcInteraction();
+    n.life.history = { counters: {}, recent: [] }; (n.postTileId = null, Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId); n.interaction = core.createNpcInteraction();
     n.intent = null; n.arc = { stage: 0, stageWeek: s.city.world.week, road: null }; n.secret = null;
   }); s.bonds = []; return imported(s);
 }

@@ -1,7 +1,7 @@
 import {payNpcWages} from '../../simulation/src/household-week.js';
-import {buildItemWeekContext} from '@haven/core';
+import {buildItemWeekContext, buildPostTeams, teamBonus} from '@haven/core';
 import { isCondom, lipstickColour, NPC_LIPSTICK, SCENE_OPEN, ITEM_CATALOG, ITEM_TRIAL, effectiveSkills, buildingWorkerCap, TRIAL_BUILDINGS, OUTSIDE_TRIAL, type ItemDefinition, type ItemInstance, type ItemsState, type Slot, type CharacterLifeSessionState, type Skill, type TileTrialState, type ItemWeekReport } from '@haven/core';
-import { BASIC_PIECES, gearWeek, wornGear, takeOffPercent, NPC_BONDS, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, npcCityPostActive, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
+import { BASIC_PIECES, gearWeek, wornGear, takeOffPercent, NPC_BONDS, NPC_CONDITION, NPC_ONLY_SLOTS, npcOutfit, outfitWeek, CRAFT_TRIAL, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, RECIPES, type WorldNpc } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
 import { forecastWorkshopOperation } from './society-view.js';
 import { projectMansionWeek } from './mansion-projection.js';
@@ -188,20 +188,14 @@ export function craftingRecipes(state:TileTrialState,tileId:string,moneyMilli:nu
   });
 }
 
-function postedEquipment(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string) {
-  // A patient misses her post for the week of her surgery.
-  const npc=npcs.find(n=>n.postTileId===tileId&&npcCityPostActive(n)&&n.life.working&&n.condition.surgeryWeek!==state.world.week),equipped=state.society!.items.equipped;
-  const worn=npc?Object.values(Object.hasOwn(equipped,npc.character.id)?equipped[npc.character.id]:{}).map(item=>ITEM_CATALOG[item.defId]):[];
-  return {npc,worn};
-}
-
 export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],tileId:string,session?:CharacterLifeSessionState):{capacity:number;reason:string|null}|undefined {
   try {
     const opening=session?payNpcWages(session).session:undefined;
     const city=opening?.city??state,roster=opening?.npcs??npcs;
     const b=city.tiles.find(t=>t.id===tileId)?.building;
     if(!b||!['smithy','hospital','drug-store'].includes(b.typeId))return {capacity:0,reason:'No workshop selected.'};
-    const operation=resolveWorkshopOperation(city,opening?buildItemWeekContext(opening):roster).byTile[tileId];
+    const ctx=opening?buildItemWeekContext(opening):{posts:buildPostTeams(city,roster)};
+    const operation=resolveWorkshopOperation(city,opening?ctx as ReturnType<typeof buildItemWeekContext>:roster).byTile[tileId];
     if(!operation.operating){
       const reason=operation.reason==='disabled'?'Idle this week: workshop paused.':
         operation.reason==='upkeep'?'Idle this week: upkeep unpaid.':
@@ -209,9 +203,8 @@ export function workshopForecast(state:TileTrialState,npcs:readonly WorldNpc[],t
         b.workers===0?'Idle this week: no workers.':'Idle this week: Hospital is not fully staffed.';
       return {capacity:0,reason};
     }
-    const {npc,worn}=postedEquipment(city,roster,tileId);
-    const skill=npc?effectiveSkills(npc.character.skills,worn,npc.character.socialClass,b.typeId)[b.typeId==='smithy'?'technical':'medical']:0;
-    return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+CRAFT_TRIAL.skillSteps.filter(step=>skill>=step).length,reason:null};
+
+    return {capacity:(b.typeId==='drug-store'?CRAFT_TRIAL.drugStoreBase:b.workers)+teamBonus(ctx.posts[tileId],skills=>CRAFT_TRIAL.skillSteps.filter(step=>skills[b.typeId==='smithy'?'technical':'medical']>=step).length),reason:null};
   } catch {
     // Imported checkpoints can exceed safe arithmetic in the weekly projection.
     return undefined;

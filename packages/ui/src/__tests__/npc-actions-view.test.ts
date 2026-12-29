@@ -30,7 +30,7 @@ function normalize(n: N, name: string) {
   Object.assign(n.character.relationshipToPlayer, { affection: 60, attraction: 20, trust: 40 });
   Object.assign(n.character.emotions, { shame: 0, jealousy: 0 });
   Object.assign(n.life, { mind: 50, stress: 20, working: true, lust: 20, arousal: 0 });
-  n.life.history = { counters: {}, recent: [] }; n.interaction = core.createNpcInteraction(); n.postTileId = null;
+  n.life.history = { counters: {}, recent: [] }; n.interaction = core.createNpcInteraction(); (n.postTileId = null, Reflect.set(n, 'postLead', n.postTileId !== null), n.postTileId);
 }
 function fixture(count = 1): S {
   let s = town(42); populate(s, Array<string>(count).fill('estate-2'));
@@ -40,10 +40,10 @@ function fixture(count = 1): S {
   s.npcs.forEach((n, i) => normalize(n, i === 0 ? 'Rhea' : 'Sela'));
   s = ok(s, 'BUILD', { tileId: 'service-1', typeId: 'tavern' }).next;
   s = ok(s, 'SET_WORKERS', { tileId: 'service-1', workers: core.buildingWorkerCap('tavern', 1) }).next;
-  npc(s).postTileId = 'field-1'; s.city.society!.items.storage = [{ item: { id: 1, defId: 'common-ring' }, expiresWeek: s.city.world.week + 2 }];
+  (npc(s).postTileId = 'field-1', Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); s.city.society!.items.storage = [{ item: { id: 1, defId: 'common-ring' }, expiresWeek: s.city.world.week + 2 }];
   s.city.society!.items.nextItemId = 2; return imported(s);
 }
-function slave(s = fixture()): S { const g = core.generateNpc(42, 1, 'slave-market', 0); s.npcs[0] = g.npc; s.profiles[0] = g.profile; normalize(npc(s), 'Rhea'); npc(s).postTileId = 'field-1'; return imported(s); }
+function slave(s = fixture()): S { const g = core.generateNpc(42, 1, 'slave-market', 0); s.npcs[0] = g.npc; s.profiles[0] = g.profile; normalize(npc(s), 'Rhea'); (npc(s).postTileId = 'field-1', Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); return imported(s); }
 function zero(): S { const s = slave(); for (const k of core.REQUIRED_RELATIONSHIP) npc(s).character.relationshipToPlayer[k] = 0; npc(s).household.obedience = 0; npc(s).life.stress = 0; npc(s).life.lust = 0; return imported(s); }
 function pending(s = fixture(), action: 'date' | 'intimacy' = 'date', part: core.SexPart | null = null): S {
   s.player.actions.entries = [{ seq: 0, action, npcId: npc(s).character.id, outcome: 'refused' }];
@@ -99,10 +99,10 @@ it('reads actual storage identity for Gift', () => { // A008
   const ready = fixture(); expect(project(ready)).toStrictEqual(expected(ready));
 });
 it('checks already resting before the city post', () => { // A009
-  const s = fixture(); npc(s).postTileId = null; npc(s).interaction.orderedRest = true;
+  const s = fixture(); (npc(s).postTileId = null, Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); npc(s).interaction.orderedRest = true;
   expect(button(project(imported(s)), 'orderRest')).toStrictEqual(denied(s, 'orderRest', 'This NPC is already resting this week.'));
   npc(s).interaction.orderedRest = false; expect(button(project(imported(s)), 'orderRest')).toStrictEqual(denied(s, 'orderRest', 'This NPC has no city post.'));
-  npc(s).postTileId = 'field-1'; expect(project(imported(s))).toStrictEqual(expected(s));
+  (npc(s).postTileId = 'field-1', Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); expect(project(imported(s))).toStrictEqual(expected(s));
 });
 it('returns the core consent bands at all four edges', () => { // A010
   for (const [value, band] of [[39, 'Unlikely'], [40, 'Uncertain'], [69, 'Uncertain'], [70, 'Likely']] as const) {
@@ -118,7 +118,7 @@ it('returns three largest core factors in stable order', () => { // A011
 it('computes the Intimacy view through the same core helper', () => { // A012
   for (const trait of ['privacy', 'novelty']) {
     const s = fixture(); npc(s).household.will.preference = { id: trait, strength: 100 }; npc(s).interaction.lastActionWeek.intimacy = s.player.actions.week - 1;
-    if (trait === 'privacy') { Object.assign(npc(s).household, { home: 'estate-1', room: 'room-3' }); npc(s).postTileId = null; }
+    if (trait === 'privacy') { Object.assign(npc(s).household, { home: 'estate-1', room: 'room-3' }); (npc(s).postTileId = null, Reflect.set(npc(s), 'postLead', npc(s).postTileId !== null), npc(s).postTileId); }
     const state = imported(s), chance = core.consentChance(state, npc(state), 'intimacy'), before = bytes(state);
     expect(button(project(state), 'intimacy')).toStrictEqual({ action: 'intimacy', enabled: true, reason: null, band: chance.band, factors: chance.factors }); expect(bytes(state)).toBe(before);
   }
