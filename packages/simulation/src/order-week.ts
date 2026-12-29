@@ -1,4 +1,4 @@
-import { teamBonus, societySoldiers, garrisonSecurity, lawTerms, type LawTerms, ORDER_TRIAL as O, SOCIETY_BUILDINGS, societyPlot, societyPopulation, buildingWorkerCap,trialBuilding, securityTarget, crimeTarget, authorityTarget, driftToward, ITEM_TRIAL, type ItemWeekContext, type OrderFacts, type OrderReport, type TileTrialState } from '@haven/core';
+import { trainedSoldiers, teamBonus, societySoldiers, garrisonSecurity, lawTerms, type LawTerms, ORDER_TRIAL as O, SOCIETY_BUILDINGS, societyPlot, societyPopulation, buildingWorkerCap,trialBuilding, securityTarget, crimeTarget, authorityTarget, driftToward, ITEM_TRIAL, type ItemWeekContext, type OrderFacts, type OrderReport, type TileTrialState } from '@haven/core';
 
 const classes=['free','makers','luminaries','merchants'] as const;
 export function orderFacts(s:TileTrialState,fundedTileIds:ReadonlySet<string>,terms:LawTerms=lawTerms([])):OrderFacts {
@@ -14,6 +14,8 @@ export function orderFacts(s:TileTrialState,fundedTileIds:ReadonlySet<string>,te
   else if(SOCIETY_BUILDINGS[b.typeId]?.tier==='slum')facts.slumOther++;
   if(b.typeId==='town-hall')facts.townHallStaffed=true;
  }
+ const trained = trainedSoldiers(s,fundedTileIds);
+ if (trained) facts.trainedSoldiers = trained;
  return facts;
 }
 export function authorityTaxBps(authority:number):number {return (authority-50)*O.tax.bpsPerPoint;}

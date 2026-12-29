@@ -14,6 +14,7 @@ import { resolveTrialImmigration } from "./tile-trial-immigration.js";
 import { PROCESSOR_FOOD_PER_BATCH_MILLI,PROCESSOR_MAX_BATCHES,PROCESSOR_WHEAT_PER_BATCH_MILLI } from "./weekly.js";
 import { homeUpkeepMilli, mansionUpkeepFunded, MANSION_TILE_ID } from '@haven/core';
 import type { MansionWeekCharge } from './mansion-week.js';
+import { runGarrisonWeek } from './garrison-week.js';
 
 export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPenalty=0,mansion?:MansionWeekCharge): Readonly<TileTrialReport> {
   if (!s.society || !s.goodsStock) throw Error('Invalid society city.');
@@ -123,7 +124,7 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
   const mansionAuthority = mansion && (() => {
     const { plain, paid, upkeepMilli } = mansion.terms;
     if (plain.authority === paid.authority && plain.fatalChanceBps === paid.fatalChanceBps) return plain.authority;
-    preparedCrime = prepareCrimeWeek(s, operatingIds, crimeRandom(s.world.worldMetadata.worldSeed, s.world.week - 1));
+    preparedCrime = prepareCrimeWeek(s, operatingIds, crimeRandom(s.world.worldMetadata.worldSeed, s.world.week - 1),ctx);
     fundedAfterTheft = mansionUpkeepFunded(s, upkeepMilli, stocks.gold - preparedCrime.goldLossMilli);
     const effects = fundedAfterTheft ? paid : plain;
     fatalReduction = effects.fatalChanceBps;
@@ -139,6 +140,7 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
   if(lawPromise?.outcome==='broken')societyReport.classes[lawPromise.group].satisfactionAfter=s.society.satisfaction[lawPromise.group];
   const laws={inForce:[...s.society.laws.active],costs:lawGold.costs,unfunded:lawGold.unfunded,incomeMilli:lawIncomeMilli,promise:lawPromise};
   const crimeEvent=resolveCrimeWeek(s,operatingIds,undefined,ctx,fatalReduction,preparedCrime,mansion?.terms.wife);
+  const garrison=runGarrisonWeek(s,ctx?.posts??{},operatingIds);
   if(immigration&&crimeEvent.event?.soldiersKilled)immigration=Object.freeze({...immigration,populationAfter:societyPopulation(s.society)});
   const crisis=s.society.crisis.fallCause==='assassination'?undefined:resolveCrisisWeek(s,{foodDemandMilli,foodConsumedMilli});
   const items=resolveItemWeek(s,ctx,hospitalOperated,crisis?.stageBefore==='rebellion',materialPosts);
@@ -168,7 +170,8 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
     householdUpkeep.paidMilli = trialSafe(householdUpkeep.paidMilli + due);
   }
   const goods = Object.freeze({ demandMilli, servedMilli, fulfillmentBps, woodUsed, ironUsed, revenueMilli });
-  return Object.freeze({ items, laws, crimeEvent, ...(crisis ? {crisis} : {}), order, outside, week: s.world.week - 1, before: Object.freeze(before), after: Object.freeze({ ...stocks }), taxMilli, farmBatchGoldMilli, farmExtraUpkeepMilli, upkeepPaidMilli, unpaidUpkeepMilli, foodDemandMilli, foodConsumedMilli, happinessBefore, happinessAfter: s.happiness, goods, ...(goodsStock ? { goodsStock } : {}), ...(societyReport ? { society:societyReport,luxuryImportedMilli,trainingGoldMilli } : {}), activities: Object.freeze(activities), ...(immigration ? { immigration } : {}), ...(householdUpkeep ? { householdUpkeep: Object.freeze(householdUpkeep) } : {}) });
+  const training = garrison.length ? { garrison } : {};
+  return Object.freeze({ ...training, items, laws, crimeEvent, ...(crisis ? {crisis} : {}), order, outside, week: s.world.week - 1, before: Object.freeze(before), after: Object.freeze({ ...stocks }), taxMilli, farmBatchGoldMilli, farmExtraUpkeepMilli, upkeepPaidMilli, unpaidUpkeepMilli, foodDemandMilli, foodConsumedMilli, happinessBefore, happinessAfter: s.happiness, goods, ...(goodsStock ? { goodsStock } : {}), ...(societyReport ? { society:societyReport,luxuryImportedMilli,trainingGoldMilli } : {}), activities: Object.freeze(activities), ...(immigration ? { immigration } : {}), ...(householdUpkeep ? { householdUpkeep: Object.freeze(householdUpkeep) } : {}) });
 }
 
 function resolveItemWeek(s:TileTrialState,ctx:ItemWeekContext|undefined,hospitalOperated:boolean,wasRebellion:boolean,materialPosts:readonly {tileId:string;typeId:string}[]):ItemWeekReport {

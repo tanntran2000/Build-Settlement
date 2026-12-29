@@ -119,3 +119,8 @@ export function buildPostWork(city: TileTrialState, npcs: readonly WorldNpc[], b
 export function buildPostTeams(city: TileTrialState, npcs: readonly WorldNpc[], bonds: readonly NpcBond[] = []): Record<string, PostTeam> {
   return buildPostWork(city, npcs, bonds).posts;
 }
+export function garrisonTrainingTerms(team: PostTeam | undefined) {
+  const lead = team?.members.find(member => member.lead);
+  const data = NPC_POSTS.training, good = !!lead && lead.skills.combat >= data.goodCombat;
+  return { hasLead: !!lead, weeks: good ? data.goodWeeks : data.weeks, volunteers: good ? data.goodVolunteers : data.volunteers };
+}
