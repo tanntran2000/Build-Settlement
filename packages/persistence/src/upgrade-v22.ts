@@ -1,5 +1,6 @@
 import { hasWeeklyKeys, isTileTrialState, isWorldSessionState, isNpcWorldSessionState, isCharacterLifeSessionState, SOCIETY_RULESET, type TileTrialState, type WorldSessionState, type NpcWorldSessionState, type CharacterLifeSessionState } from '@haven/core';
 import { captureSaveData } from './world-session-save.js';
+import { recoverV18NtrPlans } from './character-life-save.js';
 export const V22_RULESET = 'tile-society-22';
 type Data = Record<string, unknown>;
 const record = (raw: unknown): raw is Data => !!raw && typeof raw === 'object' && !Array.isArray(raw);
@@ -10,7 +11,7 @@ function city(raw: unknown): boolean {
   raw.society.garrison = {};
   return true;
 }
-function roster(raw: unknown): boolean {
+export function upgradeV22NpcRows(raw: unknown): boolean {
   if (!Array.isArray(raw))
     return false;
   for (const npc of raw) {
@@ -36,10 +37,13 @@ export function upgradeV22WorldSession(raw: unknown): WorldSessionState | null {
   return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside']) && city(copy.city), isWorldSessionState);
 }
 export function upgradeV22NpcWorldSession(raw: unknown): NpcWorldSessionState | null {
-  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds']) && city(copy.city) && roster(copy.npcs), isNpcWorldSessionState);
+  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds']) && city(copy.city) && upgradeV22NpcRows(copy.npcs), isNpcWorldSessionState);
 }
 export function upgradeV22Session(raw: unknown, week: number): CharacterLifeSessionState | null {
   if (!Number.isSafeInteger(week) || week < 1)
     return null;
-  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) && record(copy.city) && record(copy.city.world) && copy.city.world.week === week && city(copy.city) && roster(copy.npcs), isCharacterLifeSessionState);
+  return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) &&
+    record(copy.city) && record(copy.city.world) && copy.city.world.week === week &&
+    city(copy.city) && upgradeV22NpcRows(copy.npcs),
+    (copy): copy is CharacterLifeSessionState => recoverV18NtrPlans(copy, isCharacterLifeSessionState));
 }
