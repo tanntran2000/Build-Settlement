@@ -1,0 +1,152 @@
+diff --git a/packages/ui/src/__tests__/garrison-view.test.ts b/packages/ui/src/__tests__/garrison-view.test.ts
+index ee63ce23..85859315 100644
+--- a/packages/ui/src/__tests__/garrison-view.test.ts
++++ b/packages/ui/src/__tests__/garrison-view.test.ts
+@@ -4,8 +4,8 @@ import { soldiersRow, garrisonReportLine, crimeChanceRow } from '../society-view
+ it.each([[0,0],[1,0],[6,3]])('renders %i soldiers and report bonus', (n,g)=>{
+  const city=createSocietyState();
+  city.tiles[0].building={typeId:'military-barracks',level:2,workers:n,enabled:true};
+- expect(soldiersRow(city)).toBe(`Soldiers ${n} · Garrison +${g} Security`);
+- expect(garrisonReportLine({order:{soldiers:n,garrisonSecurity:g}} as TileTrialReport)).toBe(n===1?'Garrison: 1 soldier, Security +0.':`Garrison: ${n} soldiers, Security +${g}.`);
++ expect(soldiersRow(city)).toBe(`Garrison ${n} · +${g} Security`);
++ expect(garrisonReportLine({order:{soldiers:n,garrisonSecurity:g}} as TileTrialReport)).toBe(`Garrison: ${n} on duty, Security +${g}.`);
+ });
+ it('renders no garrison line without an order report',()=>expect(garrisonReportLine({} as TileTrialReport)).toBe(''));
+ it.each([0,1,2])('adds idle chance once with %i idle Watch Houses',n=>{
+diff --git a/tests/e2e/character-life-boundary.spec.ts b/tests/e2e/character-life-boundary.spec.ts
+index dbe970c3..3cce6143 100644
+--- a/tests/e2e/character-life-boundary.spec.ts
++++ b/tests/e2e/character-life-boundary.spec.ts
+@@ -264,12 +264,19 @@ async function uiParity(page: Page, o: Observation, fullReport: Readonly<TileTri
+       await expect(card.getByRole('combobox')).toHaveCount(0);
+     } else if (o.freeManagerSlots.length) {
+       const slots = card.getByLabel(`Manager post for ${npc.name}`, { exact: true });
+-      expect(await slots.locator('option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value))).toEqual(o.freeManagerSlots.map(s => s.tileId));
+-      await expect(slots.locator('option')).toHaveText(o.freeManagerSlots.map(s => s.label));
++      const free = slots.locator('option:not([disabled])'), full = slots.locator('option[disabled]');
++      expect(await free.evaluateAll(options => options.map(o => (o as HTMLOptionElement).value))).toEqual(o.freeManagerSlots.map(s => s.tileId));
++      for (const [i, slot] of o.freeManagerSlots.entries()) {
++        const text = await free.nth(i).textContent(), place = slot.label.replace('Manager — ', '');
++        expect(text!.startsWith(`${place} · `)).toBe(true);
++        expect(text!.slice(place.length)).toMatch(/^ · [1-3] of [1-3] places free · (leads|helps) · (output|item discount|Security|Authority|orders) \+\d+( %)?$/);
++      }
++      for (const text of await full.allTextContents()) expect(text).toMatch(/ · Every place there is taken\.$/);
++      expect(await slots.locator('option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).disabled))).toEqual([...o.freeManagerSlots.map(() => false), ...Array(await full.count()).fill(true)]);
+       await expect(slots).toBeEnabled({ enabled: !locked });
+       await expect(button(card, 'Assign')).toBeEnabled({ enabled: !locked });
+     } else {
+-      await expect(card.getByRole('combobox')).toHaveCount(0);
++      for (const option of await card.getByRole('combobox').locator('option').all()) await expect(option).toBeDisabled();
+       for (const reason of o.disabledReasons.filter(r => !r.startsWith('Choose Plan'))) await expect(card.getByText(reason, { exact: true })).toBeVisible();
+     }
+   }
+diff --git a/tests/e2e/character-life-navigation.spec.ts b/tests/e2e/character-life-navigation.spec.ts
+index 9e6d4ad1..cc785a11 100644
+--- a/tests/e2e/character-life-navigation.spec.ts
++++ b/tests/e2e/character-life-navigation.spec.ts
+@@ -537,13 +537,13 @@ test('NPC Work uses the displayed post and reports stale choices locally', async
+   await expect(window.getByTestId(`npc-post-${BROWSER_NPC_IDS[1]}`)).toHaveText('Post: Manager — Food Processor (plain-1)');
+   await selectPerson(page, BROWSER_NPC_IDS[0]);
+   await expect(slots).toHaveValue('plain-1');
+-  await expect(slots.locator('option:checked')).toHaveText('Food Processor · Every place there is taken.');
++  await expect(slots.locator('option:checked')).toHaveText('Food Processor (plain-1) · Every place there is taken.');
+   const revision = await page.getByTestId('life-shell').getAttribute('data-revision');
+   await window.getByRole('button', { name: 'Assign', exact: true }).click();
+   await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
+   await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', revision!);
+   await expect(slots).toHaveValue('field-1');
+-  await expect(slots.locator('option')).toHaveText(['Farm · 1 of 2 places free · helps · output +0 %', 'Food Processor · Every place there is taken.']);
++  await expect(slots.locator('option')).toHaveText(['Farm (field-1) · 1 of 2 places free · helps · output +0 %', 'Food Processor (plain-1) · Every place there is taken.']);
+   await go(page, 'help'); await go(page, 'characters');
+   await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
+   await selectPerson(page, BROWSER_NPC_IDS[1]);
+@@ -566,7 +566,7 @@ test('NPC Work uses the displayed post and reports stale choices locally', async
+   await selectPerson(page, BROWSER_NPC_IDS[2]); await selectArea(page, 'Work');
+   await expect(window.getByText('No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.', { exact: true })).toBeVisible();
+   await expect(window.getByRole('combobox')).toHaveCount(1);
+-  await expect(window.getByRole('combobox').locator('option')).toHaveText(['Farm · Every place there is taken.', 'Food Processor · Every place there is taken.']);
++  await expect(window.getByRole('combobox').locator('option')).toHaveText(['Farm (field-1) · Every place there is taken.', 'Food Processor (plain-1) · Every place there is taken.']);
+   for(const option of await window.getByRole('combobox').locator('option').all())await expect(option).toBeDisabled();
+   await selectPerson(page, BROWSER_NPC_IDS[0]); await selectArea(page, 'Work');
+   await page.getByTestId('life-end-week').click(); await go(page, 'characters');
+@@ -1303,7 +1303,7 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 812
+       await person(BROWSER_NPC_IDS[2]); await work();
+       await expect(win.getByText('No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.', { exact: true })).toBeVisible();
+       await expect(win.getByRole('combobox')).toHaveCount(1);
+-      await expect(win.getByRole('combobox').locator('option')).toHaveText(['Farm · Every place there is taken.', 'Food Processor · Every place there is taken.']);
++      await expect(win.getByRole('combobox').locator('option')).toHaveText(['Farm (field-1) · Every place there is taken.', 'Food Processor (plain-1) · Every place there is taken.']);
+       for(const option of await win.getByRole('combobox').locator('option').all())await expect(option).toBeDisabled();
+       await person('player'); await work();
+       await expect(win.getByRole('tabpanel').locator('p')).toHaveText(['Leader of Haven.', 'Player work is not available yet.']);
+diff --git a/tests/e2e/crime.spec.ts b/tests/e2e/crime.spec.ts
+index 7290221d..5338b916 100644
+--- a/tests/e2e/crime.spec.ts
++++ b/tests/e2e/crime.spec.ts
+@@ -14,7 +14,7 @@ for(const kind of ['robbery','raid','wound'] as const)test(`${kind} report and r
+  await openReportDetails(page,'captain');
+  const region=page.getByRole('region',{name:'Crime',exact:true});
+  if(kind==='robbery'){expect(e.kind).toBe('robbery');expect(e.lossMilli).toBeGreaterThan(0);await expect(region.locator('p')).toHaveText(`A gang robbed the ${e.target==='gold'?'treasury':'stores'}: −${reportUnits(e.lossMilli!)} ${e.target![0].toUpperCase()+e.target!.slice(1)}.`);}
+- if(kind==='raid'){expect(e.kind).toBe('raid');expect(e.soldiersKilled).toBeGreaterThan(0);await expect(region.locator('p')).toHaveText(`A gang attacked the garrison: ${e.soldiersKilled} soldier${e.soldiersKilled===1?'':'s'} died.`);expect(societyPopulation(result.next.city.society!)).toBe(result.report.immigration!.populationAfter);}
++ if(kind==='raid'){expect(e.kind).toBe('raid');expect(e.soldiersKilled).toBeGreaterThan(0);await expect(region.locator('p')).toHaveText(`A gang attacked the garrison. ${e.soldiersKilled} died.`);expect(societyPopulation(result.next.city.society!)).toBe(result.report.immigration!.populationAfter);}
+  if(kind==='wound'){expect(e.outcome).toBe('wounded');await expect(region.locator('p')).toHaveText('An assassin wounded you: health −20, Standing −5, Authority −5.');expect(result.next.player.character.health).toBe(81);}
+  await fit(page);await button(page,'Plan next week').click();const actual=await exportLife(page);const planned=executeCharacterLifeCommand(result.next,{type:'NEXT_WEEK',expectedRevision:result.next.city.revision});if(!planned.success)throw Error(planned.error.message);expect(actual).toEqual(planned.next);
+  if(kind==='raid')expect(societyPopulation(actual.city.society!)).toBe(societyPopulation(result.next.city.society!));
+diff --git a/tests/e2e/garrison.spec.ts b/tests/e2e/garrison.spec.ts
+index f45013af..24053292 100644
+--- a/tests/e2e/garrison.spec.ts
++++ b/tests/e2e/garrison.spec.ts
+@@ -7,20 +7,20 @@ const button=(page:Page,name:string)=>page.getByRole('button',{name,exact:true})
+ async function fits(page:Page){for(const width of [375,1280]){await page.setViewportSize({width,height:900});expect(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth)).toBe(true);}}
+ test('New Game shows zero soldiers and fits both widths',async({page})=>{
+  await page.goto('/?mode=world-life');await button(page,'New Game').click();await page.getByLabel('Name',{exact:true}).fill('Garrison Keeper');await page.getByRole('tab',{name:'Review',exact:true}).click();await button(page,'Create character').click();await expect(page.getByTestId('life-shell')).toBeVisible();
+- await page.locator('#life-nav-information').click();await expect(page.getByTestId('trial-soldiers')).toHaveText('Soldiers 0 \u00b7 Garrison +0 Security');await fits(page);
++ await page.locator('#life-nav-information').click();await expect(page.getByTestId('trial-soldiers')).toHaveText('Garrison 0 \u00b7 +0 Security');await fits(page);
+ });
+ test('Watch House staffing, level-two capacity and three-worker refusal',async({page})=>{
+  const s=makeLife();Object.assign(s.city.world.settlements[s.city.world.activeSettlementId!].inventory,{gold:200000,wood:100000,iron:50000});
+  await page.goto('/?mode=world-life');await importLife(page,s);await go(page,'city');await page.getByTestId('trial-tile-slum-1').click();await page.locator('#trial-type').selectOption('watch-house');await button(page,'Build').click();
+- await page.locator('#trial-workers').fill('2');await button(page,'Assign workers').click();await page.locator('#life-nav-information').click();await expect(page.getByTestId('trial-soldiers')).toHaveText('Soldiers 2 \u00b7 Garrison +0 Security');await fits(page);await button(page,'Close').click();
++ await page.locator('#trial-workers').fill('2');await button(page,'Assign workers').click();await page.locator('#life-nav-information').click();await expect(page.getByTestId('trial-soldiers')).toHaveText('Garrison 2 \u00b7 +0 Security');await fits(page);await button(page,'Close').click();
+  await button(page,'Upgrade').click();const manage=page.getByRole('region',{name:'Manage tile',exact:true});await expect(manage.getByText(/^Capacity:/)).toHaveText('Capacity: 2 WF.');
+  const before=await exportLife(page);await go(page,'city');await page.locator('#trial-workers').fill('3');await button(page,'Assign workers').click();await expect(page.getByRole('alert')).toHaveText('The action exceeds building capacity or the shared workforce pool.');expect(await exportLife(page)).toEqual(before);
+  await go(page,'city');await page.getByTestId('life-end-week').click();const result=executeCharacterLifeCommand(before,{type:'END_WEEK',expectedRevision:before.city.revision,expectedWeek:before.city.world.week});if(!result.success||!result.report)throw Error('Week failed');
+- const actual=await expectReport(page,result.report);expect(actual.order).toEqual(result.report.order);await openReportDetails(page,'captain');await expect(page.getByRole('region',{name:'Order',exact:true}).getByText(`Garrison: ${result.report.order!.soldiers} soldiers, Security +${result.report.order!.garrisonSecurity}.`,{exact:true})).toBeVisible();await fits(page);
++ const actual=await expectReport(page,result.report);expect(actual.order).toEqual(result.report.order);await openReportDetails(page,'captain');await expect(page.getByRole('region',{name:'Order',exact:true}).getByText(`Garrison: ${result.report.order!.soldiers} on duty, Security +${result.report.order!.garrisonSecurity}.`,{exact:true})).toBeVisible();await fits(page);
+ });
+ test('crafted raid reports garrison deaths with complete Order parity',async({page})=>{
+  const loaded=deserializeCharacterLifeSave(await readFile(new URL('../../packages/persistence/src/__tests__/fixtures/society-v15/life-crime-raid.json',import.meta.url),'utf8'));if(!loaded.success)throw Error(loaded.error.message);const s=loaded.state;
+  const result=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});if(!result.success||!result.report)throw Error('Week failed');
+  await page.goto('/?mode=world-life');await importLife(page,s);await go(page,'city');await page.getByTestId('life-end-week').click();const actual=await expectReport(page,result.report);expect(actual.order).toEqual(result.report.order);
+- await openReportDetails(page,'captain');const n=result.report.crimeEvent!.event!.soldiersKilled!;expect(n).toBeGreaterThan(0);await expect(page.getByRole('region',{name:'Crime',exact:true}).locator('p')).toHaveText(`A gang attacked the garrison: ${n} soldier${n===1?'':'s'} died.`);await fits(page);
++ await openReportDetails(page,'captain');const n=result.report.crimeEvent!.event!.soldiersKilled!;expect(n).toBeGreaterThan(0);await expect(page.getByRole('region',{name:'Crime',exact:true}).locator('p')).toHaveText(`A gang attacked the garrison. ${n} died.`);await fits(page);
+ });
+diff --git a/tests/e2e/goods-stock.spec.ts b/tests/e2e/goods-stock.spec.ts
+index bd7e3ab8..8b4aa014 100644
+--- a/tests/e2e/goods-stock.spec.ts
++++ b/tests/e2e/goods-stock.spec.ts
+@@ -12,7 +12,7 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1280, height: 900
+   for (const destination of ['city', 'characters', 'help', 'session'] as const) await go(page, destination);
+   expect(await exportLife(page)).toEqual(before);
+   const person = await selectPerson(page, BROWSER_NPC_IDS[0]); await selectArea(page, 'Work');
+-  await expect(person.getByLabel('Manager post', { exact: false }).locator('option')).toHaveText(['Manager — Farm (field-1)', 'Manager — Food Processor (plain-1)', 'Manager — Market (spec-1)']);
++  await expect(person.getByLabel('Manager post', { exact: false }).locator('option')).toHaveText(['Farm (field-1) · 2 of 2 places free · leads · output +0 %', 'Food Processor (plain-1) · 2 of 2 places free · leads · output +0 %', 'Market (spec-1) · 2 of 2 places free · leads · item discount +0 %']);
+   await go(page, 'help');
+   await page.getByText('Weekly rules', { exact: true }).click();
+   await expect(page.getByText(/^TRIAL: each class eats/)).toBeVisible();
+diff --git a/tests/e2e/world-npc-session.spec.ts b/tests/e2e/world-npc-session.spec.ts
+index 28892963..f11c59f5 100644
+--- a/tests/e2e/world-npc-session.spec.ts
++++ b/tests/e2e/world-npc-session.spec.ts
+@@ -27,10 +27,10 @@ test('same pinned seed reproduces names; clicks never reroll them',async({page})
+ test('only built manager tiles are offered; a low-stat Hall resident can take the Farm slot',async({page})=>{
+  const s=makeLifeWithNpcs();s.npcs[2].character.skills={management:50,technical:15,medical:20,combat:35,negotiation:60};
+  await boot(page,s);await selectPerson(page,IDS[2]);await selectArea(page,'Work');
+- await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Farm · 2 of 2 places free · leads · output +0 %','Food Processor · 2 of 2 places free · leads · output +0 %','Market · 2 of 2 places free · leads · item discount +2 %']);
++ await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Farm (field-1) · 2 of 2 places free · leads · output +0 %','Food Processor (plain-1) · 2 of 2 places free · leads · output +0 %','Market (spec-1) · 2 of 2 places free · leads · item discount +2 %']);
+  await assign(page,IDS[2],'field-1');await expect(await post(page,IDS[2])).toHaveText('Post: Manager — Farm (field-1)');
+  await selectPerson(page,IDS[0]);await selectArea(page,'Work');
+- await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Farm · 1 of 2 places free · helps · output +0 %','Food Processor · 2 of 2 places free · leads · output +0 %','Market · 2 of 2 places free · leads · item discount +0 %']);
++ await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Farm (field-1) · 1 of 2 places free · helps · output +0 %','Food Processor (plain-1) · 2 of 2 places free · leads · output +0 %','Market (spec-1) · 2 of 2 places free · leads · item discount +0 %']);
+  for(const id of IDS.slice(0,2))await expect(await post(page,id)).toHaveText('Post: Unassigned');
+ });
+ test('pause keeps the post; replacing the building clears it',async({page})=>{
