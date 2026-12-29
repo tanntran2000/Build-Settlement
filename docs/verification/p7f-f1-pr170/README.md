@@ -102,6 +102,7 @@ Existing tests change only for the new fields, the ruleset number, the 68th comm
 - "Duyệt file và test F1"
 - "Cho sửa tiếp F1"; "Cho sửa thêm test F1"; "Cho sửa 23 test"; "Cho sửa lượt 3 F1" (AGENTS §4 and existing tests, before the first review)
 - "Cho sửa lượt 3 fix-1"; "Cho sửa 2 lỗi bản lưu" (AGENTS §4: fix-1 and fix-2 after the reviews)
+- "Để dot merge" (2026-12-29, G5 for head `1acc80ad`, asked together with End Week in the cloud up to about 5 % slower than `main`)
 - Standing approval: "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy" and "Ưu tiên tự động vận hành có lỗi hoặc cần brainstorming quan trọng để tạo tính năng mới thì kêu tôi / Hoặc những lỗi nghiêm trọng cần tôi quyết định"
 
 The Builder copies leave out the engine bundles and the files of the stopped runs, which its `SHA256SUMS-packet.txt` also lists; those stay in the mailbox under `carry-over/p7f-f1-local/delivery/`.
