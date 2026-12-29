@@ -1,4 +1,4 @@
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import * as core from '@haven/core';
 import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
 import { itemOutput, resolveWorkshopOperation } from '../workshop-operation.js';
@@ -6,6 +6,7 @@ import { runNpcLifeWeek } from '../npc-life-week.js';
 import { runBondStep } from '../npc-bonds-week.js';
 import { runTileTrialWeek } from '../tile-trial-week.js';
 import { resolveOrderWeek } from '../order-week.js';
+import { executeCharacterLifeCommand } from '../character-life-command.js';
 const skills = (value: number): core.Skills => ({ management: value, technical: value, medical: value, combat: value, negotiation: value });
 type Team = {
   members: {
@@ -25,8 +26,8 @@ const bonus = (t: Team | undefined, part = (s: core.Skills) => Math.max(0, Math.
   expect(fn, 'F1 shared bonus').toBeTypeOf('function');
   return fn(t, part);
 };
-function fixture() {
-  const r = core.createCharacterLifeSession(42, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Team Keeper' });
+function fixture(seed = 42) {
+  const r = core.createCharacterLifeSession(seed, { ...core.DEFAULT_PLAYER_DRAFT, currentName: 'Team Keeper' });
   if (!r.success)
     throw Error(r.error.message);
   const s = withNpcs(r.value, NPC_TEST_KEYS);
@@ -100,7 +101,7 @@ it.each(['rest', 'training', 'surgery', 'away'])('excludes a helper during %s wi
   expect(posts['field-1'].members).toHaveLength(1);
   expect(n.postTileId).toBe('field-1');
 });
-it('shares raw and prepared team output, counts materials per building and keeps helper traits inactive', () => {
+it('shares raw and prepared team output and keeps helper traits inactive', () => {
   const s = fixture();
   s.npcs = s.npcs.slice(0, 2);
   s.profiles = s.profiles.slice(0, 2);
@@ -112,11 +113,72 @@ it('shares raw and prepared team output, counts materials per building and keeps
   expect(posts['field-1'].leadTraits).toEqual([]);
   expect(resolveWorkshopOperation(s.city, s.npcs)).toEqual(resolveWorkshopOperation(s.city, ctx));
   expect(itemOutput(1000, 'field-1', 'management', ctx)).toBe(1150);
-  const one = structuredClone(ctx);
-  Reflect.get(one, 'posts')['field-1'].members = posts['field-1'].members.slice(0, 1);
-  const many = runTileTrialWeek(structuredClone(s.city), ctx), single = runTileTrialWeek(structuredClone(s.city), one);
-  expect(many.items.materials).toEqual(single.items.materials);
 });
+it('rolls Mine materials once per building and pins the next material draw', () => {
+  const s = fixture(1);
+  s.city.tiles.find(tile => tile.id === 'field-1')!.building!.level = 1;
+  s.city.tiles.find(tile => tile.id === 'ore-1')!.building = {
+    typeId: 'mine', level: 2, workers: 0, enabled: true,
+  };
+  for (const npc of s.npcs) npc.postTileId = 'ore-1';
+  expect(core.isCharacterLifeSessionState(s)).toBe(true);
+  const many = core.buildItemWeekContext(s), one = structuredClone(many);
+  one.posts['ore-1'].members = many.posts['ore-1'].members.slice(0, 1);
+  const streams: (() => number)[] = [], original = core.itemRandom;
+  const random = vi.spyOn(core, 'itemRandom').mockImplementation((seed, week, stream) => {
+    const next = original(seed, week, stream);
+    if (stream === 'material') streams.push(next);
+    return next;
+  });
+  try {
+    const teamReport = runTileTrialWeek(structuredClone(s.city), many);
+    const afterTeam = streams[0]();
+    const singleReport = runTileTrialWeek(structuredClone(s.city), one);
+    const afterSingle = streams[1]();
+    const iron = [{ tileId: 'ore-1', materialId: 'iron', lost: false }];
+    expect(teamReport.items.materials).toEqual(iron);
+    expect(singleReport.items.materials).toEqual(iron);
+    expect(afterTeam).toBe(0.7006645577494055);
+    expect(afterSingle).toBe(afterTeam);
+  } finally { random.mockRestore(); }
+});
+
+it.each([[60, 0, -2], [0, 60, 1], [60, 60, -1]])(
+  'passes same-post neighbour flags through End Week: closeness=%i rivalry=%i',
+  (closeness, rivalry, change) => {
+    const s = fixture();
+    s.city.society!.wallRing = 3;
+    s.city.tiles.find(tile => tile.id === 'field-1')!.building!.level = 1;
+    s.npcs[2].postTileId = null;
+    s.npcs[2].postLead = false;
+    s.city.tiles.find(tile => tile.id === 'house-5')!.building = {
+      typeId: 'retainers-hall', level: 1, workers: 0, enabled: true,
+    };
+    s.npcs[1].household.home = 'house-5';
+    const inventory = s.city.world.settlements[s.city.world.activeSettlementId!].inventory;
+    for (const resource of Object.keys(inventory)) Reflect.set(inventory, resource, 100_000_000);
+    for (const npc of s.npcs) {
+      npc.life.stress = 40;
+      npc.character.relationshipToPlayer.affection = 0;
+      npc.household.will = {
+        preference: { id: 'privacy', strength: 0 }, flaw: { id: 'impatient', strength: 0 },
+      };
+    }
+    const [a, b] = s.npcs.map(npc => npc.character.id);
+    s.bonds = [{ a, b, closeness, rivalry, lovers: false, since: 1 }];
+    expect(core.isCharacterLifeSessionState(s)).toBe(true);
+    const week = (state: core.CharacterLifeSessionState) => {
+      const result = executeCharacterLifeCommand(state, {
+        type: 'END_WEEK', expectedRevision: state.city.revision, expectedWeek: state.city.world.week,
+      });
+      if (!result.success) throw Error(result.error.message);
+      return [a, b].map(id => result.next.npcs.find(npc => npc.character.id === id)!.life.stress);
+    };
+    const control = week({ ...structuredClone(s), bonds: [] });
+    expect(control.every(value => value > 10 && value < 90)).toBe(true);
+    expect(week(s)).toEqual(control.map(value => value + change));
+  },
+);
 it('uses the best market team once and applies post Authority and Security through the same rule', () => {
   const s = fixture(), ctx = core.buildItemWeekContext(s);
   expect(Reflect.get(ctx, 'posts')).toBeDefined();
