@@ -1,0 +1,223 @@
+UTC 2026-12-29T01:23:05.286Z
+HEAD 9661b2f926af03709de13b7f0c6d66394d07bd20
+Command npm test -- packages/persistence/src/__tests__/upgrade-v22.test.ts packages/simulation/src/__tests__/post-teams.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/persistence/src/__tests__/upgrade-v22.test.ts packages/simulation/src/__tests__/post-teams.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts (35 tests | 3 failed) 131ms
+   × passes same-post neighbour flags through End Week: closeness=60 rivalry=0 10ms
+   × passes same-post neighbour flags through End Week: closeness=0 rivalry=60 6ms
+   × passes same-post neighbour flags through End Week: closeness=60 rivalry=60 5ms
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts (24 tests | 13 failed) 389ms
+   × recovers a v22 wrong-kind known part through file without changing source 16ms
+   × recovers a v22 wrong-kind known part through records without changing source 17ms
+   × room refusal names the first bad later row in current 15ms
+   × name refusal names the first bad later row in current 13ms
+   × home refusal names the first bad later row in current 5ms
+   × bed refusal names the first bad later row in current 14ms
+   × post refusal names the first bad later row in current 15ms
+   × builds one shared city index for 100 current NPC rows 6ms
+   × home refusal names the first bad later row in v22 4ms
+   × builds one shared city index for 100 v22 NPC rows 5ms
+   × names the affected later team when it has 0 leads 10ms
+   × names the affected later team when it has 2 leads 11ms
+   × loads a helper row before her lead and attributes duplicate names in record order 15ms
+
+ Test Files  2 failed (2)
+      Tests  16 failed | 43 passed (59)
+   Start at  08:23:06
+   Duration  1.47s (transform 1.55s, setup 0ms, import 2.02s, tests 520ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > recovers a v22 wrong-kind known part through file without changing source
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:106:26
+    104|   const result = format === 'file' ? saves.deserializeCharacterLifeSav…
+    105|     : { success: true, state: saves.recordsToSession(rows) };
+    106|   expect(result.success).toBe(true);
+       |                          ^
+    107|   if (!result.success) throw Error('Recoverable checkpoint was refused…
+    108|   expect(result.state.npcs[1].ntr.planned).toBeNull();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > recovers a v22 wrong-kind known part through records without changing source
+StoreRecordError: Invalid store record: characters:npc_w1_guild_1
+ ❯ bad packages/persistence/src/session-records.ts:129:51
+    127| }
+    128| export function recordsToSession(records: StoredRecord[]): CharacterLi…
+    129|   const bad = (r: StoredRecord): never => { throw new StoreRecordError…
+       |                                                   ^
+    130|   const seen = new Set<string>();
+    131|   for (const r of records) { const k = `${r.table}:${r.id}`; if (r.sch…
+ ❯ Module.recordsToSession packages/persistence/src/session-records.ts:244:113
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:105:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > room refusal names the first bad later row in current
+AssertionError: expected 'characters:npc_w1_guild_0' to be 'characters:npc_w1_guild_1' // Object.is equality
+
+Expected: "characters:npc_w1_guild_1"
+Received: "characters:npc_w1_guild_0"
+
+ ❯ expectBadRow packages/persistence/src/__tests__/upgrade-v22.test.ts:141:51
+    139|   try { saves.recordsToSession(rows); } catch (error) { failure = erro…
+    140|   expect(failure).toBeInstanceOf(saves.StoreRecordError);
+    141|   expect((failure as saves.StoreRecordError).ref).toBe('characters:' +…
+       |                                                   ^
+    142|   expect(JSON.stringify(rows)).toBe(before);
+    143| }
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > name refusal names the first bad later row in current
+AssertionError: expected 'city:city' to be 'characters:npc_w1_guild_2' // Object.is equality
+
+Expected: "characters:npc_w1_guild_2"
+Received: "city:city"
+
+ ❯ expectBadRow packages/persistence/src/__tests__/upgrade-v22.test.ts:141:51
+    139|   try { saves.recordsToSession(rows); } catch (error) { failure = erro…
+    140|   expect(failure).toBeInstanceOf(saves.StoreRecordError);
+    141|   expect((failure as saves.StoreRecordError).ref).toBe('characters:' +…
+       |                                                   ^
+    142|   expect(JSON.stringify(rows)).toBe(before);
+    143| }
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > home refusal names the first bad later row in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > home refusal names the first bad later row in v22
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ largeRoster packages/persistence/src/__tests__/upgrade-v22.test.ts:162:51
+    160|     state.profiles.push(profile);
+    161|   }
+    162|   expect(core.isCharacterLifeSessionState(state)).toBe(true);
+       |                                                   ^
+    163|   return state;
+    164| }
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:168:37
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > bed refusal names the first bad later row in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > post refusal names the first bad later row in current
+AssertionError: expected 'characters:npc_w1_guild_0' to be 'characters:npc_w1_guild_2' // Object.is equality
+
+Expected: "characters:npc_w1_guild_2"
+Received: "characters:npc_w1_guild_0"
+
+ ❯ expectBadRow packages/persistence/src/__tests__/upgrade-v22.test.ts:141:51
+    139|   try { saves.recordsToSession(rows); } catch (error) { failure = erro…
+    140|   expect(failure).toBeInstanceOf(saves.StoreRecordError);
+    141|   expect((failure as saves.StoreRecordError).ref).toBe('characters:' +…
+       |                                                   ^
+    142|   expect(JSON.stringify(rows)).toBe(before);
+    143| }
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:196:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > builds one shared city index for 100 current NPC rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > builds one shared city index for 100 v22 NPC rows
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ largeRoster packages/persistence/src/__tests__/upgrade-v22.test.ts:162:51
+    160|     state.profiles.push(profile);
+    161|   }
+    162|   expect(core.isCharacterLifeSessionState(state)).toBe(true);
+       |                                                   ^
+    163|   return state;
+    164| }
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:200:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names the affected later team when it has 0 leads
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names the affected later team when it has 2 leads
+AssertionError: expected 'characters:npc_w1_guild_0' to be 'characters:npc_w1_guild_1' // Object.is equality
+
+Expected: "characters:npc_w1_guild_1"
+Received: "characters:npc_w1_guild_0"
+
+ ❯ expectBadRow packages/persistence/src/__tests__/upgrade-v22.test.ts:141:51
+    139|   try { saves.recordsToSession(rows); } catch (error) { failure = erro…
+    140|   expect(failure).toBeInstanceOf(saves.StoreRecordError);
+    141|   expect((failure as saves.StoreRecordError).ref).toBe('characters:' +…
+       |                                                   ^
+    142|   expect(JSON.stringify(rows)).toBe(before);
+    143| }
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:218:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > loads a helper row before her lead and attributes duplicate names in record order
+AssertionError: expected 'city:city' to be 'characters:npc_w1_guild_1' // Object.is equality
+
+Expected: "characters:npc_w1_guild_1"
+Received: "city:city"
+
+ ❯ expectBadRow packages/persistence/src/__tests__/upgrade-v22.test.ts:141:51
+    139|   try { saves.recordsToSession(rows); } catch (error) { failure = erro…
+    140|   expect(failure).toBeInstanceOf(saves.StoreRecordError);
+    141|   expect((failure as saves.StoreRecordError).ref).toBe('characters:' +…
+       |                                                   ^
+    142|   expect(JSON.stringify(rows)).toBe(before);
+    143| }
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:232:3
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > passes same-post neighbour flags through End Week: closeness=60 rivalry=0
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > passes same-post neighbour flags through End Week: closeness=0 rivalry=60
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > passes same-post neighbour flags through End Week: closeness=60 rivalry=60
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:163:49
+    161|     const [a, b] = s.npcs.map(npc => npc.character.id);
+    162|     s.bonds = [{ a, b, closeness, rivalry, lovers: false, since: 1 }];
+    163|     expect(core.isCharacterLifeSessionState(s)).toBe(true);
+       |                                                 ^
+    164|     const result = executeCharacterLifeCommand(s, {
+    165|       type: 'END_WEEK', expectedRevision: s.city.revision, expectedWee…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+
+EXIT 1
+END UTC 2026-12-29T01:23:07.577Z

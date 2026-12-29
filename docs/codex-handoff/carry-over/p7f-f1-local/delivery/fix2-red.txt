@@ -1,0 +1,91 @@
+UTC 2026-12-29T07:01:37.731Z
+HEAD f9111b4825e47cf3882b4d9e1b6ed960f01d0bdc
+Command npm test -- packages/persistence/src/__tests__/upgrade-v22.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/persistence/src/__tests__/upgrade-v22.test.ts
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts (34 tests | 9 failed) 886ms
+   × keeps refusing a v21 wrong-kind known part through file 19ms
+   × names an earlier roster fault before a later health fault in current 12ms
+   × names an earlier roster fault before a later order fault in current 10ms
+   × names an earlier roster fault before a later player fault in current 10ms
+   × names an earlier roster fault before a later no player fault in current 10ms
+   × names an earlier roster fault before a later health fault in v22 12ms
+   × names an earlier roster fault before a later order fault in v22 12ms
+   × names an earlier roster fault before a later player fault in v22 11ms
+   × names an earlier roster fault before a later no player fault in v22 12ms
+
+ Test Files  1 failed (1)
+      Tests  9 failed | 25 passed (34)
+   Start at  14:01:38
+   Duration  2.01s (transform 706ms, setup 0ms, import 913ms, tests 886ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > keeps refusing a v21 wrong-kind known part through file
+AssertionError: expected [Function] to throw an error
+
+- Expected:
+null
+
++ Received:
+undefined
+
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:255:52
+    253|   state.npcs[1].ntr.choice = 'peek';
+    254|   const before = JSON.stringify(state);
+    255|   if (format === 'file') expect(() => load(state)).toThrow('INCOMPATIB…
+       |                                                    ^
+    256|   else expectBadRow(saves.sessionToRecords('v21', state), state.npcs[1…
+    257|   expect(JSON.stringify(state)).toBe(before);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later health fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later order fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later health fault in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later order fault in v22
+AssertionError: expected 'characters:npc_w1_guild_2' to be 'characters:npc_w1_guild_1' // Object.is equality
+
+Expected: "characters:npc_w1_guild_1"
+Received: "characters:npc_w1_guild_2"
+
+ ❯ expectBadRow packages/persistence/src/__tests__/upgrade-v22.test.ts:141:51
+    139|   try { saves.recordsToSession(rows); } catch (error) { failure = erro…
+    140|   expect(failure).toBeInstanceOf(saves.StoreRecordError);
+    141|   expect((failure as saves.StoreRecordError).ref).toBe('characters:' +…
+       |                                                   ^
+    142|   expect(JSON.stringify(rows)).toBe(before);
+    143| }
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:274:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later player fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later no player fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later player fault in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later no player fault in v22
+AssertionError: expected 'characters:player' to be 'characters:npc_w1_guild_1' // Object.is equality
+
+Expected: "characters:npc_w1_guild_1"
+Received: "characters:player"
+
+ ❯ expectBadRow packages/persistence/src/__tests__/upgrade-v22.test.ts:141:51
+    139|   try { saves.recordsToSession(rows); } catch (error) { failure = erro…
+    140|   expect(failure).toBeInstanceOf(saves.StoreRecordError);
+    141|   expect((failure as saves.StoreRecordError).ref).toBe('characters:' +…
+       |                                                   ^
+    142|   expect(JSON.stringify(rows)).toBe(before);
+    143| }
+ ❯ packages/persistence/src/__tests__/upgrade-v22.test.ts:274:5
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+
+EXIT 1
+END UTC 2026-12-29T07:01:40.579Z

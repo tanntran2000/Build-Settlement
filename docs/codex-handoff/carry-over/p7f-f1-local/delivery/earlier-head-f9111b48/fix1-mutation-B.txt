@@ -1,0 +1,43 @@
+UTC 2026-12-29T06:23:41.924Z
+HEAD 9661b2f926af03709de13b7f0c6d66394d07bd20
+Command npm test -- packages/simulation/src/__tests__/post-teams.test.ts -t rolls Mine materials once per building
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/post-teams.test.ts -t rolls Mine materials once per building
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts (35 tests | 1 failed | 34 skipped) 42ms
+   × rolls Mine materials once per building and pins the next material draw 41ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 34 skipped (35)
+   Start at  13:23:42
+   Duration  1.45s (transform 960ms, setup 0ms, import 1.24s, tests 42ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > rolls Mine materials once per building and pins the next material draw
+AssertionError: expected 0.8630074122920632 to be 0.7006645577494055 // Object.is equality
+
+- Expected
++ Received
+
+- 0.7006645577494055
++ 0.8630074122920632
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:141:23
+    139|     expect(teamReport.items.materials).toEqual(iron);
+    140|     expect(singleReport.items.materials).toEqual(iron);
+    141|     expect(afterTeam).toBe(0.7006645577494055);
+       |                       ^
+    142|     expect(afterSingle).toBe(afterTeam);
+    143|   } finally { random.mockRestore(); }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1
+END UTC 2026-12-29T06:23:44.165Z

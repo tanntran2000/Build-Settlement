@@ -1,0 +1,95 @@
+UTC 2026-12-29T06:23:39.529Z
+HEAD 9661b2f926af03709de13b7f0c6d66394d07bd20
+Command npm test -- packages/simulation/src/__tests__/post-teams.test.ts -t passes same-post neighbour flags through End Week
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/post-teams.test.ts -t passes same-post neighbour flags through End Week
+
+
+ RUN  v4.1.12 <worktree>
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts (35 tests | 3 failed | 32 skipped) 116ms
+   × passes same-post neighbour flags through End Week: closeness=60 rivalry=0 66ms
+   × passes same-post neighbour flags through End Week: closeness=0 rivalry=60 24ms
+   × passes same-post neighbour flags through End Week: closeness=60 rivalry=60 23ms
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 32 skipped (35)
+   Start at  13:23:40
+   Duration  1.47s (transform 901ms, setup 0ms, import 1.16s, tests 116ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > passes same-post neighbour flags through End Week: closeness=60 rivalry=0
+AssertionError: expected [ 40, 40 ] to deeply equal [ 38, 38 ]
+
+- Expected
++ Received
+
+  [
+-   38,
+-   38,
++   40,
++   40,
+  ]
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:179:21
+    177|     const control = week({ ...structuredClone(s), bonds: [] });
+    178|     expect(control.every(value => value > 10 && value < 90)).toBe(true…
+    179|     expect(week(s)).toEqual(control.map(value => value + change));
+       |                     ^
+    180|   },
+    181| );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > passes same-post neighbour flags through End Week: closeness=0 rivalry=60
+AssertionError: expected [ 40, 40 ] to deeply equal [ 41, 41 ]
+
+- Expected
++ Received
+
+  [
+-   41,
+-   41,
++   40,
++   40,
+  ]
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:179:21
+    177|     const control = week({ ...structuredClone(s), bonds: [] });
+    178|     expect(control.every(value => value > 10 && value < 90)).toBe(true…
+    179|     expect(week(s)).toEqual(control.map(value => value + change));
+       |                     ^
+    180|   },
+    181| );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  packages/simulation/src/__tests__/post-teams.test.ts > passes same-post neighbour flags through End Week: closeness=60 rivalry=60
+AssertionError: expected [ 40, 40 ] to deeply equal [ 39, 39 ]
+
+- Expected
++ Received
+
+  [
+-   39,
+-   39,
++   40,
++   40,
+  ]
+
+ ❯ packages/simulation/src/__tests__/post-teams.test.ts:179:21
+    177|     const control = week({ ...structuredClone(s), bonds: [] });
+    178|     expect(control.every(value => value > 10 && value < 90)).toBe(true…
+    179|     expect(week(s)).toEqual(control.map(value => value + change));
+       |                     ^
+    180|   },
+    181| );
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+EXIT 1
+END UTC 2026-12-29T06:23:41.825Z

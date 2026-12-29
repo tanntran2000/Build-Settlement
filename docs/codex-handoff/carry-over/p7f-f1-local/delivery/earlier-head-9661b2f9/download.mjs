@@ -1,0 +1,21 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import {gzipSync} from 'node:zlib';
+import {fileURLToPath} from 'node:url';
+import {spawnSync} from 'node:child_process';
+const out=path.dirname(fileURLToPath(import.meta.url));
+const html=fs.readFileSync('packages/ui/dist/index.html','utf8');
+const tags=html.match(/<(script|link)\b[^>]*>/g)??[];
+const files=tags.flatMap(tag=>{
+ const url=/\s(?:src|href)="\/(assets\/[^" ]+\.(?:js|css))"/.exec(tag)?.[1];
+ if(!url)return[];
+ return tag.startsWith('<script')?/\stype="module"/.test(tag)?[url]:[]:/\srel="(?:modulepreload|stylesheet)"/.test(tag)?[url]:[];
+});
+if(!files.length)throw Error('First-download entry list is empty');
+const assets=files.map(file=>{const bytes=fs.readFileSync('packages/ui/dist/'+file);return{file,bytes:bytes.length,gzip:gzipSync(bytes).length};});
+const head=spawnSync('git',['rev-parse','HEAD'],{shell:false,encoding:'utf8'}).stdout.trim();
+const catalog=fs.readFileSync('packages/core/src/data/npc-posts.json');
+const result={head,method:'Sum gzipSync bytes of eager JS/CSS from module, preload and stylesheet tags; same method as first-download.spec.ts.',gzip:assets.reduce((sum,row)=>sum+row.gzip,0),target:240000,assets,catalog:{bytes:catalog.length,gzip:gzipSync(catalog).length}};
+fs.writeFileSync(path.join(out,'download.txt'),JSON.stringify(result,null,2)+'\n');
+console.log(JSON.stringify(result));
+if(result.gzip>=result.target)throw Error('First download is above F1 target');
