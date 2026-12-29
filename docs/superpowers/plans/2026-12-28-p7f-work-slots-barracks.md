@@ -108,6 +108,8 @@ The Builder stopped under AGENTS §4 after two rounds on the new test helper `wi
 
 **Fix-1 after TASK-67.** The Builder stopped under AGENTS §4 after two rounds on the new End Week test of same-post friends and rivals (packet `carry-over/p7f-f1-local/hold-4/` at `6e321424`). The owner (Tân) released a third round on 2026-12-29, verbatim: "Cho sửa lượt 3 fix-1". It covers that one test, as written in `docs/codex-handoff/carry-over/briefs/p7f-f1-hold4-release-tuf.md`, and the rest of fix-1. No rule or number of the game changes.
 
+**Fix-2 after TASK-68.** The second review of PR #170 failed on two more faults of damaged saves (P2 both): a damaged v21 file loads although `main` refuses it, and a save with two faults names the later row. Because saves failed review twice, the Orchestrator stopped and asked. The owner (Tân) approved the fix and a third review on 2026-12-29, verbatim: "Cho sửa 2 lỗi bản lưu". It covers `docs/codex-handoff/carry-over/briefs/p7f-f1-fix2-tuf.md`. No rule or number of the game changes.
+
 **For F2**
 
 13. **Raid.** Deaths = max(0, min(all workers of enabled Watch Houses and Barracks, 1 / 2 / 3) − ⌊soldiers in enabled Barracks / 4⌋). The dead are chosen by kind over the whole city: Watch House guards, Barracks guards, recruits with the fewest weeks, soldiers; within a kind in today's order of `city.tiles`. A raid still needs at least one worker there to happen.
