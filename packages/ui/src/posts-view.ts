@@ -1,6 +1,6 @@
 import { buildItemWeekContext, managerSlotTileIds, freePostPlaces, postPlaces, postPart, teamBonus, teamContributions, NPC_POSTS, npcTrainingSkill, sceneOpen, SCENE_OPEN, TRIAL_BUILDINGS, type CharacterLifeSessionState, type WorldNpc } from '@haven/core';
 import { forecastWorkshopOperation } from './society-view.js';
-import text from './posts-text.json';
+import text from './posts-text.json' with { type: 'json' };
 import { barracksCounts, garrisonTrainingTerms, trainingWeeksLeft, trimGarrison } from '@haven/core';
 import { executeCharacterLifeCommand } from '@haven/simulation';
 export { text as POSTS_TEXT };
