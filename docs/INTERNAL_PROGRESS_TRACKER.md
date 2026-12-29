@@ -2421,3 +2421,26 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Duyệt gộp vào H2", "Duyệt file và test H2", "Duyệt sửa H2 lượt 3", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
 - **Disclosed.** The Builder (T3) wrote all code and tests. The two findings of TASK-65 were side effects of fix-2, whose brief by Claude did not say how choices should outlive a closed panel; the owner released the third fix under AGENTS §4. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** The owner plays H2 and decides on the pace (careful play: 13 weeks against 23 in the spec). P7-F, work slots and Barracks, starts with the owner's ideas (G0).
+
+## P7-F F1 teams at work: rules and state — PR #170 G6 (2026-12-29 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `c1b2e54`.
+
+- **What changed.** PR F1 of `docs/superpowers/plans/2026-12-28-p7f-work-slots-barracks.md`: a building takes 2 NPCs at level 1 and 3 from level 2 (a Watch House 1); one leads, the others help at half; friends and rivals at the same post count; the best helper leads when the lead leaves; command `SET_POST_LEAD`; state for the Barracks garrison, not used yet. Ruleset `tile-society-23`, saves of version 14 to 22 are upgraded. With at most one NPC in each building a week plays as before.
+- **Merge.** PR #170 (`feat/work-slots-rules`) merged under G5 at 2026-12-29T08:24:05Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `c1b2e54464e4045b6ee85da7afe7b9322218353f`, with parents `73ec00a` and `1acc80a`.
+  - Accepted head: `1acc80addb9ada5a297bd9b2849a9822526fb4c0`.
+- **Trees.** The merge tree `9760af0b4b6d5c349aa0d3713093dc6906e1d283` is identical to the accepted head tree `9760af0b4b6d5c349aa0d3713093dc6906e1d283`.
+- **Main CI.** Quality Gate run [52481171644](https://github.com/tanntran2000/Build-Settlement/actions/runs/52481171644) (push, at the merge SHA). SUCCESS:
+  - unit: 6,642 tests in 267 files;
+  - smoke: 767 passed (26.8 min);
+  - the dependency audit reported 0 vulnerabilities.
+- **Pre-merge, all at `1acc80ad`.**
+  - Tester (cloud): gates 1–7 exit 0, unit 6,642; full `CI=1` smoke 767/767, no retry (14.2 min, Chromium override); teams checked against a second calculation in 8 towns; 162 upgrade cases and damaged saves compared with `main`.
+  - Builder (TUF): gates 7/7, unit 6,642, full smoke 767/767; guard bot 500 seeds × 2 difficulties × 104 weeks, 0 violations; sameness 40 seeds × 30 weeks with all 16 building types; first download 237,822 B gzip (limit 250,000 B); End Week 29.318 ms with 100 NPCs in full teams (limit 50 ms).
+  - PR CI: run 52470197246 success (unit 6,642, smoke 767); claude-review success.
+  - Review: Codex Cloud, thread `6b3307a8-e854-83ee-b5bf-32dff19280a2`. TASK-67 and TASK-68 **FAIL** (all fixed), TASK-69 **PASS** at the final head (`d713f8da`).
+- **Evidence.** [`docs/verification/p7f-f1-pr170/`](https://github.com/tanntran2000/Build-Settlement/tree/eae47dcff9cb8abbda554b73312e632430d06b51/docs/verification/p7f-f1-pr170) on `docs/p7-npc-design` (`eae47dc`).
+- **Owner instructions** (verbatim): "Duyệt kế hoạch P7-F", "Duyệt file và test F1", "Cho sửa tiếp F1", "Cho sửa thêm test F1", "Cho sửa 23 test", "Cho sửa lượt 3 F1", "Cho sửa lượt 3 fix-1", "Cho sửa 2 lỗi bản lưu", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** The Builder (T3) wrote all code and tests. The plan asked for End Week in the cloud not slower than `main`; it is about 0 to 3 % slower on the same towns and about 5 % with full teams, told to the owner with the G5 question. The guard bot tried `SET_POST_LEAD` only 4 times; the Tester's team run covers it. The Builder's balance town showed nothing about teams, so the Tester measured another one. Version 22 records with a few impossible values are refused here and were accepted before. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** PR F2, the Barracks and all screens: Step 0 is running.
