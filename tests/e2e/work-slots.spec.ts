@@ -44,6 +44,8 @@ test('the building team names rivals, changes the lead and retains keyboard focu
   const team=page.getByRole('region',{name:'Building team',exact:true});
   await expect(team).toContainText(`${s.npcs[0].character.name} and ${s.npcs[1].character.name} are rivals.`);
   await expect(team).toContainText('Team total: output +11 %');
+  await expect(team.locator(`[data-post-member="${b}"]`).getByText('Half of what she would give as lead.',{exact:true})).toHaveCount(0);
+  await expect(team.locator(`[data-post-member="${s.npcs[2].character.id}"]`).getByText('Half of what she would give as lead.',{exact:true})).toBeVisible();
   await picture(page,'02-team-rivals-1280','[aria-label="Building team"]');
   const lead=team.locator(`[data-post-member="${b}"]`).getByRole('button',{name:'Make lead',exact:true});
   await lead.focus();await page.keyboard.press('Enter');
@@ -57,14 +59,14 @@ test('Barracks card previews training; close and replace ask once, cancel change
   const card=page.getByRole('region',{name:'Barracks training',exact:true});await expect(card).toContainText('Guards: 2');await expect(card).toContainText('Soldiers: 3');
   await picture(page,'03-barracks-training-1280','[aria-label="Barracks training"]');
   const pause=page.getByRole('region',{name:'Manage tile',exact:true}).getByRole('button',{name:'Pause',exact:true});
-  await pause.click();const question=page.getByRole('dialog',{name:'Close the Barracks?',exact:true});await expect(question).toBeVisible();
-  await expect(question).toContainText('Everyone goes home. 3 soldiers and 3 recruits lose their training.');
+  await pause.click();const question=page.getByRole('dialog');await expect(question).toHaveAccessibleName('Pause the Barracks?');
+  await expect(question).toContainText('Everyone goes home and the training is lost. Soldiers: 3. Recruits: 3.');
   await picture(page,'04-close-question-1280','dialog[open]');
   await question.getByRole('button',{name:'Cancel',exact:true}).click();await expect(pause).toBeFocused();
   expect(await exportLife(page)).toEqual(s);
   await go(page,'city');await page.locator('#trial-type').selectOption('hospital');
   const replace=page.getByRole('region',{name:'Manage tile',exact:true}).getByRole('button',{name:'Replace',exact:true});await replace.click();
-  await expect(question).toBeVisible();await question.getByRole('button',{name:'Confirm',exact:true}).click();await expect(replace).toBeFocused();
+  await expect(question).toHaveAccessibleName('Replace the Barracks?');await question.getByRole('button',{name:'Confirm',exact:true}).click();await expect(replace).toBeFocused();
   const after=await exportLife(page);expect(after.city.society!.garrison).toEqual({});expect(after.npcs[0].postTileId).toBeNull();
 });
 test('375 px keeps a three-NPC team and Barracks readable with 100 NPCs',async({page})=>{
@@ -99,4 +101,19 @@ test('new cards load on opening and a failed card can be retried',async({page})=
   const open=page.getByText('Barracks training',{exact:true}).first();await expect(open).toBeVisible();await open.click();
   await expect(page.getByText('Could not load this panel.',{exact:true})).toBeVisible();const failedRequests=requests;blocked=false;await page.getByRole('button',{name:'Try again',exact:true}).click();
   await expect(page.getByRole('region',{name:'Barracks training',exact:true})).toBeVisible();expect(requests).toBe(failedRequests+1);
+});
+test('two Farms have distinct tiles, full rows name their tile and the chosen row is readable below the list',async({page})=>{
+  const s=town();s.city.tiles.find(t=>t.id==='field-2')!.building={typeId:'farm',level:1,workers:0,enabled:true};s.city.society!.outside['field-2'].wild=false;
+  s.npcs.forEach((n,i)=>{n.postTileId=i<2?'field-1':null;n.postLead=i===0;});s.npcs[2].character.skills.management=50;
+  expect(isCharacterLifeSessionState(s)).toBe(true);await start(page,s);await page.setViewportSize({width:375,height:900});
+  await selectPerson(page,s.npcs[2].character.id);await selectArea(page,'Work');const picker=page.locator(`#npc-slot-${s.npcs[2].character.id}`);
+  await expect(picker.locator('option[value="field-1"]')).toHaveText('Farm (field-1) · Every place there is taken.');
+  await picker.selectOption('field-2');await expect(picker.locator('option:checked')).toHaveText('Farm (field-2) · 2 of 2 places free · leads · output +0 %');
+  await expect(page.locator('[data-post-selected]')).toHaveText('Farm (field-2) · 2 of 2 places free · leads · output +0 %');
+});
+test('a sole lead is named without a zero-helper suffix on both maps',async({page})=>{
+  const s=barrackTown();s.npcs.forEach((n,i)=>{n.postTileId=i===0?'field-1':i===1?'service-1':null;n.postLead=i<2;});
+  await start(page,s);await go(page,'city');
+  await expect(page.getByTestId('trial-tile-field-1').getByText(s.npcs[0].character.name,{exact:true})).toBeVisible();
+  await expect(page.getByTestId('trial-tile-service-1').getByText(s.npcs[1].character.name,{exact:true})).toBeVisible();
 });

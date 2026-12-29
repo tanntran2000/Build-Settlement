@@ -1,10 +1,11 @@
-import { expect,it } from 'vitest';
+import { expect,it,vi } from 'vitest';
 import { createCharacterLifeSession,DEFAULT_PLAYER_DRAFT,societyPopulation } from '@haven/core';
 import { withNpcs,NPC_TEST_KEYS } from '@haven/core/testing/npcs';
 import { executeCharacterLifeCommand } from '@haven/simulation';
-import { barracksView } from '../posts-view.js';
+import * as simulation from '@haven/simulation';
+import { barracksView,POSTS_TEXT } from '../posts-view.js';
 import { crimeChanceRow,crimeReportLine,planningOrderCity } from '../society-view.js';
-import { postReportRows } from '../report-letters.js';
+import { postReportRows,reportLettersWithPosts } from '../report-letters.js';
 const town=()=>{
   const r=createCharacterLifeSession(42,{...DEFAULT_PLAYER_DRAFT,currentName:'Keeper'});if(!r.success)throw Error(r.error.message);
   const s=withNpcs(r.value,NPC_TEST_KEYS.slice(0,1));
@@ -28,7 +29,8 @@ it('previews guards then recruits leaving when eight workers become three',()=>{
 });
 it('names a missing working lead before End Week',()=>{
   const s=town();s.npcs[0].interaction.orderedRest=true;
-  expect(barracksView(s,'service-1').reason).toBe('The recruits wait in the yard. Nobody is there to drill them.');
+  expect(barracksView(s,'service-1').reason).toContain('Training is paused. The recruits keep what they learned.');
+  expect(barracksView(s,'service-1').reason).toContain('Resting by order.');
   expect(barracksView(s,'service-1').nextVolunteers).toBe(0);
 });
 it('uses the NPC guard and the resolved upkeep in the crime preview',()=>{
@@ -43,5 +45,21 @@ it.each([[2,1,'A gang attacked the garrison. 2 died; trained soldiers saved 1.']
 });
 it('letters name volunteers, graduates, paused recruits and the newly promoted lead',()=>{
   const rows=postReportRows({garrison:[{tileId:'service-1',volunteers:2,guardsSigned:1,soldiers:1,paused:false},{tileId:'service-2',volunteers:0,guardsSigned:0,soldiers:0,paused:true}],newLeads:[{tileId:'ore-1',npcId:'mira'}]},[{character:{id:'mira',name:'Mira'},postBuildingName:'Mine'}]);
-  expect(rows.map(r=>r.label)).toEqual(['2 volunteered at the Barracks.','1 finished training and took the oath.','The recruits wait in the yard. Nobody is there to drill them.','Mira leads the Mine now.']);
+  expect(rows.map(r=>r.label)).toEqual(['2 volunteered at the Barracks.','1 finished training and took the oath.','Training is paused. The recruits keep what they learned.','Mira leads the Mine now.']);
+});
+it('sums both Barracks into three city news rows and keeps Security in the Captain letter',()=>{
+  const s=town(),r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});if(!r.success)throw Error(r.error.message);
+  const report={...r.report!,garrison:[{tileId:'service-1',volunteers:2,guardsSigned:1,soldiers:1,paused:true},{tileId:'service-2',volunteers:3,guardsSigned:2,soldiers:2,paused:true}]};
+  expect(postReportRows(report).map(row=>row.label)).toEqual(['5 volunteered at the Barracks.','3 finished training and took the oath.','Training is paused. The recruits keep what they learned.']);
+  const captain=reportLettersWithPosts(report,[]).find(letter=>letter.id==='captain')!;
+  expect(captain.rows.some(row=>row.label==='Security')).toBe(true);expect(captain.rows).toHaveLength(4);
+});
+it('runs the weekly preview once across three worker drafts, and again for a new session',()=>{
+  const spy=vi.spyOn(simulation,'executeCharacterLifeCommand');
+  try{const s=town(),before=JSON.stringify(s);for(const workers of [3,2,1])expect(barracksView(s,'service-1',workers).nextVolunteers).toBe(1);
+    expect(spy).toHaveBeenCalledTimes(1);expect(JSON.stringify(s)).toBe(before);barracksView(structuredClone(s),'service-1',3);expect(spy).toHaveBeenCalledTimes(2);
+  }finally{spy.mockRestore();}
+});
+it('uses every newly approved Barracks and team sentence exactly',()=>{
+  expect(POSTS_TEXT).toMatchObject({paused:'Training is paused. The recruits keep what they learned.',close:'Everyone goes home and the training is lost. Soldiers: {soldiers}. Recruits: {recruits}.',proposed:{weeksLeft:'Recruits: {count} · Weeks left: {weeks}',ready:'Training goes on this week.',losses:'Fewer workers. These go home: guards {guards}, recruits {recruits}, soldiers {soldiers}.',sum:'The sum is rounded down.',upkeep:'Its upkeep is not paid this week.',pause:'Pause the Barracks?',replace:'Replace the Barracks?'}});
 });

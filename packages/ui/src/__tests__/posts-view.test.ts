@@ -15,10 +15,10 @@ function town(): CharacterLifeSessionState {
   return s;
 }
 const expected:Record<string,number>={farm:14,processor:14,'sheep-pasture':14,'herb-garden':14,logging:14,mine:14,quarry:14,workshop:14,weaver:14,smithy:3,'town-market':14,'town-hall':7,'watch-house':7,'military-barracks':7,hospital:3,'drug-store':3};
-it('names the actual lead and every helper, including zero, in both map summaries',()=>{
+it('names the actual lead and adds a helping count only when helpers exist on either map',()=>{
   const s=town();s.npcs[0].postLead=false;s.npcs[2].postLead=true;
   expect(postSummary(s.npcs,'field-1')).toBe(`${s.npcs[2].character.name} · 2 helping`);
-  expect(postSummary([s.npcs[2]],'field-1')).toBe(`${s.npcs[2].character.name} · 0 helping`);
+  expect(postSummary([s.npcs[2]],'field-1')).toBe(s.npcs[2].character.name);
   expect(postSummary(s.npcs,'forest-1')).toBe('');
 });
 it.each(Object.keys(NPC_POSTS.skills))('shows the shared weekly sum for %s',typeId=>{
@@ -32,7 +32,7 @@ it('shows free places, role and marginal output; puts full buildings last with t
   s.npcs[1].postTileId='service-1';s.npcs[1].postLead=true;
   const rows=postChoices(s,s.npcs[2].character.id),mine=rows.find(r=>r.tileId==='field-1')!;
   expect(mine).toMatchObject({free:2,places:3,role:'helps',addition:1,reason:''});
-  expect(mine.label).toContain('Mine · 2 of 3 places free · helps · output +1 %');
+  expect(mine.label).toContain('Mine (field-1) · 2 of 3 places free · helps · output +1 %');
   expect(rows.at(-1)).toMatchObject({tileId:'service-1',free:0,reason:'Every place there is taken.'});
 });
 it('names the absent lead, keeps helpers at half and names the working restriction',()=>{

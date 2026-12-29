@@ -27,10 +27,10 @@ test('same pinned seed reproduces names; clicks never reroll them',async({page})
 test('only built manager tiles are offered; a low-stat Hall resident can take the Farm slot',async({page})=>{
  const s=makeLifeWithNpcs();s.npcs[2].character.skills={management:50,technical:15,medical:20,combat:35,negotiation:60};
  await boot(page,s);await selectPerson(page,IDS[2]);await selectArea(page,'Work');
- await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Farm · 2 of 2 places free · leads · output +0 %','Food Processor · 2 of 2 places free · leads · output +0 %','Market · 2 of 2 places free · leads · item discount +2 %']);
+ await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Farm (field-1) · 2 of 2 places free · leads · output +0 %','Food Processor (plain-1) · 2 of 2 places free · leads · output +0 %','Market (spec-1) · 2 of 2 places free · leads · item discount +2 %']);
  await assign(page,IDS[2],'field-1');await expect(await post(page,IDS[2])).toHaveText('Post: Manager — Farm (field-1)');
  await selectPerson(page,IDS[0]);await selectArea(page,'Work');
- await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Farm · 1 of 2 places free · helps · output +0 %','Food Processor · 2 of 2 places free · leads · output +0 %','Market · 2 of 2 places free · leads · item discount +0 %']);
+ await expect(characterWindow(page).getByLabel('Manager post',{exact:false}).locator('option')).toHaveText(['Farm (field-1) · 1 of 2 places free · helps · output +0 %','Food Processor (plain-1) · 2 of 2 places free · leads · output +0 %','Market (spec-1) · 2 of 2 places free · leads · item discount +0 %']);
  for(const id of IDS.slice(0,2))await expect(await post(page,id)).toHaveText('Post: Unassigned');
 });
 test('pause keeps the post; replacing the building clears it',async({page})=>{

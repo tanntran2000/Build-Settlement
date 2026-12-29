@@ -537,13 +537,13 @@ test('NPC Work uses the displayed post and reports stale choices locally', async
   await expect(window.getByTestId(`npc-post-${BROWSER_NPC_IDS[1]}`)).toHaveText('Post: Manager — Food Processor (plain-1)');
   await selectPerson(page, BROWSER_NPC_IDS[0]);
   await expect(slots).toHaveValue('plain-1');
-  await expect(slots.locator('option:checked')).toHaveText('Food Processor · Every place there is taken.');
+  await expect(slots.locator('option:checked')).toHaveText('Food Processor (plain-1) · Every place there is taken.');
   const revision = await page.getByTestId('life-shell').getAttribute('data-revision');
   await window.getByRole('button', { name: 'Assign', exact: true }).click();
   await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
   await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', revision!);
   await expect(slots).toHaveValue('field-1');
-  await expect(slots.locator('option')).toHaveText(['Farm · 1 of 2 places free · helps · output +0 %', 'Food Processor · Every place there is taken.']);
+  await expect(slots.locator('option')).toHaveText(['Farm (field-1) · 1 of 2 places free · helps · output +0 %', 'Food Processor (plain-1) · Every place there is taken.']);
   await go(page, 'help'); await go(page, 'characters');
   await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
   await selectPerson(page, BROWSER_NPC_IDS[1]);
@@ -566,7 +566,7 @@ test('NPC Work uses the displayed post and reports stale choices locally', async
   await selectPerson(page, BROWSER_NPC_IDS[2]); await selectArea(page, 'Work');
   await expect(window.getByText('No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.', { exact: true })).toBeVisible();
   await expect(window.getByRole('combobox')).toHaveCount(1);
-  await expect(window.getByRole('combobox').locator('option')).toHaveText(['Farm · Every place there is taken.', 'Food Processor · Every place there is taken.']);
+  await expect(window.getByRole('combobox').locator('option')).toHaveText(['Farm (field-1) · Every place there is taken.', 'Food Processor (plain-1) · Every place there is taken.']);
   for(const option of await window.getByRole('combobox').locator('option').all())await expect(option).toBeDisabled();
   await selectPerson(page, BROWSER_NPC_IDS[0]); await selectArea(page, 'Work');
   await page.getByTestId('life-end-week').click(); await go(page, 'characters');
@@ -1303,7 +1303,7 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 812 
       await person(BROWSER_NPC_IDS[2]); await work();
       await expect(win.getByText('No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.', { exact: true })).toBeVisible();
       await expect(win.getByRole('combobox')).toHaveCount(1);
-      await expect(win.getByRole('combobox').locator('option')).toHaveText(['Farm · Every place there is taken.', 'Food Processor · Every place there is taken.']);
+      await expect(win.getByRole('combobox').locator('option')).toHaveText(['Farm (field-1) · Every place there is taken.', 'Food Processor (plain-1) · Every place there is taken.']);
       for(const option of await win.getByRole('combobox').locator('option').all())await expect(option).toBeDisabled();
       await person('player'); await work();
       await expect(win.getByRole('tabpanel').locator('p')).toHaveText(['Leader of Haven.', 'Player work is not available yet.']);
