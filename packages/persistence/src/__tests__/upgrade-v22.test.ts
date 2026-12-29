@@ -232,3 +232,45 @@ it('loads a helper row before her lead and attributes duplicate names in record 
   storedNpc(rows, state.npcs[2].character.id).character.name = state.npcs[1].character.name;
   expectBadRow(rows, state.npcs[1].character.id);
 });
+
+it.each(['file', 'records'])('keeps refusing a v21 wrong-kind known part through %s', format => {
+  const state = oldPosted();
+  Reflect.deleteProperty(state.player, 'wander');
+  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-21');
+  const load = (value: typeof state) => {
+    if (format === 'records') return saves.recordsToSession(saves.sessionToRecords('v21', value));
+    const result = saves.deserializeCharacterLifeSave(JSON.stringify({
+      format: saves.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-21', state: value,
+    }));
+    if (!result.success) throw Error(result.error.code);
+    return result.state;
+  };
+  expect(load(state).npcs).toHaveLength(3);
+  state.npcs[1].ntr.strayed = true;
+  state.npcs[1].ntr.planned = {
+    week: 1, kind: 'harassment', laneId: 'strangers', venue: 'tavern', part: 'hand', absent: false,
+  };
+  state.npcs[1].ntr.choice = 'peek';
+  const before = JSON.stringify(state);
+  if (format === 'file') expect(() => load(state)).toThrow('INCOMPATIBLE_SAVE');
+  else expectBadRow(saves.sessionToRecords('v21', state), state.npcs[1].character.id);
+  expect(JSON.stringify(state)).toBe(before);
+});
+
+for (const version of ['current', 'v22']) {
+  it.each(['health', 'order', 'player', 'no player'])('names an earlier roster fault before a later %s fault in ' + version, later => {
+    const state = currentPosted();
+    const rows = saves.sessionToRecords('mixed', versioned(state, version));
+    const player = rows.findIndex(row => row.table === 'characters' && row.id === core.PLAYER_CHARACTER_ID);
+    storedNpc(rows, state.npcs[1].character.id).character.name = state.npcs[0].character.name;
+    if (later === 'health') storedNpc(rows, state.npcs[2].character.id).character.health = -1;
+    if (later === 'order') (rows.find(row => row.id === state.npcs[2].character.id)!.value as { order: number }).order = -1;
+    if (later === 'player') {
+      const [row] = rows.splice(player, 1);
+      (row.value as { player: core.PlayerCharacter }).player.character.health = -1;
+      rows.push(row);
+    }
+    if (later === 'no player') rows.splice(player, 1);
+    expectBadRow(rows, state.npcs[1].character.id);
+  });
+}
