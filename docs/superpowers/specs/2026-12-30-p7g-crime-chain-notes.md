@@ -35,6 +35,7 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
    - His men wear her body heavily and it recovers slowly; after too long the change is permanent.
    - The owner also asked for a chance that the camp leaves her with a masochistic trait and a higher desire. Claude's answer is below.
 6. **The masochistic trait** (2026-12-30), verbatim: "A. Tách làm hai". The camp can leave her Haunted, which treatment removes. Masochistic is a preference some adult NPCs are generated with; the Player finds it out with her, always by consent. The camp never causes it.
+7. **The leader falls** (2026-12-30), verbatim: "A. Bắt được khi thắng". A won rescue can also take the leader; a stronger force and better scouting raise that chance. The Player then executes him (Security up), jails him (her treatment goes faster) or takes a ransom for him (Gold, he comes back later). Without him nobody calls her away and the gang is weak for a time, until a new leader rises.
 
 ## Proposed by Claude, not approved yet
 
@@ -49,6 +50,17 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 - Abuse never gives her a taste for abuse. Instead the camp can leave her "Haunted": more Stress, she refuses more often and is drawn back to the leader; treatment removes it. Desire rises with the leader's lane only. A masochistic preference can exist as something an adult NPC is generated with, found out with the Player and always by consent.
 - A betrayal doubles the soldiers killed in that raid (today 1 to 3) and trained soldiers save nobody in it. A warning line always comes first.
 
-## Open
+## Frame v0.1 (waits for the owner's approval; every number is TRIAL)
 
-- What the Player does each week while she is held. Claude recommended one event a week with choices. The owner's answer above starts with "ngoài việc đó ra" (besides that) and names no option; Claude reads it as yes and told the owner so, to be corrected if wrong.
+1. **Taken.** Kidnapping is a new crime event. Only an NPC who lives outside the Mansion and has no post in the Barracks can be taken, one at a time. A letter warns one week before; moving her, posting her in the Barracks or 1 action point to guard her prevents it. Her bed stays hers and her wage and contract stand still.
+2. **Held.** One event each week, with one answer: send her word, scout for the camp, pay the ransom, attack, or do nothing. The hold (0 to 100) and the leader's lane rise by week and event, faster with a low relationship. The leader may hand her to his men (see above for how this is written).
+3. **Rescue.** One screen: soldiers from the Barracks, trained ones count double, scouting and an NPC leader optional; chance 10 to 90 % and losses shown first.
+4. **She joins them** at hold 100. The gang does better in robbery, raids and assassination, up to 10 points in all. She can still be taken back by a rescue: her relationship then starts again from nothing with low trust, or she is sold at the Slave Market. Rescued before 100, she keeps her relationship and loses some trust.
+5. **Home again.** Hold stays, and she can be Haunted. Two treatments: Hospital (Gold, fast) and the Player's own time (no Gold, very slow). Both can run together.
+6. **Betrayal.** While hold is left she may leave work to meet the leader when bandits are near, with traces the Player can find. In a raid she can open the gate: twice the dead, trained soldiers save nobody. A warning always comes first; keeping her inside costs 1 action point and stops it for that week.
+7. **The leader** can be taken in a won rescue, as in decision 7.
+8. **Masochistic** as a preference some NPCs are generated with, found out by consent.
+
+**Not in P7-G:** journeys on the outside map (Expedition), a Black Market, several gangs, pictures (P7-ART).
+
+**Size:** larger than P7-F; three PRs are expected (taken, held and rescued; home, treatment, betrayal and leader; screens). The plan decides.
