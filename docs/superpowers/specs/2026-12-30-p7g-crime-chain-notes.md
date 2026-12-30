@@ -29,7 +29,7 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 3. **Price of the treatment** (2026-12-30, refines 2), verbatim: "chữa trị Hospital sẽ tốn phí và cao. Player có thể tự chữa trị miễn phí bằng cách xây dựng relationship bằng đi date, quan hệ tình dục nhẹ nhàng,.... NPC sẽ dần dẫn theo Player trở lại (cách này rất chậm nhưng miễn phí)". Two roads: the Hospital is fast and costs much Gold; the Player's own time with her costs no Gold and is very slow.
 4. **The rescue** (2026-12-30), verbatim: "cả 3 phương án đi / khi mang lính đi thì có thể chọn dựa trên số lính ở trại. Lính càng nhiều + tinh nhuệ thì tỉ lệ thành công càng thăng và ngược lại". The three ways offered were: scout for the camp and then attack; attack at once; send an NPC skilled in combat to lead. The soldiers come from the Barracks; more soldiers and better trained ones raise the chance.
 5. **Who pulls her in the camp** (2026-12-30): "thủ lĩnh và cả đàn em". The rest of the answer is summarised here in neutral words, because this repository is public:
-   - The leader wears her body little and wins her fast: his lane grows strongly.
+   - The leader wins her fast: his lane grows strongly.
    - When the bandits come near the city, she may leave her post to meet him. Lipstick prints and an event the Player can see give it away.
    - The leader can leave her to his men. Each time breaks her further, and she joins the bandits sooner. Its effects on her are heavy, slow to heal and in the end lasting. *(What the men do was changed by decision 8.)*
    - The owner also asked for a chance that the camp leaves her with a masochistic trait and a higher desire. Claude's answer is below.
@@ -54,7 +54,7 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 Approved by the owner on 2026-12-30, verbatim: "Duyệt khung P7-G". The spec is `2026-12-30-p7g-crime-chain-design.md`.
 
 1. **Taken.** Kidnapping is a new crime event. Only an NPC who lives outside the Mansion and has no post in the Barracks can be taken, one at a time. A letter warns one week before; moving her, posting her in the Barracks or 1 action point to guard her prevents it. Her bed stays hers and her wage and contract stand still.
-2. **Held.** One event each week, with one answer: send her word, scout for the camp, pay the ransom, attack, or do nothing. The hold (0 to 100) and the leader's lane rise by week and event, faster with a low relationship. The leader may hand her to his men (see above for how this is written).
+2. **Held.** One event each week, with one answer: send her word, scout for the camp, pay the ransom, attack, or do nothing. The hold (0 to 100) and the leader's lane rise by week and event, faster with a low relationship. His men may mistreat her (decision 8).
 3. **Rescue.** One screen: soldiers from the Barracks, trained ones count double, scouting and an NPC leader optional; chance 10 to 90 % and losses shown first.
 4. **She joins them** at hold 100. The gang does better in robbery, raids and assassination, up to 10 points in all. She can still be taken back by a rescue: her relationship then starts again from nothing with low trust, or she is sold at the Slave Market. Rescued before 100, she keeps her relationship and loses some trust.
 5. **Home again.** Hold stays, and she can be Haunted. Two treatments: Hospital (Gold, fast) and the Player's own time (no Gold, very slow). Both can run together.
