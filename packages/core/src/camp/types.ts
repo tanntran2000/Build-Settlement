@@ -21,5 +21,5 @@ export interface Camp {
   answer: CampAnswer | null; held: CampNpc[];
   call: {npcId:string;week:number}|null;
 }
-export interface CampReport { lines: string[] }
+export interface CampReport { lines: string[]; deaths?:number; sold?:string[] }
 export interface CampAway { tileId:string; guards:number; recruits:number[]; soldiers:number }

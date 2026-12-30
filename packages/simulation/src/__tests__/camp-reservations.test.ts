@@ -20,3 +20,9 @@ it.each([{type:'MOVE_NPC_HOME',homeTileId:'estate-1',roomId:'room-3',code:'ROOM_
   const row=s.camp.held[0];expect(returnNpc(s,row.npc.character.id,null)).toBe('home');const back=s.npcs.at(-1)!;
   expect(back.household).toMatchObject({home:'estate-1',room:'room-3',role:'head-maid'});expect(core.isCharacterLifeSessionState(s)).toBe(true);
 });
+it('a joined NPC does not reclaim a Mansion role that was given away',()=>{
+  let s=prepared();s.camp.held[0].npc.raiders!.hold=94;
+  s=step(s,{type:'END_WEEK',expectedWeek:s.city.world.week});s=step(s,{type:'NEXT_WEEK'});expect(s.camp.held[0].joined).toBe(true);
+  s=step(s,{type:'SET_ROLE',npcId:s.npcs[0].character.id,role:'head-maid'});
+  const id=s.camp.held[0].npc.character.id;expect(returnNpc(s,id,null)).toBe('home');expect(s.npcs.at(-1)!.household.role).toBeNull();expect(core.isCharacterLifeSessionState(s)).toBe(true);
+});

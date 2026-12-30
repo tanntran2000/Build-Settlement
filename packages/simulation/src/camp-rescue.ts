@@ -1,5 +1,5 @@
 import { addMark, awayCount, NPC_CAMP, NPC_CONDITION, NPC_CAMP_TEXT as T, npcLifeRandom, rescueFacts, societyPopulation, trimGarrison,
-  type CampAnswer, type CampAway, type CharacterLifeSessionState } from '@haven/core';
+  type CampAnswer, type CampAway, type CampReport, type CharacterLifeSessionState } from '@haven/core';
 import { returnNpc, takeNpc } from './camp-move.js';
 import { releaseSocietyWorkers } from './society-facilities.js';
 
@@ -18,18 +18,18 @@ export function campDeaths(session:CharacterLifeSessionState,away:readonly CampA
   session.city.world.settlements[session.city.world.activeSettlementId!].cohorts.find(c=>c.id==='weekly_middle')!.count=societyPopulation(society);
   releaseSocietyWorkers(session.city);
 }
-export function resolveCampAnswer(session:CharacterLifeSessionState,answer:CampAnswer|null,input:{week:number;seed:number;away:readonly CampAway[]},lines:string[]):void {
-  const camp=session.camp;
+export function resolveCampAnswer(session:CharacterLifeSessionState,answer:CampAnswer|null,input:{week:number;seed:number;away:readonly CampAway[]},lines:string[]):Pick<CampReport,'deaths'|'sold'> {
+  const camp=session.camp,result:Pick<CampReport,'deaths'|'sold'>={},sold:string[]=[];
   if(answer?.kind==='ransom') {
     camp.ransoms++;camp.ransomWeek=input.week;lines.push(T.ransom);
-    for(const row of [...camp.held])if(!row.joined){const result=returnNpc(session,row.npc.character.id,null);lines.push(T[result==='home'?'home':'sold'].replaceAll('{name}',row.npc.character.name));}
+    for(const row of [...camp.held])if(!row.joined){const returned=returnNpc(session,row.npc.character.id,null);if(returned==='sold')sold.push(row.npc.character.id);lines.push(T[returned==='home'?'home':'sold'].replaceAll('{name}',row.npc.character.name));}
     camp.nextPlanWeek=input.week+NPC_CAMP.kidnap.waitWeeks;
   } else if(answer?.kind==='attack') {
     const facts=rescueFacts(session,answer),draw=npcLifeRandom(input.seed,`camp-attack:${input.week}`),won=draw()*100<facts.chance;
     if(input.away.reduce((n,r)=>n+awayCount(r),0)!==facts.sent)throw Error('The force sent changed during the week.');
-    campDeaths(session,input.away,won?facts.wonDead:facts.lostDead);lines.push(won?T.won:T.lost);
+    result.deaths=won?facts.wonDead:facts.lostDead;campDeaths(session,input.away,result.deaths);lines.push(won?T.won:T.lost);
     if(won) {
-      for(const row of [...camp.held]){const result=returnNpc(session,row.npc.character.id,null,answer.sell.includes(row.npc.character.id));lines.push(T[result==='home'?'home':'sold'].replaceAll('{name}',row.npc.character.name));}
+      for(const row of [...camp.held]){const returned=returnNpc(session,row.npc.character.id,null,answer.sell.includes(row.npc.character.id));if(returned==='sold')sold.push(row.npc.character.id);lines.push(T[returned==='home'?'home':'sold'].replaceAll('{name}',row.npc.character.name));}
       if(camp.leader&&draw()*100<facts.leaderChance){camp.caught={name:camp.leader.name};lines.push(T.caught);}
       camp.nextPlanWeek=input.week+NPC_CAMP.kidnap.waitWeeks;
     } else {
@@ -42,8 +42,11 @@ export function resolveCampAnswer(session:CharacterLifeSessionState,answer:CampA
         } else {
           leader.life.stress=100;leader.life.working=false;
           addMark(leader.condition,{region:'hand',kind:'bruise',untilWeek:input.week+NPC_CONDITION.marks.weeks[0]-1});
+          lines.push(T.leaderHurt.replaceAll('{name}',leader.character.name));
         }
       }
     }
   }
+  if(sold.length)result.sold=sold;
+  return result;
 }

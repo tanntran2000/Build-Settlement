@@ -1,5 +1,5 @@
 import { awayCount, campAway, allCampNpcs, hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, settlePostLeads, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
-  SCENE_OPEN, sceneOpen,
+  societyPopulation, SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
 import { executeWorldNpcCommand } from './world-npc.js';
@@ -267,6 +267,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       report = Object.freeze({ ...report, after, purse: robbery ? Object.freeze({ ...purse, robbery }) : purse });
       const camp = runCampWeek(next, { week, seed: worldSeed, away: context?.campAway ?? [] });
       if (camp) report = Object.freeze({ ...report, camp, after:Object.freeze({...report.after,gold:next.city.world.settlements[next.city.world.activeSettlementId!].inventory.gold}) });
+      if(camp?.deaths!==undefined && report.immigration)report=Object.freeze({...report,immigration:Object.freeze({...report.immigration,populationAfter:societyPopulation(next.city.society!)})});
       next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, allCampNpcs(next),
         wifeSaved ? { kind: 'died', id: wifeSaved.id, name: wifeSaved.name } : undefined);
       if (wifeSaved && !hasAcquisitionRosterProof(next.city, allCampNpcs(next))) throw Error('The Wife departure could not be recorded.');

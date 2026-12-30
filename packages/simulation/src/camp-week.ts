@@ -61,12 +61,12 @@ export function runCampWeek(session: CharacterLifeSessionState, input: {week:num
     lines.push(T.word);
   } else if(answer?.kind==='scout') { camp.scouting=Math.min(NPC_CAMP.answers.scoutMax,camp.scouting+1) as Camp['scouting']; lines.push(T.scout); }
   camp.answer=null;
-  resolveCampAnswer(session,answer,input,lines);
+  const facts=resolveCampAnswer(session,answer,input,lines);
   eventWeek(session,input.week,input.seed,lines);
   if (plan && plan.week === input.week - 1) {
     camp.plan = null;
     const npc = session.npcs.find(n => n.character.id === plan.npcId);
-    if (plan.guarded) lines.push(T.guarded.replaceAll('{name}', npc?.character.name ?? 'the missing resident'));
+    if (plan.guarded) lines.push(npc?T.guarded.replaceAll('{name}',npc.character.name):T.guardedMissing);
     else if (npc && kidnapEligible(session, npc) && npcLifeRandom(input.seed, `camp-take:${plan.week}:${plan.npcId}`)() * 100 < NPC_CAMP.kidnap.takenPercent) {
       takeNpc(session, npc.character.id); lines.push(T.taken.replaceAll('{name}', npc.character.name));
     } else if (npc) lines.push(T.safe.replaceAll('{name}', npc.character.name));
@@ -78,5 +78,5 @@ export function runCampWeek(session: CharacterLifeSessionState, input: {week:num
     lines.push(T.warning.replaceAll('{name}', session.npcs.find(n => n.character.id === camp.plan!.npcId)!.character.name));
   }
   forecast(session,input.week,input.seed,lines);
-  return lines.length ? {lines} : null;
+  return lines.length ? {lines,...facts} : null;
 }

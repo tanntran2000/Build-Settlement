@@ -24,3 +24,6 @@ it('never accepts a leader encounter in the ordinary NTR plan',()=>{
   const s=town(),n=s.npcs[0];n.ntr.lanes.push({id:'leader',live:0,core:0});n.ntr.planned={week:1,kind:'encounter',laneId:'leader',venue:'post',part:'hand',absent:false};
   expect(core.isNpcNtr(n.ntr,1)).toBe(false);
 });
+it('never accepts the leader in the ordinary doorstep scene',()=>{
+  const n=town().npcs[0];n.ntr.lanes.push({id:'leader',live:0,core:0});n.ntr.doorstep={week:1,laneId:'leader',colour:null};expect(core.isNpcNtr(n.ntr,2)).toBe(false);
+});

@@ -19,6 +19,7 @@ export interface VisibleCharacter {
     intimateHistory: 'Not recorded' | 'Unknown' | 'None' | 'Some' };
 }
 export interface VisibleReport {
+  camp?:TileTrialReport['camp'];
   goodsStock?: TileTrialReport['goodsStock'];
   household?: TileTrialReport['household'];
   purse?: TileTrialReport['purse'];
@@ -86,6 +87,7 @@ function visibleReport(r: Readonly<TileTrialReport>): VisibleReport {
     activities: [...r.activities],
   };
   if (r.purse) report.purse = { ...r.purse };
+  if (r.camp) report.camp = structuredClone(r.camp);
   if (r.household) report.household = structuredClone(r.household);
   if (r.goodsStock) report.goodsStock = { ...r.goodsStock };
   if (r.immigration) report.immigration = { populationBefore: r.immigration.populationBefore,

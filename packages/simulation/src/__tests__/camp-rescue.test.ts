@@ -35,6 +35,12 @@ it('ransom spends Player Money, preserves hold, returns the same profile and str
   const a=attack(0,8),strength=api('rescueFacts')(r.next,a).strength;expect(strength).toBe(13);
   r.next.city.world.week+=4;expect(api('rescueFacts')(r.next,a).strength).toBe(12);
 });
+it('does not spend Money held for an unanswered robbery on a ransom',()=>{
+  let s=town();const ended=cmd(s,{type:'END_WEEK',expectedWeek:1});if(!ended.success)throw Error(ended.error.message);s=ended.next;
+  const planning=cmd(s,{type:'NEXT_WEEK'});if(!planning.success)throw Error(planning.error.message);s=planning.next;
+  expect(s.player.purse.robbery).not.toBeNull();expect(core.canSpendMoney(s.player.purse,core.NPC_CAMP.answers.ransom.moneyMilli)).toBe(false);
+  const before=JSON.stringify(s);expect(cmd(s,{type:'CAMP_ANSWER',answer:{kind:'ransom'}})).toMatchObject({success:false,error:{code:'NOT_ENOUGH_MONEY'}});expect(JSON.stringify(s)).toBe(before);
+});
 it('a joined NPC refuses ransom and returns by force with a fresh relationship',()=>{
   const s=town(),n=s.camp.held[0].npc;s.camp.held[0].joined=true;n.raiders!.hold=100;
   expect(cmd(s,{type:'CAMP_ANSWER',answer:{kind:'ransom'}})).toMatchObject({success:false,error:{code:'JOINED'}});

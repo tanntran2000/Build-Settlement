@@ -30,6 +30,7 @@ export function returnNpc(session:CharacterLifeSessionState,npcId:string,home:Ca
   const index=session.camp.held.findIndex(r=>r.npc.character.id===npcId),row=session.camp.held[index];
   if(!row) throw Error('Cannot return an absent captive.');
   const npc=row.npc,raiders=npc.raiders!,week=session.city.world.week;
+  if(row.joined)npc.household.role=null;
   const others=[...session.npcs,...session.camp.held.filter(r=>r!==row&&!r.joined).map(r=>r.npc)];
   const hasBed=(choice:NonNullable<CampHome>)=>choice.tileId==='estate-1'
     ? session.city.society!.mansion.rooms.some(r=>r.id===choice.roomId && homeBeds(session.city,'estate-1')>homeResidents(others,'estate-1') &&
@@ -61,6 +62,7 @@ export function returnNpc(session:CharacterLifeSessionState,npcId:string,home:Ca
   if(row.mistreated) npc.life.working=false;
   // Frozen conditions leave the camp unchanged; expiration happens only on re-entering the live roster.
   const c=npc.condition;
+  c.gear={nipple:null,vagina:null,anus:null,mouth:null};
   if(c.perfume && c.perfume.untilWeek<week) c.perfume=null;
   if(c.lipstick && c.lipstick.untilWeek<week) c.lipstick=null;
   c.prints=c.prints.filter(p=>p.untilWeek>=week);c.marks=c.marks.filter(m=>m.untilWeek>=week);c.smearWeek=null;
@@ -68,7 +70,14 @@ export function returnNpc(session:CharacterLifeSessionState,npcId:string,home:Ca
   if(c.berserkUntil!==null&&c.berserkUntil<week)c.berserkUntil=null;
   if(c.loveGain) {npc.character.relationshipToPlayer.affection=Math.max(0,npc.character.relationshipToPlayer.affection-c.loveGain);c.loveGain=0;}
   session.npcs.push(npc);session.profiles.push(row.profile);
-  for(const bond of row.bonds) if(session.npcs.some(n=>n.character.id===(bond.a===npcId?bond.b:bond.a)) &&
-    !session.bonds.some(b=>b.a===bond.a&&b.b===bond.b)) session.bonds.push(bond);
+  for(const bond of row.bonds) {
+    const other=bond.a===npcId?bond.b:bond.a;
+    if(session.npcs.some(n=>n.character.id===other)) {
+      if(!session.bonds.some(b=>b.a===bond.a&&b.b===bond.b))session.bonds.push(bond);
+    } else {
+      const held=session.camp.held.find(r=>r.npc.character.id===other);
+      if(held&&!held.bonds.some(b=>b.a===bond.a&&b.b===bond.b))held.bonds.push(bond);
+    }
+  }
   return 'home';
 }

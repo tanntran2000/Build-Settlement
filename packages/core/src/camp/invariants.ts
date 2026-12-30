@@ -1,10 +1,12 @@
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { readDenseArray } from '../world/arrays.js';
 import { isCharacterProfile } from '../character/validate.js';
+import { PLAYER_CHARACTER_ID } from '../character/catalog.js';
 import { createNpcValidationIndex, isWorldNpcRecord, type WorldNpc } from '../world/npc.js';
 import { isNpcBondList } from '../bonds/invariants.js';
 import { barracksCounts } from '../posts/rules.js';
 import { homeBeds } from '../world/npc-household.js';
+import { P7B_TRIAL } from '../world/npc-generator.js';
 import { isMansionState } from '../mansion/invariants.js';
 import type { TileTrialState } from '../trial/types.js';
 import type { Camp, CampAnswer } from './types.js';
@@ -45,8 +47,8 @@ export function isCamp(raw: unknown, city: TileTrialState, npcs: readonly WorldN
         typeof raw.executed !== 'boolean' || !(raw.jailed === null || person(raw.jailed)) || !(raw.caught === null || person(raw.caught)) ||
         !count(raw.nextPlanWeek) || !(raw.answer === null || isCampAnswer(raw.answer))) return false;
     const held = readDenseArray(raw.held);
-    if (!held || held.length + npcs.length > 100 || held.length > NPC_CAMP.kidnap.joinedMax + NPC_CAMP.kidnap.heldMax) return false;
-    const ids = new Set(npcs.map(n => n.character.id)), names = new Set(npcs.map(n => n.character.name));
+    if (!held || held.length + npcs.length > P7B_TRIAL.npcCap || held.length > NPC_CAMP.kidnap.joinedMax + NPC_CAMP.kidnap.heldMax) return false;
+    const ids = new Set([PLAYER_CHARACTER_ID,...npcs.map(n => n.character.id)]), names = new Set(npcs.map(n => n.character.name));
     const index = held.length ? createNpcValidationIndex(city) : null;
     // A held NPC's saved home can be rebuilt while she is away. Validate her row independently of its current capacity.
     for (const row of held) {

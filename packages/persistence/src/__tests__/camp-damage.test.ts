@@ -26,3 +26,6 @@ it('keeps P7-F first-fault precedence when an earlier room conflict precedes a d
   Object.assign(second.household,{home:first.household.home,room:first.household.room});bad.raiders=core.emptyRaiders();bad.raiders.hold=101;
   expect(()=>recordsToSession(records)).toThrow('characters:'+second.character.id);
 });
+it('never lets a held NPC take the Player identity',()=>{
+  const s=held(),row=s.camp.held[0];row.npc.character.id=row.profile.id='player';expect(core.isCamp(s.camp,s.city,s.npcs)).toBe(false);
+});

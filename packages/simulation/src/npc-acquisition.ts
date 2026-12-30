@@ -150,6 +150,7 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
         next.camp.plan = null;
         next.camp.nextPlanWeek = week + 1 + NPC_CAMP.kidnap.waitWeeks;
       }
+      if(next.camp.call?.npcId===npc.character.id)next.camp.call=null;
       dropNpcBonds(next, npc.character.id);
       next.profiles.splice(index, 1);
     } else {

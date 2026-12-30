@@ -40,7 +40,7 @@ export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
     const ordered = laneOrder.filter(id => id === 'strangers' || ids.has(id));
     if (lanes.some(lane => lane && typeof lane === 'object' && Object.getOwnPropertyDescriptor(lane,'id')?.value === 'leader')) ordered.push('leader');
     if (raw.doorstep !== null && (!hasWeeklyKeys(raw.doorstep, ['week', 'laneId', 'colour']) ||
-        raw.doorstep.week !== week - 1 || week < 2 || !known(raw.doorstep.laneId, ordered) ||
+        raw.doorstep.week !== week - 1 || week < 2 || raw.doorstep.laneId==='leader' || !known(raw.doorstep.laneId, ordered) ||
         !(raw.doorstep.colour === null || isLipstickColour(raw.doorstep.colour)))) return false;
     if (lanes.length !== ordered.length || lanes.some((lane, i) => !hasWeeklyKeys(lane, ['id', 'live', 'core']) ||
         lane.id !== ordered[i] || !stat(lane.live) || !stat(lane.core) || lane.live < lane.core)) return false;

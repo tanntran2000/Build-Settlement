@@ -1,7 +1,7 @@
 import { beforeEach,expect,it,vi } from 'vitest';
 import * as core from '@haven/core';
 import { withNpcs,NPC_TEST_KEYS } from '@haven/core/testing/npcs';
-import { executeCharacterLifeCommand,takeNpc,runCampWeek } from '../index.js';
+import { executeCharacterLifeCommand,takeNpc,returnNpc,runCampWeek } from '../index.js';
 const random=vi.hoisted(()=>({rolls:[0.99,0]}));
 vi.mock('../../../core/src/world/npc-life.js',async load=>{const real=await load<typeof import('@haven/core')>();return {...real,npcLifeRandom:(seed:number,salt:string)=>salt.startsWith('camp-attack:')?()=>random.rolls.shift()??0:real.npcLifeRandom(seed,salt)};});
 beforeEach(()=>{random.rolls=[0.99,0];});
@@ -37,4 +37,14 @@ it('an outgoing Mansion leader gives no staff contribution while her room stays 
   s=step(s,{type:'CAMP_ANSWER',answer:{kind:'attack',guards:4,soldiers:0,npcId:id,sell:[]}});random.rolls=[0,0.99];
   const r=executeCharacterLifeCommand(s,{type:'END_WEEK',expectedRevision:s.city.revision,expectedWeek:s.city.world.week});if(!r.success)throw Error(r.error.message);
   expect(r.report!.mansion!.comfortSupply).toBe(without);expect(r.next.npcs.find(n=>n.character.id===id)!.household.room).toBe('room-3');
+});
+it('restores a carried bond when both endpoints come back in roster order',()=>{
+  const s=made(),[a,b]=s.npcs;s.bonds=[{a:a.character.id,b:b.character.id,closeness:50,rivalry:0,lovers:false,since:1}];
+  const bond=structuredClone(s.bonds[0]);expect(core.isCharacterLifeSessionState(s)).toBe(true);
+  takeNpc(s,a.character.id);takeNpc(s,b.character.id);returnNpc(s,a.character.id,null);expect(core.isCharacterLifeSessionState(s)).toBe(true);
+  returnNpc(s,b.character.id,null);expect(s.bonds).toEqual([bond]);expect(core.isCharacterLifeSessionState(s)).toBe(true);
+});
+it('closes the validated call slot when its NPC is released',()=>{
+  let s=made();const n=s.npcs[0];n.raiders={...core.emptyRaiders(),homeWeek:1};s.camp.call={npcId:n.character.id,week:1};
+  expect(core.isCharacterLifeSessionState(s)).toBe(true);s=step(s,{type:'RELEASE_NPC',npcId:n.character.id});expect(s.camp.call).toBeNull();
 });

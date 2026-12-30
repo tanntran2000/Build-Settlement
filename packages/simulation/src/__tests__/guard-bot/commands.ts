@@ -1,5 +1,5 @@
 import {
-  freePostPlaces, sceneOpen, TRIAL_BUILDINGS, SOCIETY_BUILDINGS, societyPlot, outsidePlot, buildingWorkerCap, managerSlotTileIds,
+  NPC_CAMP, barracksCounts, freePostPlaces, sceneOpen, TRIAL_BUILDINGS, SOCIETY_BUILDINGS, societyPlot, outsidePlot, buildingWorkerCap, managerSlotTileIds,
   ITEM_CATALOG, RECIPES, MANSION_CATALOG, MANSION_ROLES, LAW_IDS, RESEARCH_TOPICS, PURSE_TRIAL,
   crisisOptions, societyPopulation, societyStaff, npcBeds, RETAINERS_HALL_TRIAL, OUTSIDE_TRIAL, RING4_TRIAL,
   actionPointsLeft, npcLevel, previewLawVote, canMoveToMansionRoom, mansionRoleRefusal, canSpendMoney, CRAFT_TRIAL, NPC_CONDITION,
@@ -8,6 +8,7 @@ import {
 import type { CharacterLifeActionType } from '../../character-life-command.js';
 import { goOutAvailability, visitAvailability, husbandAvailability, persuadeAvailability } from '../../npc-wander-command.js';
 
+export const CAMP_BOT_COMMAND_TYPES=['CAMP_GUARD','CAMP_ANSWER'] as const;
 export const ALL_COMMAND_TYPES = [
   'BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC', 'APPLY_LIPSTICK', 'BATHE', 'ANSWER_SCENE',
   'GO_OUT', 'ANSWER_MEETING', 'VISIT', 'ANSWER_HUSBAND', 'PERSUADE',
@@ -578,6 +579,19 @@ export function drawMalformed(s: S, random: Random,preparedPosts=false): unknown
   }
 }
 
-export function drawCommand(s: S, random: Random,preparedPosts=false): unknown {
+export function drawCommand(s: S, random: Random,preparedPosts=false,preparedCamp=false): unknown {
+  if(preparedCamp && random()<0.35)return drawCampCommand(s,random);
   return random() < 0.8 ? plausible(s, random,preparedPosts) : drawMalformed(s, random,preparedPosts);
+}
+
+export function drawCampCommand(s:S,random:Random):Record<string,unknown>{
+  const base={expectedRevision:s.city.revision};
+  if(s.camp.plan&&!s.camp.plan.guarded&&actionPointsLeft(s)>0)return {type:'CAMP_GUARD',...base,npcId:s.camp.plan.npcId};
+  const choices:string[]=['word'];if(s.camp.scouting<NPC_CAMP.answers.scoutMax)choices.push('scout');
+  if(s.camp.held.some(r=>!r.joined)&&canSpendMoney(s.player.purse,NPC_CAMP.answers.ransom.moneyMilli+NPC_CAMP.answers.ransom.stepMilli*s.camp.ransoms))choices.push('ransom');
+  const counts=s.city.tiles.filter(t=>t.building?.enabled&&t.building.typeId==='military-barracks').map(t=>barracksCounts(s.city,t.id));
+  const guards=counts.reduce((n,c)=>n+c.guards+c.recruits.reduce((a,b)=>a+b,0),0),soldiers=counts.reduce((n,c)=>n+c.soldiers,0);
+  if(guards+soldiers>0)choices.push('attack');
+  const kind=pick(choices,random,'word');
+  return {type:'CAMP_ANSWER',...base,answer:kind==='attack'?{kind,guards,soldiers,npcId:null,sell:[]}:{kind}};
 }

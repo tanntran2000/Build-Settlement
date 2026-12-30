@@ -1,4 +1,4 @@
-import { actionPointsLeft, campAway, hasWeeklyKeys, isCampAnswer, isLiveCharacterLifeSessionState, NPC_CAMP,
+import { actionPointsLeft, campAway, canSpendMoney, hasWeeklyKeys, isCampAnswer, isLiveCharacterLifeSessionState, NPC_CAMP,
   type CampAnswer, type CharacterLifeSessionState, type LogAction } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 
@@ -24,7 +24,7 @@ export function executeCampCommand(session: CharacterLifeSessionState, raw: Reco
     if((raw.answer as {kind:string}).kind==='scout' && session.camp.scouting>=NPC_CAMP.answers.scoutMax) return fail('SCOUTED','The camp has already been fully scouted.');
     if(answer?.kind==='ransom') {
       if(session.camp.held.every(r=>r.joined))return fail('JOINED','Those who joined must be brought back by force.');
-      if(!Number.isSafeInteger(ransom)||session.player.purse.moneyMilli<ransom)return fail('NOT_ENOUGH_MONEY','There is not enough Player Money for the ransom.');
+      if(!Number.isSafeInteger(ransom)||!canSpendMoney(session.player.purse,ransom))return fail('NOT_ENOUGH_MONEY','There is not enough Player Money for the ransom.');
     }
     if(answer?.kind==='attack') {
       try{campAway(session,answer);}catch{return fail('NO_SOLDIERS','Choose a force present in the Barracks.');}
