@@ -34,6 +34,7 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
    - The leader can hand her over to his men. Each time breaks her further, and she joins the bandits sooner.
    - His men wear her body heavily and it recovers slowly; after too long the change is permanent.
    - The owner also asked for a chance that the camp leaves her with a masochistic trait and a higher desire. Claude's answer is below.
+6. **The masochistic trait** (2026-12-30), verbatim: "A. Tách làm hai". The camp can leave her Haunted, which treatment removes. Masochistic is a preference some adult NPCs are generated with; the Player finds it out with her, always by consent. The camp never causes it.
 
 ## Proposed by Claude, not approved yet
 
