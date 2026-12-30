@@ -15,8 +15,8 @@ Owner (Tân), 2026-12-30, verbatim: "làm P7-G trước nhưng thêm mới các 
 
 ## What the game has today (`main` `1c407ef5`)
 
-- Reusable: the weekly crime roll and its severity, soldiers trained in the Barracks, the NTR lanes (Live and Core, four tiers, named regulars, a warning one week ahead with Intervene, Peek and Leave), letters, the Slave Market.
-- Missing: a bandit gang as something that lasts, an NPC who is away from the city for weeks, sending soldiers out, assassination, a Black Market. No NPC can be kidnapped or murdered today.
+- Reusable: the weekly crime roll with four events (robbery, smear, raid, and an attempt on the Lord's life from crime 70) and its severity, soldiers trained in the Barracks, the NTR lanes (Live and Core, four tiers, named regulars, a warning one week ahead with Intervene, Peek and Leave), letters, the Slave Market.
+- Missing: a bandit gang as something that lasts, an NPC who is away from the city for weeks, sending soldiers out, a Black Market. No NPC can be kidnapped or murdered today.
 
 ## Limits kept
 
