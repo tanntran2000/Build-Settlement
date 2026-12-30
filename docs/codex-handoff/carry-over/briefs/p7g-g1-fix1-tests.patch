@@ -1,0 +1,164 @@
+diff --git a/packages/persistence/src/__tests__/camp-fix1.test.ts b/packages/persistence/src/__tests__/camp-fix1.test.ts
+new file mode 100644
+index 00000000..f3ee80ba
+--- /dev/null
++++ b/packages/persistence/src/__tests__/camp-fix1.test.ts
+@@ -0,0 +1,50 @@
++import {expect,it} from 'vitest';
++import * as core from '@haven/core';
++import {withNpcs,NPC_TEST_KEYS} from '@haven/core/testing/npcs';
++import {executeCharacterLifeCommand,takeNpc} from '@haven/simulation';
++import {serializeCharacterLifeSave,deserializeCharacterLifeSave} from '../character-life-save.js';
++import {recordsToSession,sessionToRecords} from '../session-records.js';
++type Session=core.CharacterLifeSessionState;
++function town():Session{const r=core.createCharacterLifeSession(42,{...core.DEFAULT_PLAYER_DRAFT,currentName:'Camp Keeper'});if(!r.success)throw Error(r.error.message);return withNpcs(r.value,NPC_TEST_KEYS);}
++function held():Session{const s=town();takeNpc(s,s.npcs[0].character.id);return s;}
++const home=(s:Session,over:Partial<core.Raiders>)=>{s.npcs[0].raiders={...core.emptyRaiders(),homeWeek:1,...over};s.npcs[0].ntr.lanes.push({id:'leader',live:0,core:0});};
++const id=(s:Session)=>s.camp.held[0].npc.character.id;
++const rows:[string,()=>Session,(s:Session)=>void][]=[
++  ['a captive without the lane of the leader',held,s=>{s.camp.held[0].npc.ntr.lanes=s.camp.held[0].npc.ntr.lanes.filter(l=>l.id!=='leader');}],
++  ['a resident with that lane who was never taken',town,s=>{s.npcs[0].ntr.lanes.push({id:'leader',live:99,core:99});}],
++  ['a return in the future',town,s=>home(s,{homeWeek:999})],
++  ['a rest longer than the rule',town,s=>home(s,{wornOutUntil:1+core.NPC_CAMP.events.men.wornOutWeeks+1})],
++  ['an event of another week',held,s=>{s.camp.event={week:2,kind:'men',npcId:id(s)};}],
++  ['a plan of another week',town,s=>{s.camp.leader={name:'Aldric',week:1};s.camp.plan={npcId:s.npcs[0].character.id,week:2,guarded:false};}],
++  ['a pause longer than the rule',town,s=>{s.camp.nextPlanWeek=1+core.NPC_CAMP.kidnap.waitWeeks+2;}],
++  ['a quiet time longer than the rule',town,s=>{s.camp.quietUntil=1+core.NPC_CAMP.leader.execute.quietWeeks+1;}],
++  ['more bad weeks than she was away',held,s=>{s.camp.held[0].mistreated=1;}],
++  ['a captive inside the walls',held,s=>{s.camp.held[0].npc.raiders!.inside=true;}],
++  ['a captive in the Hospital',held,s=>{s.camp.held[0].npc.raiders!.patient='service-1';}],
++  ['a captive who heals at home',held,s=>{s.camp.held[0].npc.raiders!.healed=1;}],
++  ['a guard nobody paid for',town,s=>{s.camp.leader={name:'Aldric',week:1};s.camp.plan={npcId:s.npcs[0].character.id,week:1,guarded:true};}],
++  ['word nobody sent',held,s=>{s.camp.answer={kind:'word'};}],
++  ['a scout nobody sent',held,s=>{s.camp.answer={kind:'scout'};}],
++  ['an answer with nobody held',town,s=>{s.camp.answer={kind:'ransom'};}],
++  ['an answer in the report',held,s=>{s.camp.answer={kind:'ransom'};s.city.phase='report';}],
++];
++it.each(rows)('refuses %s from a file and from the store, and keeps the text',(_name,make,damage)=>{
++  const good=make();if(good.camp.held.length)good.camp.event={week:1,kind:'men',npcId:id(good)};
++  const saved=serializeCharacterLifeSave(good);expect(saved.success).toBe(true);
++  const bad=structuredClone(good);damage(bad);expect(serializeCharacterLifeSave(bad)).toMatchObject({success:false,error:{code:'INVALID_SAVE_STATE'}});
++  if(!saved.success)throw Error('unreachable');const file=JSON.parse(saved.text) as {state:Session};damage(file.state);const text=JSON.stringify(file);
++  expect(deserializeCharacterLifeSave(text)).toMatchObject({success:false,error:{code:'INVALID_SAVE_STATE'}});
++  expect(()=>recordsToSession(sessionToRecords('camp',bad))).toThrow();
++});
++it('refuses the lane of the leader in a save of ruleset 23',()=>{
++  const old=JSON.parse(JSON.stringify(town())) as Session;Reflect.deleteProperty(old,'camp');for(const npc of old.npcs)Reflect.deleteProperty(npc,'raiders');Reflect.set(old.city.society!,'rulesetId','tile-society-23');
++  const text=(state:unknown)=>JSON.stringify({format:'haven.character-life-session.save',schemaVersion:1,cityRulesetId:'tile-society-23',state});
++  expect(deserializeCharacterLifeSave(text(old)).success).toBe(true);
++  old.npcs[0].ntr.lanes.push({id:'leader',live:9,core:9});expect(deserializeCharacterLifeSave(text(old)).success).toBe(false);
++});
++it('keeps every real answer through a save',()=>{
++  for(const answer of [{kind:'word'},{kind:'scout'},{kind:'ransom'}]){
++    const s=held();s.player.purse.moneyMilli=500000;const r=executeCharacterLifeCommand(s,{type:'CAMP_ANSWER',expectedRevision:s.city.revision,answer});if(!r.success)throw Error(r.error.message);
++    const saved=serializeCharacterLifeSave(r.next);if(!saved.success)throw Error(saved.error.message);expect(deserializeCharacterLifeSave(saved.text)).toMatchObject({success:true,state:{camp:{answer}}});
++  }
++});
+diff --git a/packages/persistence/src/__tests__/camp-state.test.ts b/packages/persistence/src/__tests__/camp-state.test.ts
+index 62299a81..75add336 100644
+--- a/packages/persistence/src/__tests__/camp-state.test.ts
++++ b/packages/persistence/src/__tests__/camp-state.test.ts
+@@ -28,6 +28,7 @@ function held() {
+   const state = withNpcs(made(), NPC_TEST_KEYS);
+   const npc = state.npcs.shift()!, profile = state.profiles.shift()!;
+   Reflect.set(npc, 'raiders', api('emptyRaiders')());
++  npc.ntr.lanes.push({ id: 'leader', live: 0, core: 0 });
+   const camp = api('emptyCamp')();
+   camp.leader = { name: 'Aldric', week: 1 };
+   camp.held.push({ npc, profile, bonds: [], week: 1, mistreated: 0, joined: false });
+diff --git a/packages/simulation/src/__tests__/camp-fix1.test.ts b/packages/simulation/src/__tests__/camp-fix1.test.ts
+new file mode 100644
+index 00000000..a849f79c
+--- /dev/null
++++ b/packages/simulation/src/__tests__/camp-fix1.test.ts
+@@ -0,0 +1,90 @@
++import {beforeEach,expect,it,vi} from 'vitest';
++import * as core from '@haven/core';
++import {withNpcs,NPC_TEST_KEYS} from '@haven/core/testing/npcs';
++import {serializeCharacterLifeSave,deserializeCharacterLifeSave,recordsToSession,sessionToRecords} from '@haven/persistence';
++import {executeCharacterLifeCommand,returnNpc,takeNpc} from '../index.js';
++type Session=core.CharacterLifeSessionState;
++const random=vi.hoisted(()=>({rolls:[] as number[]}));
++vi.mock('../../../core/src/world/npc-life.js',async load=>{const real=await load<typeof import('@haven/core')>();return {...real,npcLifeRandom:(seed:number,salt:string)=>salt.startsWith('camp-attack:')?()=>random.rolls.shift()??.99:real.npcLifeRandom(seed,salt)};});
++beforeEach(()=>{random.rolls=[];});
++const stock=(s:Session)=>s.city.world.settlements[s.city.world.activeSettlementId!].inventory;
++const cmd=(s:Session,fields:Record<string,unknown>)=>executeCharacterLifeCommand(s,{expectedRevision:s.city.revision,...fields});
++function step(s:Session,fields:Record<string,unknown>):Session{const r=cmd(s,fields);if(!r.success)throw Error(JSON.stringify({fields,error:r.error}));return r.next;}
++function week(s:Session){const r=cmd(s,{type:'END_WEEK',expectedWeek:s.city.world.week});if(!r.success)throw Error(JSON.stringify(r.error));return r;}
++function made(seed=42):Session{const r=core.createCharacterLifeSession(seed,{...core.DEFAULT_PLAYER_DRAFT,currentName:'Camp Keeper'});if(!r.success)throw Error(r.error.message);const s=withNpcs(r.value,NPC_TEST_KEYS);
++  Object.assign(stock(s),{gold:1000000,food:1000000,wood:1000000,iron:1000000});return s;}
++function camp(seed=42):Session{let s=made(seed);for(const tileId of ['field-1','plain-1'])s=step(s,{type:'SET_WORKERS',tileId,workers:0});
++  s=step(s,{type:'BUILD',tileId:'service-1',typeId:'military-barracks'});s=step(s,{type:'SET_WORKERS',tileId:'service-1',workers:4});takeNpc(s,s.npcs[0].character.id);return s;}
++const attack=(over:Partial<Extract<core.CampAnswer,{kind:'attack'}>>={})=>({type:'CAMP_ANSWER',answer:{kind:'attack',guards:4,soldiers:0,npcId:null,sell:[],...over}});
++const itemIds=(s:Session)=>{const i=s.city.society!.items;return [...i.inventory,...i.storage.map(row=>row.item),...Object.values(i.equipped).flatMap(worn=>Object.values(worn))].map(row=>row!.id).sort((a,b)=>a-b);};
++
++function dressed(free:number):Session{const s=made(),items=s.city.society!.items,def=core.ITEM_CATALOG;
++  const wear=(kind:string)=>Object.keys(def).filter(id=>def[id].kind===kind&&core.isWearable(def[id])&&core.isOpenItemSlot(def[id].slot)&&def[id].slot!=='set');
++  const weapon=wear('npc')[0],other=wear('npc').find(id=>def[id].slot!==def[weapon].slot)!,filler=wear('player')[0];
++  const total=core.ITEM_TRIAL.inventoryCap+core.ITEM_TRIAL.storageCap-free;let id=1;
++  while(id<=Math.min(total,core.ITEM_TRIAL.inventoryCap))items.inventory.push({id:id++,defId:filler});
++  while(id<=total)items.storage.push({item:{id:id++,defId:filler},expiresWeek:3});
++  items.equipped[s.npcs[0].character.id]={[def[weapon].slot as string]:{id:id++,defId:weapon},[def[other].slot as string]:{id:id++,defId:other}};items.nextItemId=id;
++  expect(core.isCharacterLifeSessionState(s)).toBe(true);return s;}
++it.each([[0,false],[1,false],[2,true]])('with %i free places her two pieces are never lost; stored: %s',(free,stored)=>{
++  const s=dressed(free),id=s.npcs[0].character.id,before=itemIds(s);
++  takeNpc(s,id);
++  expect(itemIds(s)).toEqual(before);expect(Object.hasOwn(s.city.society!.items.equipped,id)).toBe(!stored);
++  expect(core.isCharacterLifeSessionState(s)).toBe(true);expect(core.isLiveCharacterLifeSessionState(s)).toBe(true);
++  const slot=Object.keys(core.ITEM_CATALOG).find(d=>core.ITEM_CATALOG[d].kind==='npc'&&core.isWearable(core.ITEM_CATALOG[d]))!;
++  expect(cmd(s,{type:'UNEQUIP_ITEM',characterId:id,slot:core.ITEM_CATALOG[slot].slot})).toMatchObject({success:false,error:{code:'ITEM_UNKNOWN'}});
++  expect(cmd(s,{type:'SELL_ITEM',itemId:1})).toMatchObject({success:true});
++  const saved=serializeCharacterLifeSave(s);if(!saved.success)throw Error(saved.error.message);expect(deserializeCharacterLifeSave(saved.text)).toEqual({success:true,state:s});
++  expect(recordsToSession(sessionToRecords('camp',s))).toEqual(s);
++  returnNpc(s,id,null);
++  expect(itemIds(s)).toEqual(before);expect(core.isCharacterLifeSessionState(s)).toBe(true);
++});
++it('a sold NPC leaves no equipped row behind',()=>{
++  const s=dressed(0),id=s.npcs[0].character.id;takeNpc(s,id);s.camp.held[0].joined=true;s.camp.held[0].npc.raiders!.hold=100;
++  expect(returnNpc(s,id,null,true)).toBe('sold');expect(Object.hasOwn(s.city.society!.items.equipped,id)).toBe(false);
++});
++
++function academy():Session{const s=camp(),society=s.city.society!,barracks=s.city.tiles.find(t=>t.id==='service-1')!.building!;
++  Object.assign(society.classes,{free:40});society.classes.luminaries.common=20;
++  s.city.world.settlements[s.city.world.activeSettlementId!].cohorts.find(c=>c.id==='weekly_middle')!.count=core.societyPopulation(society);
++  s.city.tiles.find(t=>t.id==='spec-2')!.building={typeId:'academy',level:1,workers:core.buildingWorkerCap('academy',1),enabled:true};
++  society.training={target:'makers',progressMilli:0};barracks.workers=4;society.garrison['service-1']={soldiers:1,recruits:[0,0,0,0]};return s;}
++it.each([[.99,'lost'],[0,'won']])('roll %f, %s: a worker released while guards are out is the one at home',roll=>{
++  random.rolls=[roll as number,.99];let s=academy();expect(core.isCharacterLifeSessionState(s)).toBe(true);
++  s=step(s,attack({guards:3}));const r=week(s);
++  expect(r.report!.camp!.deaths).toBe(2);const b=r.next.city.tiles.find(t=>t.id==='service-1')!.building!;
++  expect(b.workers).toBe(1);expect(core.barracksCounts(r.next.city,'service-1')).toMatchObject({guards:1,soldiers:0});
++  expect(Object.hasOwn(r.next.city.society!.garrison,'service-1')).toBe(false);
++});
++
++it('the roll uses the chance the Player was shown, not the Crime of the new week',()=>{
++  let s=camp();s.city.society!.order.crime=20;s=step(s,attack());
++  const shown=core.rescueFacts(s,s.camp.answer as Extract<core.CampAnswer,{kind:'attack'}>);expect(shown.chance).toBe(26);
++  random.rolls=[.28,.99];const r=week(s);
++  expect(r.next.city.society!.order.crime).toBeLessThan(20);
++  expect(r.report!.camp!.lines).toContain(core.NPC_CAMP_TEXT.lost);expect(r.report!.camp!.deaths).toBe(shown.lostDead);
++});
++
++it.each([['renewal',0,'NPC_BUSY'],['last week',1,'NPC_BUSY'],['two weeks',2,null]] as const)('a leader whose contract stands at %s',(name,weeksLeft,code)=>{
++  const s=camp(),npc=s.npcs.find(n=>n.household.contract!==null)!;npc.household.contract!.weeksLeft=weeksLeft;if(name==='renewal')npc.household.notice='renewal';
++  expect(core.isCharacterLifeSessionState(s)).toBe(true);const before=JSON.stringify(s),r=cmd(s,attack({npcId:npc.character.id}));
++  if(code){expect(r).toMatchObject({success:false,error:{code}});expect(JSON.stringify(s)).toBe(before);
++    s.camp.answer={kind:'attack',guards:4,soldiers:0,npcId:npc.character.id,sell:[]};expect(core.isCharacterLifeSessionState(s)).toBe(false);}
++  else{if(!r.success)throw Error(r.error.message);const next=week(r.next).next;
++    expect([...next.npcs,...next.camp.held.map(row=>row.npc)].some(n=>n.character.id===npc.character.id)).toBe(true);}
++});
++
++it('an unposted NPC who leads has the Stress of a working week',()=>{
++  const s=camp(),npc=s.npcs[0];npc.life.stress=40;expect(npc.postTileId).toBeNull();
++  const rest=week(structuredClone(s)).next.npcs.find(n=>n.character.id===npc.character.id)!.life.stress;
++  random.rolls=[0,.99];const led=week(step(s,attack({npcId:npc.character.id}))).next.npcs.find(n=>n.character.id===npc.character.id)!.life.stress;
++  expect(led-rest).toBe(core.P7A_TRIAL.stressWork+core.P7A_TRIAL.stressRest);
++});
++
++it('only an NPC who joined can be sold on return',()=>{
++  const s=camp();takeNpc(s,s.npcs[0].character.id);const [first,second]=s.camp.held;first.joined=true;first.npc.raiders!.hold=100;
++  const a=first.npc.character.id,b=second.npc.character.id,before=JSON.stringify(s);
++  for(const sell of [[b],[a,b]]){expect(cmd(s,attack({sell}))).toMatchObject({success:false,error:{code:'INVALID_COMMAND'}});expect(JSON.stringify(s)).toBe(before);}
++  expect(cmd(s,attack({sell:[a]}))).toMatchObject({success:true});
++  s.camp.answer={kind:'attack',guards:4,soldiers:0,npcId:null,sell:[b]};expect(core.isCharacterLifeSessionState(s)).toBe(false);
++});
