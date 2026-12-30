@@ -184,6 +184,10 @@ Step 0 of each PR confirms this list or names what is missing.
    - **Her bed in the Master Suite** (found by the Orchestrator). A captive who has not joined comes back to her own room whatever role the others there have, also when her role ended with her contract. The plan promises her the bed; the code gave it only when nobody shared her role. Who joined gets no bed in the Suite.
    - **No boundary for the leader** (found by the Orchestrator). `NTR_BOUNDARY` on his lane is `UNKNOWN_LANE`, not an execution error. In G2 the same holds for the answer `allow` to a confrontation about him.
 
+11. **Fix-3 after the review TASK-75** (FAIL at `9b7267f2`: both findings of TASK-74 closed, two others), a HOLD under AGENTS §4. Owner (Tân), 2026-12-30, verbatim: "Cho sửa lượt 4 G1", for these two faults in four product files and one new test file. No rule, number or text changes.
+   - **Bonds of residents and captives together (P1).** The bonds in the city and those carried by all captives must be one valid list: no pair twice, no second lover, no more bonds than the rule allows. A save that breaks this is refused, from a file and from the store. Bonds with somebody who left stay as they were.
+   - **An open refusal comes first (P2).** Guard, word and scout cost an action point, so with a refusal still open they answer `REFUSAL_OPEN`, as the other actions do. Ransom and attack cost none and do not wait.
+
 **Texts of G1** (`npc-camp-text.json`), besides the two in the spec: the table in `step-0/texts.md`, with its two later wordings: sold "{name} was sold at half her value.", nextMen "His men plan a day of hard labour for {name} next week.". `guardedMissing` reads "She had already left. Nobody was taken."
 
 ## PR G2: home again
