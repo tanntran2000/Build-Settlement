@@ -67,7 +67,7 @@ export function runCampWeek(session: CharacterLifeSessionState, input: {week:num
     camp.plan = null;
     const npc = session.npcs.find(n => n.character.id === plan.npcId);
     if (plan.guarded) lines.push(npc?T.guarded.replaceAll('{name}',npc.character.name):T.guardedMissing);
-    else if (npc && kidnapEligible(session, npc) && npcLifeRandom(input.seed, `camp-take:${plan.week}:${plan.npcId}`)() * 100 < NPC_CAMP.kidnap.takenPercent) {
+    else if (npc && camp.held.filter(row => !row.joined).length < NPC_CAMP.kidnap.heldMax && kidnapEligible(session, npc) && npcLifeRandom(input.seed, `camp-take:${plan.week}:${plan.npcId}`)() * 100 < NPC_CAMP.kidnap.takenPercent) {
       takeNpc(session, npc.character.id); lines.push(T.taken.replaceAll('{name}', npc.character.name));
     } else if (npc) lines.push(T.safe.replaceAll('{name}', npc.character.name));
     camp.nextPlanWeek = input.week + NPC_CAMP.kidnap.waitWeeks;

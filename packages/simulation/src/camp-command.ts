@@ -39,6 +39,7 @@ export function executeCampCommand(session: CharacterLifeSessionState, raw: Reco
       }
     }
   }
+  if (ap && session.player.actions.week !== session.city.world.week) return fail('STALE_COMMAND','The plan changed. Refresh the action before retrying.');
   if (ap && session.player.actions.pending) return fail('REFUSAL_OPEN',WANDER_TEXT.errors.REFUSAL_OPEN);
   if (actionPointsLeft(session) < ap) return fail('NO_ACTION_POINTS','No action points remain this week.');
   try {
