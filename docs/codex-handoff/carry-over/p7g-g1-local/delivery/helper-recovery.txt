@@ -1,0 +1,13 @@
+head: a4d0f55691c0b0b48cb0a9f82e8d44359d90ad2d
+tree: adc0324fcc3d323a202fc4ace5f859dc0d205933
+Original run stopped 2026-12-30T06:36:30Z.
+Error: EPERM: operation not permitted, rename checkpoint.status.tmp -> checkpoint.status.txt
+Location: deep-shard.cjs, pre-correction line9, publish -> fs.renameSync.
+The filesystem refused checkpoint replacement; the exact Windows lock owner was not identified.
+This was a helper I/O error, not a runGuard property failure. All1292 completed game rows have failureProperty=none; totals and per-range checkpoint games/weeks/steps/fallen match the rows.
+Scheduler stopped all12 owned children. Verified0 original bot processes before restart. Other shard exit1 values were intentional cancellation.
+One own-script correction allowed by the brief: append-only JSON-line checkpoint journal, last-complete-line reader, final status written once. No checkpoint rename remains.
+Recovered completed games/counters into a separate output directory; original outputs remain unchanged. Unfinished games restart from their seed; partial aborted attempts are excluded from the final whole-game matrix.
+No product, test, number, expectation, timeout or source commit changed. Syntax checks exit0 before recovery.
+Recovery source hashes and per-range totals: helper-recovery.tsv.
+Correction count on this subject:1. A further failure requires HOLD without another correction.

@@ -1,0 +1,47 @@
+Accepted trial unchanged; new RED and GREEN only.
+
+RED
+2026-12-30T05:40:07.379Z
+command: npm test -- packages/core/src/__tests__/camp-clarifications.test.ts packages/simulation/src/__tests__/camp-guard-provenance.test.ts --maxWorkers=1
+   × isWornOut: never held 5ms
+   × isWornOut: no recovery deadline 1ms
+   × isWornOut: two weeks before 0ms
+   × isWornOut: one week before 0ms
+   × isWornOut: at the deadline 0ms
+   × isWornOut: after the deadline 0ms
+   × uses the approved sold text exactly 1ms
+   × uses the approved nextMen text exactly 0ms
+   × uses the approved guardedMissing text exactly 0ms
+   × refuses a leader lane on an NPC without raiders 23ms
+ Test Files  2 failed (2)
+      Tests  10 failed | 1 passed (11)
+ FAIL  packages/core/src/__tests__/camp-clarifications.test.ts > isWornOut: never held
+ FAIL  packages/core/src/__tests__/camp-clarifications.test.ts > isWornOut: no recovery deadline
+ FAIL  packages/core/src/__tests__/camp-clarifications.test.ts > isWornOut: two weeks before
+ FAIL  packages/core/src/__tests__/camp-clarifications.test.ts > isWornOut: one week before
+ FAIL  packages/core/src/__tests__/camp-clarifications.test.ts > isWornOut: at the deadline
+ FAIL  packages/core/src/__tests__/camp-clarifications.test.ts > isWornOut: after the deadline
+     11| ] as const)('isWornOut: %s',(_label,raiders,week,expected)=>{
+ FAIL  packages/core/src/__tests__/camp-clarifications.test.ts > uses the approved sold text exactly
+     19| ] as const)('uses the approved %s text exactly',(key,text)=>expect(cor…
+ FAIL  packages/core/src/__tests__/camp-clarifications.test.ts > uses the approved nextMen text exactly
+     19| ] as const)('uses the approved %s text exactly',(key,text)=>expect(cor…
+ FAIL  packages/core/src/__tests__/camp-clarifications.test.ts > uses the approved guardedMissing text exactly
+     19| ] as const)('uses the approved %s text exactly',(key,text)=>expect(cor…
+ FAIL  packages/simulation/src/__tests__/camp-guard-provenance.test.ts > refuses a leader lane on an NPC without raiders
+     12| it('allows the leader lane on an NPC with raiders',()=>{
+exit: 1
+
+GREEN core
+2026-12-30T05:40:54.965Z
+command: npm test -- packages/core/src/__tests__/camp-clarifications.test.ts packages/core/src/__tests__/catalog-data.test.ts packages/simulation/src/__tests__/camp-work.test.ts packages/simulation/src/__tests__/camp-rescue.test.ts --maxWorkers=1
+ Test Files  4 passed (4)
+      Tests  87 passed (87)
+exit: 0
+
+GREEN simulation
+2026-12-30T05:41:23.295Z
+command: npm test -- packages/simulation/src/__tests__/camp-guard-provenance.test.ts packages/simulation/src/__tests__/camp-guard-bot.test.ts packages/simulation/src/__tests__/guard-bot.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts --maxWorkers=1
+ Test Files  4 passed (4)
+      Tests  64 passed (64)
+exit: 0

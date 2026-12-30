@@ -1,0 +1,58 @@
+head: a4d0f55691c0b0b48cb0a9f82e8d44359d90ad2d
+tree: adc0324fcc3d323a202fc4ace5f859dc0d205933
+Gates 1 to 7, executed sequentially, source clean after each.
+
+diff
+head: a4d0f55691c0b0b48cb0a9f82e8d44359d90ad2d
+tree: adc0324fcc3d323a202fc4ace5f859dc0d205933
+utc: 2026-12-30T05:42:42.556Z
+command: git diff --check 1c407ef5fab1cb376277cdc62371ad4fa2e4dcab...HEAD
+exit: 0
+
+lint
+head: a4d0f55691c0b0b48cb0a9f82e8d44359d90ad2d
+tree: adc0324fcc3d323a202fc4ace5f859dc0d205933
+utc: 2026-12-30T05:42:42.660Z
+command: npm run lint
+exit: 0
+
+typecheck
+head: a4d0f55691c0b0b48cb0a9f82e8d44359d90ad2d
+tree: adc0324fcc3d323a202fc4ace5f859dc0d205933
+utc: 2026-12-30T05:42:52.421Z
+command: npm run typecheck
+exit: 0
+
+architecture
+head: a4d0f55691c0b0b48cb0a9f82e8d44359d90ad2d
+tree: adc0324fcc3d323a202fc4ace5f859dc0d205933
+utc: 2026-12-30T05:43:14.751Z
+command: npm run check:architecture
+exit: 0
+
+architecture-tests
+head: a4d0f55691c0b0b48cb0a9f82e8d44359d90ad2d
+tree: adc0324fcc3d323a202fc4ace5f859dc0d205933
+utc: 2026-12-30T05:43:19.142Z
+command: npm run test:architecture
+ℹ pass 154
+ℹ fail 0
+ℹ skipped 0
+ℹ duration_ms 16228.2046
+exit: 0
+
+unit
+head: a4d0f55691c0b0b48cb0a9f82e8d44359d90ad2d
+tree: adc0324fcc3d323a202fc4ace5f859dc0d205933
+utc: 2026-12-30T05:43:35.665Z
+command: npm test -- --maxWorkers=1
+ Test Files  284 passed (284)
+      Tests  6857 passed (6857)
+exit: 0
+
+build
+head: a4d0f55691c0b0b48cb0a9f82e8d44359d90ad2d
+tree: adc0324fcc3d323a202fc4ace5f859dc0d205933
+utc: 2026-12-30T05:49:27.443Z
+command: npm run build
+exit: 0
