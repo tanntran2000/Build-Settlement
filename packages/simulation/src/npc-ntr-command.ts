@@ -42,7 +42,7 @@ export function executeNtrCommand(state: CharacterLifeSessionState, raw: Record<
         (state.player.actions.pending || source.household.notice !== null)) return pending();
     if (type === 'NTR_CONFRONT' && !ntr.confrontations.some(card => card.id === raw.confrontationId))
       return fail('NO_CONFRONTATION', 'Select an unanswered confrontation.');
-    if (type === 'NTR_BOUNDARY' && !ntr.lanes.some(lane => lane.id === raw.laneId))
+    if (type === 'NTR_BOUNDARY' && (raw.laneId === 'leader' || !ntr.lanes.some(lane => lane.id === raw.laneId)))
       return fail('UNKNOWN_LANE', 'Select a known lane.');
   }
   try {

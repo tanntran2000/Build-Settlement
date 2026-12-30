@@ -35,7 +35,7 @@ export function returnNpc(session:CharacterLifeSessionState,npcId:string,home:Ca
   const others=[...session.npcs,...session.camp.held.filter(r=>r!==row&&!r.joined).map(r=>r.npc)];
   const hasBed=(choice:NonNullable<CampHome>)=>choice.tileId==='estate-1'
     ? session.city.society!.mansion.rooms.some(r=>r.id===choice.roomId && homeBeds(session.city,'estate-1')>homeResidents(others,'estate-1') &&
-      (MANSION_CATALOG.roomTypes[r.typeId].suiteRoles===null || npc.household.role!==null && MANSION_CATALOG.roomTypes[r.typeId].suiteRoles!.includes(npc.household.role) && !others.some(n=>n.household.role===npc.household.role)) && others.filter(n=>n.household.home==='estate-1'&&n.household.room===r.id).length<
+      (MANSION_CATALOG.roomTypes[r.typeId].suiteRoles===null || !row.joined && npc.household.home===choice.tileId && npc.household.room===choice.roomId) && others.filter(n=>n.household.home==='estate-1'&&n.household.room===r.id).length<
       roomBeds(r))
     : homeBeds(session.city,choice.tileId)>homeResidents(others,choice.tileId);
   let chosen=home;
