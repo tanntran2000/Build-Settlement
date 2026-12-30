@@ -10,7 +10,7 @@
 
 **Spec:** `docs/superpowers/specs/2026-12-30-p7g-crime-chain-design.md` v0.1 on `docs/p7-npc-design`, approved by the owner (Tân) on 2026-12-30, verbatim: "Duyệt spec P7-G".
 
-**Plan approval:** waits for the owner. Existing tests to change and files outside the lists below need one owner answer per PR (Step 0).
+**Plan approval:** the owner (Tân) approved this plan on 2026-12-30, verbatim: "Duyệt kế hoạch P7-G". Existing tests to change and files outside the lists below need one owner answer per PR (Step 0).
 
 **Branches:** `feat/camp-rules` (G1), `feat/camp-home` (G2), `feat/camp-screens` (G3), each from the latest `main` (`1c407ef5` today).
 
