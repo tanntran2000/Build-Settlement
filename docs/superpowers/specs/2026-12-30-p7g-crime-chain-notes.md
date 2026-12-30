@@ -28,6 +28,12 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 2. **Treatment after a rescue** (2026-12-30), verbatim: "A. Ở bên và Hospital". The Player spends action points with her (talk, care, rest from work); a Hospital with an NPC skilled in medicine makes it faster. Treatment works without a Hospital, only slower.
 3. **Price of the treatment** (2026-12-30, refines 2), verbatim: "chữa trị Hospital sẽ tốn phí và cao. Player có thể tự chữa trị miễn phí bằng cách xây dựng relationship bằng đi date, quan hệ tình dục nhẹ nhàng,.... NPC sẽ dần dẫn theo Player trở lại (cách này rất chậm nhưng miễn phí)". Two roads: the Hospital is fast and costs much Gold; the Player's own time with her costs no Gold and is very slow.
 4. **The rescue** (2026-12-30), verbatim: "cả 3 phương án đi / khi mang lính đi thì có thể chọn dựa trên số lính ở trại. Lính càng nhiều + tinh nhuệ thì tỉ lệ thành công càng thăng và ngược lại". The three ways offered were: scout for the camp and then attack; attack at once; send an NPC skilled in combat to lead. The soldiers come from the Barracks; more soldiers and better trained ones raise the chance.
+5. **Who pulls her in the camp** (2026-12-30): "thủ lĩnh và cả đàn em". The rest of the answer is summarised here in neutral words, because this repository is public:
+   - The leader wears her body little and wins her fast: his lane grows strongly.
+   - When the bandits come near the city, she may leave her post to meet him. Lipstick prints and an event the Player can see give it away.
+   - The leader can hand her over to his men. Each time breaks her further, and she joins the bandits sooner.
+   - His men wear her body heavily and it recovers slowly; after too long the change is permanent.
+   - The owner also asked for a chance that the camp leaves her with a masochistic trait and a higher desire. Claude's answer is below.
 
 ## Proposed by Claude, not approved yet
 
@@ -38,6 +44,8 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 - The three ways are one action: scouting is optional and adds to the chance, an NPC leader is optional and adds more, and the attack can start in any week. A trained soldier counts as two. The chance stays between 10 % and 90 %; the screen shows it with the expected losses.
 - Soldiers who are out give no Security that week. A lost attack kills some of them, the bandits move the camp and the scouting starts again. A leader can be wounded or taken in a lost attack; she is asked about before the attack.
 - Ransom stays as a sure way: dear, and it makes the bandits stronger.
+- His men are violence, not a romance: heavy wear with the existing wear, marks, scent and permanent rules, Stress up, hold up. One short line in the report; no number of men, no act described, no peek view.
+- Abuse never gives her a taste for abuse. Instead the camp can leave her "Haunted": more Stress, she refuses more often and is drawn back to the leader; treatment removes it. Desire rises with the leader's lane only. A masochistic preference can exist as something an adult NPC is generated with, found out with the Player and always by consent.
 - A betrayal doubles the soldiers killed in that raid (today 1 to 3) and trained soldiers save nobody in it. A warning line always comes first.
 
 ## Open
