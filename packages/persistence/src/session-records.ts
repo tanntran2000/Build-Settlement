@@ -289,7 +289,8 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
     throw new StoreRecordError('characters:' + id);
   }
   if (!player) throw new StoreRecordError('characters:player');
-  if (!isCamp(camp, city, roster) || !hasCampActionProof(camp, player.actions)) throw new StoreRecordError('world:camp');
+  if (!isCamp(camp, city, roster) || modern && !hasCampActionProof(camp, player.actions, city.world.week)) throw new StoreRecordError('world:camp');
+  const wanderNpcs = [...roster, ...camp.held.map(row => row.npc)];
   if (modern && city.phase === 'planning') {
     if (!isAcquisitionReplay(city) || !hasAcquisitionRosterProof(city, [...roster, ...camp.held.map(row => row.npc)])) {
       throw new StoreRecordError('city:city');
@@ -318,8 +319,8 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
     if (!upgraded) throw new StoreRecordError('city:city');
     return upgraded;
   }
-  if (modern && (!isWanderState(player.wander, {city, npcs: roster}) ||
-      !hasWanderLogProof(player.wander, { city, npcs: roster, actions: player.actions }) || !isClueScene(player.scene, { city, npcs: roster }) ||
+  if (modern && (!isWanderState(player.wander, {city, npcs: wanderNpcs}) ||
+      !hasWanderLogProof(player.wander, { city, npcs: wanderNpcs, actions: player.actions }) || !isClueScene(player.scene, { city, npcs: roster }) ||
       !isLipPrints(player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])]))) throw new StoreRecordError('characters:player');
   // Keep the remaining strict v22 file-boundary checks without checking its
   // complete roster a second time. Current rows retain their existing path.
