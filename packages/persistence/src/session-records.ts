@@ -1,5 +1,5 @@
 import { V23_RULESET, hasPreCampActions, upgradeV23City, upgradeV23NpcRows } from './upgrade-v23.js';
-import { emptyCamp, hasCampActionProof, isCamp } from '@haven/core';
+import { emptyCamp, hasCampActionProof, hasCampBondProof, isCamp } from '@haven/core';
 import { V22_RULESET, upgradeV22City, upgradeV22NpcRows } from './upgrade-v22.js';
 import {
   createNpcValidationIndex, firstInvalidWorldNpcId, isWorldNpcRecord, validTrainingCount, CHARACTER_LIMITS,
@@ -319,6 +319,7 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
     if (!upgraded) throw new StoreRecordError('city:city');
     return upgraded;
   }
+  if (modern && !hasCampBondProof(camp, state.bonds as CharacterLifeSessionState['bonds'], roster)) throw new StoreRecordError('world:bonds');
   if (modern && (!isWanderState(player.wander, {city, npcs: wanderNpcs}) ||
       !hasWanderLogProof(player.wander, { city, npcs: wanderNpcs, actions: player.actions }) || !isClueScene(player.scene, { city, npcs: roster }) ||
       !isLipPrints(player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])]))) throw new StoreRecordError('characters:player');
