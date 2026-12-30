@@ -4,12 +4,23 @@ import { isAbsolute, relative, resolve, sep, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { performance } from 'node:perf_hooks';
 import { afterAll, beforeAll, describe, expect, it, vi } from 'vitest';
-import { createSeededRandom, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type CharacterLifeSessionState, type DifficultyId } from '@haven/core';
+import { NPC_CAMP, createSeededRandom, createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, type CharacterLifeSessionState, type DifficultyId } from '@haven/core';
 import { withNpcs, NPC_TEST_KEYS } from '@haven/core/testing/npcs';
 import { executeCharacterLifeCommand } from '../character-life-command.js';
 import { ALL_COMMAND_TYPES } from './guard-bot/commands.js';
 import { runGuard, compareRuns, compareReload, runReplay, toReplay } from './guard-bot/run.js';
 import type { GuardRun, GuardResult, ReplayFile } from './guard-bot/types.js';
+vi.mock('../../../core/src/data/npc-camp.json',async load=>{
+  const real=await load<{default:typeof NPC_CAMP}>();
+  return {default:{...real.default,get enabled(){return process.env.GUARD_BOT_CAMP==='1'||real.default.enabled;}}};
+});
+
+it('enables the prepared camp switch without changing the shipped default',async()=>{
+  const shipped=await vi.importActual<{default:typeof NPC_CAMP}>('../../../core/src/data/npc-camp.json');
+  try {vi.stubEnv('GUARD_BOT_CAMP','1');expect(NPC_CAMP.enabled).toBe(true);
+    vi.stubEnv('GUARD_BOT_CAMP','0');expect(NPC_CAMP.enabled).toBe(shipped.default.enabled);
+  } finally {vi.unstubAllEnvs();}
+});
 describe('prepared posts',()=>{
   const run={seed:1,difficulty:'normal' as const,weeks:20};
   let played:GuardResult,team=false,recruit=false;
@@ -41,6 +52,7 @@ interface RunRecord {
 const records: RunRecord[] = [];
 const testTimes: { name: string; milliseconds: number }[] = [];
 const coverage: Coverage = Object.fromEntries([...ALL_COMMAND_TYPES, 'MALFORMED'].map(type => [type, { tried: 0, accepted: 0 }]));
+const campCommands:Record<string,{tried:number;accepted:number}>={};
 const reachTypes = ['ENACT_LAW', 'REPEAL_LAW', 'EXTEND_WALL', 'CLEAR', 'BUILD_DEEP_SHAFT',
   'PLACE_CRAFT_ORDER', 'CANCEL_CRAFT_ORDER', 'MOVE_TO_ROOM', 'SET_ROLE'];
 type RefusalCount = { count: number; first: GuardRun & { step: number; message: string }; details?: Record<string, number> };
@@ -61,6 +73,8 @@ function emit(label: string, value: unknown) { process.stdout.write(label + ' ' 
 function printCoverage() {
   process.stdout.write('COMMAND\tTRIED\tACCEPTED\n' + Object.entries(coverage)
     .map(([type, count]) => `${type}\t${count.tried}\t${count.accepted}`).join('\n') + '\n');
+  if(Object.keys(campCommands).length)process.stdout.write('CAMP_COMMAND\tTRIED\tACCEPTED\n'+Object.entries(campCommands)
+    .map(([kind,count])=>`${kind}\t${count.tried}\t${count.accepted}`).join('\n')+'\n');
 }
 function addCoverage(result: GuardResult) {
   for (const type of Object.keys(coverage)) {
@@ -84,7 +98,14 @@ function record(run: GuardRun, result: GuardResult, role: string, milliseconds: 
 }
 function measuredRun(run: GuardRun, role: string, options: Parameters<typeof runGuard>[1] = {}) {
   const start = performance.now();
-  const result = runGuard(run, { ...options, onRefusal(type, code, message, step, detail) {
+  const result = runGuard(run, { ...options, execute(state,raw){
+    const result=(options.execute??executeCharacterLifeCommand)(state,raw);
+    const type=raw&&typeof raw==='object'?Object.getOwnPropertyDescriptor(raw,'type')?.value:null;
+    const answer=type==='CAMP_ANSWER'?Object.getOwnPropertyDescriptor(raw as object,'answer')?.value:null;
+    const kind=type==='CAMP_GUARD'?'guard':answer&&typeof answer==='object'?Object.getOwnPropertyDescriptor(answer,'kind')?.value:null;
+    if(typeof kind==='string'){const count=campCommands[kind]??={tried:0,accepted:0};count.tried++;count.accepted+=Number(result.success);}
+    return result;
+  }, onRefusal(type, code, message, step, detail) {
     if (Object.hasOwn(refusals, type)) {
       const row: RefusalCount = refusals[type][code] ??= { count: 0, first: { ...run, step, message } };
       row.count++;
@@ -165,7 +186,7 @@ if (process.env.GUARD_BOT_SEEDS !== undefined) {
         [property, failures.filter(row => row.failure!.property === property).length]));
       const summary = { mode: 'deep', firstSeed: first, seedCount: count, weeks, runs: records.length,
         steps: records.reduce((sum, row) => sum + row.steps, 0), failuresByProperty, coverage, milliseconds,
-        testTimes, replayFiles, records, refusals };
+        testTimes, replayFiles, records, refusals, ...(process.env.GUARD_BOT_CAMP==='1'?{campCommands}:{}) };
       if (output) writeFileSync(join(output, 'summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
       emit('GUARD_DEEP_SUMMARY', summary);
       printCoverage();

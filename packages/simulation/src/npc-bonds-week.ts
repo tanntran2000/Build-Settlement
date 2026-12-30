@@ -80,10 +80,7 @@ export function runBondStep(session: CharacterLifeSessionState, input: { week: n
   }
   // Carried bonds stay frozen, but reserve their live endpoint's degree and lover.
   // Otherwise a new bond made during captivity can make her return invalid.
-  const present = new Set([...npcs.keys(), ...session.camp.held.map(row => row.npc.character.id)]);
-  const carried = [...new Map(session.camp.held.flatMap(row => row.bonds)
-    .filter(bond => present.has(bond.a) && present.has(bond.b) && !before.has(pairKey(bond.a, bond.b)))
-    .map(bond => [pairKey(bond.a, bond.b), bond])).values()];
+  const carried = session.camp.held.flatMap(row => row.bonds);
   for (const bond of carried) for (const id of [bond.a, bond.b]) {
     if (degree.has(id)) degree.set(id, degree.get(id)! + 1);
   }
