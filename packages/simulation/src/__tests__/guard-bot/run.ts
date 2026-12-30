@@ -5,6 +5,8 @@ import * as game from '../../character-life-command.js';
 import * as commands from './commands.js';
 import * as properties from './properties.js';
 import type { Execute, GuardFailure, GuardResult, GuardRun, NtrTierDiagnostic, ReplayFile } from './types.js';
+import { withNpcs, NPC_TEST_KEYS } from '@haven/core/testing/npcs';
+const postsStart=(run:GuardRun)=>run.preparedPosts??process.env.GUARD_BOT_POSTS==='1';
 
 export function startSession(run: GuardRun): CharacterLifeSessionState {
   if (!Number.isSafeInteger(run.seed) || run.seed < 0 || run.seed > 0xffffffff ||
@@ -12,7 +14,14 @@ export function startSession(run: GuardRun): CharacterLifeSessionState {
     throw Error('Invalid guard run.');
   const result = createCharacterLifeSession(run.seed, { ...structuredClone(DEFAULT_PLAYER_DRAFT), currentName: 'Guard Keeper' }, run.difficulty);
   if (!result.success) throw Error('Guard start failed: ' + result.error.code + ': ' + result.error.message);
-  return result.value;
+  if(!postsStart(run))return result.value;
+  const s=withNpcs(result.value,NPC_TEST_KEYS);
+  s.city.society!.classes.free=120;
+  s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count=societyPopulation(s.city.society!);
+  Object.assign(s.city.world.settlements[s.city.world.activeSettlementId!].inventory,{gold:1000000,food:1000000,wood:1000000,iron:1000000});
+  s.city.tiles.find(t=>t.id==='service-1')!.building={typeId:'military-barracks',level:1,workers:0,enabled:true};
+  s.npcs.forEach((n,i)=>{n.character.skills.combat=[100,80,60][i];});
+  return s;
 }
 
 function typeOf(raw: unknown): string {
@@ -104,13 +113,14 @@ export function createNtrTierTracker() {
 export function runGuard(run: GuardRun,
   opts: { execute?: Execute; commands?: unknown[]; reloadAt?: number;
     onRefusal?: (type: string, code: string, message: string, step: number, detail?: string) => void } = {}): GuardResult {
-  let state = startSession(run), actions = 0, reportDrawn = false, mustProbeFall = false;
+  const preparedPosts=postsStart(run);
+  let state = startSession({...run,preparedPosts}), actions = 0, reportDrawn = false, mustProbeFall = false;
   const stalledAttempts = new Map<string, number>();
   const ntrTiers = run.weeks >= 40 ? createNtrTierTracker() : undefined;
   const random = createSeededRandom(run.seed), execute = opts.execute ?? game.executeCharacterLifeCommand;
   const result: GuardResult = { commands: [], hashes: [], coverage: Object.fromEntries(
     [...commands.ALL_COMMAND_TYPES, 'MALFORMED'].map(type => [type, { tried: 0, accepted: 0 }])),
-  weeksPlayed: 0, fallen: false, failure: null };
+  weeksPlayed: 0, fallen: false, failure: null, ...(preparedPosts?{preparedPosts:true}:{}) };
   if (opts.reloadAt !== undefined && (!Number.isSafeInteger(opts.reloadAt) || opts.reloadAt < 1))
     throw Error('reloadAt must be a positive step.');
   while (mustProbeFall || result.weeksPlayed < run.weeks) {
@@ -118,12 +128,12 @@ export function runGuard(run: GuardRun,
     if (opts.commands && result.commands.length >= opts.commands.length) break;
     let raw: unknown;
     if (opts.commands) raw = structuredClone(opts.commands[result.commands.length]);
-    else if (mustProbeFall) raw = commands.drawCommand(state, random);
+    else if (mustProbeFall) raw = commands.drawCommand(state, random,preparedPosts);
     else if (state.city.phase === 'report') {
-      if (!reportDrawn && random() < 0.25) raw = commands.drawMalformed(state, random);
+      if (!reportDrawn && random() < 0.25) raw = commands.drawMalformed(state, random,preparedPosts);
       else raw = { type: 'NEXT_WEEK', expectedRevision: state.city.revision };
       reportDrawn = true;
-    } else raw = actions >= 12 ? finishWeek(state) : commands.drawCommand(state, random);
+    } else raw = actions >= 12 ? finishWeek(state) : commands.drawCommand(state, random,preparedPosts);
 
     const before = deepFreeze(structuredClone(state)), beforeText = JSON.stringify(before);
     const wasFallen = before.city.society!.crisis.stage === 'fallen';
@@ -217,10 +227,11 @@ export function compareReload(a: GuardResult, b: GuardResult): GuardFailure | nu
 export function toReplay(run: GuardRun, result: GuardResult, reference?: GuardResult): ReplayFile {
   if (!result.failure) throw Error('Only a failed result can become a failure replay.');
   const { step, property, message } = result.failure;
+  const preparedPosts=result.preparedPosts??run.preparedPosts??false;
   if (property === 'P5' && result.reloadAt === undefined) throw Error('P5 replay requires a Planning reload step.');
   const paired = property === 'P4' && reference !== undefined;
-  return { version: paired ? 2 : 1, ...run, commands: structuredClone(result.commands), failingStep: step, property, message,
-    saveHashBefore: step === 1 ? properties.saveHash(startSession(run)) : result.hashes[step - 2],
+  return { version: paired ? 2 : 1, ...run, ...(preparedPosts?{preparedPosts:true}:{}), commands: structuredClone(result.commands), failingStep: step, property, message,
+    saveHashBefore: step === 1 ? properties.saveHash(startSession({...run,preparedPosts})) : result.hashes[step - 2],
     ...(result.reloadAt === undefined ? {} : { reloadAt: result.reloadAt }),
     ...(paired ? { hashes: structuredClone(result.hashes), reference: {
       commands: structuredClone(reference.commands), hashes: structuredClone(reference.hashes),
@@ -229,7 +240,7 @@ export function toReplay(run: GuardRun, result: GuardResult, reference?: GuardRe
 
 export function runReplay(file: ReplayFile): GuardResult {
   if (file.version !== 1 && file.version !== 2) throw Error('Unsupported guard replay version.');
-  const run: GuardRun = { seed: file.seed, difficulty: file.difficulty, weeks: file.weeks };
+  const run: GuardRun = { seed: file.seed, difficulty: file.difficulty, weeks: file.weeks,preparedPosts:file.preparedPosts??false };
   const play = (tape: unknown[] | undefined, reloadAt?: number): GuardResult => {
     if (tape !== undefined && reloadAt !== undefined && reloadAt > tape.length)
       throw Error('Replay checkpoint was not reached.');

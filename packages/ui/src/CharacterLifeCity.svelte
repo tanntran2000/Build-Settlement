@@ -1,6 +1,7 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { AcquisitionPanel, MansionPanel, OutingPanel } from './lazy-panel.js';
+  import { team, barracks, tileLock, resume } from './posts-summary-text.json';
+  import { AcquisitionPanel, MansionPanel, OutingPanel, PostTeam, BarracksCard } from './lazy-panel.js';
   import { WANDER_TEXT } from '@haven/core';
   import { tick, type Snippet } from 'svelte';
   import { SCENE_OPEN, sceneOpen, applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
@@ -37,6 +38,11 @@
   export let onopenreports: () => void;
   $: upkeepBps = difficultyProfile(state.society!.difficulty).upkeepBps;
   let managementHeading: HTMLHeadingElement | undefined;
+  let teamOpen = false;
+  let barracksOpen = false;
+  let barracksAction: {type:string;fields:Record<string,unknown>;opener:HTMLButtonElement}|null=null;
+  let teamTile = '';
+  $: if (teamTile !== selectedId) { teamTile = selectedId; teamOpen = false; barracksOpen=false; barracksAction=null; }
   let outingOpen = false;
   let wanderFocusId: string | null = null;
   let wanderEpoch = -1;
@@ -92,6 +98,17 @@
     const message=assignBuildingWorkers(workers,selectedId,oncommand);
     if(message){workforceError=message;onworkersinvalid();}
   }
+  function changeBuilding(type:string,fields:Record<string,unknown>,opener:HTMLButtonElement) {
+    if(selected.building?.typeId==='military-barracks'&&state.society!.garrison[selectedId]&&(type==='REPLACE'||type==='SET_ENABLED'&&selected.building.enabled)){
+      barracksAction={type,fields:{...fields,expectedRevision:state.revision},opener};return;
+    }
+    oncommand(type,fields);
+  }
+  async function answerBarracks(confirm:boolean) {
+    const action=barracksAction;barracksAction=null;if(!action)return;
+    if(confirm)oncommand(action.type,action.fields);
+    await tick();(action.opener.isConnected?action.opener:managementHeading)?.focus();
+  }
   export async function focusManage(fromTile = false): Promise<void> {
     if (fromTile && selected.building?.enabled && isAcquisitionSource(selected.building.typeId)) {
       const previousFocus = document.activeElement;
@@ -140,6 +157,15 @@
       <h3 bind:this={managementHeading} tabindex="-1">{selected.id} · {selected.terrain}</h3>
       {#if selected.building && definition}
         <h3>{definition.name} · Level {selected.building.level}</h3>
+        {#if slots.includes(selectedId)}
+          <details bind:open={teamOpen}><summary>{team}</summary>
+            {#if teamOpen && visible}<LazyPanel panel={PostTeam} retryable {session} {locked} tileId={selectedId} {oncommand} />{/if}
+          </details>
+        {/if}
+        {#if selected.building.typeId==='military-barracks'}
+          <details bind:open={barracksOpen}><summary>{barracks}</summary></details>
+          {#if visible&&(barracksOpen||barracksAction)}<LazyPanel panel={BarracksCard} retryable {session} tileId={selectedId} {workers} showCard={barracksOpen} pending={barracksAction?.type??''} onanswer={answerBarracks} />{/if}
+        {/if}
         {#if home}
           <p>Household upkeep: {units(applyDifficulty(definition.upkeepMilli * selected.building.level, upkeepBps))} Gold/week, paid after city operations. Skipped when Gold runs short.</p>
           <section aria-label="Home residents">
@@ -215,10 +241,11 @@
         {#if workforceError}<p id="trial-workers-error" role="alert">{workforceError}</p>{/if}
         {#if workers !== String(selected.building.workers)}<p id="trial-workers-draft">Unapplied draft. Assigned workforce remains {selected.building.workers} WF. Select Assign workers to apply.</p>{/if}
         <p>Capacity: {buildingWorkerCap(selected.building.typeId, selected.building.level)} WF.</p>
+        {#if locked}<p id="trial-tile-lock">{tileLock}</p>{:else if !selected.building.enabled}<p id="trial-tile-lock">{resume}</p>{/if}
         <details><summary>Building limits</summary><p>Maximum level: {definition.maxLevel}.</p></details>
-        <button disabled={locked || !selected.building.enabled} onclick={assignWorkers}>Assign workers</button>
+        <button disabled={locked || !selected.building.enabled} aria-describedby={locked||!selected.building.enabled?'trial-tile-lock':undefined} onclick={assignWorkers}>Assign workers</button>
         <button disabled={locked} aria-describedby={managementError?.action === 'SET_ENABLED' ? 'trial-management-error' : undefined}
-          onclick={() => oncommand('SET_ENABLED', { tileId: selectedId, enabled: !selected.building!.enabled })}>{selected.building.enabled ? 'Pause' : 'Resume'}</button>
+          onclick={event => changeBuilding('SET_ENABLED', { tileId: selectedId, enabled: !selected.building!.enabled },event.currentTarget)}>{selected.building.enabled ? 'Pause' : 'Resume'}</button>
         {#if managementError?.action === 'SET_ENABLED'}<p id="trial-management-error" role="alert" use:revealManagementError={managementError}>{managementError.message}</p>{/if}
         {/if}
         {#if selected.building.level < definition.maxLevel}
@@ -243,7 +270,7 @@
       </select>
       {#if chosen}<p>Requires {chosen.terrain.join(' or ')} terrain. Cost: {units(chosen.cost.gold)} Gold, {units(chosen.cost.wood)} Wood, {units(chosen.cost.iron)} Iron. Upkeep: {units(applyDifficulty(chosen.upkeepMilli, upkeepBps))} Gold/week at level 1.</p>{/if}
       <button disabled={locked || !!replaceReason || !chosen || !options.some(o=>o.typeId===typeId&&o.available)} aria-describedby={replaceReason ? 'trial-replace-scene-reason' : managementError?.action === 'BUILD' || managementError?.action === 'REPLACE' ? 'trial-management-error' : undefined}
-        onclick={() => oncommand(selected.building ? 'REPLACE' : 'BUILD', { tileId: selectedId, typeId })}>{selected.building ? 'Replace' : 'Build'}</button>
+        onclick={event => changeBuilding(selected.building ? 'REPLACE' : 'BUILD', { tileId: selectedId, typeId },event.currentTarget)}>{selected.building ? 'Replace' : 'Build'}</button>
       {#if replaceReason}<p id="trial-replace-scene-reason">{replaceReason}</p>{/if}
       {/if}
       {#if managementError?.action === 'BUILD' || managementError?.action === 'REPLACE'}<p id="trial-management-error" role="alert" use:revealManagementError={managementError}>{managementError.message}</p>{/if}

@@ -3,9 +3,10 @@
   import { ITEM_GOAL_LABELS, craftWork, craftDestination, WORKSHOP_IDLE_COPY } from './items-view.js';
   import { garrisonReportLine, lawReportLines, crimeReportLine, crisisReportLines, outsideReportLines, orderReportLines, ORDER_GOODS } from './society-view.js';
   import ReportLetter from './ReportLetter.svelte';
-  import { interactionReportGroups, interactionTraitLine, householdReportRows, npcLifeReportRows, purseReportRows, reportLetters, reportStamps, wanderReportLines } from './report-letters.js';
+  import { postReportRows, interactionReportGroups, interactionTraitLine, householdReportRows, npcLifeReportRows, purseReportRows, reportLettersWithPosts, reportStamps, wanderReportLines } from './report-letters.js';
   import type { WeekReportNpcContext, WanderReportContext } from './report-letters.js';
   import SocietyReport from './SocietyReport.svelte';
+  import copy from './posts-text.json';
   import { formatFulfillment, formatMilli } from './milli-format.js';
   import { formatLifeWeek } from './life-calendar.js';
   import { loadOutingText } from './lazy-panel.js';
@@ -25,7 +26,7 @@
 
 <section class="card weekly-report" class:crafting-report={!!report?.items.crafted?.length||!!report?.items.workshopsIdle?.length} aria-label="Weekly city report">
   {#if report}
-    {@const letters = reportLetters(report)}
+    {@const letters = reportLettersWithPosts(report,npcs)}
     {@const npcRows = npcLifeReportRows(report, npcs)}
     {@const householdRows = householdReportRows(report)}
     {#snippet lawsDetails()}
@@ -121,6 +122,7 @@
     </section>
     {#if report.society}<SocietyReport {report} />{/if}
             {:else if letter.id === 'captain'}
+    {#if report.garrison?.length||report.newLeads?.length}<section aria-label={copy.proposed.reportRegion}><h3>{copy.proposed.reportTitle}</h3>{#each postReportRows(report,npcs) as row}<p>{row.label}</p>{/each}</section>{/if}
     {#if report.order}<section aria-label="Order" data-order-soldiers={report.order.soldiers} data-order-garrison-security={report.order.garrisonSecurity}><h3>Order</h3>
       <p>{garrisonReportLine(report)}</p>
       {#each orderReportLines(report) as line,i}<p data-order-value={i<3?['security','crime','authority'][i]:undefined}>{line}</p>{/each}

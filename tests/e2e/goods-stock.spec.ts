@@ -12,7 +12,7 @@ for (const viewport of [{ width: 375, height: 812 }, { width: 1280, height: 900 
   for (const destination of ['city', 'characters', 'help', 'session'] as const) await go(page, destination);
   expect(await exportLife(page)).toEqual(before);
   const person = await selectPerson(page, BROWSER_NPC_IDS[0]); await selectArea(page, 'Work');
-  await expect(person.getByLabel('Manager post', { exact: false }).locator('option')).toHaveText(['Manager — Farm (field-1)', 'Manager — Food Processor (plain-1)', 'Manager — Market (spec-1)']);
+  await expect(person.getByLabel('Manager post', { exact: false }).locator('option')).toHaveText(['Farm (field-1) · 2 of 2 places free · leads · output +0 %', 'Food Processor (plain-1) · 2 of 2 places free · leads · output +0 %', 'Market (spec-1) · 2 of 2 places free · leads · item discount +0 %']);
   await go(page, 'help');
   await page.getByText('Weekly rules', { exact: true }).click();
   await expect(page.getByText(/^TRIAL: each class eats/)).toBeVisible();

@@ -264,12 +264,19 @@ async function uiParity(page: Page, o: Observation, fullReport: Readonly<TileTri
       await expect(card.getByRole('combobox')).toHaveCount(0);
     } else if (o.freeManagerSlots.length) {
       const slots = card.getByLabel(`Manager post for ${npc.name}`, { exact: true });
-      expect(await slots.locator('option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).value))).toEqual(o.freeManagerSlots.map(s => s.tileId));
-      await expect(slots.locator('option')).toHaveText(o.freeManagerSlots.map(s => s.label));
+      const free = slots.locator('option:not([disabled])'), full = slots.locator('option[disabled]');
+      expect(await free.evaluateAll(options => options.map(o => (o as HTMLOptionElement).value))).toEqual(o.freeManagerSlots.map(s => s.tileId));
+      for (const [i, slot] of o.freeManagerSlots.entries()) {
+        const text = await free.nth(i).textContent(), place = slot.label.replace('Manager — ', '');
+        expect(text!.startsWith(`${place} · `)).toBe(true);
+        expect(text!.slice(place.length)).toMatch(/^ · [1-3] of [1-3] places free · (leads|helps) · (output|item discount|Security|Authority|orders) \+\d+( %)?$/);
+      }
+      for (const text of await full.allTextContents()) expect(text).toMatch(/ · Every place there is taken\.$/);
+      expect(await slots.locator('option').evaluateAll(options => options.map(o => (o as HTMLOptionElement).disabled))).toEqual([...o.freeManagerSlots.map(() => false), ...Array(await full.count()).fill(true)]);
       await expect(slots).toBeEnabled({ enabled: !locked });
       await expect(button(card, 'Assign')).toBeEnabled({ enabled: !locked });
     } else {
-      await expect(card.getByRole('combobox')).toHaveCount(0);
+      for (const option of await card.getByRole('combobox').locator('option').all()) await expect(option).toBeDisabled();
       for (const reason of o.disabledReasons.filter(r => !r.startsWith('Choose Plan'))) await expect(card.getByText(reason, { exact: true })).toBeVisible();
     }
   }

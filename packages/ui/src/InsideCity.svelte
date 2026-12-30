@@ -3,7 +3,7 @@
   import { AcquisitionPanel, MarketPanel, WorkshopPanel } from './lazy-panel.js';
  import PotionPanel from './PotionPanel.svelte';
  import { TRIAL_BUILDINGS, isAcquisitionSource, societyStaff, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type SocietyGroupKey, type WorldNpc } from '@haven/core';
- import { insideTiers, wallStatus, TOWN_PLOT_COUNT, buildingColour, effectLine, CLASS_LABELS } from './society-view.js';
+ import { insideTiers, wallStatus, TOWN_PLOT_COUNT, buildingColour, effectLine, CLASS_LABELS, postSummary } from './society-view.js';
  export let session:CharacterLifeSessionState;
   export let state:TileTrialState;
  export let purse:PlayerCharacter['purse'];
@@ -38,6 +38,7 @@
   <section aria-label={tier.label}><h4>{tier.label}</h4><div class="plots">
   {#each tier.plots as plot}
    {@const b=state.tiles.find(t=>t.id===plot.tileId)?.building}
+   {@const team=postSummary(npcs,plot.tileId)}
    {#if plot.locked}<div class="card" data-inside-plot={plot.tileId}><strong>{plot.tileId}</strong><p>Locked · opens with Ring {plot.ring}</p></div>
    {:else}
     <button class="class-mark" class:selected={selectedId===plot.tileId} style={`--class-colour:var(--class-${b?buildingColour(b.typeId):'none'})`} data-testid={`trial-tile-${plot.tileId}`} aria-label={`Select ${plot.tileId}`} aria-pressed={selectedId===plot.tileId} aria-describedby={b?`trial-building-name-${plot.tileId}`:undefined} onclick={()=>onselect(plot.tileId)}>
@@ -47,6 +48,7 @@
       <span id={`trial-building-name-${plot.tileId}`}><span class="class-swatch" aria-hidden="true"></span>{TRIAL_BUILDINGS[b.typeId].name}</span>
       <span>Level {b.level} · {b.workers} WF · {staff==='basic'?'Basic':staff?CLASS_LABELS[staff]:'No staff'}</span>
       <span>{b.enabled?'Enabled':'Paused'}</span><span>{effectLine(b.typeId,b.level)}</span>
+      {#if team}<span>{team}</span>{/if}
      {:else}<span>Empty</span>{/if}
     </button>
    {/if}

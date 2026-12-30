@@ -32,6 +32,11 @@ export type CharacterLifeCommandResult =
 
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
 
+export function openWeek(session: CharacterLifeSessionState) {
+  const closed = closeOpenScene(session);
+  return { ...payNpcWages(settleLove(closed.session)), lines: closed.lines };
+}
+
 export function executeCharacterLifeCommand(session: unknown, command: unknown): CharacterLifeCommandResult {
   const live = isLiveCharacterLifeSessionState(session);
   if (live && session.city.society?.crisis.stage === 'fallen') return fail('CITY_FALLEN','The city has fallen. Start a New Game.');
@@ -111,11 +116,9 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
   }
 
   try {
-    const closedScene = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
-      ? closeOpenScene(session) : { session, lines: [] };
-    const wages = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
-      ? payNpcWages(settleLove(closedScene.session)) : undefined;
-    const opening = wages?.session ?? closedScene.session;
+    const prepared = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
+      ? openWeek(session) : undefined;
+    const opening = prepared?.session ?? session;
     const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs, bonds: opening.bonds };
     const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
     const mansion: MansionWeekCharge | undefined = terms
@@ -200,15 +203,15 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
         Object.freeze(wander); Object.freeze(base.actions); Object.freeze(base.requests); Object.freeze(base.expired);
         report = Object.freeze({...report, interactions: Object.freeze({...base, wander})});
       }
-      if (closedScene.lines.length) {
-        const body = [...closedScene.lines, ...(report.interactions?.body ?? [])];
+      if (prepared?.lines.length) {
+        const body = [...prepared.lines, ...(report.interactions?.body ?? [])];
         for (const row of body) Object.freeze(row);
         Object.freeze(body);
         report = Object.freeze({ ...report, interactions: Object.freeze({ ...(report.interactions ?? { actions: [], requests: [], expired: [] }), body }) });
       }
       const market = acquisitionWeekReport(worldSeed, session.city.society!.acquisition, report.week);
       const { left, notices } = householdWeek.report;
-      const { wagesPaidMilli, unpaid } = wages!.report;
+      const { wagesPaidMilli, unpaid } = prepared!.report;
       if (wagesPaidMilli || unpaid.length || notices.length || left.length) {
         Object.freeze(left); Object.freeze(notices); Object.freeze(unpaid);
         const before = wagesPaidMilli

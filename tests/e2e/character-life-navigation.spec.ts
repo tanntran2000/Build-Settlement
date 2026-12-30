@@ -537,13 +537,13 @@ test('NPC Work uses the displayed post and reports stale choices locally', async
   await expect(window.getByTestId(`npc-post-${BROWSER_NPC_IDS[1]}`)).toHaveText('Post: Manager — Food Processor (plain-1)');
   await selectPerson(page, BROWSER_NPC_IDS[0]);
   await expect(slots).toHaveValue('plain-1');
-  await expect(slots.locator('option:checked')).toContainText('Unavailable');
+  await expect(slots.locator('option:checked')).toHaveText('Food Processor (plain-1) · Every place there is taken.');
   const revision = await page.getByTestId('life-shell').getAttribute('data-revision');
   await window.getByRole('button', { name: 'Assign', exact: true }).click();
   await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
   await expect(page.getByTestId('life-shell')).toHaveAttribute('data-revision', revision!);
   await expect(slots).toHaveValue('field-1');
-  await expect(slots.locator('option')).toHaveText(['Manager — Farm (field-1)']);
+  await expect(slots.locator('option')).toHaveText(['Farm (field-1) · 1 of 2 places free · helps · output +0 %', 'Food Processor (plain-1) · Every place there is taken.']);
   await go(page, 'help'); await go(page, 'characters');
   await expect(window.getByRole('alert')).toHaveText('Every place there is taken.');
   await selectPerson(page, BROWSER_NPC_IDS[1]);
@@ -560,12 +560,14 @@ test('NPC Work uses the displayed post and reports stale choices locally', async
   await selectArea(page, 'Description');
   await expect(window.getByTestId(`profile-${BROWSER_NPC_IDS[0]}-long`)).toContainText('currently manages the Farm.');
   await go(page, 'city');
-  await expect(page.getByTestId('trial-tile-field-1')).toContainText(session.npcs[0].character.name);
+  await expect(page.getByTestId('trial-tile-field-1')).toContainText('Resident field-1 · 1 helping');
   await expect(page.getByLabel('Assigned workers (WF)', { exact: true })).toHaveValue('999');
   await expect(page.locator('#trial-workers-error')).toBeVisible();
   await selectPerson(page, BROWSER_NPC_IDS[2]); await selectArea(page, 'Work');
   await expect(window.getByText('No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.', { exact: true })).toBeVisible();
-  await expect(window.getByRole('combobox')).toHaveCount(0);
+  await expect(window.getByRole('combobox')).toHaveCount(1);
+  await expect(window.getByRole('combobox').locator('option')).toHaveText(['Farm (field-1) · Every place there is taken.', 'Food Processor (plain-1) · Every place there is taken.']);
+  for(const option of await window.getByRole('combobox').locator('option').all())await expect(option).toBeDisabled();
   await selectPerson(page, BROWSER_NPC_IDS[0]); await selectArea(page, 'Work');
   await page.getByTestId('life-end-week').click(); await go(page, 'characters');
   await expect(window.getByRole('button', { name: 'Unassign', exact: true })).toBeDisabled();
@@ -861,7 +863,7 @@ test('unapplied drafts survive navigation with committed-only resolution', async
   expect(actualReport).toEqual(expectedBase);
   expect(Number(await shell.getAttribute('data-revision'))).toBe(beforeWeekRevision + 1);
   await expect(workersInput(page)).toHaveValue(String(committedWorkers));
-  await expect(postSelect(page)).toHaveValue(draftedPost);
+  await expect(postSelect(page)).toHaveCount(0); // Work loads when opened; its retained draft is checked below.
   await expect(shell.getByText('Unapplied changes (1)', { exact: true })).toBeVisible();
   await go(page, 'city');
   await shell.getByRole('button', { name: `Post · ${before.npcs[0].character.name}`, exact: true }).click();
@@ -1300,7 +1302,9 @@ for (const viewport of [{ width: 1280, height: 900 }, { width: 375, height: 812 
       await keyActivate(page, win.getByRole('button', { name: 'Assign', exact: true }));
       await person(BROWSER_NPC_IDS[2]); await work();
       await expect(win.getByText('No free manager post. Build a Farm, Processor, Logging Camp, Mine, Workshop or Market.', { exact: true })).toBeVisible();
-      await expect(win.getByRole('combobox')).toHaveCount(0);
+      await expect(win.getByRole('combobox')).toHaveCount(1);
+      await expect(win.getByRole('combobox').locator('option')).toHaveText(['Farm (field-1) · Every place there is taken.', 'Food Processor (plain-1) · Every place there is taken.']);
+      for(const option of await win.getByRole('combobox').locator('option').all())await expect(option).toBeDisabled();
       await person('player'); await work();
       await expect(win.getByRole('tabpanel').locator('p')).toHaveText(['Leader of Haven.', 'Player work is not available yet.']);
       await expect(win.getByRole('tabpanel').locator('button,input,select')).toHaveCount(0);

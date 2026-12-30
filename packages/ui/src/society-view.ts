@@ -1,5 +1,10 @@
 import { applyDifficulty, difficultyProfile, buildingWorkerCap, societySoldiers, garrisonSecurity, idleWatchHouse, SOCIETY_BUILDINGS, SOCIETY_PLOT_IDS, societyPlot, societyStaff, TRIAL_BUILDINGS, GOODS_STOCK_TRIAL, type TileTrialState, RING4_TRIAL, RETAINERS_HALL_TRIAL, npcBeds, type SocietyTier, type SocietyWallRing, type DifficultyId } from '@haven/core';
 import { societyWorkforce, SOCIETY_WEEK_TRIAL as T, type SocietyNote } from '@haven/simulation';
+import summaryCopy from './posts-summary-text.json' with { type: 'json' };
+export function postSummary(npcs: readonly import('@haven/core').WorldNpc[], tileId:string):string {
+ const team=npcs.filter(n=>n.postTileId===tileId),lead=team.find(n=>n.postLead);
+ return lead?lead.character.name+(team.length>1?` · ${team.length-1} ${summaryCopy.helping}`:''):'';
+}
 export type ClassId = 'free' | 'makers' | 'luminaries' | 'merchants' | 'bound';
 export type ColourKey = ClassId | 'none';
 export const CLASS_LABELS: Record<ClassId,string> = {free:'Free residents',makers:'Makers',luminaries:'Luminaries',merchants:'Merchants',bound:'The Bound'};
@@ -84,7 +89,7 @@ export function workforceSummary(city:TileTrialState):string {
 }
 import { buildItemWeekContext, OUTSIDE_PLOTS, OUTSIDE_TRIAL as O, outsidePlot, type CharacterLifeSessionState, type TileTrialReport } from '@haven/core';
 import { resolveWorkshopOperation } from '@haven/simulation';
-import { payNpcWages } from '../../simulation/src/household-week.js';
+import { openWeek } from '../../simulation/src/character-life-command.js';
 import { runTileTrialWeek } from '../../simulation/src/tile-trial-week.js';
 import { formatMilli } from './milli-format.js';
 export function outsideRings(city:TileTrialState) {
@@ -98,7 +103,7 @@ export function outsideRings(city:TileTrialState) {
 }
 function workshopOpening(city: TileTrialState, session?: CharacterLifeSessionState) {
   if (!session) return { city, context: undefined };
-  const opening = payNpcWages(session).session;
+  const opening = openWeek(session).session;
   return { city: opening.city, context: buildItemWeekContext(opening) };
 }
 export function forecastWorkshopOperation(city: TileTrialState, session?: CharacterLifeSessionState) {
@@ -150,7 +155,7 @@ import { securityTarget, crimeTarget, authorityTarget, orderBand, stressPenalty,
 import {orderFacts, executeCharacterLifeCommand} from '@haven/simulation';
 export const RESEARCH_LABELS:Record<ResearchTopic,string>={'deep-mining':'Deep Mining','watch-patrols':'Watch Patrols','barracks-drill':'Barracks Drill'};
 const planningOrderTargets = Symbol('planning Order targets');
-type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets'] };
+type PlanningOrderCity = TileTrialState & { [planningOrderTargets]?: OrderReport['targets'] & { chancePercent?: number } };
 
 export function planningOrderCity(session: CharacterLifeSessionState): PlanningOrderCity {
   const { city, player } = session;
@@ -163,7 +168,7 @@ export function planningOrderCity(session: CharacterLifeSessionState): PlanningO
   if (city.phase !== 'planning') return city;
   const penalty = stressPenalty(player.needs, player.character.emotions.stress, city.world.week);
   try {
-    const opening = payNpcWages(session).session;
+    const opening = openWeek(session).session;
     const terms = mansionTerms(opening);
     if (!terms) return city;
     const { levyPercent, donatedThisWeekMilli } = player.purse;
@@ -172,7 +177,7 @@ export function planningOrderCity(session: CharacterLifeSessionState): PlanningO
     const report = runTileTrialWeek(draft, buildItemWeekContext(opening), levySatisfactionCost(levyPercent, donation),
       { terms, stressPenalty: penalty });
     // Keep projected targets on the view copy. Commands and checkpoints use the original city.
-    return report.order ? { ...city, [planningOrderTargets]: report.order.targets } : city;
+    return report.order ? { ...city, [planningOrderTargets]: { ...report.order.targets, chancePercent: report.crimeEvent?.chancePercent } } : city;
   } catch {
     // Match the other planning forecasts when a week exceeds safe arithmetic.
     return city;
@@ -229,28 +234,15 @@ import { crimeChancePercent } from '@haven/core';
 export function standingRow(city:TileTrialState):string {
  const n=city.society!.standing;return `Standing ${n} · ${orderBand(n)}`;
 }
-export function crimeChanceRow(city:TileTrialState):string {
- return `Crime events: ${crimeChancePercent(city.society!.order.crime,idleWatchHouse(city))}% a week`;
+export function crimeChanceRow(city:PlanningOrderCity):string {
+ const chance=city[planningOrderTargets]?.chancePercent??crimeChancePercent(city.society!.order.crime,idleWatchHouse(city,forecastWorkshopOperation(city)?.operatingIds));
+ return `Crime events: ${chance}% a week`;
 }
 export const END_SCREEN_COPY:Record<'rebellion'|'assassination'|'wounds',{title:string;text:string}>={
  wounds:{title:'Your Lord Has Died',text:'Your wounds proved fatal.'},
  rebellion:{title:'The City Has Fallen',text:'Hunger turned Haven against you.'},
  assassination:{title:'The Lord Is Dead',text:"An assassin's blade ended your rule."},
 };
-export function crimeReportLine(report:Readonly<TileTrialReport>):string {
- const c=report.crimeEvent,e=c?.event;
- if(!e)return 'A quiet week on the streets.';
- if(c?.wifeSaved)return `The Wife saved the Lord. ${c.wifeSaved.name} died.`;
- switch(e.kind){
- case 'robbery':
-  if(e.lossMilli===0)return `A gang tried to rob the ${e.target==='gold'?'treasury':'stores'} but took nothing.`;
-  return `A gang robbed the ${e.target==='gold'?'treasury':'stores'}: −${formatMilli(e.lossMilli!)} ${e.target![0].toUpperCase()+e.target!.slice(1)}.`;
- case 'smear':return `Rumours spread about the Lord: Standing −${e.standingLoss}.`;
- case 'raid':return `A gang attacked the garrison: ${e.soldiersKilled} soldier${e.soldiersKilled===1?'':'s'} died.`;
- case 'assassination':return e.outcome==='foiled'?'Guards stopped an assassin.':e.outcome==='wounded'?`An assassin wounded you: health −${c!.lordHealthLoss}, Standing −${e.standingLoss}, Authority −${e.authorityLoss}.`:END_SCREEN_COPY.assassination.text;
- }
-}
-
 import { LAW_CATALOG, type LawId, type SocietyClassKey } from '@haven/core';
 export const GROUP_LABELS: Record<SocietyClassKey,string> = {free:'Free residents',makers:'Makers',luminaries:'Luminaries',merchants:'Merchants'};
 export function lawsRow(state:TileTrialState):string { return `Laws ${state.society!.laws.active.length}/3`; }
@@ -269,9 +261,10 @@ export function lawReportLines(report:Readonly<TileTrialReport>):string[] {
  return lines;
 }
 
+
 export function soldiersRow(state:TileTrialState):string {
- const n=societySoldiers(state);return `Soldiers ${n} · Garrison +${garrisonSecurity(n)} Security`;
+ const n=societySoldiers(state);return summaryCopy.garrison.replace('{n}',String(n)).replace('{g}',String(garrisonSecurity(n)));
 }
-export function garrisonReportLine(report:Readonly<TileTrialReport>):string {
- const o=report.order;return o?`Garrison: ${o.soldiers} soldier${o.soldiers===1?'':'s'}, Security +${o.garrisonSecurity}.`:'';
-}
+
+
+export {crimeReportLine,garrisonReportLine} from './report-letters.js';

@@ -5,6 +5,8 @@ import { ITEM_CATALOG, effectiveSkills, npcSkills, isWearable, isOpenItemSlot, t
 import { npcCityPostActive } from '../mansion/rules.js';
 import { ntrPostSkills } from '../ntr/rules.js';
 import { NPC_POSTS, postPlaces } from './catalog.js';
+import { ITEM_TRIAL } from '../trial/items.js';
+import { CRAFT_TRIAL } from '../trial/recipes.js';
 export interface PostTeam {
   members: {
     id: string;
@@ -51,9 +53,9 @@ export function settlePostLeads(npcs: WorldNpc[], city: TileTrialState): string[
   }
   return promoted;
 }
-export function teamBonus(team: PostTeam | undefined, part: (skills: Skills) => number): number {
+export function teamContributions(team: PostTeam | undefined, part: (skills: Skills) => number): {id:string;numerator:number;counted:boolean}[] {
   if (!team)
-    return 0;
+    return [];
   const values = new Map(team.members.map(m => [m.id, Math.max(0, part(m.skills))])), lead = team.members.find(m => m.lead), helpers = new Set(team.members.filter(m => !m.lead).map(m => m.id));
   if (lead)
     for (const [a, b] of team.rivals) {
@@ -65,7 +67,23 @@ export function teamBonus(team: PostTeam | undefined, part: (skills: Skills) => 
   for (const [a, b] of [...team.rivals].sort((a, b) => a[0] < b[0] ? -1 : a[0] > b[0] ? 1 : a[1] < b[1] ? -1 : 1))
     if (helpers.has(a) && helpers.has(b))
       helpers.delete(values.get(a)! < values.get(b)! ? a : values.get(a)! > values.get(b)! ? b : a > b ? a : b);
-  return Math.floor(((lead ? values.get(lead.id)! : 0) * NPC_POSTS.helperDivisor + [...helpers].reduce((sum, id) => sum + values.get(id)!, 0)) / NPC_POSTS.helperDivisor);
+  return team.members.map(m => ({id:m.id,numerator:m.lead ? values.get(m.id)!*NPC_POSTS.helperDivisor : helpers.has(m.id) ? values.get(m.id)! : 0,counted:m.lead||helpers.has(m.id)}));
+}
+export function teamBonus(team: PostTeam | undefined, part: (skills: Skills) => number): number {
+  return Math.floor(teamContributions(team,part).reduce((n,m)=>n+m.numerator,0)/NPC_POSTS.helperDivisor);
+}
+export function outputPart(skills: Skills, skill: keyof Skills): number {
+  const e=ITEM_TRIAL.effects;
+  return Math.min(e.outputCapPercent,Math.floor(Math.max(0,skills[skill]-e.threshold)/e.outputStep)*e.outputPercent);
+}
+export function postPart(typeId:string, skills:Skills):number {
+  const e=ITEM_TRIAL.effects,skill=NPC_POSTS.skills[typeId];
+  if(!skill)return 0;
+  if(typeId==='town-market')return Math.min(e.marketCapPercent,Math.floor(Math.max(0,skills.negotiation-e.threshold)/e.marketStep));
+  if(typeId==='town-hall')return Math.floor(Math.max(0,skills.negotiation-e.threshold)/e.authorityStep);
+  if(typeId==='watch-house'||typeId==='military-barracks')return Math.min(e.securityCap,Math.floor(Math.max(0,skills.combat-e.threshold)/e.securityStep));
+  if(['smithy','hospital','drug-store'].includes(typeId))return CRAFT_TRIAL.skillSteps.filter(step=>skills[skill]>=step).length;
+  return outputPart(skills,skill);
 }
 export function buildPostWork(city: TileTrialState, npcs: readonly WorldNpc[], bonds: readonly NpcBond[] = []) {
   const tiles = new Map(city.tiles.map(tile => [tile.id, tile])), people = new Map<string, WorldNpc>(), posts: Record<string, PostTeam> = {}, workedAt = new Map<string, string>(), neighbours = new Map<string, {
@@ -118,4 +136,17 @@ export function buildPostWork(city: TileTrialState, npcs: readonly WorldNpc[], b
 }
 export function buildPostTeams(city: TileTrialState, npcs: readonly WorldNpc[], bonds: readonly NpcBond[] = []): Record<string, PostTeam> {
   return buildPostWork(city, npcs, bonds).posts;
+}
+export function garrisonTrainingTerms(team: PostTeam | undefined) {
+  const lead = team?.members.find(member => member.lead);
+  const data = NPC_POSTS.training, good = !!lead && lead.skills.combat >= data.goodCombat;
+  return { hasLead: !!lead, weeks: good ? data.goodWeeks : data.weeks, volunteers: good ? data.goodVolunteers : data.volunteers };
+}
+export function barracksCounts(city:TileTrialState,tileId:string) {
+  const b=city.tiles.find(t=>t.id===tileId)?.building,g=city.society?.garrison[tileId];
+  const soldiers=g?.soldiers??0,recruits=g?.recruits??Array<number>(NPC_POSTS.training.weeks).fill(0);
+  return {soldiers,recruits,guards:(b?.workers??0)-soldiers-recruits.reduce((a,n)=>a+n,0)};
+}
+export function trainingWeeksLeft(learned:number,terms:ReturnType<typeof garrisonTrainingTerms>):number {
+  return Math.max(1,terms.weeks-learned);
 }

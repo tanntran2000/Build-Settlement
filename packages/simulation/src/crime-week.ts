@@ -1,4 +1,4 @@
-import { trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
+import { raidLosses, trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
 import { releaseSocietyWorkers } from './society-facilities.js';
 
 interface PreparedCrime {
@@ -12,9 +12,9 @@ interface PreparedCrime {
 
 // The draws use post-theft Security/Crime. The law promise between selection
 // and application can change Authority and satisfaction, which consume no draws.
-export function prepareCrimeWeek(s:TileTrialState, fundedTileIds:ReadonlySet<string>, rng:()=>number):PreparedCrime {
+export function prepareCrimeWeek(s:TileTrialState, fundedTileIds:ReadonlySet<string>, rng:()=>number, ctx?:ItemWeekContext):PreparedCrime {
  const society=s.society!,order=society.order;
- const chancePercent=crimeChancePercent(order.crime,idleWatchHouse(s,fundedTileIds));
+ const chancePercent=crimeChancePercent(order.crime,idleWatchHouse(s,fundedTileIds,ctx?.posts));
  const plan:PreparedCrime={chancePercent,event:null,goldLossMilli:0};
  if(rng()*100>=chancePercent)return plan;
  const soldiers=societySoldiers(s);
@@ -48,7 +48,7 @@ export function resolveCrimeWeek(
  const society=s.society!,order=society.order,standingBefore=society.standing;
  const clamp=(n:number)=>Math.max(0,Math.min(100,n));
  society.standing=clamp(standingBefore+Math.sign(C.standing.newGame-standingBefore)*C.standing.drift);
- const plan=prepared??prepareCrimeWeek(s,fundedTileIds,rng??crimeRandom(s.world.worldMetadata.worldSeed,s.world.week-1));
+ const plan=prepared??prepareCrimeWeek(s,fundedTileIds,rng??crimeRandom(s.world.worldMetadata.worldSeed,s.world.week-1),ctx);
  const {event,chancePercent}=plan;
  const report:CrimeEventReport={standingBefore,standingAfter:society.standing,chancePercent,event,lordHealthLoss:0};
  if(!event)return report;
@@ -61,9 +61,20 @@ export function resolveCrimeWeek(
  }else if(kind==='smear'){
   const before=society.standing;society.standing=clamp(before-C.smear[severity]);event.standingLoss=before-society.standing;
  }else if(kind==='raid'){
-  const barracks=soldierTiles(s),soldiers=societySoldiers(s);
-  const deaths=Math.min(soldiers,C.raidDeaths[severity]);let left=deaths;
-  for(const tile of barracks){const count=Math.min(left,tile.building!.workers);tile.building!.workers-=count;left-=count;trimGarrison(society,tile.id,tile.building!.workers);}
+  const barracks=soldierTiles(s),losses=raidLosses(s,severity),deaths=losses.dead;let left=deaths;
+  // Kinds span the whole city; each pass retains city.tiles order within its kind.
+  const take=(tile:typeof barracks[number],available:number,remove?:(n:number)=>void)=>{
+   const count=Math.min(left,available); if(!count)return;
+   remove?.(count);tile.building!.workers-=count;left-=count;
+   trimGarrison(society,tile.id,tile.building!.workers);
+  };
+  for(const tile of barracks)if(tile.building!.typeId==='watch-house')take(tile,tile.building!.workers);
+  const camps=s.tiles.filter(t=>t.building?.enabled&&t.building.typeId==='military-barracks');
+  for(const tile of camps){const g=society.garrison[tile.id];take(tile,tile.building!.workers-(g?g.soldiers+g.recruits.reduce((a,n)=>a+n,0):0));}
+  const groups=camps.reduce((n,t)=>Math.max(n,society.garrison[t.id]?.recruits.length??0),0);
+  for(let week=0;week<groups;week++)for(const tile of camps){const g=society.garrison[tile.id];if(g)take(tile,g.recruits[week],n=>{g.recruits[week]-=n;});}
+  for(const tile of camps){const g=society.garrison[tile.id];if(g)take(tile,g.soldiers,n=>{g.soldiers-=n;});}
+  if(losses.saved)event.soldiersSaved=losses.saved;
   left=deaths;const free=Math.min(left,society.classes.free);society.classes.free-=free;left-=free;
   for(const key of ['free','makers','luminaries','merchants'] as const){const count=Math.min(left,society.classes.bound[key]);society.classes.bound[key]-=count;left-=count;}
   s.world.settlements[s.world.activeSettlementId!].cohorts.find(c=>c.id==='weekly_middle')!.count=societyPopulation(society);

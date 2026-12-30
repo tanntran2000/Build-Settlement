@@ -4,11 +4,12 @@ import type { validateTuning } from '../data/validate.js';
 import type { SocietyWallRing, TileTrialState } from './types.js';
 import { standingAuthorityTerm } from './crime.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
+import { NPC_POSTS } from '../posts/catalog.js';
 
 export interface OrderState { security: number; crime: number; authority: number }
 export interface OrderFacts {
  lawSecurity: number; lawCrime: number; lawAuthority: number;
- standing: number; soldiers: number;
+ standing: number; soldiers: number; trainedSoldiers?: number;
  wallRing: SocietyWallRing; watchHouses: { level: 1|2; slum: boolean; workers: number }[]; barracksWorkers: number;
  population: number; slumOther: number; corruption: number; desperation: number; tension: number;
  meanSatisfaction: number; townHallStaffed: boolean; patrols: boolean; drill: boolean;
@@ -25,6 +26,7 @@ export function securityTarget(f: OrderFacts): number {
   target += (patrolled + BigInt(house.slum ? b.slumWatchHouseBonus : 0))*BigInt(house.workers)/2n;
  }
  target += BigInt(f.barracksWorkers)*BigInt(f.drill ? b.drilledPerWorker : b.barracksPerWorker);
+ target += BigInt(f.trainedSoldiers ?? 0)*BigInt(NPC_POSTS.training.soldierSecurity);
  target -= BigInt(f.population)/BigInt(b.residentsPerPoint) + BigInt(f.slumOther)*BigInt(b.slumPenalty);
  if (f.corruption > 60) target -= BigInt(b.darkPenalty);
  return clamp(target+BigInt(f.lawSecurity)+BigInt(garrisonSecurity(f.soldiers)));
@@ -56,4 +58,7 @@ export function soldierTiles(state: TileTrialState) {
 }
 export function societySoldiers(state: TileTrialState, operatingIds?: ReadonlySet<string>): number {
  return soldierTiles(state).reduce((n,t) => n + (!operatingIds || operatingIds.has(t.id) ? t.building!.workers : 0),0);
+}
+export function trainedSoldiers(state: TileTrialState, operatingIds?: ReadonlySet<string>): number {
+ return state.tiles.reduce((n,t) => n + (t.building?.enabled && t.building.typeId === 'military-barracks' && (!operatingIds || operatingIds.has(t.id)) ? state.society?.garrison[t.id]?.soldiers ?? 0 : 0),0);
 }

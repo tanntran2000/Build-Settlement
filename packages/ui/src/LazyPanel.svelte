@@ -1,17 +1,16 @@
 <script lang="ts">
   import type { PanelLoader } from './lazy-panel.js';
+  import { retry } from './posts-summary-text.json';
   export let panel: PanelLoader;
-  $: component = panel.current();
+  export let retryable=false;
+  $: request = panel.current() ?? panel.load();
 </script>
 
-{#if component}
-  <svelte:component this={component} {...$$restProps} />
-{:else}
-  {#await panel.load()}
+  {#await request}
     <p role="status">Loading…</p>
   {:then loaded}
     <svelte:component this={loaded} {...$$restProps} />
   {:catch}
     <p role="alert">Could not load this panel.</p>
+    {#if retryable}<button onclick={()=>{request=panel.load();}}>{retry}</button>{/if}
   {/await}
-{/if}

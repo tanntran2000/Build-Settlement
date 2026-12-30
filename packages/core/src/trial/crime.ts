@@ -3,6 +3,9 @@ import { deepFreeze, shipped } from '../data/freeze.js';
 import type { validateTuning } from '../data/validate.js';
 import type { TileTrialState } from './types.js';
 import { createSeededRandom } from '../world/random.js';
+import type { PostTeam } from '../posts/rules.js';
+import { NPC_POSTS } from '../posts/catalog.js';
+import { societySoldiers, trainedSoldiers } from './order.js';
 
 export const CRIME_TRIAL = deepFreeze(shipped<ReturnType<typeof validateTuning>>(tuningJson).CRIME_TRIAL);
 export function crimeChancePercent(crime: number, idleWatchHouse = false): number { return CRIME_TRIAL.baseChance + Math.trunc(crime / 2) + (idleWatchHouse ? CRIME_TRIAL.idleWatchHouse : 0); }
@@ -15,6 +18,11 @@ export function mixSeed(seed: number, week: number): number {
 export function crimeRandom(seed: number, week: number): () => number { return createSeededRandom(mixSeed(seed, week)); }
 export function standingAuthorityTerm(standing: number): number { return Math.trunc((standing - CRIME_TRIAL.standing.newGame) / CRIME_TRIAL.standing.authorityDivisor) || 0; }
 
-export function idleWatchHouse(state: TileTrialState, operatingIds?: ReadonlySet<string>): boolean {
- return state.tiles.some(t => t.building?.typeId === 'watch-house' && (!t.building.enabled || t.building.workers === 0 || (operatingIds !== undefined && !operatingIds.has(t.id))));
+export function idleWatchHouse(state: TileTrialState, operatingIds?: ReadonlySet<string>, posts?: Record<string,PostTeam>): boolean {
+ return state.tiles.some(t => t.building?.typeId === 'watch-house' && (!t.building.enabled || (t.building.workers === 0 && !posts?.[t.id]?.members.length) || (operatingIds !== undefined && !operatingIds.has(t.id))));
+}
+export function raidLosses(state: TileTrialState, severity: ReturnType<typeof crimeSeverity>) {
+ const exposed = Math.min(societySoldiers(state), CRIME_TRIAL.raidDeaths[severity]);
+ const dead = Math.max(0, exposed - Math.floor(trainedSoldiers(state)/NPC_POSTS.training.soldiersPerLifeSaved));
+ return { dead, saved: exposed - dead };
 }

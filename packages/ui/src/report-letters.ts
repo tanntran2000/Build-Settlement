@@ -1,8 +1,10 @@
+import raidCopy from './raid-text.json' with { type: 'json' };
 import { applyDifficulty, difficultyProfile, NPC_BONDS, NPC_HOBBIES, wanderNpc, type Acquaintance, type CharacterLifeSessionState, type DifficultyId, type PurseWeekReport, type NpcIntent, type NpcSecret, type NpcStatus } from '@haven/core';
 import type { CrisisStage, LawWeekReport, TileTrialReport } from '@haven/core';
 import { formatFulfillment, formatMilli } from './milli-format.js';
 import { homeRobberyReportText, INTERACTION_LABELS, INTERACTION_OUTCOMES, signedMilli } from './report-labels.js';
-import { CLASS_LABELS, crimeReportLine, crisisReportLines, garrisonReportLine, lawReportLines, orderReportLines, type ClassId } from './society-view.js';
+import { CLASS_LABELS, END_SCREEN_COPY, crisisReportLines, lawReportLines, orderReportLines, type ClassId } from './society-view.js';
+import { POSTS_TEXT,postText } from './posts-view.js';
 
 export type LetterId = 'steward' | 'quartermaster' | 'census' | 'captain' | 'council' | 'streets';
 export type Seal = 'Bad' | 'Watch' | 'News';
@@ -189,14 +191,16 @@ function letterRows(report: Readonly<TileTrialReport>, id: LetterId): LetterRow[
   return rows;
 }
 
-export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterView[] {
+export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterView[] { return lettersFor(report,[]); }
+export function reportLettersWithPosts(report:Readonly<TileTrialReport>,npcs:readonly WeekReportNpcContext[]):ReportLetterView[] { return lettersFor(report,npcs); }
+function lettersFor(report: Readonly<TileTrialReport>,npcs:readonly WeekReportNpcContext[]): ReportLetterView[] {
   const letters = [
     letter('steward', 'Your steward', stewardHeadline(report)),
     letter('quartermaster', 'Quartermaster', quartermasterHeadline(report)),
     // Happiness is required report data and belongs to Census Details.
     letter('census', 'Census clerk', censusHeadline(report)),
   ];
-  if (report.order || report.crimeEvent) letters.push(letter('captain', 'Captain of the watch', captainHeadline(report)));
+  if (report.order || report.crimeEvent || report.garrison?.length || report.newLeads?.length) letters.push(letter('captain', 'Captain of the watch', captainHeadline(report)));
   const laws = report.laws;
   if (laws && (laws.inForce.length > 0 || laws.unfunded.length > 0 || laws.promise)) {
     letters.push(letter('council', 'Clerk of the Council', councilHeadline(laws)));
@@ -207,6 +211,11 @@ export function reportLetters(report: Readonly<TileTrialReport>): ReportLetterVi
     // Spec §6.1 four-row amendment: reserve actual crime events, then prioritise city-relative tone.
     const selected = new Set<number>();
     if (item.id === 'captain' && report.crimeEvent?.event) selected.add(report.order ? 4 : 0);
+    if(item.id==='captain'){
+      const offset=candidates.length,news=postReportRows(report,npcs);candidates.push(...news);
+      if(report.order&&news.length)selected.add(0);
+      for(let i=0;i<news.length&&selected.size<4;i++)selected.add(offset+i);
+    }
     if (item.id === 'steward') {
       candidates.forEach((row, index) => {
         if (row.label === 'Household upkeep' || row.label === 'Mansion' || row.label === 'Needs') selected.add(index);
@@ -275,10 +284,22 @@ export function purseReportRows(purse: Readonly<PurseWeekReport>, difficulty: Di
 }
 
 export interface WeekReportNpcContext {
+  postBuildingName?: string;
   character: { id: string; name: string };
   household?: { status: NpcStatus };
   secret?: Pick<NpcSecret, 'id'> | null;
   intent?: Pick<NpcIntent, 'id' | 'week' | 'hobby' | 'factors'> | null;
+}
+export function postReportRows(report:Readonly<Pick<TileTrialReport,'garrison'|'newLeads'>>,npcs:readonly WeekReportNpcContext[]=[]):LetterRow[] {
+  const rows:LetterRow[]=[];
+  const add=(label:string,tone:LetterRow['tone'])=>rows.push({label,value:'',tone});
+  let volunteers=0,soldiers=0,paused=false;
+  for(const row of report.garrison??[]){volunteers+=row.volunteers;soldiers+=row.soldiers;paused ||= row.paused;}
+  if(volunteers)add(postText(POSTS_TEXT.volunteers,{count:volunteers}),'gain');
+  if(soldiers)add(postText(POSTS_TEXT.newSoldiers,{count:soldiers}),'gain');
+  if(paused)add(POSTS_TEXT.paused,'loss');
+  for(const row of report.newLeads??[]){const npc=npcs.find(n=>n.character.id===row.npcId);add(postText(POSTS_TEXT.newLead,{name:npc?.character.name??row.npcId,building:npc?.postBuildingName??row.tileId}),'gain');}
+  return rows;
 }
 
 export interface WanderReportContext {
@@ -343,4 +364,24 @@ export function interactionReportGroups(report: Readonly<Pick<TileTrialReport, '
 export function interactionTraitLine(report: Readonly<Pick<TileTrialReport, 'interactions'>>): string | null {
   const trait = report.interactions?.trait;
   return trait ? 'Lord trait: ' + NPC_BONDS.lordTraits[trait.road].name + ' — Tier ' + trait.tier + '.' : null;
+}
+
+function garrisonText(pattern:string,n:number,g=0):string {return pattern.replace('{n}',String(n)).replace('{g}',String(g));}
+export function crimeReportLine(report:Readonly<TileTrialReport>):string {
+ const c=report.crimeEvent,e=c?.event;
+ if(!e)return 'A quiet week on the streets.';
+ if(c?.wifeSaved)return `The Wife saved the Lord. ${c.wifeSaved.name} died.`;
+ switch(e.kind){
+ case 'robbery':
+  if(e.lossMilli===0)return `A gang tried to rob the ${e.target==='gold'?'treasury':'stores'} but took nothing.`;
+  return `A gang robbed the ${e.target==='gold'?'treasury':'stores'}: −${formatMilli(e.lossMilli!)} ${e.target![0].toUpperCase()+e.target!.slice(1)}.`;
+ case 'smear':return `Rumours spread about the Lord: Standing −${e.standingLoss}.`;
+ case 'raid':return e.soldiersKilled===0?raidCopy.none:e.soldiersSaved?raidCopy.saved.replace('{dead}',String(e.soldiersKilled)).replace('{saved}',String(e.soldiersSaved)):garrisonText(raidCopy.deaths,e.soldiersKilled??0);
+ case 'assassination':return e.outcome==='foiled'?'Guards stopped an assassin.':e.outcome==='wounded'?`An assassin wounded you: health −${c!.lordHealthLoss}, Standing −${e.standingLoss}, Authority −${e.authorityLoss}.`:END_SCREEN_COPY.assassination.text;
+ }
+}
+
+
+export function garrisonReportLine(report:Readonly<TileTrialReport>):string {
+ const o=report.order;return o?garrisonText(raidCopy.onDuty,o.soldiers,o.garrisonSecurity):'';
 }
