@@ -1,5 +1,5 @@
 import {isWornOut} from '@haven/core';
-import { actionPointsLeft, campAway, campLeaderContractBusy, canSpendMoney, hasWeeklyKeys, isCampAnswer, isLiveCharacterLifeSessionState, NPC_CAMP,
+import { actionPointsLeft, campAway, campLeaderContractBusy, canSpendMoney, hasWeeklyKeys, isCampAnswer, isLiveCharacterLifeSessionState, NPC_CAMP, WANDER_TEXT,
   type CampAnswer, type CharacterLifeSessionState, type LogAction } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 
@@ -39,6 +39,7 @@ export function executeCampCommand(session: CharacterLifeSessionState, raw: Reco
       }
     }
   }
+  if (ap && session.player.actions.pending) return fail('REFUSAL_OPEN',WANDER_TEXT.errors.REFUSAL_OPEN);
   if (actionPointsLeft(session) < ap) return fail('NO_ACTION_POINTS','No action points remain this week.');
   try {
     const next = structuredClone(session);
