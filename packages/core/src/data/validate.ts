@@ -1863,13 +1863,12 @@ export function validateNpcCamp(value: unknown): import('../camp/catalog.js').Ca
             joined: ntrObject({ at: stat, crimeChance: stat, foil: stat, backHold: stat, backTrust: stat, homeTrust: negative, salePercent: stat }),
             home: ntrObject({ haunted: ntrObject({ hold: stat, endBelow: stat, stress: stat, consent: negative, call: stat }),
                 hospital: ntrObject({ moneyMilli: positive, hold: negative, medicalFrom: stat, medicalStep: positive }),
-                own: ntrObject({ talk: negative, gift: negative, date: negative, intimacy: negative, weekCap: stat }), force: stat, discipline: stat }),
+                own: ntrObject({ talk: negative, gift: negative, date: negative, intimacy: negative, weekCap: stat }), discipline: stat }),
             call: ntrObject({ holdMin: stat, divisor: positive, lane: stat, hold: stat }), inside: ntrObject({ stress: stat }),
             betrayal: ntrObject({ holdMin: stat, divisor: positive, mansionDivisor: positive, raidWeight: positive, deaths: positive, robberyPercent: positive, holdAfter: stat }),
             leader: ntrObject({ take: ntrObject({ base: stat, perScouting: stat, perForce: positive, clamp: pair(stat) }),
                 execute: ntrObject({ quietWeeks: positive, security: stat }), jail: ntrObject({ quietWeeks: positive, moneyMilli: positive, treatment: stat }),
                 ransom: ntrObject({ quietWeeks: positive, moneyMilli: positive }) }),
-            masochistic: ntrObject({ percent: stat, afterIntimacies: positive, affection: stat, stress: negative }),
         })(value, ref, '');
         const data = value as import('../camp/catalog.js').CampCatalog;
         for (const [name, range] of [['kidnap.clamp', data.kidnap.clamp], ['rescue.clamp', data.rescue.clamp], ['leader.take.clamp', data.leader.take.clamp]] as const)

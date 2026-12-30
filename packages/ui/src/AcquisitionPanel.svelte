@@ -18,7 +18,7 @@
   let tabButtons: Partial<Record<Tab, HTMLButtonElement>> = {};
   let heading: HTMLHeadingElement;
   let choices: Record<string, string> = {};
-  $: view = acquisitionView(state, npcs, source);
+  $: view = acquisitionView(state, npcs, source, session);
   $: tabs = (source === 'guild' ? ['sale'] : ['sale', 'auction']) as Tab[];
   $: defaultHome = view.homes.find(home => home.free > 0)?.id ?? view.homes[0]?.id ?? '';
   $: recruit = source === 'guild' ? 'Hire' : 'Buy';
@@ -70,7 +70,7 @@
         {@const key = `${tileId}-${offer.slot}`}
         {@const home = choices[key] ?? defaultHome}
         {@const reason = recruitReason(locked, offer.status === 'open', view.goldMilli, card.priceMilli,
-          view.homes.some(entry => entry.id === home && entry.free > 0), npcs.length)}
+          view.homes.some(entry => entry.id === home && entry.free > 0), npcs.length+(session?.camp.held.length??0))}
         <article data-acquisition-offer={offer.slot}>
           <h5>{card.name}</h5>
           {@render cardDetails(card)}
@@ -120,7 +120,7 @@
           <div class="bid-controls">
             {#each AUCTION_TRIAL.playerRaisesMilli as raise}
               {@const reason = recruitReason(locked, lot.status === 'open', view.goldMilli, lot.priceMilli + raise,
-                view.homes.some(entry => entry.id === home && entry.free > 0), npcs.length)}
+                view.homes.some(entry => entry.id === home && entry.free > 0), npcs.length+(session?.camp.held.length??0))}
               <div>
                 <button type="button" data-acquisition-action="BID_NPC" aria-disabled={!!reason}
                   aria-describedby={reason ? `acq-${tileId}-bid-${raise}-reason` : undefined}

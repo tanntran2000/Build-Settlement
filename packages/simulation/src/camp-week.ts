@@ -1,6 +1,7 @@
 import { addMark, campLeaderName, holdRise, kidnapEligible, npcLifeRandom, NPC_CAMP, NPC_CONDITION, NPC_NTR,
-  NPC_CAMP_TEXT as T, planKidnap, type Camp, type CampNpc, type CampReport, type CharacterLifeSessionState } from '@haven/core';
+  NPC_CAMP_TEXT as T, planKidnap, type Camp, type CampAway, type CampNpc, type CampReport, type CharacterLifeSessionState } from '@haven/core';
 import { takeNpc } from './camp-move.js';
+import { resolveCampAnswer } from './camp-rescue.js';
 
 const clamp = (n:number) => Math.max(0,Math.min(100,n));
 const relation = (row:CampNpc) => (row.npc.character.relationshipToPlayer.affection + row.npc.character.relationshipToPlayer.trust) / 2;
@@ -48,8 +49,9 @@ function forecast(session:CharacterLifeSessionState,week:number,seed:number,line
   session.camp.event={week,kind,npcId:row.npc.character.id};
   lines.push(line({court:T.nextCourt,men:T.nextMen,slip:T.nextSlip,quiet:T.nextQuiet}[kind],row));
 }
-export function runCampWeek(session: CharacterLifeSessionState, input: {week:number;seed:number;away:readonly unknown[]}): CampReport | null {
+export function runCampWeek(session: CharacterLifeSessionState, input: {week:number;seed:number;away:readonly CampAway[]}): CampReport | null {
   const camp = session.camp, lines: string[] = [], plan = camp.plan,answer=camp.answer;
+  if(camp.call && camp.call.week<input.week)camp.call=null;
   if(answer?.kind==='word') {
     for(const row of camp.held) if(!row.joined) {
       row.npc.raiders!.hold=clamp(row.npc.raiders!.hold+NPC_CAMP.answers.word.hold);
@@ -59,6 +61,7 @@ export function runCampWeek(session: CharacterLifeSessionState, input: {week:num
     lines.push(T.word);
   } else if(answer?.kind==='scout') { camp.scouting=Math.min(NPC_CAMP.answers.scoutMax,camp.scouting+1) as Camp['scouting']; lines.push(T.scout); }
   camp.answer=null;
+  resolveCampAnswer(session,answer,input,lines);
   eventWeek(session,input.week,input.seed,lines);
   if (plan && plan.week === input.week - 1) {
     camp.plan = null;

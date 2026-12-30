@@ -4,7 +4,7 @@
   import { AcquisitionPanel, MansionPanel, OutingPanel, PostTeam, BarracksCard } from './lazy-panel.js';
   import { WANDER_TEXT } from '@haven/core';
   import { tick, type Snippet } from 'svelte';
-  import { SCENE_OPEN, sceneOpen, applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
+  import { campResidents, SCENE_OPEN, sceneOpen, applyDifficulty, difficultyProfile, buildingWorkerCap, homeBeds, homeResidents, isAcquisitionSource, managerSlotTileIds, mansionRecruitment, MANSION_TILE_ID, summarizeOutside, societyPlot, TRIAL_BUILDINGS, type PlayerCharacter, type TileTrialState, type WorldNpc, type OutsideWorldState } from '@haven/core';
   import {workerDigits,assignBuildingWorkers} from './clearing-workers.js';
   import OutsideCity from './OutsideCity.svelte';
   import CouncilPanel from './CouncilPanel.svelte';
@@ -76,13 +76,14 @@
   $: fixedEstate = societyPlot(selectedId)?.tier === 'estate';
   $: bedCount = homeBeds(state, selectedId);
   $: home = bedCount > 0;
+  $: occupancy = campResidents(session);
   $: residents = npcs.filter(npc => npc.household.home === selectedId);
   $: destinations = state.tiles
     .filter(tile => tile.id !== selectedId && homeBeds(state, tile.id) > 0)
     .map(tile => ({
       id: tile.id,
       label: `${TRIAL_BUILDINGS[tile.building!.typeId].name} (${tile.id})`,
-      free: tile.id === MANSION_TILE_ID ? mansionRecruitment(state, npcs).free > 0 : homeResidents(npcs, tile.id) < homeBeds(state, tile.id),
+      free: tile.id === MANSION_TILE_ID ? mansionRecruitment(state, occupancy).free > 0 : homeResidents(occupancy, tile.id) < homeBeds(state, tile.id),
     }));
   $: hasDestination = destinations.some(destination => destination.free);
   $: definition = selected.building ? TRIAL_BUILDINGS[selected.building.typeId] : null;
@@ -169,7 +170,7 @@
         {#if home}
           <p>Household upkeep: {units(applyDifficulty(definition.upkeepMilli * selected.building.level, upkeepBps))} Gold/week, paid after city operations. Skipped when Gold runs short.</p>
           <section aria-label="Home residents">
-            <p>Beds used: {residents.length} / {bedCount}</p>
+            <p>Beds used: {homeResidents(occupancy,selectedId)} / {bedCount}</p>
             {#if residents.length === 0}
               <p>No residents.</p>
             {:else}

@@ -1,4 +1,4 @@
-import { raidLosses, trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, NPC_CAMP, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
+import { defendingCity, raidLosses, trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, NPC_CAMP, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
 import { releaseSocietyWorkers } from './society-facilities.js';
 
 interface PreparedCrime {
@@ -17,7 +17,7 @@ export function prepareCrimeWeek(s:TileTrialState, fundedTileIds:ReadonlySet<str
  const chancePercent=crimeChancePercent(order.crime,idleWatchHouse(s,fundedTileIds,ctx?.posts),ctx?.campJoined);
  const plan:PreparedCrime={chancePercent,event:null,goldLossMilli:0};
  if(rng()*100>=chancePercent)return plan;
- const soldiers=societySoldiers(s);
+ const soldiers=societySoldiers(defendingCity(s,ctx?.campAway));
  const available=(['robbery','smear','raid','assassination'] as const).filter(kind=>kind==='raid'?soldiers>0:kind==='assassination'?order.crime>=C.assassinationMinCrime:true);
  let pick=rng()*available.reduce((sum,kind)=>sum+C.weights[kind],0);
  const kind=available.find(kind=>{pick-=C.weights[kind];return pick<0;})!;
@@ -61,7 +61,8 @@ export function resolveCrimeWeek(
  }else if(kind==='smear'){
   const before=society.standing;society.standing=clamp(before-C.smear[severity]);event.standingLoss=before-society.standing;
  }else if(kind==='raid'){
-  const barracks=soldierTiles(s),losses=raidLosses(s,severity),deaths=losses.dead;let left=deaths;
+  const defence=defendingCity(s,ctx?.campAway),barracks=soldierTiles(s),losses=raidLosses(defence,severity),deaths=losses.dead;let left=deaths;
+  const out=new Map(ctx?.campAway?.map(r=>[r.tileId,r]));
   // Kinds span the whole city; each pass retains city.tiles order within its kind.
   const take=(tile:typeof barracks[number],available:number,remove?:(n:number)=>void)=>{
    const count=Math.min(left,available); if(!count)return;
@@ -70,15 +71,15 @@ export function resolveCrimeWeek(
   };
   for(const tile of barracks)if(tile.building!.typeId==='watch-house')take(tile,tile.building!.workers);
   const camps=s.tiles.filter(t=>t.building?.enabled&&t.building.typeId==='military-barracks');
-  for(const tile of camps){const g=society.garrison[tile.id];take(tile,tile.building!.workers-(g?g.soldiers+g.recruits.reduce((a,n)=>a+n,0):0));}
+  for(const tile of camps){const g=society.garrison[tile.id];take(tile,tile.building!.workers-(g?g.soldiers+g.recruits.reduce((a,n)=>a+n,0):0)-(out.get(tile.id)?.guards??0));}
   const groups=camps.reduce((n,t)=>Math.max(n,society.garrison[t.id]?.recruits.length??0),0);
-  for(let week=0;week<groups;week++)for(const tile of camps){const g=society.garrison[tile.id];if(g)take(tile,g.recruits[week],n=>{g.recruits[week]-=n;});}
-  for(const tile of camps){const g=society.garrison[tile.id];if(g)take(tile,g.soldiers,n=>{g.soldiers-=n;});}
+  for(let week=0;week<groups;week++)for(const tile of camps){const g=society.garrison[tile.id];if(g)take(tile,g.recruits[week]-(out.get(tile.id)?.recruits[week]??0),n=>{g.recruits[week]-=n;});}
+  for(const tile of camps){const g=society.garrison[tile.id];if(g)take(tile,g.soldiers-(out.get(tile.id)?.soldiers??0),n=>{g.soldiers-=n;});}
   if(losses.saved)event.soldiersSaved=losses.saved;
   left=deaths;const free=Math.min(left,society.classes.free);society.classes.free-=free;left-=free;
   for(const key of ['free','makers','luminaries','merchants'] as const){const count=Math.min(left,society.classes.bound[key]);society.classes.bound[key]-=count;left-=count;}
   s.world.settlements[s.world.activeSettlementId!].cohorts.find(c=>c.id==='weekly_middle')!.count=societyPopulation(society);
-  releaseSocietyWorkers(s);event.soldiersKilled=deaths;
+  releaseSocietyWorkers(s,ctx?.campAway);event.soldiersKilled=deaths;
  }else if(plan.foiled){event.outcome='foiled';}
  else if(plan.fatalRoll!==undefined&&plan.fatalRoll<fatalChance){
   if(wife){event.outcome='saved';report.wifeSaved=wife;}

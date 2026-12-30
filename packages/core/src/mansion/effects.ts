@@ -107,7 +107,7 @@ export function mansionRoomUpkeepMilli(room: Pick<MansionRoom, 'typeId' | 'level
   return MANSION_CATALOG.roomTypes[room.typeId].upkeepMilli[room.level - 1];
 }
 
-export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | undefined {
+export function mansionTerms({ city, npcs }: MansionHousehold, absent?:ReadonlySet<string>): MansionTerms | undefined {
   const level = mansionLevel(city);
   if (!level || !city.society) return;
   const effectsByRoom = new Map<string, EffectAmounts>();
@@ -161,9 +161,10 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
   }
   let residentCount = 0;
   let wife: MansionTerms['wife'];
-  for (const { household, character } of npcs) {
+  for (const { household, character, raiders } of npcs) {
     if (household.home !== MANSION_TILE_ID) continue;
     residentCount++;
+    if(absent?.has(character.id) || raiders?.wornOutUntil!==null && raiders?.wornOutUntil!==undefined && city.world.week<raiders.wornOutUntil)continue;
     const role = mansionResidentRole(household);
     if (role === null) continue;
     if (role === 'wife') wife = { id: character.id, name: character.name };
@@ -174,7 +175,8 @@ export function mansionTerms({ city, npcs }: MansionHousehold): MansionTerms | u
     if (role === 'fucktoy' || functionFit || (household.room !== null && roomTypes.get(household.room) === fitRoom)) count.fit++;
   }
   const accountant = roleEffects.get('accountant')!;
-  const accountantNpc = npcs.find(npc => mansionResidentRole(npc.household) === 'accountant' && npc.household.home === MANSION_TILE_ID);
+  const accountantNpc = npcs.find(npc => mansionResidentRole(npc.household) === 'accountant' && npc.household.home === MANSION_TILE_ID && !absent?.has(npc.character.id) &&
+    (npc.raiders?.wornOutUntil===null || npc.raiders?.wornOutUntil===undefined || city.world.week>=npc.raiders.wornOutUntil));
   const penExtra = accountantNpc ? (furnitureForNpc(furniture, accountantNpc).roleBonusBps ?? 0n) / bps : 0n;
   const accountantFurnitureBps = bps + penExtra;
   const discount = fullBps - (accountant.upkeepBps ?? fullBps);

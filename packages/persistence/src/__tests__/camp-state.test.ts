@@ -89,11 +89,11 @@ describe('G1.1 camp boundary', () => {
     expect(deserializeCharacterLifeSave(saved.text)).toEqual({ success: true, state });
     expect(recordsToSession(sessionToRecords('camp', state))).toEqual(state);
   });
-  it.each(['duplicate', 'profile', 'two-held', 'scouting', 'sent'])('refuses malformed %s', defect => {
+  it.each(['duplicate', 'profile', 'three-held', 'scouting', 'sent'])('refuses malformed %s', defect => {
     const state = held(), camp = Reflect.get(state, 'camp');
     if (defect === 'duplicate') { state.npcs.push(camp.held[0].npc); state.profiles.push(camp.held[0].profile); }
     if (defect === 'profile') Reflect.deleteProperty(camp.held[0], 'profile');
-    if (defect === 'two-held') camp.held.push({ npc: state.npcs.shift()!, profile: state.profiles.shift()!, bonds: [], week: 1, mistreated: 0, joined: false });
+    if (defect === 'three-held') for(let i=0;i<2;i++) camp.held.push({ npc: state.npcs.shift()!, profile: state.profiles.shift()!, bonds: [], week: 1, mistreated: 0, joined: false });
     if (defect === 'scouting') Reflect.set(camp, 'scouting', 4);
     if (defect === 'sent') camp.answer = { kind: 'attack', guards: 1, soldiers: 0, npcId: null, sell: [] };
     const source = text(state, 'tile-society-24');
@@ -102,7 +102,7 @@ describe('G1.1 camp boundary', () => {
   });
   it.each([
     ['hold', 101], ['haunted', 1], ['homeWeek', -1], ['inside', 1], ['patient', 2],
-    ['healed', 6], ['scars', 4], ['wornOutUntil', -1], ['told', 'unknown'], ['intimacies', -1],
+    ['healed', 6], ['scars', 4], ['wornOutUntil', -1],
   ])('rejects a damaged raiders.%s field at the file boundary', (field, value) => {
     const state = held(), camp = Reflect.get(state, 'camp');
     Reflect.set(camp.held[0].npc.raiders!, field, value);

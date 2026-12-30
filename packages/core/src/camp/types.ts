@@ -5,7 +5,6 @@ import type { WorldNpc } from '../world/npc.js';
 export interface Raiders {
   hold: number; haunted: boolean; homeWeek: number | null; inside: boolean; patient: string | null;
   healed: number; scars: number; wornOutUntil: number | null;
-  told: 'no' | 'asked' | 'yes' | 'declined'; intimacies: number;
 }
 export type CampAnswer = { kind: 'word' | 'scout' | 'ransom' } |
   { kind: 'attack'; guards: number; soldiers: number; npcId: string | null; sell: string[] };
@@ -20,5 +19,7 @@ export interface Camp {
   plan: { npcId: string; week: number; guarded: boolean } | null;
   event: { week: number; kind: 'quiet' | 'court' | 'men' | 'slip'; npcId: string } | null;
   answer: CampAnswer | null; held: CampNpc[];
+  call: {npcId:string;week:number}|null;
 }
 export interface CampReport { lines: string[] }
+export interface CampAway { tileId:string; guards:number; recruits:number[]; soldiers:number }

@@ -1,6 +1,7 @@
 <script lang="ts">
   import { MANSION_CATALOG, type PlayerCharacter, type TileTrialState, type WorldNpc } from '@haven/core';
   import { mansionFurnitureView } from './mansion-view.js';
+  export let session: import('@haven/core').CharacterLifeSessionState | undefined = undefined;
   export let city: TileTrialState;
   export let npcs: WorldNpc[];
   export let player: PlayerCharacter;
@@ -13,7 +14,7 @@
   }
   $: room = city.society!.mansion.rooms.find(row => row.id === roomId)!;
   $: name = MANSION_CATALOG.roomTypes[room.typeId].name;
-  $: model = mansionFurnitureView(city, npcs, player, roomId, locked);
+  $: model = mansionFurnitureView(city, npcs, player, roomId, locked, session);
 </script>
 
 <section aria-label={'Furnish ' + name} class="furnish">

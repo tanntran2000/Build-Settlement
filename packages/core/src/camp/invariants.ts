@@ -5,6 +5,7 @@ import { createNpcValidationIndex, isWorldNpcRecord, type WorldNpc } from '../wo
 import { isNpcBondList } from '../bonds/invariants.js';
 import { barracksCounts } from '../posts/rules.js';
 import { homeBeds } from '../world/npc-household.js';
+import { isMansionState } from '../mansion/invariants.js';
 import type { TileTrialState } from '../trial/types.js';
 import type { Camp, CampAnswer } from './types.js';
 import { NPC_CAMP } from './catalog.js';
@@ -30,13 +31,13 @@ export function hasCampBedReservations(camp: Camp, city: TileTrialState, npcs: r
   const reserved = new Map<string, number>();
   for (const row of camp.held) if (!row.joined) reserved.set(row.npc.household.home, (reserved.get(row.npc.household.home) ?? 0) + 1);
   for (const [home, beds] of reserved) {
-    if (npcs.filter(n => n.household.home === home).length > Math.max(0, homeBeds(city, home) - beds)) return false;
+    if (npcs.filter(n => n.household.home === home).length + beds > homeBeds(city, home)) return false;
   }
-  return true;
+  return !camp.held.some(row=>!row.joined) || isMansionState(city.society!.mansion,city,[...npcs,...camp.held.filter(row=>!row.joined).map(row=>row.npc)]);
 }
 export function isCamp(raw: unknown, city: TileTrialState, npcs: readonly WorldNpc[]): raw is Camp {
   try {
-    if (!hasWeeklyKeys(raw, ['leader', 'scouting', 'ransoms', 'ransomWeek', 'quietUntil', 'executed', 'jailed', 'caught', 'nextPlanWeek', 'plan', 'event', 'answer', 'held']) ||
+    if (!hasWeeklyKeys(raw, ['leader', 'scouting', 'ransoms', 'ransomWeek', 'quietUntil', 'executed', 'jailed', 'caught', 'nextPlanWeek', 'plan', 'event', 'answer', 'held', 'call']) ||
         !(raw.leader === null || hasWeeklyKeys(raw.leader, ['name', 'week']) && text(raw.leader.name) && count(raw.leader.week) && raw.leader.week >= 1 && raw.leader.week <= city.world.week) ||
         !count(raw.scouting) || raw.scouting > NPC_CAMP.answers.scoutMax || !count(raw.ransoms) ||
         !weekOrNull(raw.ransomWeek) || raw.ransomWeek !== null && (raw.ransomWeek as number) > city.world.week ||
@@ -68,7 +69,6 @@ export function isCamp(raw: unknown, city: TileTrialState, npcs: readonly WorldN
     const camp = raw as unknown as Camp;
     const captives = camp.held.filter(row => !row.joined);
     if (captives.length > NPC_CAMP.kidnap.heldMax || camp.held.filter(row => row.joined).length > NPC_CAMP.kidnap.joinedMax ||
-        captives.length > 1 && !captives.some(row => row.npc.life.history.counters['camp.lostAttackWeek'] === row.week) ||
         held.length > 0 && camp.leader === null || !hasCampBedReservations(camp, city, npcs)) return false;
     if (camp.plan !== null && (!hasWeeklyKeys(camp.plan, ['npcId', 'week', 'guarded']) || !text(camp.plan.npcId) ||
         !npcs.some(n => n.character.id === camp.plan!.npcId) || !count(camp.plan.week) ||
@@ -77,6 +77,8 @@ export function isCamp(raw: unknown, city: TileTrialState, npcs: readonly WorldN
         !captives.some(row => row.npc.character.id === camp.event!.npcId) ||
         !['quiet', 'court', 'men', 'slip'].includes(camp.event.kind) ||
         !count(camp.event.week) || camp.event.week < city.world.week || camp.event.week > city.world.week + 1)) return false;
+    if(camp.call!==null && (!hasWeeklyKeys(camp.call,['npcId','week']) || !count(camp.call.week) || camp.call.week<city.world.week || camp.call.week>city.world.week+1 ||
+      !npcs.some(n=>n.character.id===camp.call!.npcId && n.raiders!==null && city.tiles.find(t=>t.id===n.household.home)?.building?.typeId==='retainers-hall')))return false;
     if (camp.answer?.kind === 'attack') {
       const answer = camp.answer;
       const counts = city.tiles.filter(t => t.building?.enabled && t.building.typeId === 'military-barracks').map(t => barracksCounts(city, t.id));

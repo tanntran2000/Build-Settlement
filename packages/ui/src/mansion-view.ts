@@ -1,6 +1,6 @@
 import { projectMansionWeek } from './mansion-projection.js';
 import {
-  canMoveToMansionRoom, isIntimateMansionRole, lustRequirement, mansionLevel, mansionPlanningEffects, mansionResidentRole, mansionRoleRefusal, mansionRoomUpkeepMilli, mansionTerms,
+  campResidents, canMoveToMansionRoom, isIntimateMansionRole, lustRequirement, mansionLevel, mansionPlanningEffects, mansionResidentRole, mansionRoleRefusal, mansionRoomUpkeepMilli, mansionTerms,
   SCENE_OPEN, sceneOpen, MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_ROLES, MANSION_ROOM_TYPES, MANSION_TILE_ID, roomBeds, safeAmountMilli, SUITE_MOVE_REFUSAL,
   type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type WorldNpc,
 } from '@haven/core';
@@ -23,7 +23,7 @@ function furnitureEffect(kind: EffectKind, amount: number): string {
   return (names[kind] ?? kind) + ' ' + (amount < 0 ? '−' : '+') + Math.abs(amount) + '/week';
 }
 
-export function mansionFurnitureView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, roomId: string, locked: boolean) {
+export function mansionFurnitureView(city: TileTrialState, npcs: readonly WorldNpc[], player: PlayerCharacter, roomId: string, locked: boolean, session?:CharacterLifeSessionState) {
   const rooms = city.society!.mansion.rooms, room = rooms.find(row => row.id === roomId)!;
   const lockReason = locked ? 'Plan next week to change furniture.' : '';
   const placementReason = (target: typeof room, id: string) => {
@@ -41,7 +41,7 @@ export function mansionFurnitureView(city: TileTrialState, npcs: readonly WorldN
         'Not enough Money.' + (player.purse.robbery ? ' Held for robbery: ' + formatMilli(player.purse.robbery.excessMilli) + ' Money.' : '')),
     })),
     placed: room.furniture.map((id, index) => {
-      const reason = lockReason || (furnitureBedInUse(room, id, npcs) ? FURNITURE_REFUSALS.BED_IN_USE : '');
+      const reason = lockReason || (furnitureBedInUse(room, id, session?campResidents(session):npcs) ? FURNITURE_REFUSALS.BED_IN_USE : '');
       const refund = furnitureResaleMilli(id);
       const sellReason = reason || (player.purse.moneyMilli > Number.MAX_SAFE_INTEGER - refund ? 'The Money refund exceeds the safe balance limit.' : '');
       return { id, index, name: MANSION_CATALOG.furniture[id].name, reason, sellReason, resale: formatMilli(furnitureResaleMilli(id)) + ' Money',
@@ -83,7 +83,7 @@ const moveMessages = {
 export function mansionRoleOptions(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, session?: CharacterLifeSessionState) {
   return [null, ...MANSION_ROLES].map(role => {
     const definition = role === null ? undefined : MANSION_CATALOG.roles[role];
-    const refusal = mansionRoleRefusal(city, npcs, npc, role);
+    const refusal = mansionRoleRefusal(city, session?campResidents(session):npcs, npc, role);
     return {
       role,
       name: definition?.name ?? 'None',
@@ -138,7 +138,7 @@ function mansionSummary(city: TileTrialState, npcs: readonly WorldNpc[], session
 
 export function mansionRoomChoices(city: TileTrialState, npcs: readonly WorldNpc[], npc: WorldNpc, session?: CharacterLifeSessionState) {
   return (city.society?.mansion.rooms ?? []).map(room => {
-    const code = canMoveToMansionRoom(city, npcs, npc, room);
+    const code = canMoveToMansionRoom(city, session?campResidents(session):npcs, npc, room);
     return { id: room.id, label: MANSION_CATALOG.roomTypes[room.typeId].name + ' · ' + room.id, reason: mansionSceneReason(session, npc) || (code ? moveMessages[code] : '') };
   });
 }
@@ -163,7 +163,7 @@ export function mansionView(city: TileTrialState, npcs: readonly WorldNpc[], ses
     const cost = room.level === 3 ? undefined : type.cost[room.level];
     const upgradeReason = locked ? 'Plan next week to upgrade rooms.'
       : !cost ? 'That room is already level 3.' : fundsReason(cost);
-    return { ...room, name: type.name, reportAccess: type.reportAccess, beds: roomBeds(room), residents: npcs.filter(npc => npc.household.room === room.id),
+    return { ...room, name: type.name, reportAccess: type.reportAccess, beds: roomBeds(room), ...(session?.camp.held.some(r=>!r.joined)?{occupied:campResidents(session).filter(n=>n.household.home===MANSION_TILE_ID&&n.household.room===room.id).length}:{}), residents: npcs.filter(npc => npc.household.room === room.id),
       upgradeCost: cost ? costLabel(cost) : null, upgradeReason };
   });
   return { builds, rooms, summary: mansionSummary(city, npcs, session) };

@@ -42,7 +42,7 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
       const home = c.homeTileId!, capacity = homeBeds(next.city, home);
       if (!capacity) return fail("NOT_A_HOME", "Select the Mansion or a Retainers' Hall.");
       if (mansion) {
-        const failure = moveNpcToMansionRoom(next, npc, c.roomId!);
+        const failure = moveNpcToMansionRoom(next, npc, c.roomId!, [...next.npcs,...held.filter(row=>!row.joined).map(row=>row.npc)]);
         if (failure) return { success: false, error: failure };
       } else if (home !== npc.household.home) {
         if (homeResidents(next.npcs, home, held) >= capacity) return fail("NO_BED", "That home has no free bed.");

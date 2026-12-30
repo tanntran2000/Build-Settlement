@@ -1,19 +1,167 @@
 {
-  "marker": "TRIAL", "enabled": false,
-  "kidnap": { "fromWeek": 12, "waitWeeks": 8, "base": 3, "crimeDivisor": 10, "securityDivisor": 25, "clamp": [1, 10], "takenPercent": 75, "joinedMax": 2, "heldMax": 2 },
-  "hold": { "start": 10, "perWeek": 4, "low": [40, 4], "middle": [70, 2] },
-  "events": {
-    "court": { "percent": 45, "lane": 6, "hold": 4 },
-    "men": { "base": 10, "perWeek": 3, "cap": 35, "hold": 12, "stress": 20, "scarsMax": 3, "scarBeauty": 5, "wornOutWeeks": 2, "bruises": ["hand", "belly", "leg"] },
-    "slip": { "percent": 15, "relationshipMin": 60, "hold": -4, "scouting": 1 }
+  "marker": "TRIAL",
+  "enabled": false,
+  "kidnap": {
+    "fromWeek": 12,
+    "waitWeeks": 8,
+    "base": 3,
+    "crimeDivisor": 10,
+    "securityDivisor": 25,
+    "clamp": [
+      1,
+      10
+    ],
+    "takenPercent": 75,
+    "joinedMax": 2,
+    "heldMax": 2
   },
-  "answers": { "word": { "hold": -6, "lane": -2 }, "scoutMax": 3, "ransom": { "moneyMilli": 60000, "stepMilli": 20000, "strength": 3, "fadeWeeks": 4 } },
-  "rescue": { "base": 50, "perForce": 4, "perScouting": 10, "soldierWeight": 2, "combatFrom": 50, "combatDivisor": 2, "combatCap": 15, "clamp": [10, 90], "strength": { "base": 8, "crimeDivisor": 10, "perJoined": 2 }, "wonLossStep": 25, "wonLossMax": 3, "lostPercent": 50, "leaderTakenPercent": 25 },
-  "joined": { "at": 100, "crimeChance": 5, "foil": 5, "backHold": 70, "backTrust": 5, "homeTrust": -15, "salePercent": 50 },
-  "home": { "haunted": { "hold": 60, "endBelow": 20, "stress": 3, "consent": -15, "call": 10 }, "hospital": { "moneyMilli": 12000, "hold": -8, "medicalFrom": 50, "medicalStep": 10 }, "own": { "talk": -1, "gift": -1, "date": -3, "intimacy": -4, "weekCap": 5 }, "force": 8, "discipline": 3 },
-  "call": { "holdMin": 20, "divisor": 5, "lane": 6, "hold": 5 },
-  "inside": { "stress": 3 },
-  "betrayal": { "holdMin": 40, "divisor": 2, "mansionDivisor": 2, "raidWeight": 2, "deaths": 2, "robberyPercent": 150, "holdAfter": 10 },
-  "leader": { "take": { "base": 10, "perScouting": 10, "perForce": 2, "clamp": [5, 60] }, "execute": { "quietWeeks": 16, "security": 5 }, "jail": { "quietWeeks": 12, "moneyMilli": 2000, "treatment": 3 }, "ransom": { "quietWeeks": 8, "moneyMilli": 50000 } },
-  "masochistic": { "percent": 10, "afterIntimacies": 3, "affection": 3, "stress": -5 }
+  "hold": {
+    "start": 10,
+    "perWeek": 4,
+    "low": [
+      40,
+      4
+    ],
+    "middle": [
+      70,
+      2
+    ]
+  },
+  "events": {
+    "court": {
+      "percent": 45,
+      "lane": 6,
+      "hold": 4
+    },
+    "men": {
+      "base": 10,
+      "perWeek": 3,
+      "cap": 35,
+      "hold": 12,
+      "stress": 20,
+      "scarsMax": 3,
+      "scarBeauty": 5,
+      "wornOutWeeks": 2,
+      "bruises": [
+        "hand",
+        "belly",
+        "leg"
+      ]
+    },
+    "slip": {
+      "percent": 15,
+      "relationshipMin": 60,
+      "hold": -4,
+      "scouting": 1
+    }
+  },
+  "answers": {
+    "word": {
+      "hold": -6,
+      "lane": -2
+    },
+    "scoutMax": 3,
+    "ransom": {
+      "moneyMilli": 60000,
+      "stepMilli": 20000,
+      "strength": 3,
+      "fadeWeeks": 4
+    }
+  },
+  "rescue": {
+    "base": 50,
+    "perForce": 4,
+    "perScouting": 10,
+    "soldierWeight": 2,
+    "combatFrom": 50,
+    "combatDivisor": 2,
+    "combatCap": 15,
+    "clamp": [
+      10,
+      90
+    ],
+    "strength": {
+      "base": 8,
+      "crimeDivisor": 10,
+      "perJoined": 2
+    },
+    "wonLossStep": 25,
+    "wonLossMax": 3,
+    "lostPercent": 50,
+    "leaderTakenPercent": 25
+  },
+  "joined": {
+    "at": 100,
+    "crimeChance": 5,
+    "foil": 5,
+    "backHold": 70,
+    "backTrust": 5,
+    "homeTrust": -15,
+    "salePercent": 50
+  },
+  "home": {
+    "haunted": {
+      "hold": 60,
+      "endBelow": 20,
+      "stress": 3,
+      "consent": -15,
+      "call": 10
+    },
+    "hospital": {
+      "moneyMilli": 12000,
+      "hold": -8,
+      "medicalFrom": 50,
+      "medicalStep": 10
+    },
+    "own": {
+      "talk": -1,
+      "gift": -1,
+      "date": -3,
+      "intimacy": -4,
+      "weekCap": 5
+    },
+    "discipline": 3
+  },
+  "call": {
+    "holdMin": 20,
+    "divisor": 5,
+    "lane": 6,
+    "hold": 5
+  },
+  "inside": {
+    "stress": 3
+  },
+  "betrayal": {
+    "holdMin": 40,
+    "divisor": 2,
+    "mansionDivisor": 2,
+    "raidWeight": 2,
+    "deaths": 2,
+    "robberyPercent": 150,
+    "holdAfter": 10
+  },
+  "leader": {
+    "take": {
+      "base": 10,
+      "perScouting": 10,
+      "perForce": 2,
+      "clamp": [
+        5,
+        60
+      ]
+    },
+    "execute": {
+      "quietWeeks": 16,
+      "security": 5
+    },
+    "jail": {
+      "quietWeeks": 12,
+      "moneyMilli": 2000,
+      "treatment": 3
+    },
+    "ransom": {
+      "quietWeeks": 8,
+      "moneyMilli": 50000
+    }
+  }
 }

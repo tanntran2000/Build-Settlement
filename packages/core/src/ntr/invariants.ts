@@ -47,7 +47,7 @@ export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
     if (raw.planned !== null) {
       const planned = raw.planned;
       if (!hasWeeklyKeys(planned, ['week', 'kind', 'laneId', 'venue', 'part', 'absent']) ||
-          planned.week !== week && planned.week !== week + 1 || !kind(planned.kind) || !known(planned.laneId, ordered) ||
+          planned.week !== week && planned.week !== week + 1 || !kind(planned.kind) || planned.laneId==='leader' || !known(planned.laneId, ordered) ||
           !known(planned.venue, ['post', ...NPC_NTR.venues]) || typeof planned.part !== 'string' ||
           !isNtrEventPart(planned.kind, planned.part) || typeof planned.absent !== 'boolean') return false;
     }

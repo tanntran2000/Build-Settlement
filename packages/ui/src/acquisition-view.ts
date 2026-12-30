@@ -1,5 +1,5 @@
 import {
-  acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, CARD_TRIAL, homeBeds, homeResidents, hasRoomFor, mansionRecruitment, MANSION_TILE_ID,
+  campResidents, acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, CARD_TRIAL, homeBeds, homeResidents, hasRoomFor, mansionRecruitment, MANSION_TILE_ID,
   SCENE_OPEN, sceneOpen, npcBeauty, npcAgeTitle, npcScent, npcSellMilli, npcValueMilli, NPC_ORIGINS, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, wearLevel,
   type CharacterLifeSessionState, type AcquisitionSource, type AuctionLot, type TileTrialState, type WorldNpc,
   WANDER_TEXT, type NpcSource,
@@ -29,7 +29,7 @@ export function cardFor(npc: WorldNpc, priceMilli: number) {
   };
 }
 
-export function acquisitionView(city: TileTrialState, npcs: readonly WorldNpc[], source: AcquisitionSource) {
+export function acquisitionView(city: TileTrialState, npcs: readonly WorldNpc[], source: AcquisitionSource, session?:CharacterLifeSessionState) {
   const { world: { worldMetadata: { worldSeed: seed }, week }, society } = city;
   const state = society!.acquisition;
   const current = state.week === week && acquisitionEnabled(city, source);
@@ -42,7 +42,7 @@ export function acquisitionView(city: TileTrialState, npcs: readonly WorldNpc[],
   const homes = city.tiles.flatMap(tile => {
     const beds = homeBeds(city, tile.id);
     return beds ? [{ id: tile.id, label: `${TRIAL_BUILDINGS[tile.building!.typeId].name} (${tile.id})`,
-      free: tile.id === MANSION_TILE_ID ? mansionRecruitment(city, npcs).free : beds - homeResidents(npcs, tile.id) }] : [];
+      free: tile.id === MANSION_TILE_ID ? mansionRecruitment(city, session?campResidents(session):npcs).free : beds - homeResidents(session?campResidents(session):npcs, tile.id) }] : [];
   });
   return { stock, auction, homes, goldMilli: city.world.settlements[city.world.activeSettlementId!].inventory.gold };
 }

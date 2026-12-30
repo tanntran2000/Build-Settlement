@@ -12,6 +12,7 @@ export interface SocietyFacilities {
 }
 export interface SocietyEmployment { workforce: Record<SocietyClassId, number>; assigned: Record<SocietyClassId, number> }
 export interface SocietyWeekInput {
+  reservedBasic?: number;
   lawTerms: LawTerms;
   society: SocietyState; foodAvailableMilli: number; goodsServableMilli: number; luxuryImportedMilli: number;
   facilities: SocietyFacilities; employment: SocietyEmployment; arrivalsBudget: number; goldAvailableMilli: number; levyPenalty?: number;
@@ -117,10 +118,10 @@ export function eliteArrival(s:SocietyState,housing:SocietyFacilities['housing']
   if(sum(groups.map(id=>s.classes[id].elite))>=housing.elite || luxuryBps<T.eliteLuxuryMinimumBps) return null;
   return s.corruption<T.light?'luminaries':s.corruption>T.dark?'makers':'merchants';
 }
-export function resolveTraining(before:SocietyState,f:SocietyFacilities,gold:number) {
+export function resolveTraining(before:SocietyState,f:SocietyFacilities,gold:number,reservedFree=0) {
   const society=structuredClone(before), target=society.training.target, notes:SocietyNote[]=[];
   if(target===null) return {society,trained:0,goldSpentMilli:0,notes};
-  const capacity=Math.min(society.classes.free,product(f.academyLevels,T.trainingPerLevel));
+  const capacity=Math.min(Math.max(0,society.classes.free-reservedFree*10),product(f.academyLevels,T.trainingPerLevel));
   const room=Math.max(0,f.housing[target]-society.classes[target].common);
   const affordable=safe(integer(gold)/integer(T.trainingGoldMilli));
   const trained=Math.min(capacity,room,affordable);
@@ -129,7 +130,7 @@ export function resolveTraining(before:SocietyState,f:SocietyFacilities,gold:num
   society.classes.free-=trained; society.classes[target].common=add(society.classes[target].common,trained);
   return {society,trained,goldSpentMilli:product(trained,T.trainingGoldMilli),notes};
 }
-export function resolveDebt(before:SocietyState,alloc:Allocation,f:SocietyFacilities,e:SocietyEmployment) {
+export function resolveDebt(before:SocietyState,alloc:Allocation,f:SocietyFacilities,e:SocietyEmployment,reservedFree=0) {
   const society=structuredClone(before), notes=record(()=>[] as SocietyNote[]), enslaved=record(()=>0);
   let room=Math.max(0,f.housing.bound-sum(Object.values(society.classes.bound)));
   for(const id of citizens) {
@@ -146,7 +147,7 @@ export function resolveDebt(before:SocietyState,alloc:Allocation,f:SocietyFacili
     const recovery=unemployed===0n && scarcity===0 && !crowded?T.debtRecovery:0;
     let pressure=clamp(increasedPressure-recovery);
     if(pressure>=T.debtThreshold) {
-      const wanted=Math.floor(common/T.debtDivisor), moved=Math.min(wanted,room);
+      const wanted=Math.floor(common/T.debtDivisor), moved=Math.min(wanted,room,id==='free'?Math.max(0,common-reservedFree*10):common);
       if(wanted>room) notes[id].push('no-slave-room');
       if(moved>0) {
         if(id==='free') society.classes.free-=moved; else society.classes[id].common-=moved;
@@ -191,8 +192,9 @@ export function resolveSocietyWeek(i:SocietyWeekInput):SocietyWeekResult {
   const eliteBps=ratio(allocation.luxuryConsumedMilli,eliteDemand);
   const elite=eliteArrival(before,f.housing,eliteBps);
   if(elite!==null) society.classes[elite].elite=add(society.classes[elite].elite,T.eliteArrivalsMax);
-  const training=resolveTraining(society,f,i.goldAvailableMilli);
-  const debt=resolveDebt(training.society,a,f,i.employment); society=debt.society;
+  const reservedFree=Math.min(i.reservedBasic??0,societyWorkforce(before).free);
+  const training=resolveTraining(society,f,i.goldAvailableMilli,reservedFree);
+  const debt=resolveDebt(training.society,a,f,i.employment,reservedFree); society=debt.society;
   society.desperation=clamp(resolveDesperation(before.desperation,a.bound.foodBps,societyCounts(society).bound>f.housing.bound,before.corruption,f.hospitalLevels)+terms.desperation);
   society.tension=clamp(resolveTension(before.tension,a.bound.foodBps,society.desperation)+terms.tension);
   society.corruption=resolveCorruption(before.corruption,f.operatingSlumBuildings,terms.corruptionTarget);
