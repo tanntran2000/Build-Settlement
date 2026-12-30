@@ -1,5 +1,6 @@
 import type { DifficultyId } from '../trial/difficulty.js';
 import { emptyWander } from '../wander/catalog.js';
+import { emptyCamp } from '../camp/catalog.js';
 import { createNamedCharacter,type Occupation } from '../domain/character.js';
 import { readDenseArray } from '../world/arrays.js';
 import { createNpcWorldSession } from '../world/npc.js';
@@ -133,7 +134,7 @@ export function createCharacterLifeSession(seed: unknown, draft: PlayerDraft, di
   if (!world.success) return world;
   const player = createPlayerCharacter(draft, world.value.city.world.week);
   if (!player.success) return player;
-  const value = { ...world.value, player: player.value, profiles: [] };
+  const value = { ...world.value, player: player.value, profiles: [], camp: emptyCamp() };
   return isCharacterLifeSessionState(value) ? { success: true, value }
     : { success: false, error: { code: 'INVALID_SESSION', message: 'Could not create the character life session.' } };
 }

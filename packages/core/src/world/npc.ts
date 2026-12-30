@@ -1,4 +1,6 @@
 import { postPlaces } from '../posts/catalog.js';
+import { isRaiders } from '../camp/catalog.js';
+import type { Raiders } from '../camp/types.js';
 import type { NpcIntent, NpcArc, NpcSecret, NpcBond } from '../bonds/types.js';
 import { isNpcIntent, isNpcArc, isNpcSecret, isNpcBondList } from '../bonds/invariants.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
@@ -27,7 +29,7 @@ import { isNpcCondition } from '../condition/invariants.js';
 
 export interface TraitDefinition { id: string; name: string; summary: string }
 // `character.occupation` is background only; the current post is `postTileId`.
-export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; postLead: boolean; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null; ntr: NpcNtr; body: NpcBody; condition: NpcCondition }
+export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; postLead: boolean; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null; ntr: NpcNtr; body: NpcBody; condition: NpcCondition; raiders: Raiders | null }
 export interface NpcWorldSessionState extends WorldSessionState { npcs: WorldNpc[]; bonds: NpcBond[] }
 
 const CHARACTER_KEYS = ['id', 'name', 'gender', 'age', 'occupation', 'socialClass', 'legalStatus', 'needs', 'emotions', 'relationshipToPlayer', 'memories', 'skills', 'health'];
@@ -120,7 +122,8 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean, c
     const names = new Set<string>(), residents = new Map<string, number>(), counts = new Map<string, number>(), leads = new Map<string, number>();
     for (const npc of list) {
       const keys = ['character', 'traits', 'postTileId', 'life', 'household'];
-      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead']) || !isNpcLife(npc.life)) return false;
+      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead', 'raiders']) || !isNpcLife(npc.life)) return false;
+      if (!historical && !isRaiders(npc.raiders)) return false;
       if (!historical && (!isNpcInteraction(npc.interaction) ||
           !(npc.interaction.lastRefusedWeek === null || npc.interaction.lastRefusedWeek <= city.world.week) ||
           !(npc.intent === null || isNpcIntent(npc.intent) && npc.intent.week <= city.world.week) ||

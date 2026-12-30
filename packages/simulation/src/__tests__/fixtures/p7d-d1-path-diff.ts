@@ -22,7 +22,7 @@ function convert(text: string): string {
   assert.equal(city.society.rulesetId, 'tile-society-16');
   value[version] = city.society.rulesetId = 'tile-society-17';
   if (life) {
-    assert.deepEqual(Object.keys(value.state), ['city', 'outside', 'npcs', 'player', 'profiles']);
+    assert.deepEqual(Object.keys(value.state), ['city', 'outside', 'npcs', 'player', 'profiles', 'camp']);
     assert.deepEqual(value.state.npcs, []);
     assert.equal(Object.hasOwn(value.state.player, 'road'), false);
     const { city: savedCity, outside, npcs, player, profiles } = value.state;

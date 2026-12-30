@@ -1,4 +1,5 @@
 import { isLordRoad, isNpcBondList } from '../bonds/invariants.js';
+import { isCamp } from '../camp/invariants.js';
 import { hasWanderLogProof, isWanderRecord, isWanderState } from '../wander/invariants.js';
 import { NPC_LIPSTICK } from '../lipstick/catalog.js';
 import { isClueScene, isClueSceneRecord, isLipPrints } from '../lipstick/invariants.js';
@@ -115,12 +116,12 @@ function hasValidPurse(purse: unknown): boolean {
 
 export function isCharacterLifeSessionState(raw: unknown): raw is CharacterLifeSessionState {
   try {
-    if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) ||
+    if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles', 'camp']) ||
         !isNpcWorldSessionState({ city: raw.city, outside: raw.outside, npcs: raw.npcs, bonds: raw.bonds })) return false;
     const npcs = raw.npcs as WorldNpc[];
-    if (!hasCharacterLifeProfiles(raw, npcs)) return false;
+    if (!hasCharacterLifeProfiles(raw, npcs) || !isCamp(raw.camp, raw.city as CharacterLifeSessionState['city'], npcs)) return false;
     const city = raw.city as CharacterLifeSessionState['city'];
-    if (city.society && !hasAcquisitionRosterProof(city, npcs)) return false;
+    if (city.society && !hasAcquisitionRosterProof(city, [...npcs, ...raw.camp.held.map(row => row.npc)])) return false;
     return !city.society || Object.keys(city.society.items.equipped).every(owner =>
       owner === PLAYER_CHARACTER_ID || npcs.some(npc => npc.character.id === owner));
   } catch { return false; }
@@ -128,14 +129,14 @@ export function isCharacterLifeSessionState(raw: unknown): raw is CharacterLifeS
 
 export function isLiveCharacterLifeSessionState(raw: unknown): raw is CharacterLifeSessionState {
   try {
-    if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles'])) return false;
+    if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles', 'camp'])) return false;
     const city = raw.city;
     // Preflight descriptors before the legacy tile guard iterates potentially hostile indices.
     if (!keysOf(city, ['world', 'revision', 'phase', 'tiles', 'happiness'], ['goodsStock', 'society']) || readDenseArray(city.tiles) === null ||
         !isTileTrialState(city) || !isWorldSessionState({ city: createSocietyState(), outside: raw.outside }) ||
         !isWorldNpcList(raw.npcs, city) || !isNpcBondList(raw.bonds, raw.npcs) ||
         !raw.bonds.every(bond => bond.since <= city.world.week)) return false;
-    return hasCharacterLifeProfiles(raw, raw.npcs);
+    return hasCharacterLifeProfiles(raw, raw.npcs) && isCamp(raw.camp, city, raw.npcs);
   } catch { return false; }
 }
 

@@ -1,3 +1,4 @@
+import { withV24 } from '@haven/core/testing/npcs';
 import { readFileSync } from 'node:fs';
 import { expect, it, vi } from 'vitest';
 import { CATALOG_SEEDS, runCatalogScenario } from './fixtures/make-catalog-golden.js';
@@ -9,7 +10,13 @@ const golden = JSON.parse(readFileSync(new URL('./fixtures/catalog-golden.json',
 
 it.each(CATALOG_SEEDS)('keeps seed %i byte-identical through 60 weeks of catalog commands', seed => {
   const actual = runCatalogScenario(seed);
-  expect(actual).toEqual(golden.find(entry => entry.seed === seed));
+  const expected = structuredClone(golden.find(entry => entry.seed === seed)!);
+  const envelope = JSON.parse(expected.session);
+  expect(envelope.cityRulesetId).toBe('tile-society-23');
+  envelope.cityRulesetId = envelope.state.city.society.rulesetId = 'tile-society-24';
+  withV24(envelope.state);
+  expected.session = JSON.stringify(envelope);
+  expect(actual).toEqual(expected);
   expect(actual.crimeEvents).toBeGreaterThan(0);
   expect(actual.crisisReports).toBe(60);
   expect(actual.outsideReports).toBe(60);

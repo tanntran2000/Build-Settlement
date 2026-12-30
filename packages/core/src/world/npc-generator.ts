@@ -176,5 +176,5 @@ export function generateNpc(seed: number, week: number, source: NpcSource, slot:
   return { npc: { character, traits, postTileId: null, life, household, interaction: createNpcInteraction(drawTsundere(seed, id)),
     intent: null, arc: { stage: 0, stageWeek: week, road: null },
     secret: secretId === null ? null : { id: secretId, sinceWeek: week, revealed: false, answer: null },
-    ntr: emptyNtr(), body, condition: conditionFromBody(body, life.lust), postLead: false }, profile };
+    ntr: emptyNtr(), body, condition: conditionFromBody(body, life.lust), postLead: false, raiders: null }, profile };
 }

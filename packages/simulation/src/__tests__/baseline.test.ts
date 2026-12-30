@@ -8,7 +8,7 @@ import { runTileTrialWeek } from '../tile-trial-week.js';
 const file = new URL('./fixtures/base-v20.json', import.meta.url);
 const hash = (value: unknown) => createHash('sha256').update(JSON.stringify(value)).digest('hex');
 function oldNpc(value: ReturnType<typeof generateNpc>): unknown {
-  const copy = structuredClone(value); expect(Reflect.get(copy.npc, 'postLead')).toBe(false); Reflect.deleteProperty(copy.npc, 'postLead');
+  const copy = structuredClone(value); expect(Reflect.get(copy.npc, 'postLead')).toBe(false); Reflect.deleteProperty(copy.npc, 'postLead'); Reflect.deleteProperty(copy.npc, 'raiders');
   for (const key of ['lipstick', 'prints', 'smearWeek']) Reflect.deleteProperty(copy.npc.condition, key);
   for (const key of ['tsundere', 'noticed']) Reflect.deleteProperty(copy.npc.interaction, key);
   for (const key of ['lastSceneWeek', 'doorstep']) Reflect.deleteProperty(copy.npc.ntr, key);

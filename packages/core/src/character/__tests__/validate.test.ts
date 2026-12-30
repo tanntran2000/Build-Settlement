@@ -2,6 +2,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
 import { createNamedCharacter, type NamedCharacter } from '../../domain/character.js';
 import { createNpcWorldSession, isNamedCharacterRecord, isWorldNpcList } from '../../world/npc.js';
+import { emptyCamp } from '../../camp/catalog.js';
 import * as catalog from '../catalog.js';
 import { CHARACTER_LIMITS, PLAYER_CHARACTER_ID, PLAYER_PROFESSIONS, PLACES, SKIN_TONES } from '../catalog.js';
 import type { CharacterProfile } from '../types.js';
@@ -25,7 +26,7 @@ const player = () => {
   profile.private = { intimateHistory: { value: 'some', disclosure: 'known' } };
   return { character: playerCharacter(), profile, purse: { moneyMilli: 0, levyPercent: 0, donatedThisWeekMilli: 0, robbery: null }, needs: { lust: 0, arousal: 0, graceEndsWeek: 9, trainingSkill: null }, actions: { week: 1, entries: [], pending: null }, road: { light: 0, dark: 0, trait: null } , prints: [], scene: null, wander: {bonus: 0, meeting: null, known: []} };
 };
-const lifeSession = () => { const r = createNpcWorldSession(0); if (!r.success) throw Error(r.error.message); return withNpcs({ ...r.value, player: player(), profiles: [] as CharacterProfile[] }, NPC_TEST_KEYS); };
+const lifeSession = () => { const r = createNpcWorldSession(0); if (!r.success) throw Error(r.error.message); return withNpcs({ ...r.value, player: player(), profiles: [] as CharacterProfile[], camp: emptyCamp() }, NPC_TEST_KEYS); };
 const character = (age = 27) => ({ ...npcSession().npcs[0].character, age });
 const profileWith = (mutate: (p: Mutable) => void, id = 'npc_w1_guild_0') => { const p = structuredClone(base(id)) as Mutable; mutate(p); return p; };
 const valid = (mutate: (p: Mutable) => void) => isCharacterProfile(profileWith(mutate), character());
@@ -213,7 +214,7 @@ describe('live Character Life validation', () => {
     });
 
     const accessorTargets: [string, (s: Mutable) => [Mutable, string]][] = [
-      ...['city', 'outside', 'npcs', 'bonds', 'player', 'profiles'].map(key =>
+      ...['city', 'outside', 'npcs', 'bonds', 'player', 'profiles', 'camp'].map(key =>
         [key, (s: Mutable): [Mutable, string] => [s, key]] as [string, (s: Mutable) => [Mutable, string]]),
       ['city tiles', s => [s.city, 'tiles']],
       ['NPC array entry', s => [s.npcs, '0']],

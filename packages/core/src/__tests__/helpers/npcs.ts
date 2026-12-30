@@ -1,3 +1,4 @@
+import { emptyCamp } from '../../camp/catalog.js';
 import { drawTsundere } from '../../lipstick/catalog.js';
 import { drawDrugShelf } from '../../trial/items.js';
 import { isCharacterLifeSessionState } from '../../character/validate.js';
@@ -136,7 +137,7 @@ export function withV21<T extends LipstickState>(state: T): T {
     if (npc.ntr) Object.assign(npc.ntr, { lastSceneWeek: null, doorstep: null });
   }
   if (state.player) Object.assign(state.player, { prints: [], scene: null,
-    ...(['tile-society-22', 'tile-society-23'].includes((state.city.society as {rulesetId?: string})?.rulesetId ?? '') ? {wander: {bonus: 0, meeting: null, known: []}} : {}) });
+    ...(['tile-society-22', 'tile-society-23', 'tile-society-24'].includes((state.city.society as {rulesetId?: string})?.rulesetId ?? '') ? {wander: {bonus: 0, meeting: null, known: []}} : {}) });
   return state;
 }
 export function withoutV21<T extends { npcs?: unknown[]; player?: object }>(state: T): T {
@@ -151,9 +152,10 @@ export function withoutV21<T extends { npcs?: unknown[]; player?: object }>(stat
 
 // Explicit ruleset-23 adapters for detached test copies; historical archives stay frozen.
 export function withV23City<T extends { society?: unknown }>(city: T): T { Reflect.set(city.society as object, 'garrison', {}); return city; }
-export function withV23<T extends { city: { society?: unknown }; npcs?: unknown[] }>(state: T): T { withV23City(state.city); for (const npc of state.npcs ?? []) Reflect.set(npc as object, 'postLead', Reflect.get(npc as object, 'postTileId') !== null); return state; }
+export function withV23<T extends { city: { society?: unknown }; npcs?: unknown[] }>(state: T): T { withV23City(state.city); for (const npc of state.npcs ?? []) Reflect.set(npc as object, 'postLead', Reflect.get(npc as object, 'postTileId') !== null); return withV24(state); }
 type V23Projection = { city?: { society?: unknown }; society?: unknown; npcs?: unknown[] };
 export function withoutV23<T extends object>(state: T): T {
+  withoutV24(state);
   const owned = state as V23Projection;
   const society = owned.city?.society ?? owned.society;
   if (society) Reflect.deleteProperty(society as object, 'garrison');
@@ -161,3 +163,17 @@ export function withoutV23<T extends object>(state: T): T {
   return state;
 }
 export function singlePost(tileId: string, skills: import('../../trial/items.js').Skills, leadTraits: string[] = []) { return { members: [{ id: 'post:' + tileId, lead: true, skills }], rivals: [] as [string,string][], leadTraits }; }
+
+// Current additions projected explicitly; frozen older checkpoints are never rewritten.
+export function withV24<T extends object>(state: T): T {
+  const owned = state as { npcs?: object[]; player?: object };
+  for (const npc of owned.npcs ?? []) if (!Object.hasOwn(npc, 'raiders')) Reflect.set(npc, 'raiders', null);
+  if (owned.player && !Object.hasOwn(state, 'camp')) Reflect.set(state, 'camp', emptyCamp());
+  return state;
+}
+export function withoutV24<T extends object>(state: T): T {
+  Reflect.deleteProperty(state, 'camp');
+  const owned = state as { npcs?: object[]; npc?: object };
+  for (const npc of owned.npcs ?? (owned.npc ? [owned.npc] : [])) Reflect.deleteProperty(npc, 'raiders');
+  return state;
+}

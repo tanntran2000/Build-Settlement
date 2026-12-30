@@ -138,8 +138,9 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
     if (!result.success) return result;
 
+    const owned = structuredClone({ profiles: session.profiles, camp: opening.camp });
     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
-      player: structuredClone(opening.player), profiles: structuredClone(session.profiles) };
+      player: structuredClone(opening.player), profiles: owned.profiles, camp: owned.camp };
     const posts = new Map(session.npcs.map(npc => [npc.character.id, npc.postTileId]));
     for (const npc of next.npcs) {
       const previous = posts.get(npc.character.id);

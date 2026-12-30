@@ -14,7 +14,7 @@ for (const version of readdirSync(root)) {
       const before = serializeCharacterLifeSave(s);
       const decoded = recordsToSession(sessionToRecords('main', s));
       const after = serializeCharacterLifeSave(decoded);
-      if (version === 'society-v14' || version === 'society-v15' || version === 'society-v16' || version === 'society-v17' || version === 'society-v18' || version === 'society-v19' || version === 'society-v20' || version === 'society-v21' || version === 'society-v22') {
+      if (version === 'society-v14' || version === 'society-v15' || version === 'society-v16' || version === 'society-v17' || version === 'society-v18' || version === 'society-v19' || version === 'society-v20' || version === 'society-v21' || version === 'society-v22' || version === 'society-v23') {
         const upgraded = deserializeCharacterLifeSave(readFileSync(new URL(version + '/' + file, root), 'utf8'));
         expect(before.success).toBe(false);
         expect(upgraded.success).toBe(true);
@@ -24,7 +24,7 @@ for (const version of readdirSync(root)) {
         expect(serializeCharacterLifeSave(recordsToSession(sessionToRecords('main', decoded)))).toEqual(after);
         return;
       }
-      if (version === 'society-v23') {
+      if (version === 'society-v24') {
         expect(before.success).toBe(true); expect(after.success).toBe(true);
         if (!before.success || !after.success) throw Error('Current fixture must serialize successfully');
         expect(after.text).toBe(before.text);
@@ -67,7 +67,7 @@ it('rebuilds v12 detached rows with household NPCs and refuses the checkpoint wi
   const npcId = current.npcs[0].character.id;
   current.city.society!.items.nextItemId = 2;
   current.city.society!.items.equipped[npcId] = { necklace: { id: 1, defId: 'rare-necklace' } };
-  const rows = sessionToRecords('main', current).filter(row => !(row.table === 'world' && row.id === 'bonds'));
+  const rows = sessionToRecords('main', current).filter(row => !(row.table === 'world' && (row.id === 'bonds' || row.id === 'camp')));
   const meta = rows.find(row => row.table === 'meta')!.value as { rulesetId: string };
   const city = rows.find(row => row.table === 'city')!.value as { society: { rulesetId: string; items: object; acquisition?: unknown; difficulty?: unknown; mansion?: unknown } };
   Reflect.deleteProperty(city.society.items, 'drugShelf');
@@ -81,7 +81,7 @@ it('rebuilds v12 detached rows with household NPCs and refuses the checkpoint wi
   Reflect.deleteProperty(playerRow.player, 'wander');
   const { purse, needs, actions, road, prints, scene, ...historicalPlayer } = playerRow.player;
   playerRow.player = historicalPlayer;
-  const historicalNpcs = current.npcs.map(value => { const { interaction, intent, arc, secret, ntr, body, condition, postLead, household: { room, role, training, ...household }, ...npc } = value as typeof value & { intent?: unknown; arc?: unknown; secret?: unknown }; return { ...npc, household }; });
+  const historicalNpcs = current.npcs.map(value => { const { interaction, intent, arc, secret, ntr, body, condition, postLead, raiders, household: { room, role, training, ...household }, ...npc } = value as typeof value & { intent?: unknown; arc?: unknown; secret?: unknown }; return { ...npc, household }; });
   const npcRows = rows.filter(row => row.table === 'characters' && row.id !== 'player');
   npcRows.forEach((row, index) => { (row.value as { npc: unknown }).npc = historicalNpcs[index]; });
   const before = structuredClone(rows);

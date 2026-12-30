@@ -19,7 +19,7 @@ import { isMansionStructure } from '../mansion/invariants.js';
 import { createMansionState } from '../mansion/rules.js';
 import type { MansionState } from '../mansion/types.js';
 
-export const SOCIETY_RULESET = 'tile-society-23';
+export const SOCIETY_RULESET = 'tile-society-24';
 export type SocietyGroupKey = 'makers' | 'luminaries' | 'merchants';
 export type SocietyClassKey = 'free' | SocietyGroupKey;
 export interface SocietyState {

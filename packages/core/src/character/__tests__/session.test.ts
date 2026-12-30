@@ -1,3 +1,4 @@
+import { emptyCamp } from '../../camp/catalog.js';
 import { describe, expect, it } from 'vitest';
 import { NPC_TEST_KEYS, withNpcs } from '../../__tests__/helpers/npcs.js';
 import { createNpcWorldSession } from '../../world/npc.js';
@@ -154,7 +155,7 @@ describe('createCharacterLifeSession', () => {
     const npc = createNpcWorldSession(0);
     if (!npc.success) throw Error(npc.error.message);
     const s = session(0, full());
-    expect(s).toEqual({ ...npc.value, player: player(full()), profiles: [] });
+    expect(s).toEqual({ ...npc.value, player: player(full()), profiles: [], camp: emptyCamp() });
     expect(isCharacterLifeSessionState(s)).toBe(true);
   });
   it('same seed and draft give deep-equal sessions', () => {
