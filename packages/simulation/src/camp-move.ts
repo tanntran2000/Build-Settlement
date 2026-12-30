@@ -1,4 +1,4 @@
-import { campLeaderName, createDefaultRelationship, emptyRaiders, homeBeds, homeResidents, mansionRecruitment, roomBeds, MANSION_CATALOG, NPC_CAMP, npcValueMilli, settlePostLeads,
+import { campLeaderName, createDefaultRelationship, emptyRaiders, homeBeds, homeResidents, mansionRecruitment, roomBeds, MANSION_CATALOG, NPC_CAMP, npcValueMilli, returnEquippedToStorage, settlePostLeads,
   type CharacterLifeSessionState } from '@haven/core';
 import { settleDepartingEquipment } from './household-week.js';
 
@@ -18,7 +18,8 @@ export function takeNpc(session: CharacterLifeSessionState, npcId: string): void
   npc.raiders = { ...(npc.raiders ?? emptyRaiders()), homeWeek: null, inside: false, patient: null, healed: 0 };
   if (!npc.ntr.lanes.some(lane => lane.id === 'leader')) npc.ntr.lanes.push({id:'leader',live:0,core:0});
   if (!session.camp.leader) session.camp.leader = {name:campLeaderName(session, session.city.world.week, session.outside.seed),week:session.city.world.week};
-  settleDepartingEquipment(session, new Set([npcId]));
+  const returned = returnEquippedToStorage(session.city.society!.items, npcId, session.city.world.week);
+  if (returned) session.city.society!.items = returned;
   session.camp.held.push({npc,profile,bonds,week:session.city.world.week,mistreated:0,joined:false});
   session.npcs.splice(index, 1); session.profiles.splice(index, 1);
   settlePostLeads(session.npcs, session.city);
@@ -48,6 +49,7 @@ export function returnNpc(session:CharacterLifeSessionState,npcId:string,home:Ca
   session.camp.held.splice(index,1);
   if(session.camp.event?.npcId===npcId) session.camp.event=null;
   if(sell || !chosen || !hasBed(chosen)) {
+    settleDepartingEquipment(session, new Set([npcId]));
     const value=npcValueMilli(npc,npc.household.source,npc.character.id.endsWith('_lot'));
     const stock=session.city.world.settlements[session.city.world.activeSettlementId!].inventory;
     stock.gold+=Math.floor(value*NPC_CAMP.joined.salePercent/100);

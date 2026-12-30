@@ -1,5 +1,5 @@
 import {isWornOut} from '@haven/core';
-import { awayCount, campAway, allCampNpcs, hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, settlePostLeads, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
+import { awayCount, campAway, allCampNpcs, hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, rescueFacts, settlePostLeads, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
   societyPopulation, SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
@@ -138,6 +138,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
     const prepared = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
       ? openWeek(session) : undefined;
     const opening = prepared?.session ?? session;
+    const campFacts=type==='END_WEEK'&&opening.camp.answer?.kind==='attack'?rescueFacts(opening,opening.camp.answer):undefined;
     const leader=opening.camp.answer?.kind==='attack'?opening.camp.answer.npcId:null;
     const absentNpcIds=leader?new Set([leader]):undefined;
     const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs, bonds: opening.bonds };
@@ -194,7 +195,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
         next.player.character.health=Math.min(100,health+report.items.regen);
       }
-      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds, workedAt, neighbours: context?.neighbours });
+      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, leaderId: leader, bonds: next.bonds, workedAt, neighbours: context?.neighbours });
       next.npcs = lifeWeek.npcs;
       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
         Object.freeze(lifeWeek.report.exhausted); Object.freeze(lifeWeek.report.recovered); Object.freeze(lifeWeek.report.birthdays);
@@ -266,7 +267,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       const after = purse.levyPaidMilli > 0
         ? Object.freeze({ ...report.after, gold: report.after.gold - purse.levyPaidMilli }) : report.after;
       report = Object.freeze({ ...report, after, purse: robbery ? Object.freeze({ ...purse, robbery }) : purse });
-      const camp = runCampWeek(next, { week, seed: worldSeed, away: context?.campAway ?? [] });
+      const camp = runCampWeek(next, { week, seed: worldSeed, away: context?.campAway ?? [], facts: campFacts });
       if (camp) report = Object.freeze({ ...report, camp, after:Object.freeze({...report.after,gold:next.city.world.settlements[next.city.world.activeSettlementId!].inventory.gold}) });
       if(camp?.deaths!==undefined && report.immigration)report=Object.freeze({...report,immigration:Object.freeze({...report.immigration,populationAfter:societyPopulation(next.city.society!)})});
       next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, allCampNpcs(next),

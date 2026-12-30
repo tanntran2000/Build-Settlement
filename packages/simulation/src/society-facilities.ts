@@ -57,9 +57,10 @@ export function releaseSocietyWorkers(city: TileTrialState, away:readonly CampAw
   b.workers-=released; excess[pool]-=released;
   if(sent) {
    const g=city.society!.garrison[tile.id];
-   if(g){let left=Math.max(0,g.soldiers+g.recruits.reduce((a,b)=>a+b,0)-b.workers);
+   if(g){let left=Math.max(0,g.soldiers+g.recruits.reduce((a,b)=>a+b,0)-(b.workers-sent.guards));
     for(let j=0;j<g.recruits.length;j++){const n=Math.min(left,g.recruits[j]-sent.recruits[j]);g.recruits[j]-=n;left-=n;}
     g.soldiers-=Math.min(left,g.soldiers-sent.soldiers);
+    if(!g.soldiers&&!g.recruits.some(n=>n>0))delete city.society!.garrison[tile.id];
    }
   } else trimGarrison(city.society!, tile.id, b.workers);
   activities.push(`${tile.id}: released ${released} ${pool} worker(s) after society population changes.`);

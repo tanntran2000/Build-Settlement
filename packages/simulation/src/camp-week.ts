@@ -1,5 +1,5 @@
 import { addMark, campLeaderName, holdRise, kidnapEligible, npcLifeRandom, NPC_CAMP, NPC_CONDITION, NPC_NTR,
-  NPC_CAMP_TEXT as T, planKidnap, type Camp, type CampAway, type CampNpc, type CampReport, type CharacterLifeSessionState } from '@haven/core';
+  NPC_CAMP_TEXT as T, planKidnap, rescueFacts, type Camp, type CampAway, type CampNpc, type CampReport, type CharacterLifeSessionState } from '@haven/core';
 import { takeNpc } from './camp-move.js';
 import { resolveCampAnswer } from './camp-rescue.js';
 
@@ -49,7 +49,7 @@ function forecast(session:CharacterLifeSessionState,week:number,seed:number,line
   session.camp.event={week,kind,npcId:row.npc.character.id};
   lines.push(line({court:T.nextCourt,men:T.nextMen,slip:T.nextSlip,quiet:T.nextQuiet}[kind],row));
 }
-export function runCampWeek(session: CharacterLifeSessionState, input: {week:number;seed:number;away:readonly CampAway[]}): CampReport | null {
+export function runCampWeek(session: CharacterLifeSessionState, input: {week:number;seed:number;away:readonly CampAway[];facts?:ReturnType<typeof rescueFacts>}): CampReport | null {
   const camp = session.camp, lines: string[] = [], plan = camp.plan,answer=camp.answer;
   if(camp.call && camp.call.week<input.week)camp.call=null;
   if(answer?.kind==='word') {

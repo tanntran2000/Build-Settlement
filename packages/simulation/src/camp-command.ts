@@ -1,5 +1,5 @@
 import {isWornOut} from '@haven/core';
-import { actionPointsLeft, campAway, canSpendMoney, hasWeeklyKeys, isCampAnswer, isLiveCharacterLifeSessionState, NPC_CAMP,
+import { actionPointsLeft, campAway, campLeaderContractBusy, canSpendMoney, hasWeeklyKeys, isCampAnswer, isLiveCharacterLifeSessionState, NPC_CAMP,
   type CampAnswer, type CharacterLifeSessionState, type LogAction } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 
@@ -29,10 +29,10 @@ export function executeCampCommand(session: CharacterLifeSessionState, raw: Reco
     }
     if(answer?.kind==='attack') {
       try{campAway(session,answer);}catch{return fail('NO_SOLDIERS','Choose a force present in the Barracks.');}
-      if(!answer.sell.every(id=>session.camp.held.some(r=>r.npc.character.id===id)))return fail('INVALID_COMMAND','Choose only NPCs held in this camp.');
+      if(!answer.sell.every(id=>session.camp.held.some(r=>r.joined && r.npc.character.id===id)))return fail('INVALID_COMMAND','Choose only NPCs held in this camp.');
       if(answer.npcId!==null) {
         const npc=session.npcs.find(n=>n.character.id===answer.npcId);
-        if(!npc || !npc.life.working || npc.raiders?.patient || isWornOut(npc,session.city.world.week) ||
+        if(!npc || campLeaderContractBusy(npc) || !npc.life.working || npc.raiders?.patient || isWornOut(npc,session.city.world.week) ||
           session.player.scene?.npcId===answer.npcId || session.player.actions.pending?.npcId===answer.npcId || npc.household.training ||
           session.player.actions.entries.some(e=>e.npcId===answer.npcId) || session.camp.held.filter(r=>!r.joined).length>=NPC_CAMP.kidnap.heldMax)
           return fail('NPC_BUSY','That NPC cannot lead an attack this week.');
