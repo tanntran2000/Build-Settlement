@@ -1,5 +1,5 @@
 import { V23_RULESET, hasPreCampActions, upgradeV23City, upgradeV23NpcRows } from './upgrade-v23.js';
-import { emptyCamp, isCamp } from '@haven/core';
+import { emptyCamp, hasCampActionProof, isCamp } from '@haven/core';
 import { V22_RULESET, upgradeV22City, upgradeV22NpcRows } from './upgrade-v22.js';
 import {
   createNpcValidationIndex, firstInvalidWorldNpcId, isWorldNpcRecord, validTrainingCount, CHARACTER_LIMITS,
@@ -167,7 +167,12 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
       // can fill them. The completed live state is validated after all rows land.
       items.workshops=workshops as unknown as ItemsState['workshops'];
     }
-    const characterIds=records.filter(r=>r.table==='characters').map(r=>r.id);
+    let heldIds:string[]=[];
+    try {
+      const held=(records.find(r=>r.table==='world'&&r.id==='camp')?.value as {held?:CharacterLifeSessionState['camp']['held']}|undefined)?.held;
+      if(meta.rulesetId===SOCIETY_RULESET&&Array.isArray(held))heldIds=held.flatMap(row=>typeof row?.npc?.character?.id==='string'?[row.npc.character.id]:[]);
+    } catch { /* The ordinary camp guard below owns a damaged camp's diagnostic. */ }
+    const characterIds=[...records.filter(r=>r.table==='characters').map(r=>r.id),...heldIds];
     const place=(r:StoredRecord)=>{
       const value=r.value;
       if(!/^item:[1-9]\d*$/.test(r.id)||!Number.isSafeInteger(Number(r.id.slice(5)))||!hasWeeklyKeys(value,['defId','place'])||typeof value.defId!=='string'||!Object.hasOwn(ITEM_CATALOG,value.defId)||typeof value.place!=='string')bad(r);
@@ -284,7 +289,7 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
     throw new StoreRecordError('characters:' + id);
   }
   if (!player) throw new StoreRecordError('characters:player');
-  if (!isCamp(camp, city, roster)) throw new StoreRecordError('world:camp');
+  if (!isCamp(camp, city, roster) || !hasCampActionProof(camp, player.actions)) throw new StoreRecordError('world:camp');
   if (modern && city.phase === 'planning') {
     if (!isAcquisitionReplay(city) || !hasAcquisitionRosterProof(city, [...roster, ...camp.held.map(row => row.npc)])) {
       throw new StoreRecordError('city:city');
