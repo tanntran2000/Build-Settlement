@@ -1,6 +1,6 @@
-# P7-G: the crime chain (design spec v0.1, approved)
+# P7-G: the crime chain (design spec v0.2, approved)
 
-**Status:** v0.1, **G1 approved** by the owner on 2026-12-30, verbatim: "Duyệt spec P7-G". The frame is approved, 2026-12-30, verbatim: "Duyệt khung P7-G". A plan follows; this spec authorises no code. Every number is TRIAL, lives in data and can change without a code change. Base: `main` `1c407ef5`, ruleset 23.
+**Status:** v0.1, **G1 approved** by the owner on 2026-12-30, verbatim: "Duyệt spec P7-G". The frame is approved, 2026-12-30, verbatim: "Duyệt khung P7-G". **v0.2,** 2026-12-30: nothing sexual happens to a captive. The Builder refused, rightly, the part of v0.1 in which the leader's men assault her; the owner chose the change, verbatim: "A. Đổi sang ngược đãi". A plan follows; this spec authorises no code. Every number is TRIAL, lives in data and can change without a code change. Base: `main` `1c407ef5`, ruleset 23.
 
 All NPCs are adult women (18+). Text is short, evocative and never graphic; no act is described and picture frames stay empty.
 
@@ -16,7 +16,7 @@ The owner's words are in `2026-12-30-p7g-crime-chain-notes.md`. In short:
 3. After a rescue she needs treatment, or she may betray the city in a raid (opens the gate, shows the way), with grave losses of soldiers.
 4. The Hospital treats fast and costs much; the Player's own time costs no Money and is very slow.
 5. Rescue: scouting, attack at once and an NPC leader, all three; more and better soldiers raise the chance.
-6. The gang leader and his men, with different effects on her.
+6. The gang leader and his men, with different effects on her. Since v0.2 the men mistreat her without any sexual violence ("A. Đổi sang ngược đãi").
 7. "A. Tách làm hai": Haunted from the camp, Masochistic as a preference of her own.
 8. "A. Bắt được khi thắng": the leader can be taken in a won rescue.
 
@@ -31,7 +31,7 @@ Earlier rules kept: NTR runs only outside the Mansion (2026-11-17); NPCs in the 
 **Anti-goals (a failure even if it works):**
 - Losing an NPC, or soldiers to a betrayal, without a sign the Player could have read first.
 - One answer that is right every week.
-- Violence written as something she enjoys, or as a scene to watch.
+- Anything sexual while she is a captive, or violence written as something she enjoys or as a scene to watch.
 - Bandits who grow so strong that a city cannot recover.
 - An NPC counted twice, or lost, while she is away.
 
@@ -59,11 +59,14 @@ The camp has a **leader** with a name, a **strength**, how well it is **scouted*
 | Event | How often | What it does |
 |---|---|---|
 | **A quiet week** | the rest | nothing more |
-| **The leader courts her** | 45 % | his lane +6, hold +4, her Lust +1; her body wears as from one ordinary meeting |
-| **He hands her to his men** | 10 % + 3 for each week held, at most 35 % | hold +12, Stress +20, heavy wear on one or two body parts, marks and scent by today's rules, permanent wear by today's rule |
+| **The leader courts her** | 45 % | his lane +6, hold +4 |
+| **His men mistreat her** | 10 % + 3 for each week held, at most 35 % | hold +12, Stress +20, a bruise, one scar (at most three), and she is worn out |
 | **She tries to slip away** | 15 %, only with a relationship of 60 or more | hold −4, scouting +1 |
 
-- **How it is written.** Courting is manipulation by a patient man: supper at his table, a coat, a promise. Being handed over is violence and reads as such, in one plain line without numbers, acts or a view: "He gave her to his men. She does not speak of it."
+- **The leader** works by patience and by words only: supper at his table, a coat, a promise. Nothing sexual happens in the camp, and her body record does not change there.
+- **His men** beat her, lock her up, leave her hungry and put her to hard labour. It reads as cruelty, in one plain line: "His men worked her until dark and gave her nothing to eat."
+- **Scars** last: each takes 5 from her Beauty, at most 15. Surgery at a Hospital removes one scar at a time, at today's price.
+- **Worn out:** if his men mistreated her at least once, she does no work in her first two weeks at home.
 
 **The Player's answer**, one a week for the whole camp:
 
@@ -107,7 +110,7 @@ At hold 100 she is one of them. Her bed is free again, and there is no ransom fo
 ## 9. Home again
 
 - **The hold stays** until it is treated. It never falls by itself.
-- **Haunted:** if she was handed over at least once, or comes home with a hold of 60 or more. Stress +3 a week, Date and Intimacy consent −15, and the leader calls her more often (§10). It ends when her hold falls below 20.
+- **Haunted:** if his men mistreated her at least once, or comes home with a hold of 60 or more. Stress +3 a week, Date and Intimacy consent −15, and the leader calls her more often (§10). It ends when her hold falls below 20.
 
 | | Hospital | The Player's own time |
 |---|---|---|
@@ -162,7 +165,7 @@ A quiet gang plans no kidnap and calls nobody. Then a new leader rises with a na
 
 ## 14. State, save and random streams
 
-- **Ruleset 24.** New: the camp (leader, scouting, ransoms paid, quiet weeks, coming event, this week's answer, soldiers sent, NPC records held with their reserved beds) and for each NPC her hold, the leader's lane, Haunted and what treats her. The upgrade from 23 fills them empty; the old save is kept until the upgrade is checked.
+- **Ruleset 24.** New: the camp (leader, scouting, ransoms paid, quiet weeks, coming event, this week's answer, soldiers sent, NPC records held with their reserved beds) and for each NPC her hold, the leader's lane, Haunted, scars, the weeks she is worn out and what treats her. The upgrade from 23 fills them empty; the old save is kept until the upgrade is checked.
 - **Checks on load:** an NPC is in the household or in the camp, never both; reserved beds exist and are counted; soldiers sent are never more than the Barracks has.
 - **New random salts only.** A city without anyone in a Retainers' Hall plays exactly as before. Existing crime draws change only while an NPC with a hold is in the city or one has joined the gang.
 - All commands are all-or-nothing.

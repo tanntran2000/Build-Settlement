@@ -31,13 +31,13 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 5. **Who pulls her in the camp** (2026-12-30): "thủ lĩnh và cả đàn em". The rest of the answer is summarised here in neutral words, because this repository is public:
    - The leader wears her body little and wins her fast: his lane grows strongly.
    - When the bandits come near the city, she may leave her post to meet him. Lipstick prints and an event the Player can see give it away.
-   - The leader can hand her over to his men. Each time breaks her further, and she joins the bandits sooner.
-   - His men wear her body heavily and it recovers slowly; after too long the change is permanent.
+   - The leader can leave her to his men. Each time breaks her further, and she joins the bandits sooner. Its effects on her are heavy, slow to heal and in the end lasting. *(What the men do was changed by decision 8.)*
    - The owner also asked for a chance that the camp leaves her with a masochistic trait and a higher desire. Claude's answer is below.
 6. **The masochistic trait** (2026-12-30), verbatim: "A. Tách làm hai". The camp can leave her Haunted, which treatment removes. Masochistic is a preference some adult NPCs are generated with; the Player finds it out with her, always by consent. The camp never causes it.
 7. **The leader falls** (2026-12-30), verbatim: "A. Bắt được khi thắng". A won rescue can also take the leader; a stronger force and better scouting raise that chance. The Player then executes him (Security up), jails him (her treatment goes faster) or takes a ransom for him (Gold, he comes back later). Without him nobody calls her away and the gang is weak for a time, until a new leader rises.
+8. **No sexual violence** (2026-12-30), verbatim: "A. Đổi sang ngược đãi". The Builder and Claude both decline to write the assault of a captive. The men mistreat her instead: beating, hunger, confinement, hard labour; bruises, two weeks worn out, and scars that take Beauty until surgery. Nothing sexual happens in the camp; the leader wins her with words and gifts.
 
-## Proposed by Claude, not approved yet
+## Proposed by Claude, before the frame
 
 - One meter, the bandits' hold on her, 0 to 100. It rises each week she is held and more after each event, faster when her relationship with the Player is low. At 100 she joins the bandits, who then succeed more often, up to a cap.
 - After a rescue the hold stays until it is treated. While it stays, a raid can bring a betrayal: she opens the gate or shows the way. The higher the hold, the higher the chance.
@@ -46,7 +46,6 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 - The three ways are one action: scouting is optional and adds to the chance, an NPC leader is optional and adds more, and the attack can start in any week. A trained soldier counts as two. The chance stays between 10 % and 90 %; the screen shows it with the expected losses.
 - Soldiers who are out give no Security that week. A lost attack kills some of them, the bandits move the camp and the scouting starts again. A leader can be wounded or taken in a lost attack; she is asked about before the attack.
 - Ransom stays as a sure way: dear, and it makes the bandits stronger.
-- His men are violence, not a romance: heavy wear with the existing wear, marks, scent and permanent rules, Stress up, hold up. One short line in the report; no number of men, no act described, no peek view.
 - Abuse never gives her a taste for abuse. Instead the camp can leave her "Haunted": more Stress, she refuses more often and is drawn back to the leader; treatment removes it. Desire rises with the leader's lane only. A masochistic preference can exist as something an adult NPC is generated with, found out with the Player and always by consent.
 - A betrayal doubles the soldiers killed in that raid (today 1 to 3) and trained soldiers save nobody in it. A warning line always comes first.
 

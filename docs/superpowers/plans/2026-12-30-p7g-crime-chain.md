@@ -8,9 +8,9 @@
 
 **Tech Stack:** TypeScript, Svelte 5, Vite, Vitest, Playwright. No new dependency.
 
-**Spec:** `docs/superpowers/specs/2026-12-30-p7g-crime-chain-design.md` v0.1 on `docs/p7-npc-design`, approved by the owner (Tân) on 2026-12-30, verbatim: "Duyệt spec P7-G".
+**Spec:** `docs/superpowers/specs/2026-12-30-p7g-crime-chain-design.md` v0.2 on `docs/p7-npc-design`, approved by the owner (Tân) on 2026-12-30, verbatim: "Duyệt spec P7-G".
 
-**Plan approval:** the owner (Tân) approved this plan on 2026-12-30, verbatim: "Duyệt kế hoạch P7-G". Existing tests to change and files outside the lists below need one owner answer per PR (Step 0).
+**Plan approval:** the owner (Tân) approved this plan on 2026-12-30, verbatim: "Duyệt kế hoạch P7-G". The Builder stopped before any code because v0.1 of the spec had the leader's men assault a captive (packet `carry-over/p7g-g1-local/hold-1/` at `c41d53f1` on `docs/codex-handoff`). The owner chose the change the same day, verbatim: "A. Đổi sang ngược đãi"; this plan follows spec v0.2. Existing tests to change and files outside the lists below need one owner answer per PR (Step 0).
 
 **Branches:** `feat/camp-rules` (G1), `feat/camp-home` (G2), `feat/camp-screens` (G3), each from the latest `main` (`1c407ef5` today).
 
@@ -19,7 +19,7 @@
 ## Global Constraints
 
 - UI, commits, PRs and in-game text are in English. No other game is named. All NPCs are adult women (18+).
-- **Text:** short, evocative, never graphic. Being handed to the leader's men is violence: one plain line, no number of men, no act, no view, no Arousal for the Player, never written as pleasure. No code path makes abuse raise Lust, Joy or a taste for it. Claude reads every line before a merge.
+- **Text:** short, evocative, never graphic. **Nothing sexual happens to a captive,** in rules, state or text. The men's mistreatment is beating, hunger, confinement and hard labour, told in one plain line and never as pleasure. No camp event touches Lust, Arousal, Sex-exp, body parts, their record, their wear or scent. Claude reads every line before a merge.
 - LAW-02: core and simulation are pure TypeScript; the UI only dispatches commands.
 - LAW-03: one clock. New random streams use `npcLifeRandom(seed, salt)` with salts that start with `camp-`. No existing draw moves, except the choice of a crime event while an NPC with a hold is in the city, or its chance while one has joined.
 - LAW-04: a refused command leaves the session byte-identical. An NPC is in `npcs` or in `camp.held`, never both, never neither. Soldiers who are out stay workers of their Barracks and are counted once.
@@ -46,8 +46,8 @@
    "marker": "TRIAL", "enabled": false,
    "kidnap": { "fromWeek": 12, "waitWeeks": 8, "base": 3, "crimeDivisor": 10, "securityDivisor": 25, "clamp": [1, 10], "takenPercent": 75, "joinedMax": 2, "heldMax": 2 },
    "hold": { "start": 10, "perWeek": 4, "low": [40, 4], "middle": [70, 2] },
-   "events": { "court": { "percent": 45, "lane": 6, "hold": 4, "lust": 1, "load": 1 },
-     "men": { "base": 10, "perWeek": 3, "cap": 35, "hold": 12, "stress": 20, "load": 6, "parts": [1, 2] },
+   "events": { "court": { "percent": 45, "lane": 6, "hold": 4 },
+     "men": { "base": 10, "perWeek": 3, "cap": 35, "hold": 12, "stress": 20, "scarsMax": 3, "scarBeauty": 5, "wornOutWeeks": 2, "bruises": ["hand", "belly", "leg"] },
      "slip": { "percent": 15, "relationshipMin": 60, "hold": -4, "scouting": 1 } },
    "answers": { "word": { "hold": -6, "lane": -2 }, "scoutMax": 3, "ransom": { "moneyMilli": 60000, "stepMilli": 20000, "strength": 3, "fadeWeeks": 4 } },
    "rescue": { "base": 50, "perForce": 4, "perScouting": 10, "soldierWeight": 2, "combatFrom": 50, "combatDivisor": 2, "combatCap": 15, "clamp": [10, 90],
@@ -63,7 +63,7 @@
      "execute": { "quietWeeks": 16, "security": 5 }, "jail": { "quietWeeks": 12, "moneyMilli": 2000, "treatment": 3 }, "ransom": { "quietWeeks": 8, "moneyMilli": 50000 } },
    "masochistic": { "percent": 10, "afterIntimacies": 3, "affection": 3, "stress": -5 }
    ```
-   "Load" is the part load of today's wear rule: 1 changes nothing by itself, 6 raises wear by (6 − 2) × 3 = 12.
+   `bruises` are regions of today's marks; the kind is always `bruise`.
 2. **State.** `CharacterLifeSessionState.camp: Camp`, the last key of the session:
    ```
    interface Camp {
@@ -74,9 +74,9 @@
      event: { week: number; kind: 'quiet' | 'court' | 'men' | 'slip'; npcId: string } | null;
      answer: CampAnswer | null; held: CampNpc[] }
    type CampAnswer = { kind: 'word' | 'scout' | 'ransom' } | { kind: 'attack'; guards: number; soldiers: number; npcId: string | null; sell: string[] };
-   interface CampNpc { npc: WorldNpc; profile: CharacterProfile; bonds: NpcBond[]; week: number; handed: number; joined: boolean }
+   interface CampNpc { npc: WorldNpc; profile: CharacterProfile; bonds: NpcBond[]; week: number; mistreated: number; joined: boolean }
    ```
-   `WorldNpc.raiders: { hold: number; haunted: boolean; homeWeek: number | null; inside: boolean; patient: string | null; healed: number; told: 'no' | 'asked' | 'yes' | 'declined'; intimacies: number } | null` is the last key of an NPC. It is null until she has been in the camp or has told the Player what she likes.
+   `WorldNpc.raiders: { hold: number; haunted: boolean; homeWeek: number | null; inside: boolean; patient: string | null; healed: number; scars: number; wornOutUntil: number | null; told: 'no' | 'asked' | 'yes' | 'declined'; intimacies: number } | null` is the last key of an NPC. It is null until she has been in the camp or has told the Player what she likes.
 3. **The leader's lane** is a lane `leader` in `npc.ntr.lanes`, so tiers, confrontations and behaviour of today read it. He is no regular, has no row in the Boundaries grid and never comes from a familiar face. Live and Core move by today's `gain` and settle rule.
 4. **Leaving and coming home.** `takeNpc(session, npcId): void` and `returnNpc(session, npcId, home): 'home' | 'sold'` in `simulation/src/camp-move.ts` are the only code that moves her.
    - Taking her: post cleared and leads settled, request, notice, scene, planned event and confrontations closed, items to storage by `settleDepartingEquipment`, her bonds and profile kept in `CampNpc`, her row leaves `npcs`, `bonds` and `profiles`.
@@ -112,7 +112,8 @@
 12. **Treatment (G2).** Accepted Talk, Gift, Date and Intimacy lower the hold at once, at most 5 a week together, counted in `healed`. A patient cannot be posted, dated or be intimate, keeps her bed and pays no post; one patient for each level of an operating Hospital. The Hospital needs no NPC; one in the lead makes it faster. A week the Purse cannot pay treats nobody and the letter says so.
 13. **Masochistic (G2)** = `npcLifeRandom(worldSeed, 'taste:' + id)() × 100 < 10`: a pure function, never stored and never shown before she tells. `intimacies` counts agreed ones since ruleset 24. The third opens the request; no answer by End Week counts as a gentle no for four weeks. `firm: true` in the Intimacy command is refused with `NOT_OFFERED` unless `told` is `yes`, and never passes through Force.
 14. **Switched off.** While `enabled` is false End Week plans no kidnap. Everything else runs, so tests and the prepared guard bot start from a camp built in a fixture. G3 sets it to true.
-15. **Upgrade 23 → 24.** `camp` empty, `raiders` null for each NPC. A v23 save that carries either is refused and its text stays.
+15. **Scars** are never written into `life.beauty`. `npcBeauty(npc)` = max(0, `life.beauty` − 5 × scars) is the one function that the price, the date and the sheet read. A worn out NPC counts as not working, by the same test as an exhausted one, and keeps her post.
+16. **Upgrade 23 → 24.** `camp` empty, `raiders` null for each NPC. A v23 save that carries either is refused and its text stays.
 
 ## Files
 
@@ -140,12 +141,12 @@ Step 0 of each PR confirms this list or names what is missing.
 
 ### Task G1.3: a week in the camp
 **Produces:** `holdRise(relationship)`, `runCampWeek`, `CAMP_ANSWER` for word and scout.
-- [ ] RED: `holdRise(39)` is 8, `(40)` is 6, `(70)` is 4; word takes 6 from the hold and 2 from the lane, never below Core; a week of `men` gives hold 12, Stress 20 and wear 12 on the drawn parts, and leaves Lust, Joy and the Player's Arousal unchanged; `slip` only from a relationship of 60; the event that runs is the one announced a week before; at hold 100 she has joined and her bed is free; with one joined the chance of a crime event is 5 points higher.
+- [ ] RED: `holdRise(39)` is 8, `(40)` is 6, `(70)` is 4; word takes 6 from the hold and 2 from the lane, never below Core; a week of `men` gives hold 12, Stress 20 and one bruise and one scar, the fourth adds no scar; no camp event changes Lust, Arousal, Sex-exp, any body part or its record; three scars take 15 from Beauty in her price and on her sheet; `slip` only from a relationship of 60; the event that runs is the one announced a week before; at hold 100 she has joined and her bed is free; with one joined the chance of a crime event is 5 points higher.
 - [ ] GREEN, run, commit.
 
 ### Task G1.4: the rescue and the ransom
 **Produces:** `rescueFacts(session, answer)`, `returnNpc`, `CAMP_ANSWER` for ransom and attack.
-- [ ] RED: at Crime 20, 4 guards give 26 %, 4 trained 42 %, 8 trained 74 %, at Crime 60 with three scoutings 40, 56 and 88 %; combat 80 adds 15; won at 74 % costs 1 less the lives saved; lost with 8 sent costs 4 less 2; the workers, garrison, workforce and population add up after both; soldiers who are out do not count in Security or in a raid of that week; a lost attack sets scouting to 0; the NPC who led comes home with Stress 100 or is held; after a ransom she is home with her hold and strength is 3 higher, 4 weeks later 2; who had joined comes back with Trust 5, hold 70 and a relationship from the start; without a bed she is sold for half; `SOLDIERS_OUT` for the three city commands.
+- [ ] RED: at Crime 20, 4 guards give 26 %, 4 trained 42 %, 8 trained 74 %, at Crime 60 with three scoutings 40, 56 and 88 %; combat 80 adds 15; won at 74 % costs 1 less the lives saved; lost with 8 sent costs 4 less 2; the workers, garrison, workforce and population add up after both; soldiers who are out do not count in Security or in a raid of that week; a lost attack sets scouting to 0; the NPC who led comes home with Stress 100 or is held; after a ransom she is home with her hold and strength is 3 higher, 4 weeks later 2; who had joined comes back with Trust 5, hold 70 and a relationship from the start; without a bed she is sold for half; mistreated once, she works again in her third week at home and not before; `SOLDIERS_OUT` for the three city commands.
 - [ ] GREEN, run, commit.
 
 ### Task G1.5: bot and proof
@@ -157,7 +158,7 @@ Step 0 of each PR confirms this list or names what is missing.
 - [ ] **Step 0** as in G1.
 
 ### Task G2.1: two treatments
-- [ ] RED: Talk, Gift, Date and an agreed Intimacy take 1, 1, 3 and 4 from the hold, 5 a week at most; a refusal heals nothing; Force adds 8, Discipline 3; a Hospital takes 8, with medical 80 in the lead 11; a level 2 Hospital has two places; without Money nobody is treated and nothing is paid; a patient has no post bonus and refuses Date and Intimacy; Haunted ends below 20.
+- [ ] RED: Talk, Gift, Date and an agreed Intimacy take 1, 1, 3 and 4 from the hold, 5 a week at most; a refusal heals nothing; Force adds 8, Discipline 3; a Hospital takes 8, with medical 80 in the lead 11; a level 2 Hospital has two places; without Money nobody is treated and nothing is paid; a patient has no post bonus and refuses Date and Intimacy; Haunted ends below 20; surgery on a scar costs today's price, removes one and gives back 5 Beauty.
 ### Task G2.2: calls and betrayal
 - [ ] RED: a call is announced one week before, can be stopped, peeked at and confronted; none in the Mansion, for a patient, for one kept inside or without a leader; no betrayal in her first week home or without a letter before it; a serious raid with a betrayal kills 4 where 2 died and saves nobody; a robbery takes 150 %; without a dangerous NPC every crime draw equals `main`.
 ### Task G2.3: the leader
@@ -176,7 +177,7 @@ Step 0 of each PR confirms this list or names what is missing.
 ### Task G3.2: her sheet and the cards
 - [ ] RED (browser): hold, Haunted, weeks left, the chance of a call and of a betrayal; Keep her inside, Admit, Guard; leader's card and her request; every figure equals the End Week that follows.
 ### Task G3.3: letters
-- [ ] RED: one letter for each step of spec §13; the line for `men` is one of the fixed plain lines and holds no number.
+- [ ] RED: one letter for each step of spec §13; the line for `men` is one of the fixed plain lines about beating, hunger, confinement or labour.
 ### Task G3.4: switch on
 - [ ] `enabled` true. The ordinary guard bot, balance and sameness runs are read anew: weeks before the first kidnap equal `main`.
 - [ ] **Before G5, at the exact final head:** the gate list of G1.5; Claude plays a whole chain by hand in the browser (warned, taken, scouted, rescued, treated, called, leader taken) at desktop and 375 px.
