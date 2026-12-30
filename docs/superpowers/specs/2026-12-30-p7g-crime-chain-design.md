@@ -1,6 +1,6 @@
-# P7-G: the crime chain (design spec v0.1)
+# P7-G: the crime chain (design spec v0.1, approved)
 
-**Status:** v0.1, waits for G1 approval by the owner. The frame is approved, 2026-12-30, verbatim: "Duyệt khung P7-G". This spec authorises no code. Every number is TRIAL, lives in data and can change without a code change. Base: `main` `1c407ef5`, ruleset 23.
+**Status:** v0.1, **G1 approved** by the owner on 2026-12-30, verbatim: "Duyệt spec P7-G". The frame is approved, 2026-12-30, verbatim: "Duyệt khung P7-G". A plan follows; this spec authorises no code. Every number is TRIAL, lives in data and can change without a code change. Base: `main` `1c407ef5`, ruleset 23.
 
 All NPCs are adult women (18+). Text is short, evocative and never graphic; no act is described and picture frames stay empty.
 
