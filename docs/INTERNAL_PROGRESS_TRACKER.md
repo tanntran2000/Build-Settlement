@@ -2444,3 +2444,27 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Duyệt kế hoạch P7-F", "Duyệt file và test F1", "Cho sửa tiếp F1", "Cho sửa thêm test F1", "Cho sửa 23 test", "Cho sửa lượt 3 F1", "Cho sửa lượt 3 fix-1", "Cho sửa 2 lỗi bản lưu", "Để dot merge"; and the standing approval quoted in the PR #151 entry.
 - **Disclosed.** The Builder (T3) wrote all code and tests. The plan asked for End Week in the cloud not slower than `main`; it is about 0 to 3 % slower on the same towns and about 5 % with full teams, told to the owner with the G5 question. The guard bot tried `SET_POST_LEAD` only 4 times; the Tester's team run covers it. The Builder's balance town showed nothing about teams, so the Tester measured another one. Version 22 records with a few impossible values are refused here and were accepted before. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** PR F2, the Barracks and all screens: Step 0 is running.
+
+## P7-F F2 the Barracks and all team screens — PR #171 G6 (2026-12-30 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `1c407ef`. P7-F is complete.
+
+- **What changed.** PR F2 of `docs/superpowers/plans/2026-12-28-p7f-work-slots-barracks.md`: a Barracks with an NPC in the lead takes one or two volunteers a week and trains them to soldiers in four weeks, three with Combat 70; soldiers give more Security and save lives in raids; an NPC keeps a Watch House from counting as idle. New screens: free places and what an NPC would add in the Work tab, the building team, Barracks training, one question before training is lost, and the letters. Every forecast starts from the state in which End Week finds the posts. Ruleset stays `tile-society-23`, no new save field.
+- **Merge.** PR #171 (`feat/work-slots-screens`) merged under G5 at 2026-12-30T00:52:58Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `1c407ef5fab1cb376277cdc62371ad4fa2e4dcab`, with parents `c1b2e54` and `90eeca4`.
+  - Accepted head: `90eeca4987533ac10a1927a2631072fd5c8755bf`.
+- **Trees.** The merge tree `b663f270ddfc650578e0fbfafd20ab5d15965c59` is identical to the accepted head tree `b663f270ddfc650578e0fbfafd20ab5d15965c59`.
+- **Main CI.** Quality Gate run [52649672164](https://github.com/tanntran2000/Build-Settlement/actions/runs/52649672164) (push, at the merge SHA). SUCCESS:
+  - unit: 6,706 tests in 270 files;
+  - smoke: 777 passed (34.3 min);
+  - the dependency audit reported 0 vulnerabilities.
+- **Pre-merge, all at `90eeca49`.**
+  - Tester (cloud): gates 1–7 exit 0, unit 6,706; full `CI=1` smoke 777/777, no retry (13.7 min, Chromium override); Barracks rules against a second calculation, 1,560 weeks; every new card and forecast against End Week, 1,248 weeks; equal to `main` without an NPC in a Barracks or Watch House.
+  - Builder (TUF): gates 7/7, unit 6,706; guard bot 500 seeds × 2 difficulties × 104 weeks, 0 violations; sameness 40 seeds × 30 weeks; first download 239,244 B gzip (limit 250,000 B); End Week 26.059 ms with 100 NPCs in full teams and three training Barracks (limit 50 ms).
+  - Guard bot with Barracks in training: 500 seeds × 2, 0 violations; seeds 1–250 on TUF, 251–500 in the cloud.
+  - PR CI: run 52534160489 success (unit 6,706, smoke 777); claude-review success.
+  - Review: Codex Cloud, thread `6b33af24-6f74-83ee-8b72-3c4ac765a0a8`. TASK-70 and TASK-71 **FAIL** (all fixed), TASK-72 **PASS** at the final head (`6edcf335`).
+- **Evidence.** [`docs/verification/p7f-f2-pr171/`](https://github.com/tanntran2000/Build-Settlement/tree/9a5230d78da8b156848574ac711018adc6b0c7a0/docs/verification/p7f-f2-pr171) on `docs/p7-npc-design` (`9a5230d`).
+- **Owner instructions** (verbatim): "Duyệt kế hoạch P7-F", "Duyệt file và test F2", "Nhận mức 3% cloud"; and the standing approval quoted in the PR #151 entry. The owner relayed the approval text for the merge to dot.
+- **Disclosed.** The Builder (T3) wrote all product code. TASK-71 failed on a test by Claude that could not fail. The F2 brief by Claude asked for 250 seeds with Barracks in training where the plan asks for 500, and the first G5 question did not say so; dot found it and the missing seeds were played before the merge. End Week in the cloud is 1.7 to 3.1 % slower than `main` in two of three towns, accepted by the owner for this PR. Security over a year rises much (about 23 to 44 with one NPC in each building), to be watched in play. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** P7-G, the crime chain, before Expedition (owner, 2026-12-30: "làm P7-G trước nhưng thêm mới các event về NTR giống như cách làm trước vào khi NPC bị bắt. Điều này cần brainstorming"). Notes: `docs/superpowers/specs/2026-12-30-p7g-crime-chain-notes.md` on `docs/p7-npc-design`.
