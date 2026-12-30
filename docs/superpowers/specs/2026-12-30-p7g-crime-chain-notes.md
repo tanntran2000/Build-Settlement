@@ -36,6 +36,7 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 6. **The masochistic trait** (2026-12-30), verbatim: "A. Tách làm hai". The camp can leave her Haunted, which treatment removes. Masochistic is a preference some adult NPCs are generated with; the Player finds it out with her, always by consent. The camp never causes it.
 7. **The leader falls** (2026-12-30), verbatim: "A. Bắt được khi thắng". A won rescue can also take the leader; a stronger force and better scouting raise that chance. The Player then executes him (Security up), jails him (her treatment goes faster) or takes a ransom for him (Gold, he comes back later). Without him nobody calls her away and the gang is weak for a time, until a new leader rises.
 8. **No sexual violence** (2026-12-30), verbatim: "A. Đổi sang ngược đãi". The Builder and Claude both decline to write the assault of a captive. The men mistreat her instead: beating, hunger, confinement, hard labour; bruises, two weeks worn out, and scars that take Beauty until surgery. Nothing sexual happens in the camp; the leader wins her with words and gifts.
+9. **The package** (2026-12-30), verbatim: "Duyệt cả gói". Masochistic leaves P7-G (it replaces the second half of decision 6). Force is not offered with an NPC while she is in treatment. Her meetings with the leader stay as an event with a letter, stopping her, catching them and a confrontation, but without any sexual scene and without lipstick (it changes that part of decision 5).
 
 ## Proposed by Claude, before the frame
 

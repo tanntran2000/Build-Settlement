@@ -1,6 +1,6 @@
-# P7-G: the crime chain (design spec v0.2, approved)
+# P7-G: the crime chain (design spec v0.3, approved)
 
-**Status:** v0.1, **G1 approved** by the owner on 2026-12-30, verbatim: "Duyệt spec P7-G". The frame is approved, 2026-12-30, verbatim: "Duyệt khung P7-G". **v0.2,** 2026-12-30: nothing sexual happens to a captive. The Builder refused, rightly, the part of v0.1 in which the leader's men assault her; the owner chose the change, verbatim: "A. Đổi sang ngược đãi". A plan follows; this spec authorises no code. Every number is TRIAL, lives in data and can change without a code change. Base: `main` `1c407ef5`, ruleset 23.
+**Status:** v0.1, **G1 approved** by the owner on 2026-12-30, verbatim: "Duyệt spec P7-G". The frame is approved, 2026-12-30, verbatim: "Duyệt khung P7-G". **v0.2,** 2026-12-30: nothing sexual happens to a captive. The Builder refused, rightly, the part of v0.1 in which the leader's men assault her; the owner chose the change, verbatim: "A. Đổi sang ngược đãi". **v0.3,** 2026-12-30: no Masochistic, no Force on an NPC who is still in treatment, and her meetings with the leader have no sexual scene and leave no lipstick; the Builder asked for it and the owner approved it with the rest of the package, verbatim: "Duyệt cả gói". A plan follows; this spec authorises no code. Every number is TRIAL, lives in data and can change without a code change. Base: `main` `1c407ef5`, ruleset 23.
 
 All NPCs are adult women (18+). Text is short, evocative and never graphic; no act is described and picture frames stay empty.
 
@@ -17,7 +17,7 @@ The owner's words are in `2026-12-30-p7g-crime-chain-notes.md`. In short:
 4. The Hospital treats fast and costs much; the Player's own time costs no Money and is very slow.
 5. Rescue: scouting, attack at once and an NPC leader, all three; more and better soldiers raise the chance.
 6. The gang leader and his men, with different effects on her. Since v0.2 the men mistreat her without any sexual violence ("A. Đổi sang ngược đãi").
-7. "A. Tách làm hai": Haunted from the camp, Masochistic as a preference of her own.
+7. "A. Tách làm hai": Haunted from the camp. Its other half, Masochistic, left P7-G with "Duyệt cả gói".
 8. "A. Bắt được khi thắng": the leader can be taken in a won rescue.
 
 Earlier rules kept: NTR runs only outside the Mansion (2026-11-17); NPCs in the Barracks cannot be kidnapped (2026-11-05); an NPC the bandits won over comes back with her relationship at the start and low trust, or is sold (2026-11-17); NPCs have no Health and never die here.
@@ -120,13 +120,13 @@ At hold 100 she is one of them. Her bed is free again, and there is no ransom fo
 | **From a hold of 80** | about 7 to 10 weeks, 84 to 120 Money | 16 weeks at the very best, usually about 20 |
 
 - Both can run together: a patient can be visited with Talk and Gift.
-- **Only what she agrees to heals.** Force raises the hold by 8, Discipline by 3.
+- **Only what she agrees to heals.** While her hold is above 0, Force is not offered with her at all, and the button says why. Discipline raises the hold by 3.
 
 ## 10. Called back, and betrayal
 
 A call needs a hold of 20 or more, a betrayal 40 or more, and both a leader who is free.
 
-- **A call:** each week with a chance of hold / 5 % (+10 when Haunted) she plans to leave her work and meet him. It is an ordinary announced encounter of the NTR route: a letter one week ahead, Intervene, Peek or Leave, a lipstick print, a confrontation. It adds 6 to his lane and 5 to her hold.
+- **A call:** each week with a chance of hold / 5 % (+10 when Haunted) she plans to leave her work and meet him. A letter tells one week ahead. The Player can stop her, follow and catch them together, or let her go; when he caught them he can confront her as today. They talk and plan: no sexual scene, no Peek view, no lipstick print. A meeting that happens adds 6 to his lane and 5 to her hold.
 - **Keep her inside:** 1 action point; no call and no betrayal that week, Stress +3.
 - **The first week home** brings a letter that names the danger, and no betrayal is possible in it. After that her sheet and the weekly report show the chance as long as it exists.
 - **The gang looks for its chance:** while such an NPC is in the city, a crime event is twice as often a raid.
@@ -149,11 +149,9 @@ In the model a betrayal in a raid happens in about 14 % of recoveries at Crime 2
 
 A quiet gang plans no kidnap and calls nobody. Then a new leader rises with a name of his own, and an NPC's old hold stays but nobody uses it until he does.
 
-## 12. Masochistic
+## 12. Masochistic (left out)
 
-- About one NPC in ten has it as a preference of her own. It is drawn from her identity with a new salt, so nobody's other traits change and no camp event can cause it.
-- She tells the Player after three Intimacies she agreed to, in a request he can accept or gently decline. Nothing is shown before.
-- After a yes, Intimacy with her offers **A firm hand**. It uses today's consent and she can refuse each time: Affection +3 more, Stress −5, one mark. It is never offered through Force and has no part in treatment.
+Not part of P7-G since v0.3.
 
 ## 13. Screens
 
@@ -173,7 +171,7 @@ A quiet gang plans no kidnap and calls nobody. Then a new leader rises with a na
 
 ## 15. Delivery
 
-Three PRs, each cut anew after a trial (Step 0): **G1** state, ruleset 24, warning, camp, answers, rescue and joining; **G2** home again, both treatments, call, betrayal, leader and Masochistic; **G3** the screens. Until G3 no kidnap is planned in play, so the Player never meets a camp he cannot see. Before each merge, at the exact final head: guard bot with 500 seeds, also with camps in play, and sameness against `main`.
+Three PRs, each cut anew after a trial (Step 0): **G1** state, ruleset 24, warning, camp, answers, rescue and joining; **G2** home again, both treatments, call, betrayal and leader; **G3** the screens. Until G3 no kidnap is planned in play, so the Player never meets a camp he cannot see. Before each merge, at the exact final head: guard bot with 500 seeds, also with camps in play, and sameness against `main`.
 
 ## 16. My calls, for the owner to check
 
@@ -183,5 +181,5 @@ Three PRs, each cut anew after a trial (Step 0): **G1** state, ruleset 24, warni
 4. In the Mansion she gets no calls, but can still betray, at half the chance.
 5. While a danger to the city lives in it, a crime event is twice as often a raid. Without this, betrayal would almost never happen.
 6. An NPC who joined is brought back only by force.
-7. Masochistic is told by her, never found on a list, and older NPCs can have it too.
+7. An NPC who lived in the Mansion and was taken while leading an attack keeps her room and role until she is home or has joined.
 8. The kidnap stays switched off until the screens of G3 are in.
