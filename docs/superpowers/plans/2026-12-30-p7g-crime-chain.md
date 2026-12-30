@@ -168,6 +168,14 @@ Step 0 of each PR confirms this list or names what is missing.
 
 8. **Lockfile.** The required CI of #172 stopped at `npm audit`: GHSA-p9q2-3w37-w9wr, moderate, `minimatch` 11.0.0 to 11.0.24, a development dependency of ESLint that `main` has too. Owner (Tân), 2026-12-30, verbatim: "Cho cập nhật minimatch trong PR #172". Only `package-lock.json` changes: `minimatch` 11.0.25, `@isaacs/nonrecursive-glob-match` 1.1.13, `brace-expansion` 5.1.6.
 
+9. **Fix-1 after the review TASK-73** (FAIL, eight findings, all correct). In the scope of G1; no number, text or approved expectation changes. How the open cases are decided:
+   - What she wears goes to storage only when all of it fits. Otherwise it stays with her, as `items.equipped` of a captive, and comes home with her. If she is sold, the rule for a departing NPC applies. Nobody can take it off her while she is away.
+   - The attack is fought with the chance the Player was shown: strength, force and losses come from the opening of End Week, not from the Crime of the new week.
+   - An NPC with an open renewal notice, or a servant in the last week of her contract, cannot lead (`NPC_BUSY`).
+   - An unposted leader has the Stress of a working week too (point 5).
+   - A captive always has the lane `leader`; an NPC without `raiders` never has it. Dates in the future, an answer without its action point in the log and a sale of someone who has not joined are refused in a save.
+   - That a ransom was paid cannot be proved from a save without a new field. It stays as it is: whoever edits a save can edit the Purse as easily.
+
 **Texts of G1** (`npc-camp-text.json`), besides the two in the spec: the table in `step-0/texts.md`, with its two later wordings: sold "{name} was sold at half her value.", nextMen "His men plan a day of hard labour for {name} next week.". `guardedMissing` reads "She had already left. Nobody was taken."
 
 ## PR G2: home again
