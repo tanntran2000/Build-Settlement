@@ -33,7 +33,9 @@ export function isCampAnswer(raw: unknown): raw is CampAnswer {
 export function campLeaderContractBusy(npc: WorldNpc): boolean {
   return npc.household.notice === 'renewal' || npc.household.status === 'servant' && (npc.household.contract?.weeksLeft ?? 0) <= 1;
 }
-export function hasCampActionProof(camp: Camp, actions: PlayerActionLog): boolean {
+export function hasCampActionProof(camp: Camp, actions: PlayerActionLog, week: number): boolean {
+  if (actions.week !== week && (camp.plan?.guarded || camp.answer?.kind === 'word' || camp.answer?.kind === 'scout' ||
+      actions.entries.some(e => e.action === 'campGuard' || e.action === 'campWord' || e.action === 'campScout'))) return false;
   const paid = (action: LogAction, npcId: string | null) => actions.entries.some(e => e.action === action && e.npcId === npcId && e.outcome === 'done');
   return (!camp.plan?.guarded || paid('campGuard', camp.plan.npcId)) &&
     (camp.answer?.kind !== 'word' || paid('campWord', null)) && (camp.answer?.kind !== 'scout' || paid('campScout', null));
