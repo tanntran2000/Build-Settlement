@@ -1,3 +1,4 @@
+import {isWornOut} from '@haven/core';
 import { awayCount, campAway, allCampNpcs, hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, settlePostLeads, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
   societyPopulation, SCENE_OPEN, sceneOpen,
 } from '@haven/core';
@@ -247,7 +248,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
         next.npcs.some((npc, index) => npc.household.role !== opening.npcs[index].household.role);
       const closingTerms = rosterChanged ? mansionTerms(next,absentNpcIds) : mansion?.terms;
       if (mansion) report = Object.freeze({ ...report, mansion: runMansionWeek(next.npcs, next.player, report.week, mansion, closingTerms) });
-      const mansionRecovered = next.npcs.filter(npc => !npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume && (npc.raiders?.wornOutUntil===null || npc.raiders?.wornOutUntil===undefined || week>=npc.raiders.wornOutUntil))
+      const mansionRecovered = next.npcs.filter(npc => !npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume && !isWornOut(npc,week))
         .sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
       for (const npc of mansionRecovered) {
         npc.life.working = true;

@@ -1,3 +1,4 @@
+import {isWornOut} from '@haven/core';
 import { applyNpcFurnitureDeltas, REQUIRED_SKILLS, npcTrainingSkill, isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, needsWeek, type MansionTerms, type MansionWeekReport, type PlayerCharacter, type WorldNpc } from '@haven/core';
 
 // This receipt is local to one dispatch and never enters the city or save.
@@ -19,7 +20,7 @@ export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacte
   const yard = terms.trainingRoom;
   const gain = yard?.level === 3 ? MANSION_CATALOG.calibration.trainingLevelThreeGain : MANSION_CATALOG.calibration.trainingGainPerWeek;
   for (const npc of npcs) {
-    if(absentNpcIds?.has(npc.character.id) || npc.raiders?.wornOutUntil!==null && npc.raiders?.wornOutUntil!==undefined && week<npc.raiders.wornOutUntil)continue;
+    if(absentNpcIds?.has(npc.character.id) || isWornOut(npc,week))continue;
     const skill = npcTrainingSkill(npc), before = skill ? npc.character.skills[skill] : 0;
     if (paid && closingTerms.furniture.length && (npc.household.home === MANSION_TILE_ID || skill !== null)) applyNpcFurnitureDeltas(npc, closingTerms.npcFurniture(npc));
     if (paid && yard && skill) {

@@ -1,3 +1,4 @@
+import {isWornOut} from '@haven/core';
 import { addRecent, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type PostNeighbours, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
 
 export type NpcLifeWeekReport = NonNullable<TileTrialReport['npcLife']>;
@@ -44,7 +45,7 @@ export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authorit
     }
     life.stress = Math.max(0, Math.min(100, Math.trunc(life.stress + delta)));
     if (life.stress === 100) life.working = false;
-    else if (!life.working && life.stress <= P7A_TRIAL.stressResume && (npc.raiders?.wornOutUntil===null || npc.raiders?.wornOutUntil===undefined || input.week>=npc.raiders.wornOutUntil)) life.working = true;
+    else if (!life.working && life.stress <= P7A_TRIAL.stressResume && !isWornOut(npc,input.week)) life.working = true;
     life.arousal = Math.max(0, Math.min(100, life.arousal + Math.floor(life.lust / P7A_TRIAL.arousalDivisor)));
     if (wasWorking && !life.working) {
       report.exhausted.push(npc.character.id);

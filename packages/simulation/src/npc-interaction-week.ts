@@ -1,3 +1,4 @@
+import {isWornOut} from '@haven/core';
 import { clearNtrPlanOutsideRoute, createPlayerActionLog, npcLevel, onRoute, NPC_NTR, interactionDelta, interactionStat, lordTraitTier, NPC_BONDS, NPC_INTERACTION, P7A_TRIAL, type CharacterLifeSessionState, type InteractionReport,
   LIPSTICK_TEXT,
 } from '@haven/core';
@@ -38,7 +39,7 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
     if (!npc.interaction.orderedRest) continue;
     const delta = interactionDelta(npc, NPC_INTERACTION.actions.orderRest.stress, [['lazy', NPC_INTERACTION.traits.lazy.restMultiplier]]);
     npc.life.stress = Math.min(100, Math.max(0, Math.trunc(npc.life.stress + delta)));
-    if (!npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume && (npc.raiders?.wornOutUntil===null || npc.raiders?.wornOutUntil===undefined || input.week>=npc.raiders.wornOutUntil)) {
+    if (!npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume && !isWornOut(npc,input.week)) {
       npc.life.working = true;
       recordNpcLifeEvent(npc.life, input.week, 'recovered');
       recovered.push(npc.character.id);
@@ -79,7 +80,7 @@ export function runInteractionWeek(session: CharacterLifeSessionState, input: { 
   runNpcDrives(session);
   const { requests, unasked } = runIntentStep(session, input);
   for (const npc of ordered) {
-    if (!npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume && (npc.raiders?.wornOutUntil===null || npc.raiders?.wornOutUntil===undefined || input.week>=npc.raiders.wornOutUntil)) {
+    if (!npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume && !isWornOut(npc,input.week)) {
       npc.life.working = true;
       recordNpcLifeEvent(npc.life, input.week, 'recovered');
       recovered.push(npc.character.id);

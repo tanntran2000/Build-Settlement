@@ -1,3 +1,4 @@
+import {isWornOut} from '../camp/worn-out.js';
 import { npcBeds, trialBuilding } from '../trial/catalog.js';
 import { applyDifficulty, difficultyProfile } from '../trial/difficulty.js';
 import type { TileTrialState } from '../trial/types.js';
@@ -164,7 +165,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold, absent?:ReadonlyS
   for (const { household, character, raiders } of npcs) {
     if (household.home !== MANSION_TILE_ID) continue;
     residentCount++;
-    if(absent?.has(character.id) || raiders?.wornOutUntil!==null && raiders?.wornOutUntil!==undefined && city.world.week<raiders.wornOutUntil)continue;
+    if(absent?.has(character.id) || isWornOut({raiders},city.world.week))continue;
     const role = mansionResidentRole(household);
     if (role === null) continue;
     if (role === 'wife') wife = { id: character.id, name: character.name };
@@ -176,7 +177,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold, absent?:ReadonlyS
   }
   const accountant = roleEffects.get('accountant')!;
   const accountantNpc = npcs.find(npc => mansionResidentRole(npc.household) === 'accountant' && npc.household.home === MANSION_TILE_ID && !absent?.has(npc.character.id) &&
-    (npc.raiders?.wornOutUntil===null || npc.raiders?.wornOutUntil===undefined || city.world.week>=npc.raiders.wornOutUntil));
+    !isWornOut(npc,city.world.week));
   const penExtra = accountantNpc ? (furnitureForNpc(furniture, accountantNpc).roleBonusBps ?? 0n) / bps : 0n;
   const accountantFurnitureBps = bps + penExtra;
   const discount = fullBps - (accountant.upkeepBps ?? fullBps);
