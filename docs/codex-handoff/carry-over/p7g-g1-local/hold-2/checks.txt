@@ -1,0 +1,265 @@
+Các lệnh npm đều chạy qua process.execPath, spawnSync shell:false.
+Đây là log rút gọn, không phải báo cáo JSON.
+
+baseline-r2.txt
+command: npm test
+ Test Files  270 passed (270)
+      Tests  6706 passed (6706)
+   Duration  144.70s (transform 30.07s, setup 0ms, import 244.53s, tests 832.57s, environment 79ms)
+exit: 0
+
+g11-data-red.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts -t checks camp data
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 skipped (20)
+   Duration  1.08s (transform 705ms, setup 0ms, import 910ms, tests 7ms, environment 0ms)
+exit: 1
+
+g11-final-unit.txt
+command: npm test
+ Test Files  271 passed (271)
+      Tests  6738 passed (6738)
+   Duration  145.49s (transform 30.31s, setup 0ms, import 252.80s, tests 825.64s, environment 83ms)
+exit: 0
+
+g11-green-1.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 failed (1)
+      Tests  19 failed (19)
+   Duration  1.09s (transform 652ms, setup 0ms, import 835ms, tests 30ms, environment 0ms)
+exit: 1
+
+g11-green-2.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+   Duration  1.19s (transform 656ms, setup 0ms, import 841ms, tests 185ms, environment 0ms)
+exit: 0
+
+g11-red.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 failed (1)
+      Tests  19 failed (19)
+   Duration  1.18s (transform 641ms, setup 0ms, import 829ms, tests 126ms, environment 0ms)
+exit: 1
+
+g11-suite-1.txt
+command: npm test
+ Test Files  61 failed | 210 passed (271)
+      Tests  379 failed | 6342 passed (6721)
+   Duration  143.42s (transform 34.25s, setup 0ms, import 283.03s, tests 773.61s, environment 63ms)
+exit: 1
+
+g11-suite-2.txt
+command: npm test
+ Test Files  15 failed | 256 passed (271)
+      Tests  51 failed | 6687 passed (6738)
+   Duration  145.87s (transform 29.67s, setup 0ms, import 262.41s, tests 795.07s, environment 83ms)
+exit: 1
+
+g11-suite-3.txt
+command: npm test
+ Test Files  271 passed (271)
+      Tests  6738 passed (6738)
+   Duration  152.34s (transform 31.03s, setup 0ms, import 273.88s, tests 858.52s, environment 84ms)
+exit: 0
+
+g11-type-1.txt
+command: npm run typecheck
+packages/simulation/src/__tests__/npc-bonds-imports.test.ts(39,26): error TS2345: Argument of type '{ city: core.TileTrialState; outside: core.OutsideWorldState; npcs: core.WorldNpc[]; bonds: Bond[]; player: core.PlayerCharacter; profiles: core.CharacterProfile[]; }' is not assignable to parameter of type 'CharacterLifeSessionState'.
+packages/simulation/src/__tests__/npc-bonds-imports.test.ts(60,24): error TS2345: Argument of type '{ city: core.TileTrialState; outside: core.OutsideWorldState; npcs: core.WorldNpc[]; bonds: Bond[]; player: core.PlayerCharacter; profiles: core.CharacterProfile[]; }' is not assignable to parameter of type 'CharacterLifeSessionState'.
+packages/simulation/src/__tests__/npc-bonds-imports.test.ts(79,26): error TS2345: Argument of type '{ city: core.TileTrialState; outside: core.OutsideWorldState; npcs: core.WorldNpc[]; bonds: Bond[]; player: core.PlayerCharacter; profiles: core.CharacterProfile[]; }' is not assignable to parameter of type 'CharacterLifeSessionState'.
+packages/simulation/src/__tests__/npc-interaction-imports.test.ts(45,34): error TS2352: Conversion of type '{ city: core.TileTrialState; outside: core.OutsideWorldState; npcs: (core.WorldNpc & { interaction: Interaction; })[]; bonds: never[]; player: core.PlayerCharacter & { ...; }; profiles: core.CharacterProfile[]; }' to type 'Session' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+exit: 2
+
+g11-type-2.txt
+command: npm run typecheck
+packages/persistence/src/__tests__/camp-state.test.ts(86,38): error TS2790: The operand of a 'delete' operator must be optional.
+packages/persistence/src/__tests__/camp-state.test.ts(88,32): error TS2322: Type '4' is not assignable to type '0 | 3 | 1 | 2'.
+packages/persistence/src/__tests__/camp-state.test.ts(99,17): error TS2769: No overload matches this call.
+packages/persistence/src/__tests__/upgrade-v15.test.ts(56,34): error TS2352: Conversion of type '{ city: core.TileTrialState; outside: core.OutsideWorldState; npcs: (core.WorldNpc & { interaction: Interaction; })[]; bonds: never[]; player: core.PlayerCharacter & { ...; }; profiles: core.CharacterProfile[]; }' to type 'Session' may be a mistake because neither type sufficiently overlaps with the other. If this was intentional, convert the expression to 'unknown' first.
+exit: 2
+
+g11-type-3.txt
+command: npm run typecheck
+svelte-check found 7 errors and 0 warnings in 2 files
+exit: 1
+
+g11-type-4.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+g11-typecore.txt
+command: npm run typecheck:core
+packages/core/src/camp/invariants.ts(73,101): error TS18046: 'row.npc' is of type 'unknown'.
+packages/core/src/camp/invariants.ts(73,133): error TS18046: 'row.npc' is of type 'unknown'.
+packages/core/src/character/__tests__/validate.test.ts(28,118): error TS2769: No overload matches this call.
+exit: 2
+
+g12-boundary-green.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  2 passed (2)
+      Tests  41 passed (41)
+   Duration  1.54s (transform 1.59s, setup 0ms, import 2.12s, tests 399ms, environment 0ms)
+exit: 0
+
+g12-final-unit.txt
+command: npm test
+ Test Files  272 passed (272)
+      Tests  6759 passed (6759)
+   Duration  144.47s (transform 28.83s, setup 0ms, import 251.61s, tests 824.94s, environment 82ms)
+exit: 0
+
+g12-green-1.txt
+command: npm test -- packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+   Duration  1.46s (transform 936ms, setup 0ms, import 1.20s, tests 112ms, environment 0ms)
+exit: 0
+
+g12-green-2.txt
+command: npm test -- packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+   Duration  1.53s (transform 939ms, setup 0ms, import 1.20s, tests 174ms, environment 0ms)
+exit: 0
+
+g12-move-red.txt
+command: npm test -- packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  1 failed (1)
+      Tests  5 failed | 14 passed (19)
+   Duration  1.57s (transform 956ms, setup 0ms, import 1.22s, tests 178ms, environment 0ms)
+exit: 1
+
+g12-old-log-red.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Duration  1.25s (transform 687ms, setup 0ms, import 884ms, tests 213ms, environment 0ms)
+exit: 1
+
+g12-red.txt
+command: npm test -- packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  1 failed (1)
+      Tests  14 failed (14)
+   Duration  1.46s (transform 922ms, setup 0ms, import 1.18s, tests 71ms, environment 0ms)
+exit: 1
+
+g12-reservation-red.txt
+command: npm test -- packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Duration  1.60s (transform 1.02s, setup 0ms, import 1.29s, tests 148ms, environment 0ms)
+exit: 1
+
+g12-suite-1.txt
+command: npm test
+ Test Files  272 passed (272)
+      Tests  6757 passed (6757)
+   Duration  144.19s (transform 30.35s, setup 0ms, import 253.93s, tests 815.47s, environment 73ms)
+exit: 0
+
+g12-type-1.txt
+command: npm run typecheck
+svelte-check found 3 errors and 0 warnings in 2 files
+exit: 1
+
+g12-type-2.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+g12-type-final.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+g13-green-1.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-held.test.ts packages/simulation/src/__tests__/camp-taken.test.ts packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 57 passed (58)
+   Duration  1.64s (transform 2.58s, setup 0ms, import 3.51s, tests 584ms, environment 0ms)
+exit: 1
+
+g13-green-2.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-held.test.ts packages/simulation/src/__tests__/camp-taken.test.ts packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  3 passed (3)
+      Tests  58 passed (58)
+   Duration  1.66s (transform 2.60s, setup 0ms, import 3.54s, tests 592ms, environment 0ms)
+exit: 0
+
+g13-red.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-held.test.ts
+ Test Files  1 failed (1)
+      Tests  13 failed | 4 passed (17)
+   Duration  1.50s (transform 933ms, setup 0ms, import 1.19s, tests 87ms, environment 0ms)
+exit: 1
+
+g13-type-1.txt
+command: npm run typecheck
+packages/simulation/src/camp-week.ts(26,32): error TS2322: Type 'string' is not assignable to type 'BodyRegion'.
+exit: 2
+
+g13-type-2.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+g13-ui-fixed.txt
+command: npm test -- --run packages/ui/src/__tests__/camp-beauty.test.ts
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Duration  1.52s (transform 1.04s, setup 0ms, import 1.34s, tests 20ms, environment 0ms)
+exit: 0
+
+g13-ui.txt
+command: npm test -- --run packages/ui/src/__tests__/camp-beauty.test.ts
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Duration  1.54s (transform 1.05s, setup 0ms, import 1.35s, tests 8ms, environment 0ms)
+exit: 1
+
+g13-unit-1.txt
+command: npm test
+ Test Files  273 passed (273)
+      Tests  6776 passed (6776)
+   Duration  155.16s (transform 32.46s, setup 0ms, import 292.54s, tests 881.64s, environment 99ms)
+exit: 0
+
+g14-green-1.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-rescue.test.ts
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+   Duration  1.57s (transform 977ms, setup 0ms, import 1.24s, tests 164ms, environment 0ms)
+exit: 1
+
+g14-green-2.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-rescue.test.ts packages/simulation/src/__tests__/camp-held.test.ts packages/simulation/src/__tests__/camp-taken.test.ts packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 73 passed (75)
+   Duration  1.77s (transform 3.59s, setup 0ms, import 5.00s, tests 857ms, environment 0ms)
+exit: 1
+
+g14-red-valid.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-rescue.test.ts
+ Test Files  1 failed (1)
+      Tests  17 failed (17)
+   Duration  1.55s (transform 949ms, setup 0ms, import 1.21s, tests 129ms, environment 0ms)
+exit: 1
+
+g14-red.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-rescue.test.ts
+ Test Files  1 failed (1)
+      Tests  17 failed (17)
+   Duration  1.66s (transform 1.04s, setup 0ms, import 1.34s, tests 103ms, environment 0ms)
+exit: 1
+
+switch-parity.txt
+base 1c407ef5fab1cb376277cdc62371ad4fa2e4dcab
+empty	40	30	1200	2400	0
+mansion	40	30	1200	2400	0
+hall	40	30	1200	2400	0
+exit 0
+
+Patch reverse check: exit 0.

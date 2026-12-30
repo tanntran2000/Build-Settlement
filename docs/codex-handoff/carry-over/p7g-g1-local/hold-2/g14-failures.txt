@@ -1,0 +1,61 @@
+2026-12-30T03:05:28.576Z
+command: npm test -- --run packages/simulation/src/__tests__/camp-rescue.test.ts packages/simulation/src/__tests__/camp-held.test.ts packages/simulation/src/__tests__/camp-taken.test.ts packages/persistence/src/__tests__/camp-state.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run --run packages/simulation/src/__tests__/camp-rescue.test.ts packages/simulation/src/__tests__/camp-held.test.ts packages/simulation/src/__tests__/camp-taken.test.ts packages/persistence/src/__tests__/camp-state.test.ts
+
+
+ RUN  v4.1.12 [workspace]
+
+ ❯ packages/simulation/src/__tests__/camp-rescue.test.ts (17 tests | 2 failed) 221ms
+   × sells without a bed for half value and retains a loadable sold departure 22ms
+   × mistreated once, she stays off work for two Planning weeks and resumes in the third 33ms
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 73 passed (75)
+   Start at  10:05:29
+   Duration  1.77s (transform 3.59s, setup 0ms, import 5.00s, tests 857ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > sells without a bed for half value and retains a loadable sold departure
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/camp-rescue.test.ts:48:47
+     46|   for(const npc of [...s.npcs]){const released=cmd(s,{type:'RELEASE_NP…
+     47|   s.city.tiles.find(t=>t.id==='estate-2')!.building=null;
+     48|   expect(core.isCharacterLifeSessionState(s)).toBe(true);
+       |                                               ^
+     49|   const gold=s.city.world.settlements[s.city.world.activeSettlementId!…
+     50|   expect(api('returnNpc')(s,id,null)).toBe('sold');expect(s.city.world…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > mistreated once, she stays off work for two Planning weeks and resumes in the third
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/camp-rescue.test.ts:74:113
+     72|   const s=town(),row=s.camp.held[0],id=row.npc.character.id;row.mistre…
+     73|   let next=s;expect(next.npcs.find(n=>n.character.id===id)!.life.worki…
+     74|   for(let i=1;i<=2;i++){const r=cmd(next,{type:'END_WEEK',expectedWeek…
+       |                                                                                                                 ^
+     75|     expect(next.npcs.find(n=>n.character.id===id)!.life.working).toBe(…
+     76| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+exit: 1
