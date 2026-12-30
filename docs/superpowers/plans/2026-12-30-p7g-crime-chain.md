@@ -188,6 +188,12 @@ Step 0 of each PR confirms this list or names what is missing.
    - **Bonds of residents and captives together (P1).** The bonds in the city and those carried by all captives must be one valid list: no pair twice, no second lover, no more bonds than the rule allows. A save that breaks this is refused, from a file and from the store. Bonds with somebody who left stay as they were.
    - **An open refusal comes first (P2).** Guard, word and scout cost an action point, so with a refusal still open they answer `REFUSAL_OPEN`, as the other actions do. Ransom and attack cost none and do not wait.
 
+12. **Fix-4 after the review TASK-76, and the bar for the reviews of PR #172** (FAIL at `741ece32`: both findings of TASK-75 closed, three others, all only in edited saves), a HOLD under AGENTS §4. Owner (Tân), 2026-12-30, verbatim: "Sửa lượt 5 và đặt mốc". Three product files and one new test file. No rule, number or text changes.
+   - **No event at her door (P1).** Her capture ends it, so a held row with a `doorstep` is refused.
+   - **No warning beside a captive (P2).** The camp plans nobody while it holds one who has not joined, or while the places of those who joined are full. A save with such a plan is refused. The camp also looks at its limit again before it takes anybody.
+   - **The log of this week (P2).** Guard, word and scout answer `STALE_COMMAND` when the action log is of another week, as going out does. Ransom and attack write no entry and do not ask for it.
+   - **The bar, from the next review of this PR on.** The owner chose it from this offer, verbatim: "**Vẫn chặn merge:** lỗi gặp được khi chơi bình thường, hoặc lỗi làm mất hay hỏng save." and "**Ghi lại để sửa sau, không chặn:** lỗi chỉ xảy ra khi sửa tay file save và không làm mất save gốc." In English: a fault that ordinary play can reach, or that loses or damages a save, blocks the merge. A fault that needs a save edited by hand and loses no original save is written down for later work and does not block. It is for PR #172 only. LAW-06 stands.
+
 **Texts of G1** (`npc-camp-text.json`), besides the two in the spec: the table in `step-0/texts.md`, with its two later wordings: sold "{name} was sold at half her value.", nextMen "His men plan a day of hard labour for {name} next week.". `guardedMissing` reads "She had already left. Nobody was taken."
 
 ## PR G2: home again
