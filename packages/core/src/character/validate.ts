@@ -1,5 +1,5 @@
 import { isLordRoad, isNpcBondList } from '../bonds/invariants.js';
-import { isCamp } from '../camp/invariants.js';
+import { hasCampActionProof, isCamp } from '../camp/invariants.js';
 import { hasWanderLogProof, isWanderRecord, isWanderState } from '../wander/invariants.js';
 import { NPC_LIPSTICK } from '../lipstick/catalog.js';
 import { isClueScene, isClueSceneRecord, isLipPrints } from '../lipstick/invariants.js';
@@ -119,11 +119,12 @@ export function isCharacterLifeSessionState(raw: unknown): raw is CharacterLifeS
     if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles', 'camp']) ||
         !isNpcWorldSessionState({ city: raw.city, outside: raw.outside, npcs: raw.npcs, bonds: raw.bonds })) return false;
     const npcs = raw.npcs as WorldNpc[];
-    if (!hasCharacterLifeProfiles(raw, npcs) || !isCamp(raw.camp, raw.city as CharacterLifeSessionState['city'], npcs)) return false;
+    if (!hasCharacterLifeProfiles(raw, npcs) || !isCamp(raw.camp, raw.city as CharacterLifeSessionState['city'], npcs) || !hasCampActionProof(raw.camp, (raw.player as PlayerCharacter).actions)) return false;
     const city = raw.city as CharacterLifeSessionState['city'];
+    const camp = raw.camp;
     if (city.society && !hasAcquisitionRosterProof(city, [...npcs, ...raw.camp.held.map(row => row.npc)])) return false;
     return !city.society || Object.keys(city.society.items.equipped).every(owner =>
-      owner === PLAYER_CHARACTER_ID || npcs.some(npc => npc.character.id === owner));
+      owner === PLAYER_CHARACTER_ID || npcs.some(npc => npc.character.id === owner) || camp.held.some(row => row.npc.character.id === owner));
   } catch { return false; }
 }
 
@@ -136,7 +137,7 @@ export function isLiveCharacterLifeSessionState(raw: unknown): raw is CharacterL
         !isTileTrialState(city) || !isWorldSessionState({ city: createSocietyState(), outside: raw.outside }) ||
         !isWorldNpcList(raw.npcs, city) || !isNpcBondList(raw.bonds, raw.npcs) ||
         !raw.bonds.every(bond => bond.since <= city.world.week)) return false;
-    return hasCharacterLifeProfiles(raw, raw.npcs) && isCamp(raw.camp, city, raw.npcs);
+    return hasCharacterLifeProfiles(raw, raw.npcs) && isCamp(raw.camp, city, raw.npcs) && hasCampActionProof(raw.camp, (raw.player as PlayerCharacter).actions);
   } catch { return false; }
 }
 

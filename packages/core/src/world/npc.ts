@@ -1,5 +1,5 @@
 import { postPlaces } from '../posts/catalog.js';
-import { isRaiders } from '../camp/catalog.js';
+import { isRaiders, NPC_CAMP } from '../camp/catalog.js';
 import type { Raiders } from '../camp/types.js';
 import type { NpcIntent, NpcArc, NpcSecret, NpcBond } from '../bonds/types.js';
 import { isNpcIntent, isNpcArc, isNpcSecret, isNpcBondList } from '../bonds/invariants.js';
@@ -123,13 +123,16 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean, c
     for (const npc of list) {
       const keys = ['character', 'traits', 'postTileId', 'life', 'household'];
       if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead', 'raiders']) || !isNpcLife(npc.life)) return false;
-      if (!historical && !isRaiders(npc.raiders)) return false;
+      if (!historical && (!isRaiders(npc.raiders) || npc.raiders !== null &&
+          (npc.raiders.homeWeek !== null && npc.raiders.homeWeek > city.world.week ||
+           npc.raiders.wornOutUntil !== null && npc.raiders.wornOutUntil > city.world.week + NPC_CAMP.events.men.wornOutWeeks))) return false;
       if (!historical && (!isNpcInteraction(npc.interaction) ||
           !(npc.interaction.lastRefusedWeek === null || npc.interaction.lastRefusedWeek <= city.world.week) ||
           !(npc.intent === null || isNpcIntent(npc.intent) && npc.intent.week <= city.world.week) ||
           !isNpcArc(npc.arc) || npc.arc.stageWeek > city.world.week ||
           !(npc.secret === null || isNpcSecret(npc.secret) && npc.secret.sinceWeek <= city.world.week) ||
-          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week, heldSince) ||
+          !isNpcNtr(npc.ntr, city.world.week) || npc.raiders === null && npc.ntr.lanes.some(l => l.id === 'leader') ||
+          !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week, heldSince) ||
           !Object.values(npc.condition.gear).every(worn => worn === null || worn.itemId < (city.society?.items.nextItemId ?? 1)))) return false;
       const household = npc.household;
       const validateHousehold = historical ? isHistoricalNpcHousehold : isNpcHousehold;
