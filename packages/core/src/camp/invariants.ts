@@ -1,13 +1,14 @@
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
 import { readDenseArray } from '../world/arrays.js';
 import { isCharacterProfile } from '../character/validate.js';
-import { PLAYER_CHARACTER_ID } from '../character/catalog.js';
+import { CHARACTER_LIMITS, PLAYER_CHARACTER_ID } from '../character/catalog.js';
 import { createNpcValidationIndex, isWorldNpcRecord, type WorldNpc } from '../world/npc.js';
 import { isNpcBondList } from '../bonds/invariants.js';
 import { barracksCounts } from '../posts/rules.js';
 import { homeBeds } from '../world/npc-household.js';
 import { P7B_TRIAL } from '../world/npc-generator.js';
 import { isMansionState } from '../mansion/invariants.js';
+import { MANSION_TILE_ID } from '../mansion/rules.js';
 import type { TileTrialState } from '../trial/types.js';
 import type { Camp, CampAnswer } from './types.js';
 import type { LogAction, PlayerActionLog } from '../interaction/types.js';
@@ -67,6 +68,9 @@ export function isCamp(raw: unknown, city: TileTrialState, npcs: readonly WorldN
       const home = row.npc && typeof row.npc === 'object' ? Object.getOwnPropertyDescriptor(row.npc, 'household')?.value?.home : undefined;
       const beds = new Map(index!.beds); if (text(home)) beds.set(home, 1);
       if (!isWorldNpcRecord(row.npc, city, { ...index!, beds }, row.week) || !isCharacterProfile(row.profile, row.npc.character) ||
+          row.npc.character.age > CHARACTER_LIMITS.ageMax || row.npc.household.training !== null ||
+          (row.npc.household.home === MANSION_TILE_ID) !== (row.npc.household.room !== null) ||
+          row.npc.household.home !== MANSION_TILE_ID && row.npc.household.role !== null ||
           !row.npc.raiders || row.npc.raiders.homeWeek !== null || row.npc.raiders.inside || row.npc.raiders.patient !== null || row.npc.raiders.healed !== 0 ||
           !row.npc.ntr.lanes.some(l => l.id === 'leader') || row.npc.postTileId !== null ||
           row.npc.ntr.planned !== null || row.npc.ntr.confrontations.length > 0 || row.npc.household.notice !== null ||
