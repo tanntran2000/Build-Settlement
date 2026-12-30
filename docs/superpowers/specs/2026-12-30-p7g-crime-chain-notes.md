@@ -1,0 +1,27 @@
+# P7-G crime chain: brainstorming notes
+
+**Status:** notes, not a spec. Nothing here is approved for code. The frame and the spec (G1) come after the brainstorm.
+
+## Order
+
+Owner (Tân), 2026-12-30, verbatim: "làm P7-G trước nhưng thêm mới các event về NTR giống như cách làm trước vào khi NPC bị bắt. Điều này cần brainstorming". P7-G comes before Expedition. The rescue is therefore a small way of its own to send soldiers out; Expedition can use it later.
+
+## Earlier words of the owner
+
+- 2026-11-17: "trong quá trình NPC bị bắt cóc bởi tụi cướp. Nếu về relationship với Player thấp thì khả năng NTR và quay theo phe cướp cao hơn. Lúc đó NPC sẽ đối đầu và buff sức mạnh và tỉ lệ thành công trong các vụ ám sát. Nếu Player cử quân bắt về thì phải gây dựng lại relationship từ đầu và độ tin tưởng với Player thấp. Cách khác đơn giản hơn là bán cho slave market"
+- 2026-11-05: "NPC đc assigne vào trong barrack sẽ ko bị ám sát hoặc bắt cóc trong event crime"
+- 2026-11-17: "NTR chỉ diễn ra đối với các NPC nằm ngoài mainson"
+- 2026-12-17: the last tier of NTR is a lasting state and she stays in the city; defection waits for P7-G.
+
+## What the game has today (`main` `1c407ef5`)
+
+- Reusable: the weekly crime roll and its severity, soldiers trained in the Barracks, the NTR lanes (Live and Core, four tiers, named regulars, a warning one week ahead with Intervene, Peek and Leave), letters, the Slave Market.
+- Missing: a bandit gang as something that lasts, an NPC who is away from the city for weeks, sending soldiers out, assassination, a Black Market. No NPC can be kidnapped or murdered today.
+
+## Limits kept
+
+All NPCs are adult women. Text is short, evocative and never graphic; no act is described, and an assault is never shown or written as something she enjoys. Pictures stay empty frames.
+
+## Decisions
+
+None yet.
