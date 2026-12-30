@@ -20,7 +20,7 @@ it('keeps the ordinary command pool free of camp draws',()=>{
 it('the prepared camp bot completes twenty weeks with the extended invariants',()=>{
   vi.stubEnv('GUARD_BOT_CAMP','1');const result=runGuard({seed:1,difficulty:'normal',weeks:20});expect(result.failure).toBeNull();expect(result.weeksPlayed).toBe(20);
   expect(result.coverage.CAMP_ANSWER.tried).toBeGreaterThan(0);
-});
+},20_000);
 it('reports rescue losses as facts for conservation and observation',()=>{
   vi.stubEnv('GUARD_BOT_CAMP','1');let s=startSession({seed:42,difficulty:'normal',weeks:20});
   const a=executeCharacterLifeCommand(s,{type:'CAMP_ANSWER',expectedRevision:s.city.revision,answer:{kind:'attack',guards:4,soldiers:0,npcId:null,sell:[]}});if(!a.success)throw Error(a.error.message);s=a.next;

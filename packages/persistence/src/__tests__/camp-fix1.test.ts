@@ -7,6 +7,8 @@ import {recordsToSession,sessionToRecords} from '../session-records.js';
 type Session=core.CharacterLifeSessionState;
 function town():Session{const r=core.createCharacterLifeSession(42,{...core.DEFAULT_PLAYER_DRAFT,currentName:'Camp Keeper'});if(!r.success)throw Error(r.error.message);return withNpcs(r.value,NPC_TEST_KEYS);}
 function held():Session{const s=town();takeNpc(s,s.npcs[0].character.id);return s;}
+function joined():Session{const s=held(),row=s.camp.held[0];row.joined=true;row.npc.raiders!.hold=core.NPC_CAMP.joined.at;return s;}
+const house=(s:Session,over:Partial<core.NpcHousehold>)=>{Object.assign(s.camp.held[0].npc.household,over);};
 const home=(s:Session,over:Partial<core.Raiders>)=>{s.npcs[0].raiders={...core.emptyRaiders(),homeWeek:1,...over};s.npcs[0].ntr.lanes.push({id:'leader',live:0,core:0});};
 const id=(s:Session)=>s.camp.held[0].npc.character.id;
 const rows:[string,()=>Session,(s:Session)=>void][]=[
@@ -22,6 +24,11 @@ const rows:[string,()=>Session,(s:Session)=>void][]=[
   ['a captive inside the walls',held,s=>{s.camp.held[0].npc.raiders!.inside=true;}],
   ['a captive in the Hospital',held,s=>{s.camp.held[0].npc.raiders!.patient='service-1';}],
   ['a captive who heals at home',held,s=>{s.camp.held[0].npc.raiders!.healed=1;}],
+  ['a captive older than anyone can be',held,s=>{s.camp.held[0].npc.character.age=core.CHARACTER_LIMITS.ageMax+1;}],
+  ['one who joined with a room outside the Mansion',joined,s=>house(s,{room:'room-1'})],
+  ['one who joined with a role outside the Mansion',joined,s=>house(s,{role:'wife'})],
+  ['one who joined from the Mansion without a room',joined,s=>house(s,{home:core.MANSION_TILE_ID})],
+  ['one who joined and still trains',joined,s=>house(s,{training:'combat'})],
   ['a guard nobody paid for',town,s=>{s.camp.leader={name:'Aldric',week:1};s.camp.plan={npcId:s.npcs[0].character.id,week:1,guarded:true};}],
   ['word nobody sent',held,s=>{s.camp.answer={kind:'word'};}],
   ['a scout nobody sent',held,s=>{s.camp.answer={kind:'scout'};}],
@@ -29,7 +36,7 @@ const rows:[string,()=>Session,(s:Session)=>void][]=[
   ['an answer in the report',held,s=>{s.camp.answer={kind:'ransom'};s.city.phase='report';}],
 ];
 it.each(rows)('refuses %s from a file and from the store, and keeps the text',(_name,make,damage)=>{
-  const good=make();if(good.camp.held.length)good.camp.event={week:1,kind:'men',npcId:id(good)};
+  const good=make();if(good.camp.held.some(row=>!row.joined))good.camp.event={week:1,kind:'men',npcId:id(good)};
   const saved=serializeCharacterLifeSave(good);expect(saved.success).toBe(true);
   const bad=structuredClone(good);damage(bad);expect(serializeCharacterLifeSave(bad)).toMatchObject({success:false,error:{code:'INVALID_SAVE_STATE'}});
   if(!saved.success)throw Error('unreachable');const file=JSON.parse(saved.text) as {state:Session};damage(file.state);const text=JSON.stringify(file);
