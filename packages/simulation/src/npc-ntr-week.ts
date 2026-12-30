@@ -9,7 +9,7 @@ type Session = CharacterLifeSessionState;
 // What this End Week's resolved events did, for the body step that follows.
 export interface NtrWeekTally { cityGain: number; harassed: Map<string, SexPart>; encounters: Set<string> }
 const clamp = (value: number) => Math.min(100, Math.max(0, Math.trunc(value)));
-const laneOrder: LaneId[] = ['strangers', 'r1', 'r2', 'r3'];
+const laneOrder: LaneId[] = ['strangers', 'r1', 'r2', 'r3', 'leader'];
 function gain(meter: { live: number; core: number }, amount: number): void {
   meter.live = clamp(meter.live + amount);
   meter.core = clamp(meter.core + Math.floor(amount * NPC_NTR.coreSharePercent / 100));

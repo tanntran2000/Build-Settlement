@@ -38,6 +38,7 @@ export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
       ids.add(regular.id); names.add(regular.name);
     }
     const ordered = laneOrder.filter(id => id === 'strangers' || ids.has(id));
+    if (lanes.some(lane => lane && typeof lane === 'object' && Object.getOwnPropertyDescriptor(lane,'id')?.value === 'leader')) ordered.push('leader');
     if (raw.doorstep !== null && (!hasWeeklyKeys(raw.doorstep, ['week', 'laneId', 'colour']) ||
         raw.doorstep.week !== week - 1 || week < 2 || !known(raw.doorstep.laneId, ordered) ||
         !(raw.doorstep.colour === null || isLipstickColour(raw.doorstep.colour)))) return false;
@@ -62,7 +63,7 @@ export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
       cardIds.add(card.id);
     }
     if (!map(raw.boundaries)) return false;
-    return Object.entries(raw.boundaries).every(([id, boundary]) => ordered.includes(id) &&
+    return Object.entries(raw.boundaries).every(([id, boundary]) => id !== 'leader' && ordered.includes(id) &&
       hasWeeklyKeys(boundary, ['harassment', 'encounter']) && typeof boundary.harassment === 'boolean' && typeof boundary.encounter === 'boolean');
   } catch { return false; }
 }

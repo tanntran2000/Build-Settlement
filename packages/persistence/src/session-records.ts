@@ -1,4 +1,4 @@
-import { V23_RULESET, upgradeV23City, upgradeV23NpcRows } from './upgrade-v23.js';
+import { V23_RULESET, hasPreCampActions, upgradeV23City, upgradeV23NpcRows } from './upgrade-v23.js';
 import { emptyCamp, isCamp } from '@haven/core';
 import { V22_RULESET, upgradeV22City, upgradeV22NpcRows } from './upgrade-v22.js';
 import {
@@ -242,7 +242,7 @@ export function recordsToSession(records: StoredRecord[]): CharacterLifeSessionS
     try {
       const v = r.value as { kind: string; player: PlayerCharacter; npc: WorldNpc; order: number; profile: CharacterProfile; profileOrder: number };
       if (!v || !v.profile || v.profile.id !== r.id) bad(r);
-      if (v.kind === 'player') { if (player || !validPlayer(v.player) || v.player.character.id !== r.id || !isCharacterProfile(v.profile,v.player.character)) bad(r); player = v.player; }
+      if (v.kind === 'player') { if (player || !validPlayer(v.player) || (v22 || v23) && !hasPreCampActions(v.player) || v.player.character.id !== r.id || !isCharacterProfile(v.profile,v.player.character)) bad(r); player = v.player; }
       else if (v.kind === 'npc') {
         // Recover only on an owned plain-data NPC, never on the source store row.
         const npc = (current || v22 || v23 || v21 || v20 || v19 || v18 ? captureSaveData(v.npc) : v.npc) as WorldNpc;

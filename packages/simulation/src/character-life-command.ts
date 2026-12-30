@@ -1,4 +1,4 @@
-import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, settlePostLeads, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
+import { allCampNpcs, hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, settlePostLeads, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
   SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
@@ -22,9 +22,11 @@ import { runInteractionWeek } from './npc-interaction-week.js';
 import { dropNpcBonds } from './npc-bonds-week.js';
 import { closeOpenScene, executeLipstickCommand, LIPSTICK_COMMAND_TYPES, type LipstickCommandType } from './npc-lipstick-command.js';
 import { executeWanderCommand, WANDER_COMMAND_TYPES, type WanderCommandType } from './npc-wander-command.js';
+import { CAMP_COMMAND_TYPES, executeCampCommand, type CampCommandType } from './camp-command.js';
+import { runCampWeek } from './camp-week.js';
 
 export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
-  | WanderCommandType | LipstickCommandType | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+  | CampCommandType | WanderCommandType | LipstickCommandType | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'SET_POST_LEAD' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
 export type CharacterLifeCommandResult =
   | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
@@ -45,6 +47,10 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
   if (!raw || typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
   if (type === 'ENACT_LAW' && Object.hasOwn(raw, 'lobby')) raw.lobby = plainFields(raw.lobby);
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+  if (CAMP_COMMAND_TYPES.includes(type as CampCommandType)) {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executeCampCommand(session, raw);
+  }
   if (WANDER_COMMAND_TYPES.includes(type as WanderCommandType)) {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executeWanderCommand(session, raw);
@@ -129,7 +135,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
     const workedAt = context?.workedAt;
     const worked = workedAt && new Set(workedAt.keys());
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'SET_POST_LEAD' || type === 'MOVE_NPC_HOME'
-      ? (session.player.actions.pending
+      ? (session.camp.held.length ? executeWorldNpcCommand(world, raw, session.player.actions.pending?.npcId, session.camp.held) : session.player.actions.pending
         ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
         : executeWorldNpcCommand(world, raw))
       : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, context,
@@ -190,6 +196,8 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       const promoted = settlePostLeads(next.npcs, next.city);
       if (promoted.length) report = Object.freeze({...report, newLeads: [...(report.newLeads ?? []), ...promoted.map(npcId => ({npcId,tileId:next.npcs.find(npc=>npc.character.id===npcId)!.postTileId!}))]});
       const interactionWeek = runInteractionWeek(next, { week, seed: worldSeed, worked, workedAt });
+      const camp = runCampWeek(next, { week, seed: worldSeed, away: [] });
+      if (camp) report = Object.freeze({ ...report, camp });
       if (interactionWeek.recovered.length) {
         const npcLife = { ...(report.npcLife ?? { exhausted: [], recovered: [], birthdays: [] }),
           recovered: [...new Set([...(report.npcLife?.recovered ?? []), ...interactionWeek.recovered])].sort() };
@@ -245,12 +253,12 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       const after = purse.levyPaidMilli > 0
         ? Object.freeze({ ...report.after, gold: report.after.gold - purse.levyPaidMilli }) : report.after;
       report = Object.freeze({ ...report, after, purse: robbery ? Object.freeze({ ...purse, robbery }) : purse });
-      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, next.npcs,
+      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, allCampNpcs(next),
         wifeSaved ? { kind: 'died', id: wifeSaved.id, name: wifeSaved.name } : undefined);
-      if (wifeSaved && !hasAcquisitionRosterProof(next.city, next.npcs)) throw Error('The Wife departure could not be recorded.');
+      if (wifeSaved && !hasAcquisitionRosterProof(next.city, allCampNpcs(next))) throw Error('The Wife departure could not be recorded.');
     } else if (type === 'BUILD' || type === 'REPLACE' || type === 'SET_ENABLED') {
       const { week, worldMetadata: { worldSeed } } = next.city.world;
-      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, next.npcs);
+      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, allCampNpcs(next));
     }
     if (isLiveCharacterLifeSessionState(next)) return { ...result, next, ...(report ? { report } : {}) };
   } catch { return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.'); }

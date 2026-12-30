@@ -6,7 +6,7 @@ import { INTERACTION_ACTIONS, type NpcInteraction, type PlayerActionLog } from '
 const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
 const id = (value: unknown): value is string => typeof value === 'string' && value.length > 0 && value.length <= 64 && value.trim() === value;
 const action = (value: unknown) => typeof value === 'string' && (INTERACTION_ACTIONS as readonly string[]).includes(value);
-const logAction = (value: unknown) => action(value) || ['training', 'request', 'ntrChoose', 'bathe', 'sceneFollow', 'goOut', 'visit', 'persuade'].includes(value as string);
+const logAction = (value: unknown) => action(value) || ['training', 'request', 'ntrChoose', 'bathe', 'sceneFollow', 'goOut', 'visit', 'persuade', 'campGuard'].includes(value as string);
 const outcomes = ['done', 'refused', 'refusalAccepted', 'forced', 'forceFailed'];
 const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'];
 

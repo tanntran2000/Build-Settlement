@@ -1,5 +1,5 @@
 import {
-  settlePostLeads, ACQUISITION_SOURCES, acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, emptyAcquisition,
+  settlePostLeads, NPC_CAMP, ACQUISITION_SOURCES, acquisitionEnabled, acquisitionNpc, auctionOpeningMilli, auctionRivals, emptyAcquisition,
   emptyHouseholdReport, generateNpc, hasWeeklyKeys, homeBeds, homeResidents, mansionRecruitment, MANSION_TILE_ID, isAcquisitionSource, isAuctionSource,
   isLiveCharacterLifeSessionState, lordTraitTier, marketNpcName, NPC_BONDS, npcSellMilli, npcValueMilli, P7B_TRIAL, playerRaise, returnEquippedToStorage,
   type AcquisitionSource, type AcquisitionState, type AuctionLot, type CharacterLifeSessionState, type HouseholdReport,
@@ -95,15 +95,16 @@ type AcquisitionRefusal = keyof typeof ACQUISITION_MESSAGES;
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
 const refusal = (code: AcquisitionRefusal): CharacterLifeCommandResult => fail(code, ACQUISITION_MESSAGES[code]);
 
-export function recruitmentSpace({ city, npcs }: CharacterLifeSessionState, home: string): { free: number; roomId: string | null } {
-  return home === MANSION_TILE_ID ? mansionRecruitment(city, npcs) : { free: homeBeds(city, home) - homeResidents(npcs, home), roomId: null };
+export function recruitmentSpace({ city, npcs, camp }: CharacterLifeSessionState, home: string): { free: number; roomId: string | null } {
+  return home === MANSION_TILE_ID ? mansionRecruitment(city, [...npcs, ...camp.held.filter(row => !row.joined).map(row => row.npc)])
+    : { free: Math.max(0, homeBeds(city, home) - homeResidents(npcs, home, camp.held)), roomId: null };
 }
 export function recruitCheck(session: CharacterLifeSessionState, home: string, price: number): { error: AcquisitionRefusal } | { roomId: string | null } {
   const { city, npcs } = session;
   if (city.world.settlements[city.world.activeSettlementId!].inventory.gold < price) return { error: 'NOT_ENOUGH_GOLD' };
   const space = recruitmentSpace(session, home);
   if (space.free <= 0) return { error: 'NO_BED' };
-  if (npcs.length >= P7B_TRIAL.npcCap) return { error: 'NPC_CAP' };
+  if (npcs.length + session.camp.held.length >= P7B_TRIAL.npcCap) return { error: 'NPC_CAP' };
   return { roomId: space.roomId };
 }
 function admit(next: CharacterLifeSessionState, generated: ReturnType<typeof acquisitionNpc>, home: string, roomId: string | null): void {
@@ -145,6 +146,10 @@ export function executeAcquisitionCommand(session: CharacterLifeSessionState, ty
       if (society.acquisition.week !== week) society.acquisition = { ...emptyAcquisition(), week };
       society.acquisition.departures.push({ kind: type === 'SELL_NPC' ? 'sold' : 'released', name: npc.character.name, id: npc.character.id });
       next.npcs.splice(index, 1);
+      if (next.camp.plan?.npcId === npc.character.id) {
+        next.camp.plan = null;
+        next.camp.nextPlanWeek = week + 1 + NPC_CAMP.kidnap.waitWeeks;
+      }
       dropNpcBonds(next, npc.character.id);
       next.profiles.splice(index, 1);
     } else {

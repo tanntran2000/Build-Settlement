@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import * as core from '@haven/core';
-import { NPC_TEST_KEYS, withNpcs } from '@haven/core/testing/npcs';
+import { NPC_TEST_KEYS, withNpcs, withoutV23 } from '@haven/core/testing/npcs';
 import { deserializeCharacterLifeSave, serializeCharacterLifeSave } from '../character-life-save.js';
 import { recordsToSession, sessionToRecords } from '../session-records.js';
 
@@ -36,6 +36,15 @@ function held() {
 }
 
 describe('G1.1 camp boundary', () => {
+  it.each([22,23])('refuses a camp action smuggled into a v%i log', version => {
+    const state = old(withNpcs(made(), NPC_TEST_KEYS));
+    state.player.actions.entries = [{seq:0,action:'campGuard',npcId:state.npcs[0].character.id,outcome:'done'}];
+    if (version === 22) withoutV23(state);
+    Reflect.set(state.city.society!,'rulesetId','tile-society-' + version);
+    const source = text(state,'tile-society-' + version);
+    expect(deserializeCharacterLifeSave(source)).toMatchObject({success:false,error:{code:'INCOMPATIBLE_SAVE'}});
+    expect(text(state,'tile-society-' + version)).toBe(source);
+  });
   it('checks camp data with a file#path diagnostic', () => {
     const validate = api('validateNpcCamp'), data = structuredClone(Reflect.get(core, 'NPC_CAMP'));
     expect(validate(data)).toEqual(data);

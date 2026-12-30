@@ -5,6 +5,7 @@ import { npcBeds } from '../trial/catalog.js';
 import type { TileTrialState } from '../trial/types.js';
 import { NPC_GENERATOR_CATALOG, P7B_TRIAL, type NpcSource } from './npc-generator.js';
 import type { WorldNpc } from './npc.js';
+import type { CampNpc } from '../camp/types.js';
 
 export type NpcStatus = 'slave' | 'servant' | 'lifelong';
 export interface NpcHousehold {
@@ -66,6 +67,6 @@ export function homeBeds(city: TileTrialState, tileId: string): number {
   return building ? npcBeds(building.typeId, building.level) : 0;
 }
 
-export function homeResidents(npcs: readonly WorldNpc[], tileId: string): number {
-  return npcs.filter(npc => npc.household.home === tileId).length;
+export function homeResidents(npcs: readonly WorldNpc[], tileId: string, held: readonly CampNpc[] = []): number {
+  return npcs.filter(npc => npc.household.home === tileId).length + held.filter(row => !row.joined && row.npc.household.home === tileId).length;
 }

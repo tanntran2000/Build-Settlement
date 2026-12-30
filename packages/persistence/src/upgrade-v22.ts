@@ -2,7 +2,7 @@ import { hasWeeklyKeys, isTileTrialState, isWorldSessionState, isNpcWorldSession
 import { captureSaveData } from './world-session-save.js';
 import { recoverV18NtrPlans } from './character-life-save.js';
 import { emptyCamp } from '@haven/core';
-import { upgradeV23NpcRows } from './upgrade-v23.js';
+import { hasPreCampActions, upgradeV23NpcRows } from './upgrade-v23.js';
 export const V22_RULESET = 'tile-society-22';
 type Data = Record<string, unknown>;
 const record = (raw: unknown): raw is Data => !!raw && typeof raw === 'object' && !Array.isArray(raw);
@@ -46,7 +46,7 @@ export function upgradeV22Session(raw: unknown, week: number, recover = false): 
     return null;
   return convert(raw, copy => hasWeeklyKeys(copy, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) &&
     record(copy.city) && record(copy.city.world) && copy.city.world.week === week &&
-    city(copy.city) && upgradeV22NpcRows(copy.npcs) && !!(copy.camp = emptyCamp()),
+    hasPreCampActions(copy.player) && city(copy.city) && upgradeV22NpcRows(copy.npcs) && !!(copy.camp = emptyCamp()),
     (copy): copy is CharacterLifeSessionState => recover
       ? recoverV18NtrPlans(copy, isCharacterLifeSessionState) : isCharacterLifeSessionState(copy));
 }

@@ -1,5 +1,5 @@
 import type { HomeRobberyReport } from '@haven/core';
-import { WANDER_TEXT } from '@haven/core';
+import { NPC_CAMP_TEXT, WANDER_TEXT } from '@haven/core';
 import { formatMilli } from './milli-format.js';
 
 export function signedMilli(amount: number): string {
@@ -13,5 +13,5 @@ export function homeRobberyReportText(robbery: Readonly<HomeRobberyReport>): str
     formatMilli(robbery.excessMilli) + ' Money at risk';
 }
 
-export const INTERACTION_LABELS = { ...WANDER_TEXT.labels, talk: 'Talk', gift: 'Gift', date: 'Date', intimacy: 'Intimacy', praise: 'Praise', discipline: 'Discipline', orderRest: 'Order rest', request: 'Request', training: 'Training', ntrChoose: 'Outside choice', bathe: 'Bathe', sceneFollow: 'Follow' } as const;
+export const INTERACTION_LABELS = { ...WANDER_TEXT.labels, campGuard: NPC_CAMP_TEXT.guardAction, talk: 'Talk', gift: 'Gift', date: 'Date', intimacy: 'Intimacy', praise: 'Praise', discipline: 'Discipline', orderRest: 'Order rest', request: 'Request', training: 'Training', ntrChoose: 'Outside choice', bathe: 'Bathe', sceneFollow: 'Follow' } as const;
 export const INTERACTION_OUTCOMES = { done: 'Done', refused: 'Refused', refusalAccepted: 'Refusal accepted', forced: 'Forced', forceFailed: 'Force failed' } as const;

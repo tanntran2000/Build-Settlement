@@ -96,4 +96,5 @@ export { validateNpcPosts } from './data/validate.js';
 export * from './camp/types.js';
 export * from './camp/catalog.js';
 export * from './camp/invariants.js';
+export * from './camp/rules.js';
 export { validateNpcCamp } from './data/validate.js';
