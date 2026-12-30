@@ -84,7 +84,7 @@ export function isCamp(raw: unknown, city: TileTrialState, npcs: readonly WorldN
           row.npc.household.home !== MANSION_TILE_ID && row.npc.household.role !== null ||
           !row.npc.raiders || row.npc.raiders.homeWeek !== null || row.npc.raiders.inside || row.npc.raiders.patient !== null || row.npc.raiders.healed !== 0 ||
           !row.npc.ntr.lanes.some(l => l.id === 'leader') || row.npc.postTileId !== null ||
-          row.npc.ntr.planned !== null || row.npc.ntr.confrontations.length > 0 || row.npc.household.notice !== null ||
+          row.npc.ntr.planned !== null || row.npc.ntr.doorstep !== null || row.npc.ntr.confrontations.length > 0 || row.npc.household.notice !== null ||
           ids.has(row.npc.character.id) || names.has(row.npc.character.name) || row.joined !== (row.npc.raiders.hold === NPC_CAMP.joined.at)) return false;
       ids.add(row.npc.character.id); names.add(row.npc.character.name);
       const npcId = row.npc.character.id;
@@ -98,7 +98,8 @@ export function isCamp(raw: unknown, city: TileTrialState, npcs: readonly WorldN
     const captives = camp.held.filter(row => !row.joined);
     if (captives.length > NPC_CAMP.kidnap.heldMax || camp.held.filter(row => row.joined).length > NPC_CAMP.kidnap.joinedMax ||
         held.length > 0 && camp.leader === null || !hasCampBedReservations(camp, city, npcs)) return false;
-    if (camp.plan !== null && (!hasWeeklyKeys(camp.plan, ['npcId', 'week', 'guarded']) || !text(camp.plan.npcId) ||
+    if (camp.plan !== null && (captives.length > 0 || camp.held.filter(row => row.joined).length >= NPC_CAMP.kidnap.joinedMax ||
+        !hasWeeklyKeys(camp.plan, ['npcId', 'week', 'guarded']) || !text(camp.plan.npcId) ||
         !npcs.some(n => n.character.id === camp.plan!.npcId) || !count(camp.plan.week) ||
         camp.plan.week !== city.world.week || typeof camp.plan.guarded !== 'boolean')) return false;
     if (camp.event !== null && (!hasWeeklyKeys(camp.event, ['week', 'kind', 'npcId']) ||
