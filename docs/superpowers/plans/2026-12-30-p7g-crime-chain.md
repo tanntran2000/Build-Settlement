@@ -154,6 +154,20 @@ Step 0 of each PR confirms this list or names what is missing.
 - [ ] The guard bot knows `CAMP_GUARD` and `CAMP_ANSWER`; `GUARD_BOT_CAMP=1` starts with a held NPC, a Barracks and `enabled` true. The ordinary bot keeps every draw.
 - [ ] **Before G5, at the exact final head:** ordinary bot 500 seeds × 2 difficulties × 104 weeks; camp bot 500 seeds × 2 × 104 weeks; sameness 40 seeds × 30 weeks against `main`; End Week on TUF and in the cloud against `main`; save size; first download.
 
+### Clarifications after G1 Step 0
+
+**Approval:** the owner (Tân), 2026-12-30, verbatim: "Duyệt file và test G1". It covers the files of `carry-over/p7g-g1-local/step-0/files.tsv` (mailbox `5e88793e`), every change of an existing test in `changed-assertions.md` there, the texts below, one PR of about 2,300 changed lines instead of 2,000, and points 1 to 7.
+
+1. **One PR.** G1 is not split. A first half would take NPCs with no way to bring them back.
+2. **First download.** The trial left 90 B below the limit. The rules of `core/src/data/validate.ts` ship with the game although only the build reads them. `"sideEffects": false` in the `package.json` of core, simulation, persistence and content lets the bundler drop them: 249,918 → 247,982 B in the cloud, with 6,846 unit tests and the full smoke of 777 green. No code moves.
+3. **G2 starts by making room.** `CharacterProfile` (about 7,000 B) and `PotionPanel` (about 3,100 B) become panels that load when they are opened, as the others do. G2 Step 0 names the tests this touches.
+4. **Worn out** is one function, `isWornOut(npc, week)`, in `core/src/camp/`, read by every place that asks today.
+5. **The NPC who leads an attack** does no post or Mansion work that week. Her ordinary weekly life runs, with the Stress of a working week.
+6. **Money** was measured in a town whose workers were first released to fit today's workforce rule. Levy 10 % brings about 6.4 Money a week, 20 % about 11.3. The first ransom (60) needs 4 to 5 weeks; the Hospital (12 a week) costs more than either Levy brings. The numbers stay TRIAL.
+7. **Guard bot:** the lane `leader` is allowed only for an NPC with `raiders`.
+
+**Texts of G1** (`npc-camp-text.json`), besides the two in the spec: the table in `step-0/texts.md`, with its two later wordings: sold "{name} was sold at half her value.", nextMen "His men plan a day of hard labour for {name} next week.". `guardedMissing` reads "She had already left. Nobody was taken."
+
 ## PR G2: home again
 
 - [ ] **Step 0** as in G1.
