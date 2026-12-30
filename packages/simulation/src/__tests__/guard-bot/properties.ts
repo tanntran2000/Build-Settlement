@@ -205,7 +205,10 @@ export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailu
       const ntr = npc.ntr, week = state.city.world.week;
       const regularIds = ntr.regulars.map(man => man.id), laneIds = ntr.lanes.map(lane => lane.id);
       const expected = ['strangers', 'r1', 'r2', 'r3'].filter(id => id === 'strangers' || regularIds.includes(id as typeof regularIds[number]));
-      if(laneIds.includes('leader'))expected.push('leader');
+      if(laneIds.includes('leader')) {
+        if(!npc.raiders)return invalid();
+        expected.push('leader');
+      }
       if (ntr.regulars.length > NPC_NTR.regulars.max || new Set(regularIds).size !== regularIds.length ||
           new Set(ntr.regulars.map(man => man.name)).size !== ntr.regulars.length ||
           ntr.regulars.some(man => !['r1', 'r2', 'r3'].includes(man.id) || !man.name.trim() || man.name.length > 64 ||
