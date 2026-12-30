@@ -9,7 +9,7 @@ Report at `75b9b2ea`, `VERDICT: FAIL`. Both findings are accepted and reproduced
 
 **Why it was missed:** the damage run of the Orchestrator changed only the camp record in a town without bonds between a resident and a captive, and the random runs answered every refusal before a camp command. Two new runs cover this:
 
-- **Every command in every camp situation:** nobody taken yet, held, joined, both, warned, guarded; each with an open refusal, scene, notice, confrontation, robbery or meeting, and with no action point left. The unfixed head shows your P2 for all three commands.
+- **Every command in every camp situation:** held, joined, both, warned, guarded; each with an open refusal, scene, notice, confrontation, robbery or meeting, and with no action point left. The unfixed head shows your P2 for all three commands.
 - **One damaged value anywhere in the save**, not only in the camp, in a town with bonds across the two lists. Each save that loads must survive the return and the next step. The unfixed head shows your P1.
 
 With the trial fix: about 114,000 commands without an execution error; 64,306 damaged values, 8,495 loaded, none blocks the week through the camp; 2,400 weeks with 641 returns, no error; 6,916 of 6,916 unit tests.
