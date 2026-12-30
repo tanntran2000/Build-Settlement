@@ -27,6 +27,7 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 1. **Brainwashing and betrayal** (2026-12-30), verbatim: "ngoài việc đó ra thì nếu như NPC bị corrupt quá nhiều lần từ raider + ở lâu ngày ko đc giải cứu thì việc cố ấy bị tẩy não để theo phe cướp càng cao. Lúc này sẽ tăng tỉ lệ % thành công của event cướp lên Player (nhưng phải vừa đủ đừng để quá mạnh) / Sau khi đc player cứu về thì phải có phương án chữa trị tâm lý nếu ko các event cướp tới khả năng cô ấy phản bội sẽ tăng (mở cửa thành, chỉ dẫn cướp,...) Điều này khiến gây tổn hại nghiêm trọng đến binh lính"
 2. **Treatment after a rescue** (2026-12-30), verbatim: "A. Ở bên và Hospital". The Player spends action points with her (talk, care, rest from work); a Hospital with an NPC skilled in medicine makes it faster. Treatment works without a Hospital, only slower.
 3. **Price of the treatment** (2026-12-30, refines 2), verbatim: "chữa trị Hospital sẽ tốn phí và cao. Player có thể tự chữa trị miễn phí bằng cách xây dựng relationship bằng đi date, quan hệ tình dục nhẹ nhàng,.... NPC sẽ dần dẫn theo Player trở lại (cách này rất chậm nhưng miễn phí)". Two roads: the Hospital is fast and costs much Gold; the Player's own time with her costs no Gold and is very slow.
+4. **The rescue** (2026-12-30), verbatim: "cả 3 phương án đi / khi mang lính đi thì có thể chọn dựa trên số lính ở trại. Lính càng nhiều + tinh nhuệ thì tỉ lệ thành công càng thăng và ngược lại". The three ways offered were: scout for the camp and then attack; attack at once; send an NPC skilled in combat to lead. The soldiers come from the Barracks; more soldiers and better trained ones raise the chance.
 
 ## Proposed by Claude, not approved yet
 
@@ -34,6 +35,9 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 - After a rescue the hold stays until it is treated. While it stays, a raid can bring a betrayal: she opens the gate or shows the way. The higher the hold, the higher the chance.
 - Both roads can run together. TRIAL: from a hold of 80, about 6 to 8 weeks with the Hospital and about 16 to 20 weeks without. The Player's own road still costs action points.
 - Date and Intimacy count only when she agrees, with today's consent. Force never heals: it raises the hold.
+- The three ways are one action: scouting is optional and adds to the chance, an NPC leader is optional and adds more, and the attack can start in any week. A trained soldier counts as two. The chance stays between 10 % and 90 %; the screen shows it with the expected losses.
+- Soldiers who are out give no Security that week. A lost attack kills some of them, the bandits move the camp and the scouting starts again. A leader can be wounded or taken in a lost attack; she is asked about before the attack.
+- Ransom stays as a sure way: dear, and it makes the bandits stronger.
 - A betrayal doubles the soldiers killed in that raid (today 1 to 3) and trained soldiers save nobody in it. A warning line always comes first.
 
 ## Open
