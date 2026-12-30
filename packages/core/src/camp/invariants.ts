@@ -4,6 +4,7 @@ import { isCharacterProfile } from '../character/validate.js';
 import { CHARACTER_LIMITS, PLAYER_CHARACTER_ID } from '../character/catalog.js';
 import { createNpcValidationIndex, isWorldNpcRecord, type WorldNpc } from '../world/npc.js';
 import { isNpcBondList } from '../bonds/invariants.js';
+import type { NpcBond } from '../bonds/types.js';
 import { barracksCounts } from '../posts/rules.js';
 import { homeBeds } from '../world/npc-household.js';
 import { P7B_TRIAL } from '../world/npc-generator.js';
@@ -39,6 +40,14 @@ export function hasCampActionProof(camp: Camp, actions: PlayerActionLog, week: n
   const paid = (action: LogAction, npcId: string | null) => actions.entries.some(e => e.action === action && e.npcId === npcId && e.outcome === 'done');
   return (!camp.plan?.guarded || paid('campGuard', camp.plan.npcId)) &&
     (camp.answer?.kind !== 'word' || paid('campWord', null)) && (camp.answer?.kind !== 'scout' || paid('campScout', null));
+}
+
+export function hasCampBondProof(camp: Camp, bonds: readonly NpcBond[], npcs: readonly WorldNpc[]): boolean {
+  const carried = camp.held.flatMap(row => row.bonds);
+  if (!carried.length) return true;
+  const ids = [...npcs.map(n => n.character.id), ...camp.held.map(row => row.npc.character.id), ...carried.flatMap(b => [b.a, b.b])];
+  const people = [...new Set(ids)].map(id => ({ character: { id } })) as WorldNpc[];
+  return isNpcBondList([...bonds, ...carried], people);
 }
 
 // Missing/replaced homes retain a reservation, but cannot host a new resident.
