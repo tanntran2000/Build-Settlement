@@ -265,6 +265,7 @@ async function uiParity(page: Page, o: Observation, fullReport: Readonly<TileTri
     } else if (o.freeManagerSlots.length) {
       const slots = card.getByLabel(`Manager post for ${npc.name}`, { exact: true });
       const free = slots.locator('option:not([disabled])'), full = slots.locator('option[disabled]');
+      await expect(free).toHaveCount(o.freeManagerSlots.length);
       expect(await free.evaluateAll(options => options.map(o => (o as HTMLOptionElement).value))).toEqual(o.freeManagerSlots.map(s => s.tileId));
       for (const [i, slot] of o.freeManagerSlots.entries()) {
         const text = await free.nth(i).textContent(), place = slot.label.replace('Manager — ', '');

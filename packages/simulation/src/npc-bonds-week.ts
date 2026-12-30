@@ -78,6 +78,15 @@ export function runBondStep(session: CharacterLifeSessionState, input: { week: n
     degree.set(bond.a, degree.get(bond.a)! + 1);
     degree.set(bond.b, degree.get(bond.b)! + 1);
   }
+  // Carried bonds stay frozen, but reserve their live endpoint's degree and lover.
+  // Otherwise a new bond made during captivity can make her return invalid.
+  const present = new Set([...npcs.keys(), ...session.camp.held.map(row => row.npc.character.id)]);
+  const carried = [...new Map(session.camp.held.flatMap(row => row.bonds)
+    .filter(bond => present.has(bond.a) && present.has(bond.b) && !before.has(pairKey(bond.a, bond.b)))
+    .map(bond => [pairKey(bond.a, bond.b), bond])).values()];
+  for (const bond of carried) for (const id of [bond.a, bond.b]) {
+    if (degree.has(id)) degree.set(id, degree.get(id)! + 1);
+  }
   const pairs: [string, string][] = [];
   for (let i = 0; i < ordered.length; i++) for (let j = i + 1; j < ordered.length; j++) {
     const a = ordered[i], b = ordered[j];
@@ -112,7 +121,7 @@ export function runBondStep(session: CharacterLifeSessionState, input: { week: n
     bond.rivalry = clamp(bond.rivalry + (rise > 0 ? rise : rules.rivalDecay));
     if (bond.lovers && bond.closeness < rules.lovers.endBelow) bond.lovers = false;
   }
-  const paired = new Set(session.bonds.filter(bond => bond.lovers).flatMap(bond => [bond.a, bond.b]));
+  const paired = new Set([...session.bonds, ...carried].filter(bond => bond.lovers).flatMap(bond => [bond.a, bond.b]));
   const canonical = [...session.bonds].sort(pairOrder);
   for (const bond of canonical) {
     if (bond.lovers || bond.closeness < rules.lovers.closenessMin || paired.has(bond.a) || paired.has(bond.b) ||
