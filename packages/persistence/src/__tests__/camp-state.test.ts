@@ -28,6 +28,7 @@ function held() {
   const state = withNpcs(made(), NPC_TEST_KEYS);
   const npc = state.npcs.shift()!, profile = state.profiles.shift()!;
   Reflect.set(npc, 'raiders', api('emptyRaiders')());
+  npc.ntr.lanes.push({ id: 'leader', live: 0, core: 0 });
   const camp = api('emptyCamp')();
   camp.leader = { name: 'Aldric', week: 1 };
   camp.held.push({ npc, profile, bonds: [], week: 1, mistreated: 0, joined: false });
