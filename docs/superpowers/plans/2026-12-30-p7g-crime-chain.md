@@ -166,6 +166,8 @@ Step 0 of each PR confirms this list or names what is missing.
 6. **Money** was measured in a town whose workers were first released to fit today's workforce rule. Levy 10 % brings about 6.4 Money a week, 20 % about 11.3. The first ransom (60) needs 4 to 5 weeks; the Hospital (12 a week) costs more than either Levy brings. The numbers stay TRIAL.
 7. **Guard bot:** the lane `leader` is allowed only for an NPC with `raiders`.
 
+8. **Lockfile.** The required CI of #172 stopped at `npm audit`: GHSA-p9q2-3w37-w9wr, moderate, `minimatch` 11.0.0 to 11.0.24, a development dependency of ESLint that `main` has too. Owner (Tân), 2026-12-30, verbatim: "Cho cập nhật minimatch trong PR #172". Only `package-lock.json` changes: `minimatch` 11.0.25, `@isaacs/nonrecursive-glob-match` 1.1.13, `brace-expansion` 5.1.6.
+
 **Texts of G1** (`npc-camp-text.json`), besides the two in the spec: the table in `step-0/texts.md`, with its two later wordings: sold "{name} was sold at half her value.", nextMen "His men plan a day of hard labour for {name} next week.". `guardedMissing` reads "She had already left. Nobody was taken."
 
 ## PR G2: home again
