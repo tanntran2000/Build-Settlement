@@ -24,4 +24,8 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 
 ## Decisions
 
-None yet.
+1. **Brainwashing and betrayal** (2026-12-30), verbatim: "ngoài việc đó ra thì nếu như NPC bị corrupt quá nhiều lần từ raider + ở lâu ngày ko đc giải cứu thì việc cố ấy bị tẩy não để theo phe cướp càng cao. Lúc này sẽ tăng tỉ lệ % thành công của event cướp lên Player (nhưng phải vừa đủ đừng để quá mạnh) / Sau khi đc player cứu về thì phải có phương án chữa trị tâm lý nếu ko các event cướp tới khả năng cô ấy phản bội sẽ tăng (mở cửa thành, chỉ dẫn cướp,...) Điều này khiến gây tổn hại nghiêm trọng đến binh lính"
+
+## Open
+
+- What the Player does each week while she is held. Claude recommended one event a week with choices. The owner's answer above starts with "ngoài việc đó ra" (besides that) and names no option; Claude reads it as yes and told the owner so, to be corrected if wrong.
