@@ -174,6 +174,8 @@ Step 0 of each PR confirms this list or names what is missing.
    - An NPC with an open renewal notice, or a servant in the last week of her contract, cannot lead (`NPC_BUSY`).
    - An unposted leader has the Stress of a working week too (point 5).
    - A captive always has the lane `leader`; an NPC without `raiders` never has it. Dates in the future, an answer without its action point in the log and a sale of someone who has not joined are refused in a save.
+   - Found by the Orchestrator at `b4637d67`: a captive who has joined holds no bed, so the Mansion check never saw her room, role and training, and no check saw a captive's age. A wrong value loaded and stopped End Week on her return. The row of every captive is now checked for them.
+   - The test of the camp bot over twenty weeks gets the time limit of its sibling in `guard-bot.test.ts`, 20 seconds. It takes over 5 on a busy machine. What it checks stays the same.
    - That a ransom was paid cannot be proved from a save without a new field. It stays as it is: whoever edits a save can edit the Purse as easily.
 
 **Texts of G1** (`npc-camp-text.json`), besides the two in the spec: the table in `step-0/texts.md`, with its two later wordings: sold "{name} was sold at half her value.", nextMen "His men plan a day of hard labour for {name} next week.". `guardedMissing` reads "She had already left. Nobody was taken."
