@@ -1,4 +1,4 @@
-import { raidLosses, trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
+import { raidLosses, trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, NPC_CAMP, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
 import { releaseSocietyWorkers } from './society-facilities.js';
 
 interface PreparedCrime {
@@ -14,7 +14,7 @@ interface PreparedCrime {
 // and application can change Authority and satisfaction, which consume no draws.
 export function prepareCrimeWeek(s:TileTrialState, fundedTileIds:ReadonlySet<string>, rng:()=>number, ctx?:ItemWeekContext):PreparedCrime {
  const society=s.society!,order=society.order;
- const chancePercent=crimeChancePercent(order.crime,idleWatchHouse(s,fundedTileIds,ctx?.posts));
+ const chancePercent=crimeChancePercent(order.crime,idleWatchHouse(s,fundedTileIds,ctx?.posts),ctx?.campJoined);
  const plan:PreparedCrime={chancePercent,event:null,goldLossMilli:0};
  if(rng()*100>=chancePercent)return plan;
  const soldiers=societySoldiers(s);
@@ -35,7 +35,7 @@ export function prepareCrimeWeek(s:TileTrialState, fundedTileIds:ReadonlySet<str
   plan.goldLossMilli=target.key==='gold'?loss:0;
   plan.applyRobbery=()=>target.set(target.get()-loss);
  }else if(kind==='assassination'){
-  plan.foiled=rng()*100<order.security;
+  plan.foiled=rng()*100<Math.max(0,order.security-(ctx?.campJoined??0)*NPC_CAMP.joined.foil);
   if(!plan.foiled&&order.crime>=C.fatal.minCrime&&order.security<C.fatal.maxSecurity)plan.fatalRoll=rng();
  }
  return plan;

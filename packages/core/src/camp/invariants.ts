@@ -53,7 +53,7 @@ export function isCamp(raw: unknown, city: TileTrialState, npcs: readonly WorldN
           !count(row.week) || row.week < 1 || row.week > city.world.week || !count(row.mistreated) || typeof row.joined !== 'boolean') return false;
       const home = row.npc && typeof row.npc === 'object' ? Object.getOwnPropertyDescriptor(row.npc, 'household')?.value?.home : undefined;
       const beds = new Map(index!.beds); if (text(home)) beds.set(home, 1);
-      if (!isWorldNpcRecord(row.npc, city, { ...index!, beds }) || !isCharacterProfile(row.profile, row.npc.character) ||
+      if (!isWorldNpcRecord(row.npc, city, { ...index!, beds }, row.week) || !isCharacterProfile(row.profile, row.npc.character) ||
           !row.npc.raiders || row.npc.raiders.homeWeek !== null || row.npc.postTileId !== null ||
           row.npc.ntr.planned !== null || row.npc.ntr.confrontations.length > 0 || row.npc.household.notice !== null ||
           ids.has(row.npc.character.id) || names.has(row.npc.character.name) || row.joined !== (row.npc.raiders.hold === NPC_CAMP.joined.at)) return false;

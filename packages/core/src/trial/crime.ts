@@ -1,3 +1,4 @@
+import { NPC_CAMP } from '../camp/catalog.js';
 import tuningJson from '../data/tuning.json' with { type: 'json' };
 import { deepFreeze, shipped } from '../data/freeze.js';
 import type { validateTuning } from '../data/validate.js';
@@ -8,7 +9,7 @@ import { NPC_POSTS } from '../posts/catalog.js';
 import { societySoldiers, trainedSoldiers } from './order.js';
 
 export const CRIME_TRIAL = deepFreeze(shipped<ReturnType<typeof validateTuning>>(tuningJson).CRIME_TRIAL);
-export function crimeChancePercent(crime: number, idleWatchHouse = false): number { return CRIME_TRIAL.baseChance + Math.trunc(crime / 2) + (idleWatchHouse ? CRIME_TRIAL.idleWatchHouse : 0); }
+export function crimeChancePercent(crime: number, idleWatchHouse = false, joined = 0): number { return CRIME_TRIAL.baseChance + Math.trunc(crime / 2) + (idleWatchHouse ? CRIME_TRIAL.idleWatchHouse : 0) + joined * NPC_CAMP.joined.crimeChance; }
 export function crimeSeverity(crime: number): 'minor' | 'serious' | 'severe' {
  return crime <= CRIME_TRIAL.bands.minorMax ? 'minor' : crime <= CRIME_TRIAL.bands.seriousMax ? 'serious' : 'severe';
 }

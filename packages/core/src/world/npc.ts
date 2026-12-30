@@ -87,8 +87,8 @@ export function isHistoricalHouseholdNpcList(raw: unknown, city: TileTrialState)
   return validNpcList(raw, city, true);
 }
 
-export function isWorldNpcRecord(raw: unknown, city: TileTrialState, index?: NpcValidationIndex): raw is WorldNpc {
-  return validNpcList([raw], city, false, false, index);
+export function isWorldNpcRecord(raw: unknown, city: TileTrialState, index?: NpcValidationIndex, heldSince?: number): raw is WorldNpc {
+  return validNpcList([raw], city, false, false, index, true, heldSince);
 }
 
 // Called only after a refused complete roster. Prefixes omit the lead requirement:
@@ -112,7 +112,7 @@ export function firstInvalidWorldNpcId(npcs: readonly WorldNpc[], city: TileTria
 }
 
 function validNpcList(raw: unknown, city: TileTrialState, historical: boolean, complete = true,
-  index?: NpcValidationIndex, requireLeads = true): boolean {
+  index?: NpcValidationIndex, requireLeads = true, heldSince?: number): boolean {
   try {
     const list = readDenseArray(raw);
     if (!list || list.length > P7B_TRIAL.npcCap) return false;
@@ -129,7 +129,7 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean, c
           !(npc.intent === null || isNpcIntent(npc.intent) && npc.intent.week <= city.world.week) ||
           !isNpcArc(npc.arc) || npc.arc.stageWeek > city.world.week ||
           !(npc.secret === null || isNpcSecret(npc.secret) && npc.secret.sinceWeek <= city.world.week) ||
-          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week) ||
+          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week, heldSince) ||
           !Object.values(npc.condition.gear).every(worn => worn === null || worn.itemId < (city.society?.items.nextItemId ?? 1)))) return false;
       const household = npc.household;
       const validateHousehold = historical ? isHistoricalNpcHousehold : isNpcHousehold;

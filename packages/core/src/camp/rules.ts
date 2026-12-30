@@ -16,6 +16,13 @@ export function kidnapEligible(session: Pick<CharacterLifeSessionState, 'city'>,
 export function allCampNpcs(session: Pick<CharacterLifeSessionState, 'npcs' | 'camp'>): WorldNpc[] {
   return [...session.npcs, ...session.camp.held.map(row => row.npc)];
 }
+export function holdRise(relationship: number): number {
+  const r = NPC_CAMP.hold;
+  return r.perWeek + (relationship < r.low[0] ? r.low[1] : relationship < r.middle[0] ? r.middle[1] : 0);
+}
+export function npcBeauty(npc: Pick<WorldNpc, 'life' | 'raiders'>): number {
+  return Math.max(0, npc.life.beauty - NPC_CAMP.events.men.scarBeauty * (npc.raiders?.scars ?? 0));
+}
 export function campLeaderName(session: CharacterLifeSessionState, week: number, seed: number): string {
   const used = new Set([session.player.character.name, ...allCampNpcs(session).flatMap(n => [n.character.name, ...n.ntr.regulars.map(r => r.name)])]);
   const names = NPC_NTR.regulars.names.filter(name => !used.has(name));
