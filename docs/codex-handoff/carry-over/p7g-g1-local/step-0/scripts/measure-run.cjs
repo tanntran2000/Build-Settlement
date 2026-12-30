@@ -1,0 +1,5 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),{spawnSync}=require('node:child_process');
+const [mode]=process.argv.slice(2),file=mode==='parity'?'switch-parity.cjs':mode==='damage'?'damage-proof.cjs':mode==='ordinary'?'bot-proof.cjs':'proof.cjs';
+const head=spawnSync('git',['rev-parse','HEAD'],{shell:false,encoding:'utf8'}).stdout.trim(),tree=spawnSync('git',['rev-parse','HEAD^{tree}'],{shell:false,encoding:'utf8'}).stdout.trim(),utc=new Date().toISOString();
+assert.equal(require('./trial-engine.cjs').__sourceHead,head);const start=Date.now(),r=spawnSync(process.execPath,[path.join(__dirname,file),...(file==='proof.cjs'||file==='bot-proof.cjs'?[mode]:[])],{shell:false,stdio:'inherit',env:{...process.env,CAMP_DEBUG:'0',RANDOM_START:'0',RANDOM_END:'200'}});
+const out=path.join(__dirname,'measurements');fs.mkdirSync(out,{recursive:true});fs.writeFileSync(path.join(out,mode+'-run.txt'),`head: ${head}\ntree: ${tree}\nutc: ${utc}\ncommand: node ${file} ${file==='proof.cjs'?mode:''}\nexit: ${r.status}\nwallMs: ${Date.now()-start}\n`);process.exitCode=r.status??1;

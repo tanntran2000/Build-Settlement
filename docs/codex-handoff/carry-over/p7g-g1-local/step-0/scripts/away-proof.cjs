@@ -1,0 +1,10 @@
+const fs=require('node:fs'),path=require('node:path'),assert=require('node:assert/strict'),e=require('./camp-engine.cjs'),C=e.core;
+const s=e.startSession({seed:42,difficulty:'normal',weeks:20,preparedCamp:true}),id='service-1';
+const command=(s,fields)=>{const r=e.executeCharacterLifeCommand(s,{expectedRevision:s.city.revision,...fields});assert(r.success,r.error?.message);return r;};
+const sent=command(s,{type:'CAMP_ANSWER',answer:{kind:'attack',guards:4,soldiers:0,npcId:null,sell:[]}}).next,away=C.campAway(sent),before=JSON.stringify(sent.city),projected=C.defendingCity(sent.city,away);
+assert.equal(C.societySoldiers(projected),0);assert.equal(sent.city.tiles.find(t=>t.id===id).building.workers,4);assert.equal(JSON.stringify(sent.city),before);
+const control=command(s,{type:'END_WEEK',expectedWeek:1}),attack=command(sent,{type:'END_WEEK',expectedWeek:1}),disabled=command(s,{type:'SET_ENABLED',tileId:id,enabled:false}).next,noBarracks=command(disabled,{type:'END_WEEK',expectedWeek:1});
+assert.equal(attack.report.upkeepPaidMilli,control.report.upkeepPaidMilli);assert.equal(control.report.upkeepPaidMilli-noBarracks.report.upkeepPaidMilli,C.TRIAL_BUILDINGS['military-barracks'].upkeepMilli);
+const finalWorkers=attack.next.city.tiles.find(t=>t.id===id).building.workers,dead=attack.report.camp.deaths;assert.equal(finalWorkers,4-dead);
+const rows=[['head','present','sent','defending','workersBeforeCombat','workersAfterCombat','combatDeaths','attackUpkeepMilli','controlUpkeepMilli','disabledUpkeepMilli'],[e.__sourceHead,4,C.awayCount(away[0]),C.societySoldiers(projected),4,finalWorkers,dead,attack.report.upkeepPaidMilli,control.report.upkeepPaidMilli,noBarracks.report.upkeepPaidMilli]];
+fs.writeFileSync(path.join(__dirname,'measurements','away-upkeep.tsv'),rows.map(r=>r.join('\t')).join('\n')+'\n');console.log('away defence zero, upkeep unchanged, workers reduced only by combat deaths');

@@ -1,0 +1,126 @@
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+Final gates, in order. Full raw logs remain with the local trial; Step 0 asks for short logs.
+
+diff
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:24:16.888Z
+command: git diff --check 1c407ef5fab1cb376277cdc62371ad4fa2e4dcab...HEAD
+exit: 0
+
+lint
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:24:17.001Z
+command: npm run lint
+exit: 0
+
+typecheck
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:24:28.813Z
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+architecture
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:24:56.918Z
+command: npm run check:architecture
+exit: 0
+
+architecture-tests
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:25:02.468Z
+command: npm run test:architecture
+exit: 0
+
+unit
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:25:23.865Z
+command: npm test -- --maxWorkers=1
+ Test Files  282 passed (282)
+      Tests  6846 passed (6846)
+   Duration  420.94s (transform 6.13s, setup 0ms, import 65.37s, tests 305.42s, environment 28ms)
+exit: 0
+
+build
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:32:25.784Z
+command: npm run build
+exit: 0
+
+final-browser
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:33:31.955Z
+CI=1
+command: npm run test:smoke -- tests/e2e/storage.spec.ts tests/e2e/autosave.spec.ts tests/e2e/import-alert.spec.ts tests/e2e/world-session.spec.ts tests/e2e/world-npc-session.spec.ts tests/e2e/character-life-boundary.spec.ts tests/e2e/tile-save.spec.ts tests/e2e/tile-local-checkpoint.spec.ts tests/e2e/mansion-rooms.spec.ts tests/e2e/character-life.spec.ts tests/e2e/society.spec.ts --trace off
+  151 passed (4.5m)
+exit: 0
+
+final-camp-deep
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:33:31.958Z
+GUARD_BOT_CAMP=1 GUARD_BOT_SEEDS=20 GUARD_BOT_FIRST_SEED=0 GUARD_BOT_WEEKS=104
+command: npm test -- packages/simulation/src/__tests__/guard-bot.test.ts --maxWorkers=1
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  487.99s (transform 1.37s, setup 0ms, import 1.74s, tests 486.05s, environment 0ms)
+exit: 0
+
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:34:26.887Z
+command: node proof.cjs random
+exit: 0
+wallMs: 365332
+
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:24:16.868Z
+command: node proof.cjs pace
+exit: 0
+wallMs: 555020
+
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:31:52.646Z
+command: node proof.cjs money
+exit: 0
+wallMs: 56019
+
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:32:48.815Z
+command: node switch-parity.cjs 
+exit: 0
+wallMs: 67471
+
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:33:56.440Z
+command: node damage-proof.cjs 
+exit: 0
+wallMs: 971
+
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:33:57.579Z
+command: node bot-proof.cjs 
+exit: 0
+wallMs: 27110
+
+head: 4ba877d749fb316a7ae49e32281c25c13633ed02
+tree: 575f5fa5683020e4f3a50c3d19a63ac6279c24c6
+utc: 2026-12-30T04:42:26.542Z
+command: node proof.cjs budget
+exit: 0
+wallMs: 4902
+

@@ -1,0 +1,1072 @@
+Historical RED/GREEN and compatibility rounds; not a final-head certification. Targeted RED runs may exclude unselected tests; final unit run has no skipped tests.
+
+baseline-r2.txt
+command: npm test
+ Test Files  270 passed (270)
+      Tests  6706 passed (6706)
+exit: 0
+
+baseline.txt
+command: npm test
+exit: 4294967295
+
+browser-1.txt
+command: npm run test:smoke -- tests/e2e/storage.spec.ts tests/e2e/autosave.spec.ts tests/e2e/import-alert.spec.ts tests/e2e/world-session.spec.ts tests/e2e/world-npc-session.spec.ts tests/e2e/character-life-boundary.spec.ts tests/e2e/tile-save.spec.ts tests/e2e/tile-local-checkpoint.spec.ts --trace off
+  4 failed
+  92 passed (2.8m)
+exit: 1
+
+browser-2.txt
+command: npm run test:smoke -- tests/e2e/storage.spec.ts tests/e2e/autosave.spec.ts tests/e2e/import-alert.spec.ts tests/e2e/world-session.spec.ts tests/e2e/world-npc-session.spec.ts tests/e2e/character-life-boundary.spec.ts tests/e2e/tile-save.spec.ts tests/e2e/tile-local-checkpoint.spec.ts --trace off
+  96 passed (3.2m)
+exit: 0
+
+browser-compat-1.txt
+command: npm run test:smoke -- tests/e2e/mansion-rooms.spec.ts tests/e2e/character-life.spec.ts tests/e2e/society.spec.ts --trace off
+  15 failed
+  40 passed (2.5m)
+exit: 1
+
+browser-compat-2.txt
+command: npm run test:smoke -- tests/e2e/mansion-rooms.spec.ts tests/e2e/character-life.spec.ts tests/e2e/society.spec.ts --trace off
+  55 passed (58.2s)
+exit: 0
+
+camp-bonds-green-2.txt
+command: npm test -- packages/simulation/src/__tests__/camp-bonds.test.ts packages/simulation/src/__tests__/npc-bonds-week.test.ts packages/simulation/src/__tests__/npc-bonds-imports.test.ts --maxWorkers=1
+ Test Files  3 passed (3)
+      Tests  48 passed (48)
+exit: 0
+
+camp-bonds-green.txt
+command: npm test -- packages/simulation/src/__tests__/camp-bonds.test.ts packages/simulation/src/__tests__/bonds-week.test.ts packages/simulation/src/__tests__/camp-taken.test.ts packages/simulation/src/__tests__/camp-rescue.test.ts --maxWorkers=1
+ Test Files  3 passed (3)
+      Tests  40 passed (40)
+exit: 0
+
+camp-bonds-red-2.txt
+command: npm test -- packages/simulation/src/__tests__/camp-bonds.test.ts --maxWorkers=1
+ Test Files  1 failed (1)
+      Tests  2 failed (2)
+ FAIL  packages/simulation/src/__tests__/camp-bonds.test.ts > keeps carried bonds inside the five-bond limit while their owner is held
+ FAIL  packages/simulation/src/__tests__/camp-bonds.test.ts > keeps a carried lover exclusive while her partner is at home
+exit: 1
+
+camp-bonds-red.txt
+command: npm test -- packages/simulation/src/__tests__/camp-bonds.test.ts --maxWorkers=1
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+ FAIL  packages/simulation/src/__tests__/camp-bonds.test.ts > keeps a carried lover exclusive while her partner is at home
+exit: 1
+
+camp-main-deep-smoke.txt
+command: npm test -- packages/simulation/src/__tests__/guard-bot.test.ts --maxWorkers=1
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+exit: 0
+
+camp-main-optin-green.txt
+command: npm test -- packages/simulation/src/__tests__/guard-bot.test.ts --maxWorkers=1
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+exit: 0
+
+camp-main-optin-red.txt
+command: npm test -- packages/simulation/src/__tests__/guard-bot.test.ts --testNamePattern enables the prepared camp switch --maxWorkers=1
+ Test Files  1 failed (1)
+      Tests  1 failed | 13 skipped (14)
+ FAIL  packages/simulation/src/__tests__/guard-bot.test.ts > enables the prepared camp switch without changing the shipped default
+exit: 1
+
+g11-data-red.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts -t checks camp data
+ Test Files  1 failed (1)
+      Tests  1 failed | 19 skipped (20)
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > checks camp data with a file#path diagnostic
+exit: 1
+
+g11-final-unit.txt
+command: npm test
+ Test Files  271 passed (271)
+      Tests  6738 passed (6738)
+exit: 0
+
+g11-green-1.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 failed (1)
+      Tests  19 failed (19)
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > adds ruleset 24 and appends empty camp and raiders on a 100-NPC v23 load
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses a v23 own camp without changing source
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses a v23 own raiders without changing source
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > keeps a held market identity provable through both save boundaries
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses malformed duplicate
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses malformed profile
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses malformed two-held
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses malformed scouting
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses malformed sent
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.hold field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.haunted field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.homeWeek field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.inside field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.patient field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.healed field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.scars field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.wornOutUntil field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.told field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.intimacies field at the file boundary
+exit: 1
+
+g11-green-2.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 passed (1)
+      Tests  20 passed (20)
+exit: 0
+
+g11-red.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 failed (1)
+      Tests  19 failed (19)
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > adds ruleset 24 and appends empty camp and raiders on a 100-NPC v23 load
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses a v23 own camp without changing source
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses a v23 own raiders without changing source
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > keeps a held market identity provable through both save boundaries
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses malformed duplicate
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses malformed profile
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses malformed two-held
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses malformed scouting
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses malformed sent
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.hold field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.haunted field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.homeWeek field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.inside field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.patient field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.healed field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.scars field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.wornOutUntil field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.told field at the file boundary
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > rejects a damaged raiders.intimacies field at the file boundary
+exit: 1
+
+g11-suite-1.txt
+command: npm test
+ Test Files  61 failed | 210 passed (271)
+      Tests  379 failed | 6342 passed (6721)
+ FAIL  packages/core/src/character/__tests__/purse-shape.test.ts [ packages/core/src/character/__tests__/purse-shape.test.ts ]
+ FAIL  packages/core/src/__tests__/catalog-data.test.ts > 'SOCIETY_TRIAL' keeps its approved canonical JSON hash
+ FAIL  packages/core/src/__tests__/shipped-data.test.ts > shipped data checks > covers every exported data validator exactly once
+ FAIL  packages/persistence/src/__tests__/character-life-save.test.ts > round-trips a valid session as detached data in its own format
+ FAIL  packages/persistence/src/__tests__/character-life-save.test.ts > keeps the generic incompatible message for a v3 envelope with the wrong format
+ FAIL  packages/persistence/src/__tests__/item-records.test.ts > loads every v17 Character Life fixture as current and round-trips exact bytes
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing equipment slot order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing equipment character order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing inventory instance key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing consumable instance key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing stored instance key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing equipped instance key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing storage wrapper key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/items-rebuild-order.test.ts > refuses byte-changing item-state key order while its canonical counterpart round-trips exactly
+ FAIL  packages/persistence/src/__tests__/npc-life-records.test.ts > matches v16 and v17 checkpoint filenames and round-trips every current life checkpoint byte-identically
+ FAIL  packages/persistence/src/__tests__/npc-life-records.test.ts > round-trips exhausted life, levels and full history without resetting state in the current checkpoint
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-5-weeks.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-crime-death.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-crime-raid.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-crime-robbery.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-crime-wound.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-demand-card.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-laws.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-new-game.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-rebellion-last-week.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > rebuilds v12 detached rows with household NPCs and refuses the checkpoint without altering rows
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > pins the society new-game tile save bytes
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > pins the society new-game Character Life save bytes
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > round-trips the pinned v16 Character Life checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 high without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 negative without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 fractional without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 missing score without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 extra score without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 missing research without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > refuses edited v16 unknown completed without changing the checkpoint
+ FAIL  packages/persistence/src/__tests__/society-v9-fixture.test.ts > uses ruleset 17 for current factories
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-5-weeks.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-crime-death.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-crime-raid.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-crime-robbery.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-crime-wound.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-demand-card.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-laws.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-new-game.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > loads life-rebellion-last-week.json as v17 with grace from its saved week
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > converts the city-only fixture through its city reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > places 1-level Mansion residents in order across 3 beds
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > places 3-level Mansion residents in order across 30 beds
+ FAIL  packages/persistence/src/__tests__/upgrade-v14.test.ts > keeps older and failed v14 files incompatible and categorizes damage in current files
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > upgrades each v15 fixture to v17 with only version and appended interaction fields
+ FAIL  packages/persistence/src/__tests__/upgrade-v15.test.ts > preserves a trained Player and reserves exactly one point when upgrading v15
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > upgrades a v16 life save with only the approved v17 paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > upgrades v16 City World and NPC World without crossing formats
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > carries v14 and v15 owned NPCs through the complete v17 chain
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > accepts supported portable v16 and keeps v13 refused
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > round trips current bond records and preserves historical rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v16.test.ts > dates every migrated secret from the saved week rather than the live log
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U002 adds only ntr and body and the ruleset while preserving exact old bytes
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U003 upgrades City World and NPC World without crossing formats
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U004 chains occupied v14 input all the way to v18
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U004 chains occupied v15 input all the way to v18
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U004 chains occupied v16 input all the way to v18
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U005 loads portable v17 and detaches stored rows without rewriting historical input
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U006 requires and validates original v17 bonds with the exact row error
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates empty counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates positive outsider counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates existing withPlayer counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates large counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates alias fallback counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates precedence counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates present zero counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates present zero keeps outsider counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates both partners with precedence counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates alias and outsider counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates zero-only counters counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates aggregate counters only counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates maximum outsider counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U007 migrates maximum Player counters and preserves them through both persistence paths
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current missing body unrepairable
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current broken sum unrepairable
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current missing how unrepairable
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U010 owns new records independently even when old NPC counters share an object
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U011 round trips 100 full NPC records within the unchanged 1 MiB cap
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F1 rejects a v14 checkpoint containing a v18-only Brothel without changing its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F1 rejects a v15 checkpoint containing a v18-only Brothel without changing its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F1 rejects a v16 checkpoint containing a v18-only Brothel without changing its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F1 rejects a v17 checkpoint containing a v18-only Brothel without changing its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F3 rejects letGo with a pending choice through the save validator
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F3 rejects letGo with a pending confrontation through the save validator
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D301 upgrades all ten frozen v18 saves with exactly the version paths and the shelf
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D302 appends only fresh condition and false strayed to owned NPCs through every format
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v14 saves
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v15 saves
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v16 saves
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D303 reaches v19 from all frozen and occupied v17 saves
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D304 refuses corrupt portable v18 and keeps original text, descriptors and stored rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D305 preserves midweek refusal, planned encounter and raised auction, then replays real commands
+ FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P01 upgrades all ten frozen v19 saves to the frozen v20 saves, adding only the shelf
+ FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P02 adds exactly the new fields for owned NPCs through every format and leaves the source alone
+ FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P09 refuses a current save whose gear record names an item that was never issued
+ FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P10 ends the week for a loaded save whose potion effects run out
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 upgrades v20 atomically, deterministically and only by the approved fields
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 upgrades ten frozen v20 saves and the chain from v14 without rewriting fixtures
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 builds the four crime fixtures through production commands and preserves their v20 twins
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lord-print' 'cherry' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lord-print' 'peach' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'npc-print' 'cherry' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'npc-print' 'peach' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lipstick' 'cherry' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lipstick' 'strawberry' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > upgrades ten v21 saves without changing anything but ruleset and empty wander
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses known with log week offset -1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses known with log week offset 1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses meeting with log week offset -1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses meeting with log week offset 1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses goOut with log week offset -1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses goOut with log week offset 1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses visit with log week offset -1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses visit with log week offset 1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses persuade with log week offset -1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > refuses persuade with log week offset 1 in every reader
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset -1, talk=false, v21=false without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset -1, talk=false, v21=true without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset -1, talk=true, v21=false without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset -1, talk=true, v21=true without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset 1, talk=false, v21=false without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset 1, talk=false, v21=true without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset 1, talk=true, v21=false without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v21.test.ts > loads legacy log offset 1, talk=true, v21=true without rewriting its source
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > upgrades every frozen v22 life checkpoint, preserving every old field and source byte
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > promotes each old posted NPC, adds no trained people, and appends keys
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > recovers a v22 wrong-kind known part through file without changing source
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > recovers a v22 wrong-kind known part through records without changing source
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > does not recover a second malformed field through records
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > room refusal names the first bad later row in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > name refusal names the first bad later row in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > bed refusal names the first bad later row in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > post refusal names the first bad later row in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > room refusal names the first bad later row in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > name refusal names the first bad later row in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > bed refusal names the first bad later row in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > post refusal names the first bad later row in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > home refusal names the first bad later row in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > builds one shared city index for 100 v22 NPC rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names the affected later team when it has 0 leads
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names the affected later team when it has 2 leads
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > loads a helper row before her lead and attributes duplicate names in record order
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > keeps refusing a v21 wrong-kind known part through file
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > keeps refusing a v21 wrong-kind known part through records
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later health fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later order fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later player fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later no player fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later health fault in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later order fault in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later player fault in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later no player fault in v22
+ FAIL  packages/simulation/src/__tests__/baseline.test.ts > L1 preserves all old fields of 500 generated NPC keys
+ FAIL  packages/simulation/src/__tests__/catalog-golden.test.ts > keeps seed 0 byte-identical through 60 weeks of catalog commands
+ FAIL  packages/simulation/src/__tests__/catalog-golden.test.ts > keeps seed 42 byte-identical through 60 weeks of catalog commands
+ FAIL  packages/simulation/src/__tests__/catalog-golden.test.ts > keeps seed 20261028 byte-identical through 60 weeks of catalog commands
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > full-session parity through two week cycles
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > 'BUILD' preserves fields/revision/phase ordering
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > 'REPLACE' preserves fields/revision/phase ordering
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > 'UPGRADE' preserves fields/revision/phase ordering
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > 'SET_WORKERS' preserves fields/revision/phase ordering
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > 'SET_ENABLED' preserves fields/revision/phase ordering
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > 'END_WEEK' preserves fields/revision/phase ordering
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > 'NEXT_WEEK' preserves fields/revision/phase ordering
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > 'ASSIGN_NPC' preserves fields/revision/phase ordering
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > 'UNASSIGN_NPC' preserves fields/revision/phase ordering
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > supported rejection parity and first-match taxonomy > pins gameplay rejection codes on valid affordable or isolated fixtures
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > own data and prototype taxonomy precedes session and revision > accepts null-prototype command data with identical complete results
+ FAIL  packages/simulation/src/__tests__/craft-week-replay.test.ts > preserves all no-order reports and item states for sixty weeks at seed 0
+ FAIL  packages/simulation/src/__tests__/craft-week-replay.test.ts > preserves all no-order reports and item states for sixty weeks at seed 42
+ FAIL  packages/simulation/src/__tests__/craft-week-replay.test.ts > preserves all no-order reports and item states for sixty weeks at seed 20261028
+ FAIL  packages/simulation/src/__tests__/crisis-fixtures.test.ts > pins production-generated life-5-weeks bytes
+ FAIL  packages/simulation/src/__tests__/crisis-fixtures.test.ts > pins production-generated life-demand-card bytes
+ FAIL  packages/simulation/src/__tests__/crisis-fixtures.test.ts > pins production-generated life-rebellion-last-week bytes
+ FAIL  packages/simulation/src/__tests__/end-week-checks.test.ts > End Week makes no extra copy
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 2 and stress hits 0 determine renewal
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 3 and stress hits 0 determine renewal
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 0 and stress hits 2 determine renewal
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > at 1 → 0, unpaid 0 and stress hits 3 determine renewal
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > renews 20 weeks at wage 1000 rounded up to 2000, clears notice and counters
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > renews 20 weeks at wage 2000 rounded up to 3000, clears notice and counters
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > accepts lifelong with no wage or term and declines with a current-week cooldown
+ FAIL  packages/simulation/src/__tests__/household-week.test.ts > reports notice refusals atomically and uses B3 released for an explicit let-go
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > pins the production-command Week 4 laws checkpoint and round-trips it
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > imports a complete v17 bond session through the real codec
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > preserves bonds through existing city and NPC commands
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > preserves interaction report bytes while only adding state fields
+ FAIL  packages/simulation/src/__tests__/npc-homes.test.ts > NPC homes and v16 saves > starts New Game with no NPCs or profiles, 120 Gold, and both fixed L1 homes
+ FAIL  packages/simulation/src/__tests__/npc-interaction-imports.test.ts > chains v14 Mansion conversion into v15 interaction conversion for portable and detached saves
+ FAIL  packages/simulation/src/__tests__/npc-interaction-imports.test.ts > refuses forged v15 fields and invalid current logs without repairing or refilling
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > a valid imported full log cannot refill through clear rejoin or reload
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > refuses stale revision and invalid payload atomically
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > ANSWER_NOTICE on an imported request follows C2 choice rules atomically
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP1: Order rest recovers an exhausted posted NPC exactly once
+ FAIL  packages/simulation/src/__tests__/npc-interaction-simple.test.ts > AstraP2: Talk truncates imported fractional familiarity to an integer
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > keeps every no-NPC result byte-identical to the delegated path plus Mansion and purse
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE zero gives complete main result bytes
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE mansion gives complete main result bytes
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE hall-39 gives complete main result bytes
+ FAIL  packages/simulation/src/__tests__/npc-ntr-week.test.ts > E2A_BASELINE mixed gives complete main result bytes
+ FAIL  packages/simulation/src/__tests__/smithy-data.test.ts > starts ruleset 09 with the exact active Specialist Smithy staffed by Makers
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset -1, talk=false, v21=false
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset -1, talk=false, v21=true
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset -1, talk=true, v21=false
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset -1, talk=true, v21=true
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset 1, talk=false, v21=false
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset 1, talk=false, v21=true
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset 1, talk=true, v21=false
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > refuses all five commands unchanged from a loaded legacy log offset 1, talk=true, v21=true
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > prioritizes the stale log over points in all five availability paths
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > prioritizes the stale log over refusal in all five availability paths
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > preserves the wrong-revision answer for GO_OUT
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > preserves the wrong-revision answer for ANSWER_MEETING
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > repairs log offset -1 via End Week/Next Week, talk=false, v21=false, then allows GO_OUT
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > repairs log offset -1 via End Week/Next Week, talk=false, v21=true, then allows GO_OUT
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > repairs log offset -1 via End Week/Next Week, talk=true, v21=false, then allows GO_OUT
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > repairs log offset -1 via End Week/Next Week, talk=true, v21=true, then allows GO_OUT
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > repairs log offset 1 via End Week/Next Week, talk=false, v21=false, then allows GO_OUT
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > repairs log offset 1 via End Week/Next Week, talk=false, v21=true, then allows GO_OUT
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > repairs log offset 1 via End Week/Next Week, talk=true, v21=false, then allows GO_OUT
+ FAIL  packages/simulation/src/__tests__/wander-visits.test.ts > repairs log offset 1 via End Week/Next Week, talk=true, v21=true, then allows GO_OUT
+ FAIL  packages/ui/src/__tests__/character-life-session.test.ts > loads live and pinned v15 cities into a detached complete Life session without conversion or grants
+ FAIL  packages/ui/src/__tests__/character-life-session.test.ts > prepare rebases revision and carries player/profiles; live unchanged
+ FAIL  packages/ui/src/__tests__/character-life-session.test.ts > prepare rejects original get; nothing changes
+ FAIL  packages/ui/src/__tests__/character-life-session.test.ts > fix2 F1: pending migration keeps saved B when legacy A is readable
+ FAIL  packages/ui/src/__tests__/character-life-session.test.ts > fix2 F1: pending migration keeps saved B when legacy A is still blocked
+ FAIL  packages/ui/src/__tests__/npc-interaction-forecast.test.ts > ordered rest forecasts use the same paid-wage opening as End Week
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > prepares decoded World and NPC World v14 states with their own shapes
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > loads v14 legacy without writes until the next successful save
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > loads v14 rows without writes until the next successful save
+ FAIL  packages/ui/src/__tests__/v14-load.test.ts > loads v14 detached rows without writes until the next successful save
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > prepares occupied v14 v15 and v16 life loads at the saved week
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > prepares occupied v16 NPC World and plain World with exact shapes
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > reads supported historical local rows and backups without rewriting them
+ FAIL  packages/ui/src/__tests__/v16-load.test.ts > rejects damaged v17 loads and preserves the previous checkpoint
+ FAIL  packages/ui/src/__tests__/v17-load.test.ts > L001 prepares a v17 life load with complete values and exact ordered bytes
+ FAIL  packages/ui/src/__tests__/v17-load.test.ts > L002 prepares a v17 NPC World load while preserving bonds and body counts
+ FAIL  packages/ui/src/__tests__/v17-load.test.ts > L003 prepares v17 plain World without adding NPC or Player keys
+ FAIL  packages/ui/src/__tests__/v17-load.test.ts > L004 upgrades v17 rows without rewriting either stored copy or migration marker
+ FAIL  packages/ui/src/__tests__/v17-load.test.ts > L004 upgrades v17 legacy without rewriting either stored copy or migration marker
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D307 direct life loader accepts v18 and preserves ordered source
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D307 direct world loader accepts v18 and preserves ordered source
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D307 direct npc-world loader accepts v18 and preserves ordered source
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D308 reads detached v18 item and bonds rows without writing a slot or marker
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D309 preserves valid legacy v18 text and both version-list branches
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D309 preserves invalid legacy v18 text and both version-list branches
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D309 preserves current outer legacy v18 text and both version-list branches
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D309 preserves missing outer legacy v18 text and both version-list branches
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D310 revision conflict and corrupt current condition preserve live state and stored bytes
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > C1_U01 every loader and the local slot accept v19, keep its bytes and show no Casual notice
+ FAIL  packages/ui/src/__tests__/world-session.test.ts > T-4: keeps preparing a valid decoded checkpoint at the byte cap even when canonical encoding expands
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > appends empty bonds and the zero road to new games
+ FAIL  packages/core/src/bonds/__tests__/npc-bonds-state.test.ts > preserves all v16 generator fields for fifty seeds and three sources
+ FAIL  packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > createCharacterLifeSession(0, valid) equals createNpcWorldSession(0) plus player and empty profiles, passes isCharacterLifeSessionState
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isCharacterProfile > accepts a valid profile for each generated NPC
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isCharacterLifeSessionState > accepts a valid life session
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isCharacterLifeSessionState > rejects session with profiles reordered, missing, extra, or extra top-level key
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isCharacterLifeSessionState > rejects session with an NPC aged 17
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > isCharacterLifeSessionState > rejects an NPC with the player id and an invalid player or base
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > live phases preserve strict saves
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects missing session key in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects extra session key in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects null city in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects invalid city phase in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects negative outside seed in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects unknown outside owner in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects unsupported generator in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects missing outside tiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects duplicate posts in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects locked post in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects invalid Player in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects NPC age 17 in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects NPC age 91 in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects Player id on NPC in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects mismatched profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects reordered profiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects missing profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects extra profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects sparse profiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects invalid profile axis in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects sparse city tiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects missing session key in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects extra session key in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects null city in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects invalid city phase in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects negative outside seed in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects unknown outside owner in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects unsupported generator in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects missing outside tiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects duplicate posts in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects locked post in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects invalid Player in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects NPC age 17 in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects NPC age 91 in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects Player id on NPC in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects mismatched profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects reordered profiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects missing profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects extra profile in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects sparse profiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects invalid profile axis in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects sparse city tiles in both guards
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects city accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects outside accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects npcs accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects bonds accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects player accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects profiles accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects city tiles accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects NPC array entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects profile array entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects outside tile entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects city accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects outside accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects npcs accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects bonds accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects player accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects profiles accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects city tiles accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects NPC array entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects profile array entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects outside tile entry accessor without invoking it
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects inherited fields, symbols, hidden keys and class instances on session
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects inherited fields, symbols, hidden keys and class instances on city
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects inherited fields, symbols, hidden keys and class instances on Player
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > rejects inherited fields, symbols, hidden keys and class instances on NPC profile
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects inherited fields, symbols, hidden keys and class instances on session
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects inherited fields, symbols, hidden keys and class instances on city
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects inherited fields, symbols, hidden keys and class instances on Player
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > rejects inherited fields, symbols, hidden keys and class instances on NPC profile
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > accepts null-prototype data and adult age endpoints
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > accepts null-prototype data and adult age endpoints
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > live tile index accessors never run
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > live tile index accessors never run
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > live map validates changed id while saves stay pinned
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > live map validates changed terrain while saves stay pinned
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > planning > live map validates changed length while saves stay pinned
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > live map validates changed id while saves stay pinned
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > live map validates changed terrain while saves stay pinned
+ FAIL  packages/core/src/character/__tests__/validate.test.ts > live Character Life validation > report > live map validates changed length while saves stay pinned
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D206 preserves main fields, wages, values and rivals for all 700 acquisition keys
+ FAIL  packages/core/src/condition/__tests__/npc-condition-state.test.ts > D208 requires condition and strayed through complete sessions and record rebuilds
+ FAIL  packages/core/src/interaction/__tests__/npc-interaction-data.test.ts > new game appends the Player road and generated NPC intent arc and secret
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > starts v16 with two empty rooms and eight weeks of grace
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > keeps bed capacity independent of furnishing slots and round-trips exact bytes
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects hall-with-room in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects estate-without-room in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects unknown-room in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects too-many-residents in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects too-many-beds in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects too-many-furnishings in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects two-wives in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects needs-out-of-range in v16
+ FAIL  packages/core/src/mansion/__tests__/shape.test.ts > rejects five Concubines in a valid Maids’ Quarters placement
+ FAIL  packages/core/src/ntr/__tests__/npc-ntr-state.test.ts > S002 preserves all main generator fields for fifty seeds and three sources
+ FAIL  packages/core/src/trial/__tests__/crime.test.ts > starts v6 with neutral standing and no fall cause
+ FAIL  packages/core/src/trial/__tests__/crisis.test.ts > starts v4 calm with no card
+ FAIL  packages/core/src/trial/__tests__/items.test.ts > starts society v9 with a deterministic 4/2/2 market and an empty inventory
+ FAIL  packages/core/src/trial/__tests__/law.test.ts > initializes v6 laws and refuses v5
+ FAIL  packages/core/src/trial/__tests__/order.test.ts > creates isolated v3 order and three research topics
+ FAIL  packages/core/src/trial/__tests__/outside.test.ts > creates isolated society v3 outside state, full deposits and zero stocks
+ FAIL  packages/core/src/trial/__tests__/society-p7b.test.ts > uses the v16 ruleset and refuses the v10 checkpoint unchanged
+ FAIL  packages/core/src/trial/__tests__/society-p7b.test.ts > uses the v16 ruleset and refuses the v11 checkpoint unchanged
+ FAIL  packages/core/src/trial/__tests__/society.test.ts > creates the spec section 3 new game
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for guild
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for auction-house
+ FAIL  packages/core/src/world/__tests__/npc-figure.test.ts > generated figures > D1C04 changes nothing but height, weight and measurements for slave-market
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 0 week 1 from guild slot 0
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 42 week 3 from auction-house slot 2
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 2026 week 4 from slave-market slot lot
+ FAIL  packages/core/src/world/__tests__/npc-generator.test.ts > seeded NPC generation > pins seed 2026 week 1 from auction-house slot lot
+ FAIL  packages/core/src/world/__tests__/npc-life.test.ts > seeded life and ages > initializes generated live NPC records with interaction last and isolates nested state
+ FAIL  packages/core/src/world/__tests__/session.test.ts > matches all 90 scenario tiles for seed 0
+ FAIL  packages/core/src/world/__tests__/session.test.ts > matches all 90 scenario tiles for seed 4294967295
+exit: 1
+
+g11-suite-2.txt
+command: npm test
+ Test Files  15 failed | 256 passed (271)
+      Tests  51 failed | 6687 passed (6738)
+ FAIL  packages/core/src/__tests__/catalog-data.test.ts > 'SOCIETY_TRIAL' keeps its approved canonical JSON hash
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-5-weeks.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-crime-death.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-crime-raid.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-crime-robbery.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-crime-wound.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-demand-card.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-laws.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-new-game.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v23/life-rebellion-last-week.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v24/life-5-weeks.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v24/life-crime-death.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v24/life-crime-raid.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v24/life-crime-robbery.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v24/life-crime-wound.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v24/life-demand-card.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v24/life-laws.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v24/life-new-game.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > round trips fixture society-v24/life-rebellion-last-week.json
+ FAIL  packages/persistence/src/__tests__/session-records.test.ts > rebuilds v12 detached rows with household NPCs and refuses the checkpoint without altering rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current missing body unrepairable
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current broken sum unrepairable
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > U009 keeps v13 refused and current missing how unrepairable
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F3 rejects letGo with a pending choice through the save validator
+ FAIL  packages/persistence/src/__tests__/upgrade-v17.test.ts > C9F3 rejects letGo with a pending confrontation through the save validator
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D301 upgrades all ten frozen v18 saves with exactly the version paths and the shelf
+ FAIL  packages/persistence/src/__tests__/upgrade-v18.test.ts > D304 refuses corrupt portable v18 and keeps original text, descriptors and stored rows
+ FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P01 upgrades all ten frozen v19 saves to the frozen v20 saves, adding only the shelf
+ FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P09 refuses a current save whose gear record names an item that was never issued
+ FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P10 ends the week for a loaded save whose potion effects run out
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lord-print' 'cherry' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lord-print' 'peach' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'npc-print' 'cherry' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'npc-print' 'peach' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lipstick' 'cherry' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > TASK-54 'lipstick' 'strawberry' 'last valid' week through 'Import'
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > promotes each old posted NPC, adds no trained people, and appends keys
+ FAIL  packages/simulation/src/__tests__/catalog-golden.test.ts > keeps seed 0 byte-identical through 60 weeks of catalog commands
+ FAIL  packages/simulation/src/__tests__/catalog-golden.test.ts > keeps seed 42 byte-identical through 60 weeks of catalog commands
+ FAIL  packages/simulation/src/__tests__/catalog-golden.test.ts > keeps seed 20261028 byte-identical through 60 weeks of catalog commands
+ FAIL  packages/simulation/src/__tests__/character-life-command.test.ts > full-session parity through two week cycles
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > imports a complete v17 bond session through the real codec
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > preserves bonds through existing city and NPC commands
+ FAIL  packages/simulation/src/__tests__/npc-bonds-imports.test.ts > preserves interaction report bytes while only adding state fields
+ FAIL  packages/simulation/src/__tests__/npc-interaction-imports.test.ts > refuses forged v15 fields and invalid current logs without repairing or refilling
+ FAIL  packages/simulation/src/__tests__/npc-life-week.test.ts > item context and Character Life integration > keeps every no-NPC result byte-identical to the delegated path plus Mansion and purse
+ FAIL  packages/ui/src/__tests__/character-life-session.test.ts > fix2 F1: pending migration keeps saved B when legacy A is readable
+ FAIL  packages/ui/src/__tests__/character-life-session.test.ts > fix2 F1: pending migration keeps saved B when legacy A is still blocked
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D307 direct life loader accepts v18 and preserves ordered source
+ FAIL  packages/ui/src/__tests__/v18-load.test.ts > D310 revision conflict and corrupt current condition preserve live state and stored bytes
+ FAIL  packages/core/src/character/__tests__/session.test.ts > createCharacterLifeSession > createCharacterLifeSession(0, valid) equals createNpcWorldSession(0) plus player and empty profiles, passes isCharacterLifeSessionState
+exit: 1
+
+g11-suite-3.txt
+command: npm test
+ Test Files  271 passed (271)
+      Tests  6738 passed (6738)
+exit: 0
+
+g11-type-1.txt
+command: npm run typecheck
+exit: 2
+
+g11-type-2.txt
+command: npm run typecheck
+exit: 2
+
+g11-type-3.txt
+command: npm run typecheck
+svelte-check found 7 errors and 0 warnings in 2 files
+exit: 1
+
+g11-type-4.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+g11-typecore.txt
+command: npm run typecheck:core
+exit: 2
+
+g12-boundary-green.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  2 passed (2)
+      Tests  41 passed (41)
+exit: 0
+
+g12-final-unit.txt
+command: npm test
+ Test Files  272 passed (272)
+      Tests  6759 passed (6759)
+exit: 0
+
+g12-green-1.txt
+command: npm test -- packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  1 passed (1)
+      Tests  14 passed (14)
+exit: 0
+
+g12-green-2.txt
+command: npm test -- packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  1 passed (1)
+      Tests  19 passed (19)
+exit: 0
+
+g12-move-red.txt
+command: npm test -- packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  1 failed (1)
+      Tests  5 failed | 14 passed (19)
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > keeps a held bed unavailable to recruitment
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > counts everyone held against 100 even when a Mansion bed is free
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > reserves a held name when a new market opens and the save stays provable
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > refuses a home move into a held reservation with NO_BED
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > closes the warning when its target is released and leaves a loadable session
+exit: 1
+
+g12-old-log-red.txt
+command: npm test -- packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses a camp action smuggled into a v22 log
+ FAIL  packages/persistence/src/__tests__/camp-state.test.ts > G1.1 camp boundary > refuses a camp action smuggled into a v23 log
+exit: 1
+
+g12-red.txt
+command: npm test -- packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  1 failed (1)
+      Tests  14 failed (14)
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > kidnap chance at crime 20 security 40 is 4
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > kidnap chance at crime 0 security 100 is 1
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > kidnap chance at crime 100 security 0 is 10
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > plans no kidnap and consumes no camp draw when disabled
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > plans no kidnap and consumes no camp draw when early
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > plans no kidnap and consumes no camp draw when quiet
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > plans no kidnap and consumes no camp draw when mansion
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > plans no kidnap and consumes no camp draw when barracks
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > plans an eligible Hall resident one week ahead and guards her for one AP
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > keeps the planned target safe when guarded
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > keeps the planned target safe when mansion
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > keeps the planned target safe when barracks
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > moves the full record, clears every open card, settles the lead and reserves the bed
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > does not pay a held wage or advance her contract at End Week
+exit: 1
+
+g12-reservation-red.txt
+command: npm test -- packages/simulation/src/__tests__/camp-taken.test.ts
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > keeps a held bed unavailable to recruitment
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > counts everyone held against 100 even when a Mansion bed is free
+ FAIL  packages/simulation/src/__tests__/camp-taken.test.ts > reserves a held name when a new market opens and the save stays provable
+exit: 1
+
+g12-suite-1.txt
+command: npm test
+ Test Files  272 passed (272)
+      Tests  6757 passed (6757)
+exit: 0
+
+g12-type-1.txt
+command: npm run typecheck
+svelte-check found 3 errors and 0 warnings in 2 files
+exit: 1
+
+g12-type-2.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+g12-type-final.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+g13-green-1.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-held.test.ts packages/simulation/src/__tests__/camp-taken.test.ts packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 failed | 2 passed (3)
+      Tests  1 failed | 57 passed (58)
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > slip requires relationship 59
+exit: 1
+
+g13-green-2.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-held.test.ts packages/simulation/src/__tests__/camp-taken.test.ts packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  3 passed (3)
+      Tests  58 passed (58)
+exit: 0
+
+g13-red.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-held.test.ts
+ Test Files  1 failed (1)
+      Tests  13 failed | 4 passed (17)
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > hold rises by 39 -> 8
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > hold rises by 40 -> 6
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > hold rises by 70 -> 4
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > runs the announced court event and the ordinary lane gain rule
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > mistreatment adds hold, stress, one safe bruise and at most three scars
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > slip requires relationship 59
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > slip requires relationship 60
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > word lowers hold by six and the leader lane by two without passing Core
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > word and scout use one AP, stand once, and refuse without partial changes
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > joins at 100 and releases the reserved bed
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > each joined NPC adds five crime points and the opening context carries it
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > holds timed scent and body conditions byte-identical and still saves after six weeks
+ FAIL  packages/simulation/src/__tests__/camp-held.test.ts > three scars reduce effective Beauty by fifteen without editing the base, including price
+exit: 1
+
+g13-type-1.txt
+command: npm run typecheck
+exit: 2
+
+g13-type-2.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+g13-ui-fixed.txt
+command: npm test -- --run packages/ui/src/__tests__/camp-beauty.test.ts
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+exit: 0
+
+g13-ui.txt
+command: npm test -- --run packages/ui/src/__tests__/camp-beauty.test.ts
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+ FAIL  packages/ui/src/__tests__/camp-beauty.test.ts > uses the same scar-adjusted Beauty on the sheet and recruitment card
+exit: 1
+
+g13-unit-1.txt
+command: npm test
+ Test Files  273 passed (273)
+      Tests  6776 passed (6776)
+exit: 0
+
+g14-green-1.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-rescue.test.ts
+ Test Files  1 failed (1)
+      Tests  3 failed | 14 passed (17)
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > ransom spends Player Money, preserves hold, returns the same profile and strengthens the gang
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > sells without a bed for half value and retains a loadable sold departure
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > mistreated once, she stays off work for two Planning weeks and resumes in the third
+exit: 1
+
+g14-green-2.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-rescue.test.ts packages/simulation/src/__tests__/camp-held.test.ts packages/simulation/src/__tests__/camp-taken.test.ts packages/persistence/src/__tests__/camp-state.test.ts
+ Test Files  1 failed | 3 passed (4)
+      Tests  2 failed | 73 passed (75)
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > sells without a bed for half value and retains a loadable sold departure
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > mistreated once, she stays off work for two Planning weeks and resumes in the third
+exit: 1
+
+g14-red-valid.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-rescue.test.ts
+ Test Files  1 failed (1)
+      Tests  17 failed (17)
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 20 scouting 0 guards 4 trained 0 => 26
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 20 scouting 0 guards 0 trained 4 => 42
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 20 scouting 0 guards 0 trained 8 => 74
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 60 scouting 3 guards 4 trained 0 => 40
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 60 scouting 3 guards 0 trained 4 => 56
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 60 scouting 3 guards 0 trained 8 => 88
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > combat eighty adds fifteen and trained soldiers save lives on either outcome
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > ransom spends Player Money, preserves hold, returns the same profile and strengthens the gang
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > a joined NPC refuses ransom and returns by force with a fresh relationship
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > sells without a bed for half value and retains a loadable sold departure
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > attack roll 0 conserves workers, population and NPC identities
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > attack roll 0.99 conserves workers, population and NPC identities
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > outgoing soldiers keep upkeep and workers but give no Security and cannot die in a raid
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > refuses 'SET_WORKERS' while soldiers are out
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > refuses 'SET_ENABLED' while soldiers are out
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > refuses 'REPLACE' while soldiers are out
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > mistreated once, she stays off work for two Planning weeks and resumes in the third
+exit: 1
+
+g14-red.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-rescue.test.ts
+ Test Files  1 failed (1)
+      Tests  17 failed (17)
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 20 scouting 0 guards 4 trained 0 => 26
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 20 scouting 0 guards 0 trained 4 => 42
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 20 scouting 0 guards 0 trained 8 => 74
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 60 scouting 3 guards 4 trained 0 => 40
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 60 scouting 3 guards 0 trained 4 => 56
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > rescue table crime 60 scouting 3 guards 0 trained 8 => 88
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > combat eighty adds fifteen and trained soldiers save lives on either outcome
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > ransom spends Player Money, preserves hold, returns the same profile and strengthens the gang
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > a joined NPC refuses ransom and returns by force with a fresh relationship
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > sells without a bed for half value and retains a loadable sold departure
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > attack roll 0 conserves workers, population and NPC identities
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > attack roll 0.99 conserves workers, population and NPC identities
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > outgoing soldiers keep upkeep and workers but give no Security and cannot die in a raid
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > refuses 'SET_WORKERS' while soldiers are out
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > refuses 'SET_ENABLED' while soldiers are out
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > refuses 'REPLACE' while soldiers are out
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > mistreated once, she stays off work for two Planning weeks and resumes in the third
+exit: 1
+
+g15-audit-green.txt
+command: npm test -- --maxWorkers=1 packages/simulation/src/__tests__/camp-work.test.ts packages/simulation/src/__tests__/camp-reservations.test.ts packages/persistence/src/__tests__/camp-v03.test.ts packages/persistence/src/__tests__/camp-damage.test.ts packages/simulation/src/__tests__/camp-guard-bot.test.ts
+ Test Files  5 passed (5)
+      Tests  42 passed (42)
+exit: 0
+
+g15-audit-red.txt
+command: npm test -- --maxWorkers=1 packages/simulation/src/__tests__/camp-work.test.ts packages/simulation/src/__tests__/camp-reservations.test.ts packages/persistence/src/__tests__/camp-v03.test.ts packages/persistence/src/__tests__/camp-damage.test.ts packages/simulation/src/__tests__/camp-guard-bot.test.ts
+ Test Files  5 failed (5)
+      Tests  5 failed | 37 passed (42)
+ FAIL  packages/persistence/src/__tests__/camp-damage.test.ts > never lets a held NPC take the Player identity
+ FAIL  packages/persistence/src/__tests__/camp-v03.test.ts > never accepts the leader in the ordinary doorstep scene
+ FAIL  packages/simulation/src/__tests__/camp-guard-bot.test.ts > reports rescue losses as facts for conservation and observation
+ FAIL  packages/simulation/src/__tests__/camp-reservations.test.ts > a joined NPC does not reclaim a Mansion role that was given away
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > closes the validated call slot when its NPC is released
+exit: 1
+
+g15-boundary-green.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-work.test.ts packages/simulation/src/__tests__/camp-rescue.test.ts packages/simulation/src/__tests__/camp-guard-bot.test.ts
+ Test Files  3 passed (3)
+      Tests  29 passed (29)
+exit: 0
+
+g15-boundary-red.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-work.test.ts packages/simulation/src/__tests__/camp-rescue.test.ts
+ Test Files  2 failed (2)
+      Tests  2 failed | 23 passed (25)
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > does not spend Money held for an unanswered robbery on a ransom
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > restores a carried bond when both endpoints come back in roster order
+exit: 1
+
+g15-green-1.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-guard-bot.test.ts
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+exit: 0
+
+g15-lint-early.txt
+command: npm run lint
+exit: 0
+
+g15-red.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-guard-bot.test.ts
+ Test Files  1 failed (1)
+      Tests  3 failed | 1 passed (4)
+ FAIL  packages/simulation/src/__tests__/camp-guard-bot.test.ts > GUARD_BOT_CAMP starts with one captive, a staffed Barracks and the switch enabled
+ FAIL  packages/simulation/src/__tests__/camp-guard-bot.test.ts > the prepared camp bot completes twenty weeks with the extended invariants
+ FAIL  packages/simulation/src/__tests__/camp-guard-bot.test.ts > reports rescue losses as facts for conservation and observation
+exit: 1
+
+g15-serial-focused.txt
+command: npm test -- --maxWorkers=1 packages/simulation/src/__tests__/camp-guard-bot.test.ts packages/simulation/src/__tests__/guard-bot-self.test.ts
+ Test Files  2 passed (2)
+      Tests  48 passed (48)
+exit: 0
+
+g15-type-1.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+g15-unit-1.txt
+command: npm test
+ Test Files  2 failed | 279 passed (281)
+      Tests  2 failed | 6837 passed (6839)
+ FAIL  packages/simulation/src/__tests__/camp-guard-bot.test.ts > the prepared camp bot completes twenty weeks with the extended invariants
+ FAIL  packages/simulation/src/__tests__/guard-bot-self.test.ts > real executor seed 1 normal survives four weeks and replays exactly
+exit: 1
+
+g15-unit-2.txt
+command: npm test -- --maxWorkers=1
+ Test Files  281 passed (281)
+      Tests  6839 passed (6839)
+exit: 0
+
+r3-capacity-view-green.txt
+command: npm test -- --run packages/ui/src/__tests__/camp-beauty.test.ts
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+exit: 0
+
+r3-capacity-view-red.txt
+command: npm test -- --run packages/ui/src/__tests__/camp-beauty.test.ts
+ Test Files  1 failed (1)
+      Tests  1 failed | 1 passed (2)
+ FAIL  packages/ui/src/__tests__/camp-beauty.test.ts > previews held rooms, roles, beds and the cap through the same occupancy roster
+exit: 1
+
+r3-damage-green.txt
+command: npm test -- --run packages/persistence/src/__tests__/camp-damage.test.ts packages/persistence/src/__tests__/npc-life-records.test.ts packages/persistence/src/__tests__/session-records.test.ts packages/persistence/src/__tests__/item-records.test.ts
+ Test Files  4 passed (4)
+      Tests  253 passed (253)
+exit: 0
+
+r3-damage-red.txt
+command: npm test -- --run packages/persistence/src/__tests__/camp-damage.test.ts
+ Test Files  1 failed (1)
+      Tests  1 failed | 20 passed (21)
+ FAIL  packages/persistence/src/__tests__/camp-damage.test.ts > checks stored rows before the roster, naming a malformed row before an aggregate room conflict
+exit: 1
+
+r3-fixture-eol-green.txt
+command: npm test -- --run packages/persistence/src/__tests__/item-records.test.ts packages/persistence/src/__tests__/npc-life-records.test.ts packages/persistence/src/__tests__/society-new-game-fixture.test.ts packages/persistence/src/__tests__/upgrade-v19.test.ts packages/persistence/src/__tests__/upgrade-v20.test.ts packages/simulation/src/__tests__/crisis-fixtures.test.ts packages/simulation/src/__tests__/law-fixture.test.ts
+ Test Files  7 passed (7)
+      Tests  140 passed (140)
+exit: 0
+
+r3-g14-type-1.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+r3-g14-type-2.txt
+command: npm run typecheck
+svelte-check found 0 errors and 0 warnings
+exit: 0
+
+r3-g14-unit-1.txt
+command: npm test
+ Test Files  7 failed | 270 passed (277)
+      Tests  11 failed | 6788 passed (6799)
+ FAIL  packages/persistence/src/__tests__/item-records.test.ts > loads every v17 Character Life fixture as current and round-trips exact bytes
+ FAIL  packages/persistence/src/__tests__/npc-life-records.test.ts > matches v16 and v17 checkpoint filenames and round-trips every current life checkpoint byte-identically
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > pins the society new-game tile save bytes
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > pins the society new-game Character Life save bytes
+ FAIL  packages/persistence/src/__tests__/society-new-game-fixture.test.ts > round-trips the pinned v16 Character Life checkpoint
+ FAIL  packages/persistence/src/__tests__/upgrade-v19.test.ts > C1_P01 upgrades all ten frozen v19 saves to the frozen v20 saves, adding only the shelf
+ FAIL  packages/persistence/src/__tests__/upgrade-v20.test.ts > L1.2 builds the four crime fixtures through production commands and preserves their v20 twins
+ FAIL  packages/simulation/src/__tests__/crisis-fixtures.test.ts > pins production-generated life-5-weeks bytes
+ FAIL  packages/simulation/src/__tests__/crisis-fixtures.test.ts > pins production-generated life-demand-card bytes
+ FAIL  packages/simulation/src/__tests__/crisis-fixtures.test.ts > pins production-generated life-rebellion-last-week bytes
+ FAIL  packages/simulation/src/__tests__/law-fixture.test.ts > pins the production-command Week 4 laws checkpoint and round-trips it
+exit: 1
+
+r3-g14-unit-2.txt
+command: npm test
+ Test Files  1 failed | 279 passed (280)
+      Tests  6 failed | 6827 passed (6833)
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later health fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later order fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later health fault in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later order fault in v22
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later player fault in current
+ FAIL  packages/persistence/src/__tests__/upgrade-v22.test.ts > names an earlier roster fault before a later player fault in v22
+exit: 1
+
+r3-g14-unit-3.txt
+command: npm test
+ Test Files  280 passed (280)
+      Tests  6833 passed (6833)
+exit: 0
+
+r3-mansion-work-green.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-work.test.ts
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+exit: 0
+
+r3-mansion-work-red.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-work.test.ts
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > an outgoing Mansion leader gives no staff contribution while her room stays occupied
+exit: 1
+
+r3-reservations-green.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-reservations.test.ts packages/persistence/src/__tests__/camp-v03.test.ts packages/persistence/src/__tests__/camp-state.test.ts packages/simulation/src/__tests__/camp-rescue.test.ts
+ Test Files  4 passed (4)
+      Tests  44 passed (44)
+exit: 0
+
+r3-reservations-red.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-reservations.test.ts
+ Test Files  1 failed (1)
+      Tests  3 failed (3)
+ FAIL  packages/simulation/src/__tests__/camp-reservations.test.ts > reserves a held room, role and bed: 'MOVE_NPC_HOME'
+ FAIL  packages/simulation/src/__tests__/camp-reservations.test.ts > reserves a held room, role and bed: 'SET_ROLE'
+ FAIL  packages/simulation/src/__tests__/camp-reservations.test.ts > reserves a held room, role and bed: 'SELL_FURNITURE'
+exit: 1
+
+r3-row-precedence-green.txt
+command: npm test -- --run packages/persistence/src/__tests__/camp-damage.test.ts packages/persistence/src/__tests__/upgrade-v22.test.ts
+ Test Files  2 passed (2)
+      Tests  55 passed (55)
+exit: 0
+
+r3-sale-markets.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-sale-markets.test.ts
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+exit: 0
+
+r3-v03-green.txt
+command: npm test -- --run packages/persistence/src/__tests__/camp-v03.test.ts packages/persistence/src/__tests__/camp-state.test.ts packages/simulation/src/__tests__/camp-rescue.test.ts
+ Test Files  3 passed (3)
+      Tests  41 passed (41)
+exit: 0
+
+r3-v03-red.txt
+command: npm test -- --run packages/persistence/src/__tests__/camp-v03.test.ts packages/persistence/src/__tests__/camp-state.test.ts packages/simulation/src/__tests__/camp-rescue.test.ts
+ Test Files  2 failed | 1 passed (3)
+      Tests  4 failed | 37 passed (41)
+ FAIL  packages/persistence/src/__tests__/camp-v03.test.ts > v0.3 removes taste and Force data and appends the unused call slot
+ FAIL  packages/persistence/src/__tests__/camp-v03.test.ts > allows two unjoined without provenance, but never three
+ FAIL  packages/persistence/src/__tests__/camp-v03.test.ts > validates a nonsexual call only for a returned Hall resident this or next week
+ FAIL  packages/simulation/src/__tests__/camp-rescue.test.ts > a joined NPC whose bed was given away, with every bed full, is sold for half value
+exit: 1
+
+r3-work-green.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-work.test.ts packages/persistence/src/__tests__/camp-v03.test.ts
+ Test Files  2 passed (2)
+      Tests  8 passed (8)
+exit: 0
+
+r3-work-red-valid.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-work.test.ts packages/persistence/src/__tests__/camp-v03.test.ts
+ Test Files  2 failed (2)
+      Tests  5 failed | 3 passed (8)
+ FAIL  packages/persistence/src/__tests__/camp-v03.test.ts > never accepts a leader encounter in the ordinary NTR plan
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > an attack leader cannot receive another action and is absent from post work
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > a lost leader captured=true receives only the specified consequence
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > a lost leader captured=false receives only the specified consequence
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > closes an unused call when its resident moves into the Mansion
+exit: 1
+
+r3-work-red.txt
+command: npm test -- --run packages/simulation/src/__tests__/camp-work.test.ts packages/persistence/src/__tests__/camp-v03.test.ts
+ Test Files  2 failed (2)
+      Tests  5 failed | 3 passed (8)
+ FAIL  packages/persistence/src/__tests__/camp-v03.test.ts > never accepts a leader encounter in the ordinary NTR plan
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > an attack leader cannot receive another action and is absent from post work
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > a lost leader captured=true receives only the specified consequence
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > a lost leader captured=false receives only the specified consequence
+ FAIL  packages/simulation/src/__tests__/camp-work.test.ts > closes an unused call when its resident moves into the Mansion
+exit: 1
+
