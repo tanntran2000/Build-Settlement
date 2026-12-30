@@ -43,7 +43,7 @@ Earlier rules kept: NTR runs only outside the Mansion (2026-11-17); NPCs in the 
 ## 5. Taken
 
 - **Who:** a resident of a Retainers' Hall without a post in the Barracks. Mansion residents are safe.
-- **When:** from week 12 on, while nobody is held, fewer than two NPCs have joined the gang, and the gang is not quiet (§11). Chance each week = 3 % + Crime / 10 − Security / 25, at least 1 %, at most 10 %. A city of Crime 20 and Security 40 sees about two in 100 weeks, one of Crime 60 about four. After a kidnap ends the next plan waits 8 weeks.
+- **When:** from week 12 on, while nobody is held, fewer than two NPCs have joined the gang, and the gang is not quiet (§11). Chance each week = 3 % + Crime / 10 − Security / 25, at least 1 %, at most 10 %. A city of Crime 20 and Security 40 sees about two in 100 weeks, one of Crime 60 about three. After a kidnap ends the next plan waits 8 weeks.
 - **The warning:** the plan is made one week ahead. A letter names her: "Strangers have been asking where Mira sleeps."
 - **The Player can:** **guard her** (1 action point; it cannot happen that week), move her into the Mansion, or post her in the Barracks. Otherwise she is taken with a chance of 75 %.
 - What she wears and carries goes back to storage. Her bed stays hers, and her wage and contract stand still.
@@ -71,7 +71,7 @@ The camp has a **leader** with a name, a **strength**, how well it is **scouted*
 |---|---|---|
 | **Send word** | 1 action point | hold −6 and the leader's lane −2 |
 | **Scout** | 1 action point | scouting +1, up to 3 |
-| **Pay the ransom** | 60 Money, 20 more each further time | she is home next week, with the hold she has; the gang's strength +3, falling by 1 every 4 weeks |
+| **Pay the ransom** | 60 Money, 20 more each further time | everyone held is home next week, with the hold she has; the gang's strength +3, falling by 1 every 4 weeks |
 | **Attack** | soldiers (§7) | the rescue |
 | **Do nothing** | — | the week runs |
 
@@ -121,7 +121,7 @@ At hold 100 she is one of them. Her bed is free again, and there is no ransom fo
 
 ## 10. Called back, and betrayal
 
-Both need a hold of 40 or more for betrayal, 20 or more for a call, and a leader who is free.
+A call needs a hold of 20 or more, a betrayal 40 or more, and both a leader who is free.
 
 - **A call:** each week with a chance of hold / 5 % (+10 when Haunted) she plans to leave her work and meet him. It is an ordinary announced encounter of the NTR route: a letter one week ahead, Intervene, Peek or Leave, a lipstick print, a confrontation. It adds 6 to his lane and 5 to her hold.
 - **Keep her inside:** 1 action point; no call and no betrayal that week, Stress +3.
