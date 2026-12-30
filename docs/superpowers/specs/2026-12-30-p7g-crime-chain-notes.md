@@ -50,7 +50,9 @@ All NPCs are adult women. Text is short, evocative and never graphic; no act is 
 - Abuse never gives her a taste for abuse. Instead the camp can leave her "Haunted": more Stress, she refuses more often and is drawn back to the leader; treatment removes it. Desire rises with the leader's lane only. A masochistic preference can exist as something an adult NPC is generated with, found out with the Player and always by consent.
 - A betrayal doubles the soldiers killed in that raid (today 1 to 3) and trained soldiers save nobody in it. A warning line always comes first.
 
-## Frame v0.1 (waits for the owner's approval; every number is TRIAL)
+## Frame v0.1 (every number is TRIAL)
+
+Approved by the owner on 2026-12-30, verbatim: "Duyệt khung P7-G". The spec is `2026-12-30-p7g-crime-chain-design.md`.
 
 1. **Taken.** Kidnapping is a new crime event. Only an NPC who lives outside the Mansion and has no post in the Barracks can be taken, one at a time. A letter warns one week before; moving her, posting her in the Barracks or 1 action point to guard her prevents it. Her bed stays hers and her wage and contract stand still.
 2. **Held.** One event each week, with one answer: send her word, scout for the camp, pay the ransom, attack, or do nothing. The hold (0 to 100) and the leader's lane rise by week and event, faster with a low relationship. The leader may hand her to his men (see above for how this is written).
