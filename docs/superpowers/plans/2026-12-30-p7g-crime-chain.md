@@ -223,6 +223,13 @@ Step 0 of each PR confirms this list or names what is missing.
 8. **Set-up of a fourth existing test.** `camp-sale-markets.test.ts` leaves the leader's card open over End Week; with point 1 it answers `execute` first. Its assertions stay. The Orchestrator decided this as a set-up change that follows from point 1.
 9. **Numbers stay.** With Crime held, the share of recoveries with a betrayal in a raid is 7 % at Crime 20 and 21 % at Crime 60 (model 14 and 29 %) with the Player's own time, and 45 and 79 % after 30 weeks without treatment. Looked at again after the owner has played. A patient cannot betray, so the model's 8 and 17 % for the Hospital are void.
 10. **Not in G2:** an edited `cohorts[].id` that loads and stops End Week is on `main` too; its own task. G3 starts with about 360 B below 249,000 and makes room first.
+11. **Fix-1 after TASK-78** (FAIL, eight findings, all reproduced; `reviews/TASK-78.md`). The owner (Tân), 2026-12-31, verbatim: "Duyệt sửa G2 và đặt mốc". It covers:
+    - the correction of all eight findings, the three that need an edited save included;
+    - two more product files: `packages/simulation/src/npc-lipstick-command.ts` (an away scene never picks the leader; `main` has the fault too) and `packages/ui/src/npc-ntr-view.ts` (a card of the leader);
+    - two texts: a card of the leader reads "Meeting" instead of "Harassment", and `hospitalIdle` becomes "{name}'s Hospital did not operate this week. She was not treated.", one line for each patient (this replaces the line of point 7);
+    - **the review bar for PR #174, as for PR #172:** a finding blocks when ordinary play can reach it or when it loses or damages a save. A finding that needs a save edited by hand and loses no original save is written down for later.
+
+    A discharge is kept in her recent history and repeated in the next letter, so no new save field is needed. First download of the trial: 249,021 B (limit 250,000 B).
 
 ## PR G3: the screens
 
