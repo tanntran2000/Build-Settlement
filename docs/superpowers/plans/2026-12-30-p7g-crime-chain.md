@@ -231,6 +231,14 @@ Step 0 of each PR confirms this list or names what is missing.
 
     A discharge is kept in her recent history and repeated in the next letter, so no new save field is needed. First download of the trial: 249,021 B (limit 250,000 B).
 
+12. **Fix-2 after TASK-79** (FAIL, three blocking findings, all reproduced; `reviews/TASK-79.md`). The discharge line failed review twice, so the Orchestrator stopped under AGENTS §4 and asked. The owner (Tân), 2026-12-31, verbatim: "Cho sửa lượt 2 G2". It covers:
+    - **a Hospital that closes no longer sends its patient home at once.** She stays a patient, with every limit of one, until End Week. End Week lets her go before the camp acts, writes "{name} had to leave the Hospital." once, and only then may she be taken. A Hospital that is open and staffed again before End Week keeps and treats her. This replaces the last paragraph of point 11: nothing is kept in her history;
+    - a patient who is released in Planning gets no line, because she was not discharged;
+    - admission after a scene that was answered this week; only an open scene blocks it;
+    - the approved test "a Hospital closure discharges her" becomes "keeps her until End Week", the discharge tests of fix-1 are replaced, and tests for the three findings are added. No new file and no text change.
+
+    **For later** (edited saves, no original save lost): an attack leader with `life.working` false loads (also on `main`); `inside` reset by hand allows a second paid Keep her inside; `healed` lowered by hand passes the weekly cap; `ntr.caught` raised to its limit by hand stops the answer Follow.
+
 ## PR G3: the screens
 
 - [ ] **Step 0** as in G1, with every text in a table for Claude to read.
