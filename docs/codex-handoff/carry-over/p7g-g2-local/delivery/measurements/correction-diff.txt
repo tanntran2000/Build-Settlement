@@ -1,0 +1,264 @@
+diff --git a/packages/core/src/data/npc-camp-text.json b/packages/core/src/data/npc-camp-text.json
+index a55263c3..076d1be2 100644
+--- a/packages/core/src/data/npc-camp-text.json
++++ b/packages/core/src/data/npc-camp-text.json
+@@ -49,5 +49,9 @@
+   "jailUnpaid": "The jail could not be paid: not enough spendable Money. Treatment received no jail bonus.",
+   "jailPaid": "The jail was paid {money} Money for another week.",
+   "newLeader": "A new bandit leader has risen: {name}.",
+-  "leaderBack": "{name} has returned to the bandits. The quiet weeks are over."
++  "leaderBack": "{name} has returned to the bandits. The quiet weeks are over.",
++  "hospitalIdle": "The Hospital did not operate this week. Nobody was treated.",
++  "discharged": "{name} had to leave the Hospital.",
++  "admitBusy": "She is training or leading the attack this week.",
++  "leaderPending": "Decide what happens to the bandit leader first."
+ }
+diff --git a/packages/core/src/ntr/rules.ts b/packages/core/src/ntr/rules.ts
+index 2208facb..5ea3aa18 100644
+--- a/packages/core/src/ntr/rules.ts
++++ b/packages/core/src/ntr/rules.ts
+@@ -19,7 +19,7 @@ export function npcLevel(ntr: NpcNtr): { tier: NtrTier; laneId: LaneId } {
+ export function onRoute(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): boolean {
+   const home = session.city.tiles.find(tile => tile.id === npc.household.home);
+   const bond = Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2);
+-  return !npc.raiders?.patient && !npc.raiders?.inside && home?.building?.typeId === 'retainers-hall' && (npc.ntr.strayed || bond >= NPC_NTR.gate.bondMin);
++  return !npc.raiders?.patient && home?.building?.typeId === 'retainers-hall' && (npc.ntr.strayed || bond >= NPC_NTR.gate.bondMin);
+ }
+ // Callers own this NPC before changing its pending state.
+ export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc: WorldNpc): void {
+diff --git a/packages/simulation/src/__tests__/camp-corrections.test.ts b/packages/simulation/src/__tests__/camp-corrections.test.ts
+new file mode 100644
+index 00000000..138f4cf1
+--- /dev/null
++++ b/packages/simulation/src/__tests__/camp-corrections.test.ts
+@@ -0,0 +1,92 @@
++import { expect, it } from 'vitest';
++import * as core from '@haven/core';
++import { serializeCharacterLifeSave } from '@haven/persistence';
++import { admitNpc, runCampHomeWeek } from '../camp-home.js';
++import { homeFixture, command, success, person } from './camp-home-fixture.js';
++
++const T = core.NPC_CAMP_TEXT as Record<string, string>;
++function hospitalTown() {
++  const { s, id } = homeFixture();
++  s.city.tiles.find(t => t.id === 'service-2')!.building = { typeId: 'hospital', level: 2, workers: core.buildingWorkerCap('hospital', 2), enabled: true };
++  expect(core.isCharacterLifeSessionState(s)).toBe(true);
++  return { s, id };
++}
++function endWeek(s: core.CharacterLifeSessionState) {
++  const r = command(s, 'END_WEEK', { expectedWeek: s.city.world.week });
++  if (!r.success) throw Error(r.error.code);
++  return { next: r.next, lines: r.report!.camp?.lines ?? [] };
++}
++function caughtTown() {
++  const { s, id } = homeFixture();
++  s.camp.caught = { name: s.camp.leader!.name };
++  expect(core.isCharacterLifeSessionState(s)).toBe(true);
++  return { s, id };
++}
++it.each([[false, 69], [true, 72]])('a Hospital lead who rests %s leaves a hold of %i', (rests, hold) => {
++  let { s, id } = hospitalTown(); const doctor = s.npcs.find(n => n.character.id !== id)!;
++  doctor.postTileId = 'service-2'; doctor.postLead = true; doctor.character.skills.medical = 80; doctor.life.working = true;
++  s = success(s, 'ADMIT_NPC', { npcId: id, tileId: 'service-2' });
++  if (rests) s = success(s, 'NPC_ACTION', { npcId: doctor.character.id, action: 'orderRest' });
++  expect(person(endWeek(s).next, id).raiders!.hold).toBe(hold);
++});
++it('a Hospital without Herbs treats nobody, takes no Money and says so once', () => {
++  const { s: town, id } = hospitalTown(); town.city.society!.stocksMilli.herbs = 100000;
++  const s = success(town, 'ADMIT_NPC', { npcId: id, tileId: 'service-2' });
++  s.city.society!.stocksMilli.herbs = 0; const visitor = structuredClone(s); person(visitor, id).raiders!.patient = null;
++  const { next, lines } = endWeek(s); expect(next.player.purse.moneyMilli).toBe(endWeek(visitor).next.player.purse.moneyMilli);
++  expect(person(next, id).raiders).toMatchObject({ hold: 80, patient: 'service-2' });
++  expect(T.hospitalIdle).toBe('The Hospital did not operate this week. Nobody was treated.');
++  expect(lines.filter(line => line === T.hospitalIdle)).toHaveLength(1);
++});
++it('a patient whose Hospital loses its staff leaves it, and the letter names her', () => {
++  let { s, id } = hospitalTown(); s = success(s, 'ADMIT_NPC', { npcId: id, tileId: 'service-2' });
++  s.city.tiles.find(t => t.id === 'service-2')!.building!.workers = 0;
++  const lines: string[] = []; runCampHomeWeek(s, 2, lines);
++  expect(person(s, id).raiders!.patient).toBeNull();
++  expect(T.discharged).toBe('{name} had to leave the Hospital.');
++  expect(lines).toContain(T.discharged.replaceAll('{name}', person(s, id).character.name));
++  expect(lines).not.toContain(T.hospitalIdle);
++});
++it.each(['training', 'attack'])('admission during her %s names the real reason and changes nothing', mode => {
++  const { s, id } = hospitalTown();
++  if (mode === 'training') person(s, id).household.training = 'medical';
++  else s.camp.answer = { kind: 'attack', guards: 1, soldiers: 0, npcId: id, sell: [] };
++  const before = JSON.stringify(s), r = admitNpc(s, { type: 'ADMIT_NPC', expectedRevision: s.city.revision, npcId: id, tileId: 'service-2' });
++  expect(r).toEqual({ success: false, error: { code: 'NPC_BUSY', message: 'She is training or leading the attack this week.' } });
++  expect(JSON.stringify(s)).toBe(before);
++});
++it('Keep her inside leaves her consent and the plans of the following week as they are today', () => {
++  const { s, id } = homeFixture(), n = person(s, id);
++  Object.assign(n.character.relationshipToPlayer, { affection: 90, attraction: 90 });
++  expect(core.onRoute(s, n)).toBe(true);
++  n.raiders!.inside = true; expect(core.onRoute(s, n)).toBe(true);
++  n.raiders!.inside = false; n.raiders!.patient = 'service-2'; expect(core.onRoute(s, n)).toBe(false);
++});
++it('Discipline does not bring the hold back after a full recovery', () => {
++  const { s, id } = homeFixture(); Object.assign(person(s, id).raiders!, { hold: 0, haunted: false });
++  expect(core.isCharacterLifeSessionState(s)).toBe(true);
++  const next = success(s, 'NPC_ACTION', { npcId: id, action: 'discipline' });
++  expect(person(next, id).raiders!.hold).toBe(0);
++  const { s: held, id: heldId } = homeFixture(1);
++  expect(person(success(held, 'NPC_ACTION', { npcId: heldId, action: 'discipline' }), heldId).raiders!.hold).toBe(4);
++});
++it.each(['execute', 'jail', 'ransom'])('End Week waits for the captured leader until %s is chosen', choice => {
++  const { s } = caughtTown(), before = JSON.stringify(s);
++  expect(command(s, 'END_WEEK', { expectedWeek: s.city.world.week }))
++    .toEqual({ success: false, error: { code: 'CARD_PENDING', message: 'Decide what happens to the bandit leader first.' } });
++  expect(JSON.stringify(s)).toBe(before);
++  const answered = success(s, 'ANSWER_LEADER', { choice });
++  expect(serializeCharacterLifeSave(answered).success).toBe(true);
++  expect(command(answered, 'END_WEEK', { expectedWeek: answered.city.world.week }).success).toBe(true);
++});
++it('a stale End Week, an open robbery and a fallen city are refused before the leader card', () => {
++  const { s } = caughtTown();
++  expect(command(s, 'END_WEEK', { expectedWeek: 1, expectedRevision: s.city.revision + 1 })).toMatchObject({ success: false, error: { code: 'STALE_COMMAND' } });
++  const robbed = structuredClone(s); robbed.player.purse.moneyMilli = 100000;
++  robbed.player.purse.robbery = { id: 'home-robbery', week: robbed.city.world.week, excessMilli: 1000 };
++  expect(core.isCharacterLifeSessionState(robbed)).toBe(true);
++  expect(command(robbed, 'END_WEEK', { expectedWeek: 1 })).toMatchObject({ success: false, error: { code: 'CARD_PENDING', message: 'Answer the robbery first.' } });
++  const fallen = structuredClone(s); fallen.city.society!.crisis.stage = 'fallen'; fallen.city.society!.crisis.fallCause = 'wounds';
++  expect(core.isCharacterLifeSessionState(fallen)).toBe(true);
++  expect(command(fallen, 'END_WEEK', { expectedWeek: 1 })).toMatchObject({ success: false, error: { code: 'CITY_FALLEN' } });
++});
+diff --git a/packages/simulation/src/__tests__/camp-leader.test.ts b/packages/simulation/src/__tests__/camp-leader.test.ts
+index 95128566..462a636f 100644
+--- a/packages/simulation/src/__tests__/camp-leader.test.ts
++++ b/packages/simulation/src/__tests__/camp-leader.test.ts
+@@ -46,11 +46,6 @@ it.each([['execute', 16], ['jail', 12], ['ransom', 8]] as const)('%s answers the
+ it('capture closes a future call immediately, before it can resolve or replan', () => {
+   const { s } = capture(true); expect(s.camp.call).toBeNull(); expect(s.camp.plan).toBeNull(); expect(s.camp.event).toBeNull();
+ });
+-it('an unanswered leader card stays in the cells through End Week and consumes no call draw', () => {
+-  const { s } = capture(), before = structuredClone(s.camp); rolls.salts = [];
+-  advanceCamp(s); expect(s.camp).toEqual(before);
+-  expect(rolls.salts.some(s => s.startsWith('camp-call:'))).toBe(false);
+-});
+ it.each(['own', 'hospital', 'both'] as const)('jail costs two and adds three once to %s treatment', mode => {
+   let { s, id } = capture(); s = success(s, 'ANSWER_LEADER', { choice: 'jail' });
+   if (mode !== 'own') {
+diff --git a/packages/simulation/src/__tests__/camp-sale-markets.test.ts b/packages/simulation/src/__tests__/camp-sale-markets.test.ts
+index 05aaa468..458098fc 100644
+--- a/packages/simulation/src/__tests__/camp-sale-markets.test.ts
++++ b/packages/simulation/src/__tests__/camp-sale-markets.test.ts
+@@ -23,5 +23,6 @@ it.each((['guild','auction-house','slave-market'] as const).flatMap(source=>[fal
+     s=step(s,{type:'NEXT_WEEK'}).next;const save=serializeCharacterLifeSave(s);expect(save.success).toBe(true);if(!save.success)throw Error(save.error.message);
+     const load=deserializeCharacterLifeSave(save.text);expect(load.success).toBe(true);if(!load.success)throw Error(load.error.message);s=load.state;
+     expect(core.hasAcquisitionRosterProof(s.city,[...s.npcs,...s.camp.held.map(r=>r.npc)])).toBe(true);
++    if(s.camp.caught)s=step(s,{type:'ANSWER_LEADER',choice:'execute'}).next;
+   }
+ });
+diff --git a/packages/simulation/src/__tests__/guard-bot/run.ts b/packages/simulation/src/__tests__/guard-bot/run.ts
+index d37c309b..e30391fa 100644
+--- a/packages/simulation/src/__tests__/guard-bot/run.ts
++++ b/packages/simulation/src/__tests__/guard-bot/run.ts
+@@ -56,6 +56,7 @@ function finishWeek(state: CharacterLifeSessionState): Record<string, unknown> {
+     return { type: 'CHOOSE_CARD_OPTION', ...base, cardId: card.id, option: option.option };
+   }
+   if (state.player.purse.robbery) return { type: 'ANSWER_ROBBERY', ...base, option: 'let-go' };
++  if (state.camp.caught) return { type: 'ANSWER_LEADER', ...base, choice: (['jail', 'ransom', 'execute'] as const)[state.city.world.week % 3] };
+   if (state.player.actions.pending) return { type: 'ANSWER_REFUSAL', ...base, choice: 'accept' };
+   return { type: 'END_WEEK', ...base, expectedWeek: state.city.world.week };
+ }
+@@ -77,6 +78,7 @@ function advanced(before: CharacterLifeSessionState, next: CharacterLifeSessionS
+   if (type === 'NEXT_WEEK') return next.city.phase === 'planning' && next.city.world.week === before.city.world.week;
+   if (type === 'CHOOSE_CARD_OPTION') return next.city.society!.pendingCard === null;
+   if (type === 'ANSWER_ROBBERY') return next.player.purse.robbery === null;
++  if (type === 'ANSWER_LEADER') return next.camp.caught === null;
+   if (type === 'ANSWER_REFUSAL') return next.player.actions.pending === null;
+   return false;
+ }
+diff --git a/packages/simulation/src/camp-home.ts b/packages/simulation/src/camp-home.ts
+index 84fda0a5..584c113b 100644
+--- a/packages/simulation/src/camp-home.ts
++++ b/packages/simulation/src/camp-home.ts
+@@ -4,13 +4,16 @@ import type { CharacterLifeCommandResult } from './character-life-command.js';
+ import { openShops } from './npc-care-command.js';
+ 
+ const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
+-export function reconcilePatients(session: CharacterLifeSessionState): void {
++export function reconcilePatients(session: CharacterLifeSessionState, lines?: string[]): void {
+   const counts = new Map<string, number>();
+-  for (const npc of [...session.npcs].sort((a, b) => a.character.id.localeCompare(b.character.id))) {
++  for (const npc of [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0)) {
+     const r = npc.raiders;
+     if (!r?.patient) continue;
+     const b = patientHospital(session.city, r.patient), count = (counts.get(r.patient) ?? 0) + 1;
+-    if (!b || count > b.level || r.hold === 0) r.patient = null;
++    if (!b || count > b.level || r.hold === 0) {
++      r.patient = null;
++      lines?.push(T.discharged.replaceAll('{name}', npc.character.name));
++    }
+     else counts.set(r.patient, count);
+   }
+ }
+@@ -23,7 +26,7 @@ export function admitNpc(session: CharacterLifeSessionState, raw: Record<string,
+   if (!npc || !r || (raw.tileId === null ? r.patient === null : r.hold === 0)) return fail('NO_NEED', T.noTreatmentNeed);
+   if (sceneOpen(session, npc.character.id)) return { success: false, error: SCENE_OPEN };
+   if (session.player.actions.pending?.npcId === raw.npcId) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
+-  if (npc.household.training || session.camp.answer?.kind === 'attack' && session.camp.answer.npcId === raw.npcId) return fail('NPC_BUSY', T.patientBusy);
++  if (npc.household.training || session.camp.answer?.kind === 'attack' && session.camp.answer.npcId === raw.npcId) return fail('NPC_BUSY', T.admitBusy);
+   if (raw.tileId !== null) {
+     const shop = openShops(session).find(s => s.typeId === 'hospital' && s.id === raw.tileId && session.city.society!.stocksMilli.herbs >= s.herbsMilli);
+     if (!shop || !patientHospital(session.city, raw.tileId as string)) return fail('NO_SHOP', T.hospitalUnavailable);
+@@ -41,7 +44,7 @@ export function admitNpc(session: CharacterLifeSessionState, raw: Record<string,
+   return isLiveCharacterLifeSessionState(next) ? { success: true, next } : fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
+ }
+ export function runCampHomeWeek(session: CharacterLifeSessionState, week: number, lines: string[], operating?: ReadonlySet<string>, medical?: ReadonlyMap<string, number>): void {
+-  reconcilePatients(session);
++  reconcilePatients(session, lines);
+   const jail = session.camp.jailed !== null && session.camp.quietUntil !== null && week <= session.camp.quietUntil;
+   const paidJail = jail && canSpendMoney(session.player.purse, NPC_CAMP.leader.jail.moneyMilli);
+   if (paidJail) {
+@@ -50,7 +53,9 @@ export function runCampHomeWeek(session: CharacterLifeSessionState, week: number
+   }
+   else if (jail) lines.push(T.jailUnpaid);
+   const available = operating ?? new Set(openShops(session).filter(s => s.typeId === 'hospital' && session.city.society!.stocksMilli.herbs >= s.herbsMilli).map(s => s.id));
+-  const patients = session.npcs.filter(n => n.raiders?.patient && n.raiders.homeWeek !== week && available.has(n.raiders.patient));
++  const waiting = session.npcs.filter(n => n.raiders?.patient && n.raiders.homeWeek !== week);
++  if (waiting.some(n => !available.has(n.raiders!.patient!))) lines.push(T.hospitalIdle);
++  const patients = waiting.filter(n => available.has(n.raiders!.patient!));
+   const price = patients.length * NPC_CAMP.home.hospital.moneyMilli;
+   const treated = new Set(session.npcs.filter(n => (n.raiders?.healed ?? 0) > 0).map(n => n.character.id));
+   if (patients.length && !canSpendMoney(session.player.purse, price)) lines.push(T.treatmentUnpaid);
+@@ -58,8 +63,9 @@ export function runCampHomeWeek(session: CharacterLifeSessionState, week: number
+     session.player.purse.moneyMilli -= price;
+     for (const npc of patients) {
+       const tileId = npc.raiders!.patient!, rule = NPC_CAMP.home.hospital;
+-      const doctor = session.npcs.find(n => n.postTileId === tileId && n.postLead && n.life.working && !n.raiders?.patient);
+-      const skill = medical?.get(tileId) ?? doctor?.character.skills.medical ?? rule.medicalFrom;
++      const skill = medical === undefined
++        ? session.npcs.find(n => n.postTileId === tileId && n.postLead && n.life.working && !n.raiders?.patient)?.character.skills.medical ?? rule.medicalFrom
++        : medical.get(tileId) ?? rule.medicalFrom;
+       treatHold(npc, -rule.hold + Math.floor(Math.max(0, skill - rule.medicalFrom) / rule.medicalStep));
+       treated.add(npc.character.id);
+       lines.push(T.treated.replaceAll('{name}', npc.character.name));
+diff --git a/packages/simulation/src/character-life-command.ts b/packages/simulation/src/character-life-command.ts
+index 1cf2b64f..fffddc88 100644
+--- a/packages/simulation/src/character-life-command.ts
++++ b/packages/simulation/src/character-life-command.ts
+@@ -137,6 +137,8 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
+   if (type === 'END_WEEK' && session.player.purse.robbery && Object.getOwnPropertyDescriptor(raw as object, 'expectedRevision')?.value === session.city.revision) {
+     return fail('CARD_PENDING', session.city.society?.pendingCard ? 'Answer the crisis first.' : 'Answer the robbery first.');
+   }
++  if (type === 'END_WEEK' && session.city.phase === 'planning' && raw.expectedRevision === session.city.revision &&
++      !session.city.society?.pendingCard && session.camp.caught) return fail('CARD_PENDING', NPC_CAMP_TEXT.leaderPending);
+ 
+   try {
+     const prepared = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
+diff --git a/packages/simulation/src/npc-interaction-command.ts b/packages/simulation/src/npc-interaction-command.ts
+index e72fc0e4..a8328561 100644
+--- a/packages/simulation/src/npc-interaction-command.ts
++++ b/packages/simulation/src/npc-interaction-command.ts
+@@ -314,7 +314,7 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
+       history(npc, completed, week);
+       next.player.actions.entries.push({ seq, action: completed, npcId: npc.character.id, outcome: 'done' });
+       treatOwnTime(npc, action);
+-      if (action === 'discipline' && npc.raiders) npc.raiders.hold = clamp(npc.raiders.hold + NPC_CAMP.home.discipline);
++      if (action === 'discipline' && npc.raiders && npc.raiders.hold > 0) npc.raiders.hold = clamp(npc.raiders.hold + NPC_CAMP.home.discipline);
+       if (action === 'talk' || action === 'gift' || action === 'orderRest') maybeDoorScene(next, npc, seq);
+     }
+     if (npc.interaction.noticed === null) noticePrint(next, npc, notice);
