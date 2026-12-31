@@ -2468,3 +2468,26 @@ Full POP stays incomplete. The original checklist below is historical; PR36 supp
 - **Owner instructions** (verbatim): "Duyệt kế hoạch P7-F", "Duyệt file và test F2", "Nhận mức 3% cloud"; and the standing approval quoted in the PR #151 entry. The owner relayed the approval text for the merge to dot.
 - **Disclosed.** The Builder (T3) wrote all product code. TASK-71 failed on a test by Claude that could not fail. The F2 brief by Claude asked for 250 seeds with Barracks in training where the plan asks for 500, and the first G5 question did not say so; dot found it and the missing seeds were played before the merge. End Week in the cloud is 1.7 to 3.1 % slower than `main` in two of three towns, accepted by the owner for this PR. Security over a year rises much (about 23 to 44 with one NPC in each building), to be watched in play. This entry lives on this branch until the next roadmap PR brings it to `main`.
 - **Next.** P7-G, the crime chain, before Expedition (owner, 2026-12-30: "làm P7-G trước nhưng thêm mới các event về NTR giống như cách làm trước vào khi NPC bị bắt. Điều này cần brainstorming"). Notes: `docs/superpowers/specs/2026-12-30-p7g-crime-chain-notes.md` on `docs/p7-npc-design`.
+
+## P7-G G1 the rules of the bandit camp, switched off — PR #172 G6 (2026-12-31 UTC)
+
+**G6 PASS (Claude, Orchestrator/Tester).** `main` CI is green at the merge `e739191`.
+
+- **What changed.** PR G1 of `docs/superpowers/plans/2026-12-30-p7g-crime-chain.md`: bandits can take an NPC, one announced event a week in their camp, word, scouting, ransom or attack as the Player's answer, joining the gang, coming home worn out and scarred. Nothing sexual happens to a captive. Ruleset `tile-society-24`, upgrade from 23. `NPC_CAMP.enabled` is false and there is no screen, so nothing changes for the Player yet. `"sideEffects": false` in four packages; `minimatch` 11.0.25 in the lockfile.
+- **Merge.** PR #172 (`feat/camp-rules`) merged under G5 at 2026-12-31T00:34:13Z (GitHub account `tanntran2000`), as a merge commit.
+  - Merge commit: `e7391919c1433bbe0f2f6e55b4f3d56c31b1d022`, with parents `1c407ef` and `206a61d`.
+  - Accepted head: `206a61d1d2a629bf2b2d40ef36a1af7093787264`.
+- **Trees.** The merge tree `e1d58980af0192a549f66c28a359b6a7f415fbbb` is identical to the accepted head tree `e1d58980af0192a549f66c28a359b6a7f415fbbb`.
+- **Main CI.** Quality Gate run [52871470664](https://github.com/tanntran2000/Build-Settlement/actions/runs/52871470664) (push, at the merge SHA). SUCCESS:
+  - unit: 6,923 tests in 289 files;
+  - smoke: 777 passed (36.8 min);
+  - the dependency audit reported 0 vulnerabilities.
+- **Pre-merge, all at `206a61d1`.**
+  - Tester (cloud): gates 1–7 exit 0, unit 6,923; full `CI=1` smoke 777/777 (20.1 min, Chromium override); random runs of camp commands, returns, grafted and damaged saves, starving towns, and the switched-off game against `main`: 0 failures.
+  - Builder (TUF): gates 7/7, unit 6,923; guard bot 500 seeds × 2 difficulties × 104 weeks, ordinary 91,038 weeks and with a camp 101,755 weeks, 0 violations; sameness 3 towns × 40 seeds × 30 weeks; End Week 30.518 ms with a full camp (`main` 28.840, limit 50 ms); 100-NPC save 400,629 B; first download 248,727 B gzip (limit 250,000 B).
+  - PR CI: run 52754234216 success (unit 6,923, smoke 777); claude-review success.
+  - Review: Codex Cloud, thread `6b34b79a-97dc-83ee-98f5-8a1c103b60b8`. TASK-73 to TASK-76 **FAIL** (all fixed), TASK-77 **PASS** at the final head (`46609b28`).
+- **Evidence.** [`docs/verification/p7g-g1-pr172/`](https://github.com/tanntran2000/Build-Settlement/tree/91b95c2aa97b6c154812b801161af22a8675acb0/docs/verification/p7g-g1-pr172) on `docs/p7-npc-design` (`91b95c2`).
+- **Owner instructions** (verbatim): "Duyệt kế hoạch P7-G", "A. Đổi sang ngược đãi", "Duyệt cả gói", "Duyệt file và test G1", "Cho cập nhật minimatch trong PR #172", "Cho sửa lượt 3 G1", "Cho sửa lượt 4 G1", "Sửa lượt 5 và đặt mốc", "Nhận và để dot merge"; and the standing approval quoted in the PR #151 entry.
+- **Disclosed.** The Builder (T3) wrote all product code. End Week in the cloud is 0.9 to 3.1 % slower than `main` where the plan asked for "not slower"; the owner accepted it for this PR. From TASK-77 on a fault that needs a save edited by hand and loses no original save did not block this PR (plan, point 12); none was named. Known and also on `main` before: a save with an edited `cohorts[].id` loads and stops at End Week. The guard bot never sends an NPC to lead and never sells on return; unit tests and the Tester's runs cover both. The first download has 1,273 B left; G2 starts by making room. This entry lives on this branch until the next roadmap PR brings it to `main`.
+- **Next.** P7-G G2 (home again), Step 0: brief `carry-over/briefs/p7g-g2-step0-tuf.md` on `docs/codex-handoff` (`9919ff8b`).
