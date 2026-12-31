@@ -61,6 +61,7 @@ export function returnNpc(session:CharacterLifeSessionState,npcId:string,home:Ca
   else npc.character.relationshipToPlayer.trust=Math.max(0,npc.character.relationshipToPlayer.trust+NPC_CAMP.joined.homeTrust);
   Object.assign(raiders,{homeWeek:week,haunted:row.mistreated>0||raiders.hold>=NPC_CAMP.home.haunted.hold,inside:false,patient:null,healed:0,
     wornOutUntil:row.mistreated?week+NPC_CAMP.events.men.wornOutWeeks:null});
+  if (raiders.hold < NPC_CAMP.home.haunted.endBelow) raiders.haunted = false;
   if(row.mistreated) npc.life.working=false;
   // Frozen conditions leave the camp unchanged; expiration happens only on re-entering the live roster.
   const c=npc.condition;

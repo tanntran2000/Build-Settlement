@@ -2,6 +2,7 @@ import { addMark, awayCount, NPC_CAMP, NPC_CONDITION, NPC_CAMP_TEXT as T, npcLif
   type CampAnswer, type CampAway, type CampReport, type CharacterLifeSessionState } from '@haven/core';
 import { returnNpc, takeNpc } from './camp-move.js';
 import { releaseSocietyWorkers } from './society-facilities.js';
+import { closeLeaderPlans } from './camp-leader.js';
 
 export function campDeaths(session:CharacterLifeSessionState,away:readonly CampAway[],dead:number):void {
   const society=session.city.society!;let left=dead;
@@ -30,7 +31,7 @@ export function resolveCampAnswer(session:CharacterLifeSessionState,answer:CampA
     result.deaths=won?facts.wonDead:facts.lostDead;campDeaths(session,input.away,result.deaths);lines.push(won?T.won:T.lost);
     if(won) {
       for(const row of [...camp.held]){const returned=returnNpc(session,row.npc.character.id,null,answer.sell.includes(row.npc.character.id));if(returned==='sold')sold.push(row.npc.character.id);lines.push(T[returned==='home'?'home':'sold'].replaceAll('{name}',row.npc.character.name));}
-      if(camp.leader&&draw()*100<facts.leaderChance){camp.caught={name:camp.leader.name};lines.push(T.caught);}
+      if(camp.leader&&draw()*100<facts.leaderChance){camp.caught={name:camp.leader.name};closeLeaderPlans(session);lines.push(T.caught);}
       camp.nextPlanWeek=input.week+NPC_CAMP.kidnap.waitWeeks;
     } else {
       camp.scouting=0;

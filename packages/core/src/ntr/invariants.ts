@@ -55,7 +55,7 @@ export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
     const discovered = readDenseArray(raw.discovered), cards = readDenseArray(raw.confrontations);
     if (!discovered || new Set(discovered).size !== discovered.length || !discovered.every(id => known(id, ordered)) ||
         !cards || cards.length > NPC_NTR.confrontationsMax) return false;
-    if (raw.letGo && (raw.choice !== null || cards.length !== 0)) return false;
+    if (raw.letGo && (raw.choice !== null || cards.some(card => !card || typeof card !== 'object' || Object.getOwnPropertyDescriptor(card, 'laneId')?.value !== 'leader'))) return false;
     const cardIds = new Set<string>();
     for (const card of cards) {
       if (!hasWeeklyKeys(card, ['id', 'laneId', 'kind', 'week']) || !text(card.id) || cardIds.has(card.id) ||

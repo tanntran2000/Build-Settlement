@@ -55,7 +55,8 @@ function buyRefusal(state: CharacterLifeSessionState, { defId, tileId }: Record<
 function surgeryRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>, condition: NpcCondition): Refusal | null {
   const { week } = state.city.world, { herbs } = state.city.society!.stocksMilli;
   const key = raw.part as SexPart | null, target = key && condition.parts[key];
-  if (!target) return refuse('INVALID_COMMAND', 'Choose a body part.');
+  const scar = key === null && (state.npcs.find(n => n.character.id === raw.npcId)?.raiders?.scars ?? 0) > 0;
+  if (!target && !scar) return refuse('INVALID_COMMAND', 'Choose a body part.');
   const hospitals = openShops(state).filter(shop => shop.herbsMilli > 0);
   if (!hospitals.some(shop => shop.id === raw.tileId)) return refuse('NO_SHOP', 'This Hospital is not operating.');
   // The Hospitals share one stock of Herbs, in the order in which End Week supplies them.
@@ -63,7 +64,7 @@ function surgeryRefusal(state: CharacterLifeSessionState, raw: Record<string, un
   if (!supplied.some(shop => shop.id === raw.tileId)) return refuse('NO_HERBS', 'Surgery failed: this Hospital is short of Herbs.');
   if (condition.surgeryWeek === week) return refuse('CARE_USED', 'She already had surgery this week.');
   if (state.npcs.filter(row => row.condition.surgeryWeek === week).length >= supplied.length) return refuse('HOSPITAL_FULL', 'Every Hospital with Herbs has a patient this week.');
-  if (target.wear === 0 && !target.permanent) return refuse('NO_NEED', 'This part does not need care.');
+  if (target && target.wear === 0 && !target.permanent) return refuse('NO_NEED', 'This part does not need care.');
   return canSpendMoney(state.player.purse, NPC_CONDITION.care.surgery.priceMilli) ? null : refuse('NOT_ENOUGH_MONEY', 'Not enough Money.');
 }
 const ointment = (part: PartCondition, defId: keyof typeof NPC_CONDITION.care.ointment) =>
@@ -111,9 +112,10 @@ export function executeCareCommand(state: CharacterLifeSessionState, type: CareC
       items.nextItemId = trialSafe(items.nextItemId + 1);
       purse.moneyMilli -= ITEM_CATALOG[bought].basePriceMilli;
     } else {
-      const { condition, life } = next.npcs.find(row => row.character.id === npcId)!;
+      const { condition, life, raiders } = next.npcs.find(row => row.character.id === npcId)!;
       if (type === 'SURGERY') {
-        condition.parts[part] = treatPart(condition.parts[part], condition.parts[part].wear, true);
+        if (part === null) raiders!.scars--;
+        else condition.parts[part] = treatPart(condition.parts[part], condition.parts[part].wear, true);
         condition.surgeryWeek = week;
         life.stress = Math.min(100, life.stress + care.surgery.stress);
         purse.moneyMilli -= care.surgery.priceMilli;

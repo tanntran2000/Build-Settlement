@@ -1,7 +1,6 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { AcquisitionPanel, MarketPanel, WorkshopPanel } from './lazy-panel.js';
- import PotionPanel from './PotionPanel.svelte';
+  import { AcquisitionPanel, MarketPanel, WorkshopPanel, PotionPanel } from './lazy-panel.js';
  import { TRIAL_BUILDINGS, isAcquisitionSource, societyStaff, type CharacterLifeSessionState, type PlayerCharacter, type TileTrialState, type SocietyGroupKey, type WorldNpc } from '@haven/core';
  import { insideTiers, wallStatus, TOWN_PLOT_COUNT, buildingColour, effectLine, CLASS_LABELS, postSummary } from './society-view.js';
  export let session:CharacterLifeSessionState;
@@ -63,7 +62,9 @@
    <LazyPanel panel={AcquisitionPanel} {session} {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
   {/key}
  {/if}
- <PotionPanel {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />
+ {#if selectedBuilding && ['hospital','drug-store'].includes(selectedBuilding.typeId) || state.society!.items.consumables.length}
+  <LazyPanel panel={PotionPanel} retryable {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />
+ {/if}
 </section>
 <style>
  section{min-width:0;margin-bottom:16px}p{margin:8px 0}.plots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,170px),1fr));gap:12px;margin:12px 0}.plots button{display:flex;flex-direction:column;align-items:flex-start;gap:8px;text-align:left;padding:12px;background:var(--bg-secondary)}.selected{outline:2px solid var(--accent-green)}.plots>*{min-width:0;overflow-wrap:anywhere}label{display:block;margin-top:12px}

@@ -32,6 +32,7 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
   let marketCapacity=0,processorBatches=0;
   // Capture operation before land cleanup can remove exhausted buildings or release workers.
   const hospitalOperated=s.tiles.some(t=>t.building?.typeId==='hospital'&&operation.byTile[t.id].operating);
+  if (ctx) ctx.campHospitals = new Set(s.tiles.filter(t => t.building?.typeId === 'hospital' && operation.byTile[t.id].operating).map(t => t.id));
   const craftTiles=s.society.items.workshops?s.tiles.map(t=>({...t,building:t.building?{...t.building}:null})):[];
   const materialPosts=s.tiles.flatMap(tile=>tile.building&&ctx?.posts[tile.id]?[{tileId:tile.id,typeId:tile.building.typeId}]:[]);
   const facilities = societyFacilities(s, operatingIds);

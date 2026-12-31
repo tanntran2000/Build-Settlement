@@ -1,4 +1,6 @@
 import { campAway } from '../camp/rules.js';
+import { campDangerous } from '../camp/calls.js';
+import { NPC_CAMP } from '../camp/catalog.js';
 import { NPC_CONDITION, type NpcConditionCatalog } from '../condition/catalog.js';
 import { buildPostWork, type PostTeam, type PostNeighbours } from '../posts/rules.js';
 import type { WorldNpc } from '../world/npc.js';
@@ -57,7 +59,7 @@ export interface ItemsState {
   drugShelf:{defId:string;priceMilli:number}[];
   workshops?:Record<string,Workshop>;
 }
-export interface ItemWeekContext { campJoined?:number;campAway?:readonly import('../camp/types.js').CampAway[]; posts:Record<string,PostTeam>;workedAt?:ReadonlyMap<string,string>;neighbours?:PostNeighbours;playerSkills:Skills;playerTraits:string[];playerRegen:number }
+export interface ItemWeekContext { campSecurity?:number;campDangerous?:{id:string;hold:number;mansion:boolean}[];campHospitals?:ReadonlySet<string>;campJoined?:number;campAway?:readonly import('../camp/types.js').CampAway[]; posts:Record<string,PostTeam>;workedAt?:ReadonlyMap<string,string>;neighbours?:PostNeighbours;playerSkills:Skills;playerTraits:string[];playerRegen:number }
 export const ITEM_STREAM_SALT = Object.freeze({market:0x49544d31,find:0x49544631,material:0x49544d32,legendary:0x49544c31,steel:0x49545331,drug:0x49544431});
 export function itemRandom(seed:number,week:number,stream:keyof typeof ITEM_STREAM_SALT):()=>number {
   return createSeededRandom(mixSeed(mixSeed(seed,week),ITEM_STREAM_SALT[stream]));
@@ -256,6 +258,8 @@ export function buildItemWeekContext(session:CharacterLifeSessionState):ItemWeek
   const away=campAway(session);
   const traits=(defs:ItemDefinition[],socialClass:string|null)=>defs.filter(d=>applies(d,socialClass)&&d.trait).map(d=>d.trait!);
   const joined=session.camp.held.filter(r=>r.joined).length;
-  return {...work,...(joined?{campJoined:joined}:{}),...(away.length?{campAway:away}:{}),playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),
+  const dangerous = campDangerous(session);
+  const quietSecurity = session.camp.executed && session.camp.quietUntil !== null && session.city.world.week < session.camp.quietUntil ? NPC_CAMP.leader.execute.security : 0;
+  return {...work,...(quietSecurity?{campSecurity:quietSecurity}:{}),...(dangerous.length?{campDangerous:dangerous}:{}),...(joined?{campJoined:joined}:{}),...(away.length?{campAway:away}:{}),playerSkills:effectiveSkills(session.player.character.skills,player,null),playerTraits:traits(player,null),
     playerRegen:player.filter(d=>d.kind==='player'&&applies(d,null)).reduce((n,d)=>n+(d.regen??0)*(d.slot==='set'?ITEM_TRIAL.setMultiplier:1),0)};
 }

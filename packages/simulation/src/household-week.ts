@@ -1,5 +1,5 @@
 import {
-  actionPointsLeft, clearNtrPlanOutsideRoute, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isGagged, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
+  clearInvalidCampCall, NPC_CAMP_TEXT, actionPointsLeft, clearNtrPlanOutsideRoute, interactionDelta, NPC_BONDS, NPC_INTERACTION, roleContractEnded, hasWeeklyKeys, isGagged, isLiveCharacterLifeSessionState, mansionResidentRole, P7B_TRIAL, returnEquippedToStorage,
   type CharacterLifeSessionState, type HouseholdReport, type WorldNpc,
   SCENE_OPEN, sceneOpen,
   npcLevel, WANDER_TEXT, type InteractionReport,
@@ -133,6 +133,8 @@ export function requestAnswerAvailability(session: CharacterLifeSessionState, np
   if (notice !== 'request') return null;
     if (choice !== 'accept' && choice !== 'decline') return unavailable('WRONG_NOTICE', 'Choose Accept or Decline for this request.');
     if (choice === 'accept') {
+      if (session.npcs[index].raiders?.patient) return unavailable('NPC_BUSY', NPC_CAMP_TEXT.patientBusy);
+      if (session.npcs[index].raiders && session.player.actions.week !== session.city.world.week) return unavailable('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
       if (session.npcs[index].ntr.letGo) return unavailable('LET_GO', 'She is no longer your partner.');
       if (session.npcs[index].interaction.consentLocked) return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
       if (actionPointsLeft(session) === 0) return unavailable('NO_ACTION_POINTS', 'No action points remain this week.');
@@ -174,6 +176,7 @@ export function answerNotice(session: CharacterLifeSessionState, raw: unknown): 
       }
       if (!npc.ntr.letGo) clearNtrPlanOutsideRoute(next, npc);
       npc.household.notice = null;
+      clearInvalidCampCall(next);
       next.city.revision = trialSafe(next.city.revision + 1);
       if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
     } catch { /* keep the original session */ }

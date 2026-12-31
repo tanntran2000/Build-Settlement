@@ -57,3 +57,5 @@ export const LordPrints = lazyPanel('LordPrints', () => import('./LordPrints.sve
 export const SceneCard = lazyPanel('SceneCard', () => import('./SceneCard.svelte'));
 export const OutingPanel = lazyPanel('OutingPanel', () => import('./OutingPanel.svelte'));
 export const AcquaintanceCard = lazyPanel('AcquaintanceCard', () => import('./AcquaintanceCard.svelte'));
+export const CharacterProfile = lazyPanel('CharacterProfile', () => import('./CharacterProfile.svelte'));
+export const PotionPanel = lazyPanel('PotionPanel', () => import('./PotionPanel.svelte'));

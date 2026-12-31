@@ -72,10 +72,14 @@ export function rescueFacts(session:CharacterLifeSessionState,answer:Extract<Cam
   return {chance,strength,force,sent,wonDead:losses(Math.min(r.wonLossMax,Math.floor((100-chance)/r.wonLossStep))),
     lostDead:losses(Math.ceil(sent*r.lostPercent/100)),leaderChance,securityWithout:Math.max(0,session.city.society!.order.security-securityLoss)};
 }
-export function campLeaderName(session: CharacterLifeSessionState, week: number, seed: number): string {
+export function campLeaderName(session: CharacterLifeSessionState, week: number, seed: number, previous: string | null = null): string {
   const used = new Set([session.player.character.name, ...allCampNpcs(session).flatMap(n => [n.character.name, ...n.ntr.regulars.map(r => r.name)])]);
-  const names = NPC_NTR.regulars.names.filter(name => !used.has(name));
-  if (!names.length) return NPC_NTR.regulars.names[0] + ' II';
+  const names = NPC_NTR.regulars.names.filter(name => !used.has(name) && name !== previous);
+  if (!names.length) {
+    let name = NPC_NTR.regulars.names[0] + ' II', serial = 2;
+    while (used.has(name) || name === previous) name = NPC_NTR.regulars.names[0] + ' ' + ++serial;
+    return name;
+  }
   return names[Math.floor(npcLifeRandom(seed, `camp-leader:${week}`)() * names.length)];
 }
 // The returned week is the coming Planning week, as for the existing NTR plans.

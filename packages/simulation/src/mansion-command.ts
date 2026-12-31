@@ -1,5 +1,5 @@
 import {
-  campResidents, settlePostLeads, actionPointsLeft, canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
+  NPC_CAMP_TEXT, campResidents, settlePostLeads, actionPointsLeft, canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
   isSkillKey, trainingRefusal, TRAINING_REFUSALS, furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, FURNITURE_REFUSALS,
   MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_TILE_ID, SUITE_MOVE_REFUSAL,
   type CharacterLifeSessionState, type NpcWorldSessionState, type RoomLevel, type WorldNpc,
@@ -48,6 +48,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
       if (typeof npcId !== 'string' || (skill !== null && !isSkillKey(skill))) return fail('INVALID_COMMAND', 'Choose a known trainee and skill.');
       const npc = npcId === 'player' ? null : next.npcs.find(row => row.character.id === npcId);
       if (npc === undefined) return fail('UNKNOWN_NPC', 'Select a known NPC.');
+      if (npc?.raiders?.patient && skill !== null) return fail('NPC_BUSY', NPC_CAMP_TEXT.patientBusy);
       if (npc && next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
       if (npc && sceneOpen(next, npc.character.id)) return { success: false, error: SCENE_OPEN };
       const joining = npc === null && skill !== null && next.player.needs.trainingSkill === null;

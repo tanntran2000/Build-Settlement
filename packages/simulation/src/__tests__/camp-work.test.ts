@@ -8,6 +8,9 @@ beforeEach(()=>{random.rolls=[0.99,0];});
 function made(){const r=core.createCharacterLifeSession(42,{...core.DEFAULT_PLAYER_DRAFT,currentName:'Camp Keeper'});if(!r.success)throw Error(r.error.message);const s=withNpcs(r.value,NPC_TEST_KEYS);
   Object.assign(s.city.world.settlements[s.city.world.activeSettlementId!].inventory,{gold:1000000,food:1000000,wood:1000000,iron:1000000});return s;}
 function step(s:core.CharacterLifeSessionState,fields:Record<string,unknown>){const r=executeCharacterLifeCommand(s,{expectedRevision:s.city.revision,...fields});if(!r.success)throw Error(JSON.stringify({fields,error:r.error}));return r.next;}
+function callTown(){let s=made();const id=s.npcs[0].character.id;takeNpc(s,id);s.camp.held[0].npc.raiders!.hold=40;returnNpc(s,id,null);
+  Object.assign(s.npcs.find(n=>n.character.id===id)!.character.relationshipToPlayer,{affection:0,attraction:0});
+  s=step(s,{type:'END_WEEK',expectedWeek:1});s=step(s,{type:'NEXT_WEEK'});s.camp.call={npcId:id,week:s.city.world.week};return {s,id};}
 function attackTown(){let s=made();s=step(s,{type:'SET_WORKERS',tileId:'field-1',workers:0});s=step(s,{type:'SET_WORKERS',tileId:'plain-1',workers:0});s=step(s,{type:'BUILD',tileId:'service-1',typeId:'military-barracks'});s=step(s,{type:'SET_WORKERS',tileId:'service-1',workers:4});
   s=step(s,{type:'ASSIGN_NPC',npcId:s.npcs[1].character.id,tileId:'field-1'});takeNpc(s,s.npcs[0].character.id);
   s=step(s,{type:'CAMP_ANSWER',answer:{kind:'attack',guards:4,soldiers:0,npcId:s.npcs[0].character.id,sell:[]}});return s;}
@@ -26,7 +29,7 @@ it.each([true,false])('a lost leader captured=%s receives only the specified con
   expect(JSON.stringify(npc.body)).toBe(body);expect(core.isCharacterLifeSessionState(s)).toBe(true);
 });
 it('closes an unused call when its resident moves into the Mansion',()=>{
-  let s=made();s=step(s,{type:'BUILD_ROOM',typeId:'bedroom'});const npc=s.npcs[0];npc.raiders={...core.emptyRaiders(),homeWeek:1};s.camp.call={npcId:npc.character.id,week:1};
+  let {s,id}=callTown();s=step(s,{type:'BUILD_ROOM',typeId:'bedroom'});const npc=s.npcs.find(n=>n.character.id===id)!;
   expect(core.isCharacterLifeSessionState(s)).toBe(true);s=step(s,{type:'MOVE_NPC_HOME',npcId:npc.character.id,homeTileId:'estate-1',roomId:'room-3'});expect(s.camp.call).toBeNull();
 });
 it('an outgoing Mansion leader gives no staff contribution while her room stays occupied',()=>{
@@ -45,6 +48,6 @@ it('restores a carried bond when both endpoints come back in roster order',()=>{
   returnNpc(s,b.character.id,null);expect(s.bonds).toEqual([bond]);expect(core.isCharacterLifeSessionState(s)).toBe(true);
 });
 it('closes the validated call slot when its NPC is released',()=>{
-  let s=made();const n=s.npcs[0];n.raiders={...core.emptyRaiders(),homeWeek:1};s.camp.call={npcId:n.character.id,week:1};
+  let {s,id}=callTown();const n=s.npcs.find(n=>n.character.id===id)!;
   expect(core.isCharacterLifeSessionState(s)).toBe(true);s=step(s,{type:'RELEASE_NPC',npcId:n.character.id});expect(s.camp.call).toBeNull();
 });

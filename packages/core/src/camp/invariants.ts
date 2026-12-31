@@ -14,6 +14,7 @@ import type { TileTrialState } from '../trial/types.js';
 import type { Camp, CampAnswer } from './types.js';
 import type { LogAction, PlayerActionLog } from '../interaction/types.js';
 import { NPC_CAMP } from './catalog.js';
+import { callEligible } from './calls.js';
 
 const count = (v: unknown): v is number => Number.isSafeInteger(v) && (v as number) >= 0;
 const text = (v: unknown): v is string => typeof v === 'string' && !!v && v.trim() === v && v.length <= 64;
@@ -36,7 +37,7 @@ export function campLeaderContractBusy(npc: WorldNpc): boolean {
 }
 export function hasCampActionProof(camp: Camp, actions: PlayerActionLog, week: number): boolean {
   if (actions.week !== week && (camp.plan?.guarded || camp.answer?.kind === 'word' || camp.answer?.kind === 'scout' ||
-      actions.entries.some(e => e.action === 'campGuard' || e.action === 'campWord' || e.action === 'campScout'))) return false;
+      actions.entries.some(e => e.action === 'campGuard' || e.action === 'campWord' || e.action === 'campScout' || e.action === 'campInside' || e.action === 'campCallStop' || e.action === 'campCallFollow'))) return false;
   const paid = (action: LogAction, npcId: string | null) => actions.entries.some(e => e.action === action && e.npcId === npcId && e.outcome === 'done');
   return (!camp.plan?.guarded || paid('campGuard', camp.plan.npcId)) &&
     (camp.answer?.kind !== 'word' || paid('campWord', null)) && (camp.answer?.kind !== 'scout' || paid('campScout', null));
@@ -96,6 +97,12 @@ export function isCamp(raw: unknown, city: TileTrialState, npcs: readonly WorldN
     }
     const camp = raw as unknown as Camp;
     const captives = camp.held.filter(row => !row.joined);
+    const quietWeeks = camp.executed ? NPC_CAMP.leader.execute.quietWeeks : camp.jailed ? NPC_CAMP.leader.jail.quietWeeks : NPC_CAMP.leader.ransom.quietWeeks;
+    if (camp.caught && (!camp.leader || camp.caught.name !== camp.leader.name || camp.jailed || camp.executed || camp.quietUntil !== null) ||
+        camp.jailed && (!camp.leader || camp.jailed.name !== camp.leader.name || camp.caught || camp.executed || camp.quietUntil === null) ||
+        camp.executed && (!camp.leader || camp.caught || camp.jailed || camp.quietUntil === null) ||
+        camp.quietUntil !== null && (!camp.leader || camp.quietUntil <= city.world.week || camp.quietUntil > city.world.week + quietWeeks) ||
+        (camp.caught || camp.quietUntil !== null) && (held.length > 0 || camp.call !== null || camp.plan !== null || camp.event !== null)) return false;
     if (captives.length > NPC_CAMP.kidnap.heldMax || camp.held.filter(row => row.joined).length > NPC_CAMP.kidnap.joinedMax ||
         held.length > 0 && camp.leader === null || !hasCampBedReservations(camp, city, npcs)) return false;
     if (camp.plan !== null && (captives.length > 0 || camp.held.filter(row => row.joined).length >= NPC_CAMP.kidnap.joinedMax ||
@@ -107,7 +114,7 @@ export function isCamp(raw: unknown, city: TileTrialState, npcs: readonly WorldN
         !['quiet', 'court', 'men', 'slip'].includes(camp.event.kind) ||
         !count(camp.event.week) || camp.event.week !== city.world.week)) return false;
     if(camp.call!==null && (!hasWeeklyKeys(camp.call,['npcId','week']) || !count(camp.call.week) || camp.call.week<city.world.week || camp.call.week>city.world.week+1 ||
-      !npcs.some(n=>n.character.id===camp.call!.npcId && n.raiders!==null && city.tiles.find(t=>t.id===n.household.home)?.building?.typeId==='retainers-hall')))return false;
+      !npcs.some(n=>n.character.id===camp.call!.npcId && callEligible({city,camp},n,camp.call!.week))))return false;
     if (camp.answer && (city.phase !== 'planning' || !held.length ||
         (camp.answer.kind === 'word' || camp.answer.kind === 'ransom') && !captives.length ||
         camp.answer.kind === 'scout' && camp.scouting >= NPC_CAMP.answers.scoutMax)) return false;

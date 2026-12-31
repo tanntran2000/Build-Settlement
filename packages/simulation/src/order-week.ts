@@ -17,6 +17,7 @@ export function orderFacts(s:TileTrialState,fundedTileIds:ReadonlySet<string>,te
   if(b.typeId==='town-hall')facts.townHallStaffed=true;
  }
  const trained = trainedSoldiers(s,fundedTileIds);
+ facts.lawSecurity += ctx?.campSecurity ?? 0;
  if (trained) facts.trainedSoldiers = trained;
  return facts;
 }

@@ -1,4 +1,4 @@
-import { defendingCity, raidLosses, trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, NPC_CAMP, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
+import { defendingCity, raidLosses, trimGarrison, societySoldiers, soldierTiles, idleWatchHouse, CRIME_TRIAL as C, NPC_CAMP, npcLifeRandom, crimeChancePercent, crimeSeverity, crimeRandom, societyPopulation, ITEM_TRIAL, MANSION_CATALOG, type ItemWeekContext, type CrimeEventReport, type TileTrialState } from '@haven/core';
 import { releaseSocietyWorkers } from './society-facilities.js';
 
 interface PreparedCrime {
@@ -8,6 +8,7 @@ interface PreparedCrime {
  applyRobbery?: () => void;
  foiled?: boolean;
  fatalRoll?: number;
+ betrayer?: string;
 }
 
 // The draws use post-theft Security/Crime. The law promise between selection
@@ -19,10 +20,15 @@ export function prepareCrimeWeek(s:TileTrialState, fundedTileIds:ReadonlySet<str
  if(rng()*100>=chancePercent)return plan;
  const soldiers=societySoldiers(defendingCity(s,ctx?.campAway));
  const available=(['robbery','smear','raid','assassination'] as const).filter(kind=>kind==='raid'?soldiers>0:kind==='assassination'?order.crime>=C.assassinationMinCrime:true);
- let pick=rng()*available.reduce((sum,kind)=>sum+C.weights[kind],0);
- const kind=available.find(kind=>{pick-=C.weights[kind];return pick<0;})!;
+ const weight=(kind:typeof available[number])=>C.weights[kind]*(kind==='raid'&&ctx?.campDangerous?.length?NPC_CAMP.betrayal.raidWeight:1);
+ let pick=rng()*available.reduce((sum,kind)=>sum+weight(kind),0);
+ const kind=available.find(kind=>{pick-=weight(kind);return pick<0;})!;
  const severity=crimeSeverity(order.crime),event:NonNullable<CrimeEventReport['event']>={kind,severity};
  plan.event=event;
+ if(kind==='raid'||kind==='robbery')for(const npc of ctx?.campDangerous??[]){
+  const percent=npc.hold/NPC_CAMP.betrayal.divisor/(npc.mansion?NPC_CAMP.betrayal.mansionDivisor:1);
+  if(npcLifeRandom(s.world.worldMetadata.worldSeed,`camp-betray:${s.world.week-1}:${npc.id}`)()*100<percent){plan.betrayer=npc.id;break;}
+ }
  if(kind==='robbery'){
   const stocks=s.world.settlements[s.world.activeSettlementId!].inventory;
   const targets: {key:NonNullable<typeof event.target>;get:()=>number;set:(n:number)=>void}[]=[];
@@ -30,7 +36,8 @@ export function prepareCrimeWeek(s:TileTrialState, fundedTileIds:ReadonlySet<str
   for(const key of ['stone','wool','cloth','herbs'] as const)targets.push({key,get:()=>society.stocksMilli[key],set:n=>{society.stocksMilli[key]=n;}});
   targets.push({key:'goods',get:()=>s.goodsStock!.amountMilli,set:n=>{s.goodsStock!.amountMilli=n;}},{key:'luxury',get:()=>society.luxuryStockMilli,set:n=>{society.luxuryStockMilli=n;}});
   const choices=targets.filter(t=>t.key==='gold'||t.get()>0),target=choices[Math.floor(rng()*choices.length)];
-  const loss=Number(BigInt(target.get())*BigInt(C.robberyBps[severity])/10000n);
+  const usual=BigInt(target.get())*BigInt(C.robberyBps[severity])/10000n;
+  const loss=Math.min(target.get(),Number(plan.betrayer?usual*BigInt(NPC_CAMP.betrayal.robberyPercent)/100n:usual));
   event.target=target.key;event.lossMilli=loss;
   plan.goldLossMilli=target.key==='gold'?loss:0;
   plan.applyRobbery=()=>target.set(target.get()-loss);
@@ -51,6 +58,7 @@ export function resolveCrimeWeek(
  const plan=prepared??prepareCrimeWeek(s,fundedTileIds,rng??crimeRandom(s.world.worldMetadata.worldSeed,s.world.week-1),ctx);
  const {event,chancePercent}=plan;
  const report:CrimeEventReport={standingBefore,standingAfter:society.standing,chancePercent,event,lordHealthLoss:0};
+ if(plan.betrayer)report.betrayer=plan.betrayer;
  if(!event)return report;
  const {kind,severity}=event,effects=ITEM_TRIAL.effects;
  const combatFatalReduction=ctx?Math.min(effects.fatalCap,Math.floor(Math.max(0,ctx.playerSkills.combat-effects.threshold)/effects.fatalStep)):0;
@@ -61,7 +69,7 @@ export function resolveCrimeWeek(
  }else if(kind==='smear'){
   const before=society.standing;society.standing=clamp(before-C.smear[severity]);event.standingLoss=before-society.standing;
  }else if(kind==='raid'){
-  const defence=defendingCity(s,ctx?.campAway),barracks=soldierTiles(s),losses=raidLosses(defence,severity),deaths=losses.dead;let left=deaths;
+  const defence=defendingCity(s,ctx?.campAway),barracks=soldierTiles(s),losses=plan.betrayer?{dead:Math.min(societySoldiers(defence),C.raidDeaths[severity]*NPC_CAMP.betrayal.deaths),saved:0}:raidLosses(defence,severity),deaths=losses.dead;let left=deaths;
   const out=new Map(ctx?.campAway?.map(r=>[r.tileId,r]));
   // Kinds span the whole city; each pass retains city.tiles order within its kind.
   const take=(tile:typeof barracks[number],available:number,remove?:(n:number)=>void)=>{

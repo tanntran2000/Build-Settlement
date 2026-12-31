@@ -25,13 +25,15 @@ export function executeNtrCommand(state: CharacterLifeSessionState, raw: Record<
   const index = state.npcs.findIndex(npc => npc.character.id === raw.npcId);
   if (index < 0) return fail('UNKNOWN_NPC', 'Select a known NPC.');
   const source = state.npcs[index], ntr = source.ntr;
+  const leaderCard = type === 'NTR_CONFRONT' && ntr.confrontations.some(card => card.id === raw.confrontationId && card.laneId === 'leader');
+  if (leaderCard && raw.answer === 'allow') return fail('UNKNOWN_LANE', 'Select a known lane.');
   if (sceneOpen(state, source.character.id)) return { success: false, error: SCENE_OPEN };
   if (type === 'NTR_LET_GO') {
     if (ntr.letGo) return fail('ALREADY_LET_GO', 'She has already been let go.');
     if (state.player.actions.pending?.npcId === raw.npcId) return pending();
     if (npcLevel(ntr).tier !== 'corrupted') return fail('NOT_CORRUPTED', 'Let her go is available only at Corrupted.');
   } else {
-    if (ntr.letGo) return fail('LET_GO', 'She is no longer your partner.');
+    if (ntr.letGo && !leaderCard) return fail('LET_GO', 'She is no longer your partner.');
     if (type === 'NTR_CHOOSE') {
       if (state.player.actions.pending) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
       if (!ntr.planned || ntr.planned.week !== state.player.actions.week) return fail('NO_EVENT', 'There is no warned event.');
