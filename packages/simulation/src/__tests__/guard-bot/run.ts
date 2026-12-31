@@ -56,6 +56,7 @@ function finishWeek(state: CharacterLifeSessionState): Record<string, unknown> {
     return { type: 'CHOOSE_CARD_OPTION', ...base, cardId: card.id, option: option.option };
   }
   if (state.player.purse.robbery) return { type: 'ANSWER_ROBBERY', ...base, option: 'let-go' };
+  if (state.camp.caught) return { type: 'ANSWER_LEADER', ...base, choice: (['jail', 'ransom', 'execute'] as const)[state.city.world.week % 3] };
   if (state.player.actions.pending) return { type: 'ANSWER_REFUSAL', ...base, choice: 'accept' };
   return { type: 'END_WEEK', ...base, expectedWeek: state.city.world.week };
 }
@@ -77,6 +78,7 @@ function advanced(before: CharacterLifeSessionState, next: CharacterLifeSessionS
   if (type === 'NEXT_WEEK') return next.city.phase === 'planning' && next.city.world.week === before.city.world.week;
   if (type === 'CHOOSE_CARD_OPTION') return next.city.society!.pendingCard === null;
   if (type === 'ANSWER_ROBBERY') return next.player.purse.robbery === null;
+  if (type === 'ANSWER_LEADER') return next.camp.caught === null;
   if (type === 'ANSWER_REFUSAL') return next.player.actions.pending === null;
   return false;
 }

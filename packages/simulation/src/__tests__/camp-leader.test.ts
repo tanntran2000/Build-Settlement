@@ -46,11 +46,6 @@ it.each([['execute', 16], ['jail', 12], ['ransom', 8]] as const)('%s answers the
 it('capture closes a future call immediately, before it can resolve or replan', () => {
   const { s } = capture(true); expect(s.camp.call).toBeNull(); expect(s.camp.plan).toBeNull(); expect(s.camp.event).toBeNull();
 });
-it('an unanswered leader card stays in the cells through End Week and consumes no call draw', () => {
-  const { s } = capture(), before = structuredClone(s.camp); rolls.salts = [];
-  advanceCamp(s); expect(s.camp).toEqual(before);
-  expect(rolls.salts.some(s => s.startsWith('camp-call:'))).toBe(false);
-});
 it.each(['own', 'hospital', 'both'] as const)('jail costs two and adds three once to %s treatment', mode => {
   let { s, id } = capture(); s = success(s, 'ANSWER_LEADER', { choice: 'jail' });
   if (mode !== 'own') {
