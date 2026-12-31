@@ -1,0 +1,1 @@
+import z from 'node:zlib';import fs from 'node:fs';for(const d of process.argv.slice(2)){const h=fs.readFileSync(d+'/index.html','utf8');let t=0;for(const m of h.matchAll(/(?:src|href)="\/(assets\/[^"]+\.(?:js|css))"/g))t+=z.gzipSync(fs.readFileSync(d+'/'+m[1])).length;console.log(d.split('/').pop(),t);}
