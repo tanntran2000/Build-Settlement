@@ -1,0 +1,11 @@
+Read-only process/CPU queries, issued directly through the existing PowerShell command tool.
+The initial idle-preflight.ps1 file invocation was blocked by execution policy before any measurement.
+No execution-policy change, unblock or bypass was used. The successful direct preflight preceded timing.
+
+$taskBefore = @{}
+Get-Process | ForEach-Object { if ($null -ne $_.CPU) { $taskBefore[$_.Id] = $_.CPU } }
+Start-Sleep -Seconds 2
+Get-Process | ForEach-Object { if ($taskBefore.ContainsKey($_.Id) -and $null -ne $_.CPU) { [PSCustomObject]@{Name=$_.ProcessName; Id=$_.Id; CpuMs=[math]::Round(1000*($_.CPU-$taskBefore[$_.Id]),3)} } } | Sort-Object CpuMs -Descending | Select-Object -First 12
+Get-CimInstance Win32_Process -Filter "name='node.exe'" | Where-Object { $_.CommandLine -and $_.CommandLine -match 'deep-shard[.]cjs|bot-scheduler[.]cjs|run-parity[.]cjs|run-download[.]cjs|vitest|vite[\\/]bin' }
+
+Output was captured as idle-preflight.txt with exact head/tree and exit 0.

@@ -1,0 +1,131 @@
+
+fix-1: test commit 5f08285f878cf4c3497d948a442bbc2786c85373; GREEN b4637d6706abbbc7efc4fd2674304ca61e5def44
+RED
+2026-12-30T08:27:08.014Z
+command: npm exec -- vitest run camp-fix1 camp-state
+ Test Files  2 failed | 1 passed (3)
+      Tests  27 failed | 24 passed (51)
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a captive without the lane of the leader from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a resident with that lane who was never taken from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a return in the future from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a rest longer than the rule from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses an event of another week from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a plan of another week from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a pause longer than the rule from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a quiet time longer than the rule from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses more bad weeks than she was away from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a captive inside the walls from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a captive in the Hospital from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a captive who heals at home from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a guard nobody paid for from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses word nobody sent from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a scout nobody sent from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses an answer with nobody held from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses an answer in the report from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses the lane of the leader in a save of ruleset 23
+ FAIL  packages/simulation/src/__tests__/camp-fix1.test.ts > with 0 free places her two pieces are never lost; stored: false
+ FAIL  packages/simulation/src/__tests__/camp-fix1.test.ts > with 1 free places her two pieces are never lost; stored: false
+ FAIL  packages/simulation/src/__tests__/camp-fix1.test.ts > roll 0.99, lost: a worker released while guards are out is the one at home
+ FAIL  packages/simulation/src/__tests__/camp-fix1.test.ts > roll 0, won: a worker released while guards are out is the one at home
+ FAIL  packages/simulation/src/__tests__/camp-fix1.test.ts > the roll uses the chance the Player was shown, not the Crime of the new week
+ FAIL  packages/simulation/src/__tests__/camp-fix1.test.ts > a leader whose contract stands at renewal
+ FAIL  packages/simulation/src/__tests__/camp-fix1.test.ts > a leader whose contract stands at last week
+ FAIL  packages/simulation/src/__tests__/camp-fix1.test.ts > an unposted NPC who leads has the Stress of a working week
+ FAIL  packages/simulation/src/__tests__/camp-fix1.test.ts > only an NPC who joined can be sold on return
+exit: 1
+GREEN
+2026-12-30T08:33:32.781Z
+command: npm exec -- vitest run camp-fix1 camp-state
+ Test Files  3 passed (3)
+      Tests  51 passed (51)
+exit: 0
+
+fix-1b: test commit c83cd9caefa4774f0f6bfbf505028b7de8b90aa2; GREEN fc744c533bfefcaa715a2669cca589fd3aad9e52
+RED
+2026-12-30T09:15:48.702Z
+command: npm exec -- vitest run camp-fix1
+ Test Files  1 failed | 1 passed (2)
+      Tests  5 failed | 31 passed (36)
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses a captive older than anyone can be from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses one who joined with a room outside the Mansion from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses one who joined with a role outside the Mansion from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses one who joined from the Mansion without a room from a file and from the store, and keeps the text
+ FAIL  packages/persistence/src/__tests__/camp-fix1.test.ts > refuses one who joined and still trains from a file and from the store, and keeps the text
+exit: 1
+GREEN
+2026-12-30T09:16:17.381Z
+command: npm exec -- vitest run camp-fix1
+ Test Files  2 passed (2)
+      Tests  36 passed (36)
+exit: 0
+
+fix-2: test commit 51e4a527083a8af0f33c20b450b54d5bb7434fcc; GREEN 9b7267f297325fab4073f472a0743692857173a5
+RED
+2026-12-30T10:46:59.860Z
+command: npm exec -- vitest run camp-fix2
+ Test Files  1 failed (1)
+      Tests  14 failed | 2 passed (16)
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > a woman met while a captive is away never gets her name; joined: false
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > a woman met while a captive is away never gets her name; joined: true
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > refuses a save where a known woman has the name of a captive; joined: false
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > refuses a save where a known woman has the name of a captive; joined: true
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > refuses a paid word whose log is of another week
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > refuses a paid scout whose log is of another week
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > refuses a paid guard whose log is of another week
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > refuses a scout paid last week and keeps a guard whose plan is over
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > her bed in the Master Suite waits for her: concubine
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > her bed in the Master Suite waits for her: fucktoy
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > her bed in the Master Suite waits for her: no role after her contract
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > the leader has no boundary: harassment, true
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > the leader has no boundary: encounter, true
+ FAIL  packages/simulation/src/__tests__/camp-fix2.test.ts > the leader has no boundary: encounter, false
+exit: 1
+GREEN
+2026-12-30T10:47:33.806Z
+command: npm exec -- vitest run camp-fix2
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+exit: 0
+
+fix-3: test commit 5c9278a87a4baf46431bcc0d1b5d69a99f1923c0; GREEN 741ece32a33613302c2be2ae1fc986f88bbe946e
+RED
+2026-12-30T11:54:33.546Z
+command: npm exec -- vitest run camp-fix3
+ Test Files  1 failed (1)
+      Tests  5 failed | 2 passed (7)
+ FAIL  packages/simulation/src/__tests__/camp-fix3.test.ts > refuses a second lover hidden in the bonds of a captive
+ FAIL  packages/simulation/src/__tests__/camp-fix3.test.ts > refuses one pair in the bonds of two captives
+ FAIL  packages/simulation/src/__tests__/camp-fix3.test.ts > an open refusal comes first, then word
+ FAIL  packages/simulation/src/__tests__/camp-fix3.test.ts > an open refusal comes first, then scout
+ FAIL  packages/simulation/src/__tests__/camp-fix3.test.ts > an open refusal comes first, then the guard
+exit: 1
+GREEN
+2026-12-30T11:55:10.182Z
+command: npm exec -- vitest run camp-fix3
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+exit: 0
+
+fix-4: test commit 62a115cf326dae2846a9adbca5f4a224879f5c6d; GREEN 206a61d1d2a629bf2b2d40ef36a1af7093787264
+RED
+2026-12-30T12:46:32.255Z
+command: npm exec -- vitest run camp-fix4
+ Test Files  1 failed (1)
+      Tests  6 failed | 1 passed (7)
+ FAIL  packages/simulation/src/__tests__/camp-fix4.test.ts > refuses an event at the door of a captive, which her capture ends
+ FAIL  packages/simulation/src/__tests__/camp-fix4.test.ts > a warning loads while the camp is empty and is refused beside a captive
+ FAIL  packages/simulation/src/__tests__/camp-fix4.test.ts > the camp takes nobody above its limit
+ FAIL  packages/simulation/src/__tests__/camp-fix4.test.ts > word needs the action log of this week
+ FAIL  packages/simulation/src/__tests__/camp-fix4.test.ts > scout needs the action log of this week
+ FAIL  packages/simulation/src/__tests__/camp-fix4.test.ts > guard needs the action log of this week
+exit: 1
+GREEN
+2026-12-30T12:46:52.959Z
+command: npm exec -- vitest run camp-fix4
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+exit: 0
+
+head: 206a61d1d2a629bf2b2d40ef36a1af7093787264
+tree: e1d58980af0192a549f66c28a359b6a7f415fbbb
+exit: 0

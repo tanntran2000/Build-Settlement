@@ -1,7 +1,5 @@
 # P7-G G1 (the rules of the bandit camp, switched off): PR #172 verification evidence
 
-> **Not complete yet.** The runs on the TUF PC are still open; the rows marked "pending" are filled before G5.
-
 - **PR:** https://github.com/tanntran2000/Build-Settlement/pull/172 (`feat/camp-rules` → `main`)
 - **Tested head:** `206a61d1d2a629bf2b2d40ef36a1af7093787264`
 - **Tested tree:** `e1d58980af0192a549f66c28a359b6a7f415fbbb`
@@ -10,7 +8,7 @@
 - **Plan:** `docs/superpowers/plans/2026-12-30-p7g-crime-chain.md` at `931143c3`, section "PR G1", points 1 to 12.
 - **Tester:** Claude (Orchestrator + Tester, cloud). Auxiliary worktree `/home/user/haven-c15`, detached at the head, clean before and after.
 - **Builder:** gpt-6.1-sol xhigh on the TUF PC. The Builder wrote all product code.
-- **Date:** 2026-12-30 (UTC)
+- **Date:** 2026-12-30 and 2026-12-31 (UTC)
 
 ## Results at the tested head `206a61d1`
 
@@ -26,7 +24,7 @@
 | Full `CI=1` smoke | exit 0, 777 / 777, 20.1 min | `tester/cloud-smoke-206a61d1.txt` |
 | Required CI (Quality Gate CI) | success, run 52754234216: unit 6,923 / 6,923, smoke 777 / 777 (25.9 min), 0 vulnerabilities | `ci-quality-gate-52754234216.txt` |
 | claude-review check | success at this head, run 52754234195 | GitHub Actions |
-| Builder on TUF | pending (Builder on TUF) | `builder/packet.md`, `builder/logs/` |
+| Builder on TUF | gates 1–7 exit 0, 6,923 / 6,923 unit and 154 / 154 architecture tests; no smoke on TUF | `builder/packet.md`, `builder/gate-exits.tsv`, `builder/checks.txt` |
 
 The cloud smoke differs from the repo config in a Chromium override (`tester/pw-cloud.config.ts`) and the number of workers. The required CI runs the repo config.
 
@@ -34,13 +32,20 @@ The cloud smoke differs from the repo config in a Chromium override (`tester/pw-
 
 | Plan | Result | Source |
 |---|---|---|
-| Ordinary bot, 500 seeds × 2 difficulties × 104 weeks | pending (Builder on TUF) | `builder/` |
-| Camp bot, 500 seeds × 2 × 104 weeks | pending (Builder on TUF) | `builder/` |
-| Sameness, 40 seeds × 30 weeks against `main` | pending (Builder on TUF) | `builder/` |
-| End Week on TUF against `main` (median below 50 ms) | pending (Builder on TUF) | `builder/` |
+| Ordinary bot, 500 seeds × 2 difficulties × 104 weeks | 1,000 games, 91,038 weeks played (a town that falls ends its game: 294), 0 violations, 0 execution errors | `builder/` |
+| Camp bot, 500 seeds × 2 × 104 weeks | 1,000 games, 101,755 weeks played (83 fell), 0 violations, 0 execution errors; 3,969 answers, 369 attacks won, 608 lost, 544 ransoms, 28 new kidnaps, 134 joined the gang. **No sale and no captured leader occurred**, see below | `builder/` |
+| Sameness, 40 seeds × 30 weeks against `main` | 3 towns × 40 seeds × 30 weeks = 3,600 weeks, state and report equal, 0 differences | `builder/` |
+| End Week on TUF against `main` (median below 50 ms) | median 30.518 ms with a full camp, `main` 28.840 ms (+1.7 ms, one process of 60 weeks each); 95th percentile 35.6 and 34.8 ms | `builder/` |
 | End Week in the cloud against `main` (not slower) | **slightly slower: +0.9 to +3.1 %** (0.3 to 1.1 ms), see below | `tester/timing/` |
-| Save with 100 NPCs, at most 1,048,576 B | pending (Builder on TUF) | `builder/` |
+| Save with 100 NPCs, at most 1,048,576 B | 400,629 B (4 of the 100 are held), loads back equal | `builder/` |
 | First download below 250,000 B gzip | 248,727 B in the cloud; TUF the same | `tester/first-download-206a61d1.txt`, `builder/` |
+
+### Notes on the TUF runs
+
+- The PC lost its connection at about 13:30Z on 2026-12-30 and cut the bots off after 609 games. Those games are not counted. Both bots started again from seed 0 at 23:13Z. The sameness run and the download were finished before that, at the same head, and stay.
+- The bots sold no returning NPC and had no captured leader: the bot never sends an NPC to lead. Those cases are covered by unit tests (`camp-rescue.test.ts`, `camp-work.test.ts`) and by the Tester's runs of the starving towns: 62 attacks led by an NPC, 19 leaders captured, 6 returning NPCs sold, nobody lost (`tester/random/results/lead-count.txt`).
+- End Week was measured after every other run had stopped (`builder/idle-preflight.txt`). At the first head of the PR, `a4d0f556`, the same measurement gave 26.826 ms against 27.267 ms, so one pair of single processes does not settle a difference this small.
+- The Tester recomputed the bot totals and the timing medians from the raw rows, and checked every line of `builder/SHA256SUMS.txt`.
 
 ### End Week in the cloud
 
