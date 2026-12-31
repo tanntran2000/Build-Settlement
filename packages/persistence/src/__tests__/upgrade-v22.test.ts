@@ -1,3 +1,4 @@
+import { withoutV24 } from '@haven/core/testing/npcs';
 import { expect, it, vi } from 'vitest';
 import { readFileSync, readdirSync } from 'node:fs';
 import * as core from '@haven/core';
@@ -17,7 +18,7 @@ it('upgrades every frozen v22 life checkpoint, preserving every old field and so
     expect(next, file).not.toBeNull();
     if (!next)
       throw Error(file);
-    expect(next.city.society!.rulesetId).toBe('tile-society-23');
+    expect(next.city.society!.rulesetId).toBe('tile-society-24');
     expect(next.city.society!.garrison).toEqual({});
     const projected = withoutV23(structuredClone(next));
     Reflect.set(projected.city.society!, 'rulesetId', 'tile-society-22');
@@ -37,7 +38,7 @@ function oldPosted() {
   });
   Reflect.deleteProperty(s.city.society!, 'garrison');
   Reflect.set(s.city.society!, 'rulesetId', 'tile-society-22');
-  return s;
+  return withoutV24(s);
 }
 it('promotes each old posted NPC, adds no trained people, and appends keys', () => {
   const s = oldPosted(), before = JSON.stringify(s), next = upgrade()(s, 1);
@@ -45,7 +46,8 @@ it('promotes each old posted NPC, adds no trained people, and appends keys', () 
   if (!next)
     throw Error('Upgrade failed');
   expect(next.npcs.map((n: object) => Reflect.get(n, 'postLead'))).toEqual([true, true, true]);
-  expect(Object.keys(next.npcs[0]).at(-1)).toBe('postLead');
+  expect(Object.keys(next.npcs[0]).slice(-2)).toEqual(['postLead', 'raiders']);
+  expect(next.npcs.every((n: object) => Reflect.get(n, 'raiders') === null)).toBe(true);
   expect(Object.keys(next.city.society!).at(-1)).toBe('garrison');
   expect(JSON.stringify(s)).toBe(before);
   expect(saves.recordsToSession(saves.sessionToRecords('old', s))).toEqual(next);

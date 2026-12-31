@@ -1,5 +1,6 @@
 import { freePostPlaces, settlePostLeads, isNpcBondList, createSocietyState, hasWeeklyKeys, homeBeds, homeResidents, isNpcWorldSessionState, isTileTrialState, isWorldNpcList, isWorldSessionState, managerSlotTileIds, MANSION_TILE_ID, type NpcWorldSessionState, type TileTrialReport, type ItemWeekContext } from '@haven/core';
 import { trialSafe } from './tile-trial-week.js';
+import type { CampNpc } from '@haven/core';
 import { moveNpcToMansionRoom, type RoomMoveErrorCode } from './mansion-command.js';
 import type { MansionWeekCharge } from './mansion-week.js';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
@@ -9,7 +10,7 @@ export type WorldNpcResult = { success: true; next: NpcWorldSessionState } | { s
 export type WorldNpcCityResult = { success: true; next: NpcWorldSessionState; report?: Readonly<TileTrialReport> } | { success: false; error: { code: string; message: string } };
 
 // Assignment uses the NPC's home and post eligibility. Character stats and traits remain outside the assignment check.
-export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNpcId?: string): WorldNpcResult {
+export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNpcId?: string, held: readonly CampNpc[] = []): WorldNpcResult {
   const fail = (code: WorldNpcErrorCode, message: string): WorldNpcResult => ({ success: false, error: { code, message } });
   try {
     if (!hasWeeklyKeys(session, ["city", "outside", "npcs", "bonds"]) || !isTileTrialState(session.city)) return fail("INVALID_STATE", "World session is invalid; nothing was changed.");
@@ -41,10 +42,10 @@ export function executeWorldNpcCommand(session: unknown, raw: unknown, pendingNp
       const home = c.homeTileId!, capacity = homeBeds(next.city, home);
       if (!capacity) return fail("NOT_A_HOME", "Select the Mansion or a Retainers' Hall.");
       if (mansion) {
-        const failure = moveNpcToMansionRoom(next, npc, c.roomId!);
+        const failure = moveNpcToMansionRoom(next, npc, c.roomId!, [...next.npcs,...held.filter(row=>!row.joined).map(row=>row.npc)]);
         if (failure) return { success: false, error: failure };
       } else if (home !== npc.household.home) {
-        if (homeResidents(next.npcs, home) >= capacity) return fail("NO_BED", "That home has no free bed.");
+        if (homeResidents(next.npcs, home, held) >= capacity) return fail("NO_BED", "That home has no free bed.");
         if (npc.household.home === MANSION_TILE_ID) Object.assign(npc.household, { room: null, role: null, training: null });
         npc.household.training = null;
         npc.household.home = home;

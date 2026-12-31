@@ -71,7 +71,7 @@
   {#each model.rooms as room (room.id)}
     <article class="room">
       <h4>{room.name} · Level {room.level}</h4>
-      <p>Beds used: {room.residents.length} / {room.beds}</p>
+      <p>Beds used: {room.occupied ?? room.residents.length} / {room.beds}</p>
       <p>Furniture slots: {furnitureSlotsUsed(room)} / {MANSION_CATALOG.roomTypes[room.typeId].furnitureSlots[room.level - 1]}</p>
       <p>Placed: {room.furniture.map(id => MANSION_CATALOG.furniture[id].name).join(', ') || 'None'}</p>
       {#if room.residents.length}
@@ -131,7 +131,7 @@
           {/each}
         </section>
       {/if}
-      {#if openRoomId === room.id}<FurnishPanel {city} {npcs} {player} roomId={room.id} {locked} {oncommand} />{/if}
+      {#if openRoomId === room.id}<FurnishPanel {session} {city} {npcs} {player} roomId={room.id} {locked} {oncommand} />{/if}
       {#if room.reportAccess}<button type="button" onclick={onopenreports}>Open Report</button>{/if}
     </article>
   {/each}

@@ -30,7 +30,7 @@ function legacy(s: CharacterLifeSessionState, raw: Record<string, unknown>): Cha
   const r: delegates.WorldNpcCityResult = raw.type === 'ASSIGN_NPC' || raw.type === 'UNASSIGN_NPC'
     ? delegates.executeWorldNpcCommand(world, raw) : delegates.executeWorldNpcCityCommand(world, raw);
   if (!r.success) return r;
-  const next = { ...r.next, player: structuredClone(s.player), profiles: structuredClone(s.profiles) };
+  const next = { ...r.next, player: structuredClone(s.player), profiles: structuredClone(s.profiles), camp: structuredClone(s.camp) };
   if (raw.type === 'END_WEEK') next.player.actions = { week: next.city.world.week, entries: [], pending: null };
   for (const [index, npc] of next.npcs.entries()) {
     if (s.npcs[index].postTileId !== npc.postTileId) {
@@ -123,7 +123,7 @@ it('full-session parity through two week cycles', () => {
       ...(action.type === 'END_WEEK' ? { expectedWeek: s.city.world.week } : {}) });
     const expected = success(legacy(old, raw)), r = success(executeCharacterLifeCommand(s, raw));
     expect(r).toEqual(expected);
-    expect(Object.keys(r.next).sort()).toEqual(['bonds', 'city', 'npcs', 'outside', 'player', 'profiles']);
+    expect(Object.keys(r.next).sort()).toEqual(['bonds', 'camp', 'city', 'npcs', 'outside', 'player', 'profiles']);
     expect(r.next.city.revision).toBe(s.city.revision + 1);
     expect(s).toEqual(before); expect(old).toEqual(oldBefore);
     if (action.type === 'SET_ENABLED') {
@@ -257,7 +257,7 @@ describe('own data and prototype taxonomy precedes session and revision', () => 
     expect(getter).not.toHaveBeenCalled();
   });
 
-  it.each(['city', 'outside', 'npcs', 'bonds', 'player', 'profiles'] as const)('rejects invalid %s before supported command fields/revision', key => {
+  it.each(['city', 'outside', 'npcs', 'bonds', 'player', 'profiles', 'camp'] as const)('rejects invalid %s before supported command fields/revision', key => {
     const s = { ...life(), [key]: null }, before = structuredClone(s);
     const getter = vi.fn(() => { throw Error('must not run'); });
     const hostile = Object.defineProperty(life(), key, { enumerable: true, get: getter });

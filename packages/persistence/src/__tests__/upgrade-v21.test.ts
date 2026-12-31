@@ -36,7 +36,7 @@ it.each(limitCases)('checks %s in the core guard, Import and detached rows witho
   expect(persistence.recordsToSession(persistence.sessionToRecords('limit', state))).toStrictEqual(state);
   invalid(state); const before = JSON.stringify(state);
   expect(core.isCharacterLifeSessionState(state)).toBe(false);
-  const text = JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-23', state });
+  const text = JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1, cityRulesetId: 'tile-society-24', state });
   expect(persistence.deserializeCharacterLifeSave(text).success).toBe(false);
   expect(() => persistence.recordsToSession(persistence.sessionToRecords('limit', state))).toThrow();
   expect(JSON.stringify(state)).toBe(before);
@@ -112,7 +112,7 @@ function clockState(kind: 'known' | 'meeting' | 'goOut' | 'visit' | 'persuade' |
 }
 function clockText(s: core.CharacterLifeSessionState, v21 = false) {
   return JSON.stringify({ format: persistence.CHARACTER_LIFE_SAVE_FORMAT, schemaVersion: 1,
-    cityRulesetId: v21 ? 'tile-society-21' : 'tile-society-23', state: v21 ? withoutV23(structuredClone(s)) : s });
+    cityRulesetId: v21 ? 'tile-society-21' : 'tile-society-24', state: v21 ? withoutV23(structuredClone(s)) : s });
 }
 function expectClockRefused(s: core.CharacterLifeSessionState) {
   const before = JSON.stringify(s);

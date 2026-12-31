@@ -1,8 +1,9 @@
-import { trainedSoldiers, teamBonus, societySoldiers, garrisonSecurity, lawTerms, type LawTerms, ORDER_TRIAL as O, SOCIETY_BUILDINGS, societyPlot, societyPopulation, buildingWorkerCap,trialBuilding, securityTarget, crimeTarget, authorityTarget, driftToward, ITEM_TRIAL, type ItemWeekContext, type OrderFacts, type OrderReport, type TileTrialState } from '@haven/core';
+import { defendingCity, trainedSoldiers, teamBonus, societySoldiers, garrisonSecurity, lawTerms, type LawTerms, ORDER_TRIAL as O, SOCIETY_BUILDINGS, societyPlot, societyPopulation, buildingWorkerCap,trialBuilding, securityTarget, crimeTarget, authorityTarget, driftToward, ITEM_TRIAL, type ItemWeekContext, type OrderFacts, type OrderReport, type TileTrialState } from '@haven/core';
 
 const classes=['free','makers','luminaries','merchants'] as const;
 import { postPart } from '@haven/core';
-export function orderFacts(s:TileTrialState,fundedTileIds:ReadonlySet<string>,terms:LawTerms=lawTerms([])):OrderFacts {
+export function orderFacts(s:TileTrialState,fundedTileIds:ReadonlySet<string>,terms:LawTerms=lawTerms([]),ctx?:ItemWeekContext):OrderFacts {
+ s=defendingCity(s,ctx?.campAway);
  const society=s.society!;
  const facts:OrderFacts={lawSecurity:terms.securityTarget,lawCrime:terms.crimeTarget,lawAuthority:terms.authorityTarget,standing:society.standing,wallRing:society.wallRing,watchHouses:[],barracksWorkers:0,soldiers:societySoldiers(s,fundedTileIds),population:societyPopulation(society),slumOther:0,corruption:society.corruption,desperation:society.desperation,tension:society.tension,
   meanSatisfaction:Math.trunc(classes.reduce((sum,key)=>sum+society.satisfaction[key],0)/classes.length),townHallStaffed:false,patrols:society.research.completed.includes('watch-patrols'),drill:society.research.completed.includes('barracks-drill')};
@@ -26,7 +27,7 @@ export function authorityArrivals(authority:number,budget:number,hasRoom:boolean
  return budget;
 }
 export function resolveOrderWeek(s:TileTrialState,fundedTileIds:ReadonlySet<string>,partial:Pick<OrderReport,'before'|'taxModifierBps'|'taxDeltaMilli'|'arrivalsBudgetBefore'|'arrivalsBudgetAfter'>,terms:LawTerms=lawTerms([]),ctx?:ItemWeekContext,mansionAuthority?:()=>number,stressPenalty=0):OrderReport {
- const facts=orderFacts(s,fundedTileIds,terms), order=s.society!.order;
+ const facts=orderFacts(s,fundedTileIds,terms,ctx), order=s.society!.order;
  const effects=ITEM_TRIAL.effects;
  let postCombatSecurity=0,wardenSecurity=0,townHallNegotiationAuthority=0;
  for(const tile of s.tiles){

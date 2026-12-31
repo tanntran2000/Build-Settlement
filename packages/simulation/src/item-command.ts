@@ -17,7 +17,8 @@ export function executeItemCommand(session:CharacterLifeSessionState,raw:unknown
  try {
   if(!isLiveCharacterLifeSessionState(session)||!session.city.society)return fail('FORBIDDEN');
   const characterIds=[session.player.character.id,...session.npcs.map(n=>n.character.id)];
-  if(!isItemsState(session.city.society.items,characterIds))return fail('FORBIDDEN');
+  const owners=[...characterIds,...session.camp.held.map(row=>row.npc.character.id)];
+  if(!isItemsState(session.city.society.items,owners))return fail('FORBIDDEN');
   if(session.city.society.crisis.stage==='fallen'||session.city.phase!=='planning')return fail('FORBIDDEN');
   if(!raw||typeof raw!=='object'||!hasWeeklyKeys(raw,Object.keys(raw)))return fail('FORBIDDEN');
   const type=raw.type as ItemCommandType;
@@ -135,7 +136,7 @@ export function executeItemCommand(session:CharacterLifeSessionState,raw:unknown
   const firstId=(worn:Partial<Record<Slot,ItemInstance>>)=>Math.min(...Object.values(worn).map(i=>i.id));
   s.equipped=Object.fromEntries(Object.entries(s.equipped).sort((a,b)=>firstId(a[1])-firstId(b[1])).map(([id,worn])=>[id,Object.fromEntries(Object.entries(worn).sort((a,b)=>a[1].id-b[1].id))]));
   next.city.revision=safe(next.city.revision+1);
-  if(!isItemsState(s,characterIds)||!isLiveCharacterLifeSessionState(next))return fail('FORBIDDEN');
+  if(!isItemsState(s,owners)||!isLiveCharacterLifeSessionState(next))return fail('FORBIDDEN');
   return {success:true,next};
  } catch {return fail('FORBIDDEN');}
 }

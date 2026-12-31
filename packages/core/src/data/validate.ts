@@ -329,7 +329,7 @@ type GOODS_STOCK_TRIALData = Readonly<{
     goldPerGoodsMilli: number;
 }>;
 type SOCIETY_TRIALData = Readonly<{
-    readonly rulesetId: "tile-society-23";
+    readonly rulesetId: "tile-society-24";
     readonly standing: 50;
     readonly laws: Readonly<{
         active: never[];
@@ -740,7 +740,7 @@ const tuningSchemas: Record<string, Rule> = {
             "tension": nonnegative
         })
     }), "SOCIETY_TRIAL": object({
-        "rulesetId": literal("tile-society-23"), "standing": nonnegative, "laws": object({
+        "rulesetId": literal("tile-society-24"), "standing": nonnegative, "laws": object({
             "active": tuple([]), "votedWeek": literal(null), "repealedUntil": object({}), "promise": literal(null)
         }), "order": object({
             "security": nonnegative, "crime": nonnegative, "authority": nonnegative
@@ -1836,4 +1836,47 @@ export function validateNpcPosts(value: unknown): NpcPostsCatalog {
     if(data.training.goodWeeks>data.training.weeks)fail(ref,'training.goodWeeks','expected no more than training.weeks');
     return data;
   } catch(error) { if(error instanceof CatalogError)error.message=error.message.replace(ref+'.',ref); throw error; }
+}
+
+export function validateNpcCamp(value: unknown): import('../camp/catalog.js').CampCatalog {
+    const ref = 'npc-camp.json#', stat = integerInRange(0, 100), negative = integerInRange(-100, 0);
+    const fields = (keys: string[], rule: Rule) => ntrObject(Object.fromEntries(keys.map(key => [key, rule])));
+    const pair = (a: Rule, b = a): Rule => (raw, file, field) => {
+        const list = readDenseArray(raw);
+        if (!list || list.length !== 2) return fail(file, field, 'expected dense pair');
+        a(list[0], file, child(field, '0')); b(list[1], file, child(field, '1'));
+    };
+    try {
+        ntrObject({ marker: literal('TRIAL'), enabled: boolean,
+            kidnap: ntrObject({ fromWeek: positive, waitWeeks: positive, base: stat, crimeDivisor: positive, securityDivisor: positive,
+                clamp: pair(stat), takenPercent: stat, joinedMax: positive, heldMax: positive }),
+            hold: ntrObject({ start: stat, perWeek: stat, low: pair(stat), middle: pair(stat) }),
+            events: ntrObject({ court: fields(['percent', 'lane', 'hold'], stat),
+                men: ntrObject({ base: stat, perWeek: stat, cap: stat, hold: stat, stress: stat, scarsMax: positive,
+                    scarBeauty: stat, wornOutWeeks: positive, bruises: denseChoices(oneOf('hand', 'belly', 'leg')) }),
+                slip: ntrObject({ percent: stat, relationshipMin: stat, hold: negative, scouting: positive }) }),
+            answers: ntrObject({ word: fields(['hold', 'lane'], negative), scoutMax: integerInRange(1, 3),
+                ransom: ntrObject({ moneyMilli: positive, stepMilli: positive, strength: positive, fadeWeeks: positive }) }),
+            rescue: ntrObject({ base: stat, perForce: positive, perScouting: stat, soldierWeight: positive, combatFrom: stat,
+                combatDivisor: positive, combatCap: stat, clamp: pair(stat), strength: ntrObject({ base: positive, crimeDivisor: positive, perJoined: positive }),
+                wonLossStep: positive, wonLossMax: nonnegative, lostPercent: stat, leaderTakenPercent: stat }),
+            joined: ntrObject({ at: stat, crimeChance: stat, foil: stat, backHold: stat, backTrust: stat, homeTrust: negative, salePercent: stat }),
+            home: ntrObject({ haunted: ntrObject({ hold: stat, endBelow: stat, stress: stat, consent: negative, call: stat }),
+                hospital: ntrObject({ moneyMilli: positive, hold: negative, medicalFrom: stat, medicalStep: positive }),
+                own: ntrObject({ talk: negative, gift: negative, date: negative, intimacy: negative, weekCap: stat }), discipline: stat }),
+            call: ntrObject({ holdMin: stat, divisor: positive, lane: stat, hold: stat }), inside: ntrObject({ stress: stat }),
+            betrayal: ntrObject({ holdMin: stat, divisor: positive, mansionDivisor: positive, raidWeight: positive, deaths: positive, robberyPercent: positive, holdAfter: stat }),
+            leader: ntrObject({ take: ntrObject({ base: stat, perScouting: stat, perForce: positive, clamp: pair(stat) }),
+                execute: ntrObject({ quietWeeks: positive, security: stat }), jail: ntrObject({ quietWeeks: positive, moneyMilli: positive, treatment: stat }),
+                ransom: ntrObject({ quietWeeks: positive, moneyMilli: positive }) }),
+        })(value, ref, '');
+        const data = value as import('../camp/catalog.js').CampCatalog;
+        for (const [name, range] of [['kidnap.clamp', data.kidnap.clamp], ['rescue.clamp', data.rescue.clamp], ['leader.take.clamp', data.leader.take.clamp]] as const)
+            if (range[0] > range[1]) fail(ref, name, 'expected ascending limits');
+        if (data.hold.low[0] >= data.hold.middle[0]) fail(ref, 'hold.middle', 'expected threshold above low');
+        return data;
+    } catch (error) {
+        if (error instanceof CatalogError) error.message = error.message.replace(ref + '.', ref);
+        throw error;
+    }
 }

@@ -95,6 +95,7 @@ export interface TileTrialReport {
   unpaidUpkeepMilli: number;
   householdUpkeep?: { paidMilli: number; unpaidMilli: number };
   household?: HouseholdReport;
+  camp?: import('../camp/types.js').CampReport;
   foodDemandMilli: number;
   foodConsumedMilli: number;
   happinessBefore: number;

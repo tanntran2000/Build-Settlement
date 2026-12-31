@@ -5,7 +5,7 @@ import { createSocietyState,isSocietyState,SOCIETY_TRIAL,societyPopulation } fro
 it('creates the spec section 3 new game', () => {
   const s = createSocietyState();
   expect(s.society).toEqual({
-    garrison: {}, rulesetId: 'tile-society-23', difficulty: 'normal', standing:50,
+    garrison: {}, rulesetId: 'tile-society-24', difficulty: 'normal', standing:50,
     acquisition: { week: 0, stock: [], lots: [], departures: [] },
     mansion: {"rooms":[{"id":"room-1","typeId":"master-suite","level":1,"furniture":[]},{"id":"room-2","typeId":"throne-room","level":1,"furniture":[]}],"nextRoomSeq":3},
     items: {

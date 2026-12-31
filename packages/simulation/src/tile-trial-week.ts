@@ -108,13 +108,13 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
     immigration = resolveTrialImmigration(s, {fundedTileIds,farmBatches,processorBatches,woodProducedMilli,ironProducedMilli,operatingDebitMilli,foodDemandMilli,foodConsumedMilli,unpaidUpkeepMilli});
     arrivalsBudgetBefore=immigration.arrivals;
     arrivalsBudgetAfter=authorityArrivals(orderBefore.authority,arrivalsBudgetBefore,immigration.reason==='arrivals'&&immigration.target>immigration.populationAfter);
-    const resolved = resolveSocietyWeek({lawTerms:terms,society:s.society!,foodAvailableMilli:stocks.food,goodsServableMilli:servedMilli,luxuryImportedMilli,facilities:facilities!,employment:societyEmployment(s),arrivalsBudget:arrivalsBudgetAfter,goldAvailableMilli:stocks.gold,levyPenalty});
+    const resolved = resolveSocietyWeek({lawTerms:terms,society:s.society!,foodAvailableMilli:stocks.food,goodsServableMilli:servedMilli,luxuryImportedMilli,facilities:facilities!,employment:societyEmployment(s),arrivalsBudget:arrivalsBudgetAfter,goldAvailableMilli:stocks.gold,levyPenalty,reservedBasic:ctx?.campAway?.reduce((n,r)=>n+r.guards+r.soldiers+r.recruits.reduce((a,b)=>a+b,0),0)});
     stocks.food -= resolved.foodConsumedMilli; stocks.gold -= resolved.goldSpentMilli;
     trainingGoldMilli = resolved.goldSpentMilli; s.society = resolved.society;
     s.happiness = resolved.cityHappiness; societyReport = resolved.report;
     settlement.cohorts.find(c=>c.id==='weekly_middle')!.count = societyPopulation(resolved.society);
     finishOutsideLand(s,operatingIds,outside);
-    activities.push(...releaseSocietyWorkers(s));
+    activities.push(...releaseSocietyWorkers(s,ctx?.campAway));
     const arrivals = Object.values(resolved.report.classes).reduce((total,c)=>trialSafe(total+c.arrivals),0);
     immigration = Object.freeze({...immigration, arrivals:trialSafe(arrivals+(resolved.report.eliteArrived===null?0:1)), populationAfter:societyPopulation(resolved.society)});
   }
@@ -141,7 +141,7 @@ export function runTileTrialWeek(s: TileTrialState,ctx?:ItemWeekContext,levyPena
   if(lawPromise?.outcome==='broken')societyReport.classes[lawPromise.group].satisfactionAfter=s.society.satisfaction[lawPromise.group];
   const laws={inForce:[...s.society.laws.active],costs:lawGold.costs,unfunded:lawGold.unfunded,incomeMilli:lawIncomeMilli,promise:lawPromise};
   const crimeEvent=resolveCrimeWeek(s,operatingIds,undefined,ctx,fatalReduction,preparedCrime,mansion?.terms.wife);
-  const garrison=runGarrisonWeek(s,ctx?.posts??{},operatingIds);
+  const garrison=runGarrisonWeek(s,ctx?.posts??{},operatingIds,ctx?.campAway);
   if(immigration&&crimeEvent.event?.soldiersKilled)immigration=Object.freeze({...immigration,populationAfter:societyPopulation(s.society)});
   const crisis=s.society.crisis.fallCause==='assassination'?undefined:resolveCrisisWeek(s,{foodDemandMilli,foodConsumedMilli});
   const items=resolveItemWeek(s,ctx,hospitalOperated,crisis?.stageBefore==='rebellion',materialPosts);

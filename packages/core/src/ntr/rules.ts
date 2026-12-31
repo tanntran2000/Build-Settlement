@@ -55,7 +55,7 @@ export function planNtrEvent(session: CharacterLifeSessionState, npc: WorldNpc, 
   draws: readonly [number, number, number, number, number], loyal = false): NtrPlanned | null {
   if (draws[0] >= planChancePercent(session, npc) / 100) return null;
   const tier = npcLevel(npc.ntr).tier;
-  const lane = weighted(npc.ntr.lanes.map(value => ({ value, weight: value.live + NPC_NTR.plan.laneWeightBonus })), draws[2])!;
+  const lane = weighted(npc.ntr.lanes.filter(lane => lane.id !== 'leader').map(value => ({ value, weight: value.live + NPC_NTR.plan.laneWeightBonus })), draws[2])!;
   // A loyal NPC only meets a man in private when the Player allowed that lane.
   const kind = draws[1] < NPC_NTR.plan.encounterPercent[tier] / 100 && (!loyal || npc.ntr.boundaries[lane.id]?.encounter === true) ? 'encounter' : 'harassment';
   const venues = ntrVenues(session);

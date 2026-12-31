@@ -1,7 +1,9 @@
+import {isWornOut} from '@haven/core';
 import { applyNpcFurnitureDeltas, REQUIRED_SKILLS, npcTrainingSkill, isIntimateMansionRole, mansionResidentRole, MANSION_CATALOG, MANSION_TILE_ID, needsWeek, type MansionTerms, type MansionWeekReport, type PlayerCharacter, type WorldNpc } from '@haven/core';
 
 // This receipt is local to one dispatch and never enters the city or save.
 export interface MansionWeekCharge {
+  absentNpcIds?:ReadonlySet<string>;
   terms: MansionTerms;
   paid?: boolean;
   stressPenalty?: number;
@@ -11,13 +13,14 @@ export interface MansionWeekCharge {
 const clamp = (value: number) => Math.min(100, Math.max(0, value));
 
 export function runMansionWeek(npcs: readonly WorldNpc[], player: PlayerCharacter, week: number,
-  { terms, paid, tavernOperated = false }: MansionWeekCharge, closingTerms = terms): Readonly<MansionWeekReport> {
+  { terms, paid, tavernOperated = false, absentNpcIds }: MansionWeekCharge, closingTerms = terms): Readonly<MansionWeekReport> {
   if (paid === undefined) throw Error('Mansion upkeep was not resolved.');
   let lustPoints = 0, lightRoles = 0;
   const training: MansionWeekReport['training'] = [];
   const yard = terms.trainingRoom;
   const gain = yard?.level === 3 ? MANSION_CATALOG.calibration.trainingLevelThreeGain : MANSION_CATALOG.calibration.trainingGainPerWeek;
   for (const npc of npcs) {
+    if(absentNpcIds?.has(npc.character.id) || isWornOut(npc,week))continue;
     const skill = npcTrainingSkill(npc), before = skill ? npc.character.skills[skill] : 0;
     if (paid && closingTerms.furniture.length && (npc.household.home === MANSION_TILE_ID || skill !== null)) applyNpcFurnitureDeltas(npc, closingTerms.npcFurniture(npc));
     if (paid && yard && skill) {

@@ -1,3 +1,4 @@
+import { npcBeauty } from '@haven/core';
 import { NPC_NTR, NPC_INTERACTION, NPC_HOBBIES, NPC_ORIGINS, P7A_TRIAL, P7B_TRIAL, REQUIRED_SKILLS, TRIAL_BUILDINGS, type SexPart, type WorldNpc } from '@haven/core';
 
 import texts from './npc-descriptions.json';
@@ -56,7 +57,7 @@ function historyView({ counters, recent }: WorldNpc['life']['history']) {
   };
 }
 
-export function buildNpcSheetView({ character, life, household, interaction, condition }: WorldNpc, week = 0) {
+export function buildNpcSheetView({ character, life, household, interaction, condition, raiders }: WorldNpc, week = 0) {
   const lustChange = Math.trunc(life.lust) - condition.lustOpen;
   const { quadrantSplit } = P7B_TRIAL.household;
   const affection = character.relationshipToPlayer.affection;
@@ -92,7 +93,7 @@ export function buildNpcSheetView({ character, life, household, interaction, con
     mind: { value: life.mind, band: life.mind <= 33 ? 'Light' : life.mind <= 66 ? 'Balanced' : 'Dark' },
     lust: life.lust, lustWeek: lustChange ? `${lustChange > 0 ? 'up' : 'down'} ${Math.abs(lustChange)} this week` : null,
     arousal: life.arousal,
-    beauty: life.beauty,
+    beauty: npcBeauty({life,raiders}),
     experience: parts.map(part => {
       const { level, exp } = life.sexExp[part];
       return { label: partLabels[part], level: levelLabels[level], exp, cap: P7A_TRIAL.sexExpCaps[level] };

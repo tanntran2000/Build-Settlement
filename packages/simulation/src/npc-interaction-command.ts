@@ -1,3 +1,4 @@
+import { npcBeauty } from '@haven/core';
 import {
   actionPointsLeft, actionRoll, addBody, addRecent, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
   interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, underwear,
@@ -85,8 +86,8 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
     const delta = interactionDelta(npc, date.affection * (match ? date.hobbyMultiplier : 1), [['roleplay', rules.traits.roleplay.dateMultiplier]]);
     const lipstick = wornLipstick(session, npc);
     if (lipstick === 'blackberry') relationship.affection = clamp(relationship.affection + Math.max(0, delta +
-      Math.floor((outfit.beauty + underwear(session, npc).beauty) / NPC_CONDITION.dateBeautyDivisor) + NPC_LIPSTICK.colours.blackberry.affection));
-    else relationship.affection = clamp(relationship.affection + delta + Math.floor((outfit.beauty + underwear(session, npc).beauty) / NPC_CONDITION.dateBeautyDivisor));
+      Math.floor((outfit.beauty + underwear(session, npc).beauty + npcBeauty(npc) - npc.life.beauty) / NPC_CONDITION.dateBeautyDivisor) + NPC_LIPSTICK.colours.blackberry.affection));
+    else relationship.affection = clamp(relationship.affection + delta + Math.floor((outfit.beauty + underwear(session, npc).beauty + npcBeauty(npc) - npc.life.beauty) / NPC_CONDITION.dateBeautyDivisor));
     npc.life.stress = clamp(npc.life.stress + date.stress);
     npc.life.mind = clamp(npc.life.mind + date.mind);
   } else {

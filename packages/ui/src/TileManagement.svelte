@@ -63,9 +63,10 @@
   let outside: OutsideWorldState | null = null;
   let npcs: WorldNpc[] | null = null;
   let bonds = initialLife.bonds;
+  let camp = initialLife.camp;
   let player: PlayerCharacter | null = null;
   let profiles: Profile[] | null = null;
-  ({ outside, npcs, bonds, player, profiles } = initialLife);
+  ({ outside, npcs, bonds, player, profiles, camp } = initialLife);
   $: if (destination === 'reports' && !reportOpened) void focusLoadedReport();
   $: checkpointLocked = locked || !(outside && npcs && player && profiles);
   $: settlement = state.world.settlements[state.world.activeSettlementId!];
@@ -92,7 +93,7 @@
     const action = { type, expectedRevision, ...fields };
     let result: ReturnType<typeof executeCharacterLifeCommand>;
     try {
-      result = executeCharacterLifeCommand({ city: state, outside, npcs, bonds, player, profiles }, action);
+      result = executeCharacterLifeCommand({ city: state, outside, npcs, bonds, player, profiles, camp }, action);
     } catch {
       error = 'The action failed. Download the error log for review.';
       errorLog.record(type === 'END_WEEK' ? 'END_WEEK' : 'RUNTIME', 'UNEXPECTED_ACTION_ERROR');
@@ -130,7 +131,7 @@
       }
       lifeStatus = 'Robbery · ' + homeRobberyReportText(robbery);
     }
-    ({ city: state, outside, npcs, bonds, player, profiles } = result.next);
+    ({ city: state, outside, npcs, bonds, player, profiles, camp } = result.next);
     // Keep the last report mounted so a repeated pointer click cannot fall onto End Week.
     if (type === 'LOAD_TRIAL') report = null;
     workers = String(state.tiles.find(t => t.id === selectedId)!.building?.workers ?? 0);
@@ -162,7 +163,7 @@
     lifeStatus = `Planning ${formatLifeWeek(state.world.week)}. Previous report retained.`;
     await tick();
     if (get(options).autosave && !checkpointLocked && outside && npcs && player && profiles) {
-      const result = await saveLocalCharacterLife({ city: state, outside, npcs, bonds, player, profiles });
+      const result = await saveLocalCharacterLife({ city: state, outside, npcs, bonds, player, profiles, camp });
       if (state.revision === savedRevision && state.world.week === savedWeek) {
         if (!result.success) lifeStatus = 'Autosave failed. Your last save is kept.';
         else if (result.volatile) lifeStatus = 'Autosaved for this session only. Use Export checkpoint to keep your progress.';
@@ -207,7 +208,7 @@
     errorLog.record('RUNTIME', 'INVALID_COMMAND');
   }
   function exportCheckpoint() {
-    const result = serializeCharacterLifeSave({ city: state, outside, npcs, bonds, player, profiles });
+    const result = serializeCharacterLifeSave({ city: state, outside, npcs, bonds, player, profiles, camp });
     if (!result.success) { checkpointError(result.error.message); return; }
     let url: string | undefined; let anchor: HTMLAnchorElement | undefined;
     try {
@@ -219,7 +220,7 @@
   }
   function loadWorldSession(loaded: unknown, expectedRevision: number, notice: string, upgrade: string, invalidateReads = false) {
     if (!(outside && npcs && player && profiles)) { checkpointError('A world session is not available. Reload to try New Game again.'); return false; }
-    const prepared = prepareCharacterLifeLoad({ city: state, outside, npcs, bonds, player, profiles }, loaded, expectedRevision);
+    const prepared = prepareCharacterLifeLoad({ city: state, outside, npcs, bonds, player, profiles, camp }, loaded, expectedRevision);
     if (!prepared.success) { checkpointError(prepared.message); return false; }
     let nextWorkers: string;
     try { nextWorkers = String(prepared.next.city.tiles.find(t => t.id === selectedId)!.building?.workers ?? 0); }
@@ -228,7 +229,7 @@
     state = prepared.next.city;
     outside = prepared.next.outside;
     if (npcs) ({ npcs, bonds } = prepared.next as NpcWorldSessionState);
-    if (lifeMode) ({ player, profiles } = prepared.next as CharacterLifeSessionState);
+    if (lifeMode) ({ player, profiles, camp } = prepared.next as CharacterLifeSessionState);
     if (invalidateReads) importRead++;
     report = null; workers = nextWorkers;
     if (lifeMode) {
@@ -261,7 +262,7 @@
   }
   async function saveLocally() {
     const ticket = ++checkpointAction, fileTicket = importRead, expectedRevision = state.revision;
-    const result = await saveLocalCharacterLife({ city: state, outside, npcs, bonds, player, profiles });
+    const result = await saveLocalCharacterLife({ city: state, outside, npcs, bonds, player, profiles, camp });
     if (ticket !== checkpointAction || fileTicket !== importRead || state.revision !== expectedRevision) return;
     if (!result.success) { checkpointError(result.message); return; }
     error = ''; saveNotice = result.volatile ? SESSION_ONLY_CHECKPOINT_MESSAGE
@@ -282,7 +283,7 @@
   async function mainMenu() {
     if (checkpointLocked) return;
     const ticket = ++checkpointAction, fileTicket = importRead, expectedRevision = state.revision;
-    const result = await saveLocalCharacterLife({ city: state, outside, npcs, bonds, player, profiles });
+    const result = await saveLocalCharacterLife({ city: state, outside, npcs, bonds, player, profiles, camp });
     if (ticket !== checkpointAction || fileTicket !== importRead || state.revision !== expectedRevision) return;
     if (!result.success) { checkpointError(result.message); return; }
     if (result.volatile) {
@@ -301,8 +302,8 @@
   <CityFallen fallCause={state.society.crisis.fallCause!} weeks={state.world.week-1} {onnewgame} />
 {:else if lifeMode && outside && npcs && player && profiles}
   <CharacterLifeShell bind:this={lifeShell}
-    state={activeWindow === 'information' ? planningOrderCity({ city: state, outside, npcs, bonds, player, profiles }) : state}
-    {report} storageSession={{city:state,outside,npcs,bonds,player,profiles}} recoveryLine={healthLine({city:state,outside,npcs,bonds,player,profiles})} bind:destination bind:activeWindow {error} status={lifeStatus} {unapplied} onchoose={(cardId,option)=>command('CHOOSE_CARD_OPTION',{cardId,option})} onanswerrobbery={option => { if (command('ANSWER_ROBBERY', { option })) void focusLifeReport(); }} onendweek={endLifeWeek} onmainmenu={mainMenu} onpurse={command}>
+    state={activeWindow === 'information' ? planningOrderCity({ city: state, outside, npcs, bonds, player, profiles, camp }) : state}
+    {report} storageSession={{city:state,outside,npcs,bonds,player,profiles,camp}} recoveryLine={healthLine({city:state,outside,npcs,bonds,player,profiles,camp})} bind:destination bind:activeWindow {error} status={lifeStatus} {unapplied} onchoose={(cardId,option)=>command('CHOOSE_CARD_OPTION',{cardId,option})} onanswerrobbery={option => { if (command('ANSWER_ROBBERY', { option })) void focusLifeReport(); }} onendweek={endLifeWeek} onmainmenu={mainMenu} onpurse={command}>
     {#snippet playerInfo()}
       <p>{player!.character.name}</p><p>Leader of Haven</p>
     {/snippet}
@@ -339,15 +340,15 @@
       </section>
       {/snippet}
       {#if npcs && outside && player && profiles}
-      <CharacterLifeCity {requirements} visible={destination === 'city' && activeWindow === null} session={{city:state,outside,npcs,bonds,player,profiles}} bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
+      <CharacterLifeCity {requirements} visible={destination === 'city' && activeWindow === null} session={{city:state,outside,npcs,bonds,player,profiles,camp}} bind:this={lifeCity} {state} {npcs} player={player!} {selectedId} {uiEpoch} bind:typeId bind:workers bind:workforceError {managementError} {outside}
         onselect={id => { selectTile(id); void openLifeCity(true); }} onworkersinput={() => { workforceError = ''; }} onworkersinvalid={() => errorLog.record('RUNTIME','INVALID_WORKFORCE_INPUT')} oncommand={command} onopenreports={() => { destination = 'reports'; activeWindow = null; void focusLifeReport(); }} />
       {/if}
     {/snippet}
     {#snippet characters()}
       {#if outside && npcs && player && profiles}
         {#key uiEpoch}
-        <CharacterLifeCharacters visible={destination === 'characters' && activeWindow === null} bind:this={lifeCharacters} ntrContext={report} session={{ city: state, outside, npcs, bonds, player, profiles }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
-          onapply={next => { ({ city: state, outside, npcs, bonds, player, profiles } = next); saveNotice = ''; error = ''; }} />
+        <CharacterLifeCharacters visible={destination === 'characters' && activeWindow === null} bind:this={lifeCharacters} ntrContext={report} session={{ city: state, outside, npcs, bonds, player, profiles, camp }} {locked} onpostdrafts={entries => { postDrafts = entries; }}
+          onapply={next => { ({ city: state, outside, npcs, bonds, player, profiles, camp } = next); saveNotice = ''; error = ''; }} />
         {/key}
       {/if}
     {/snippet}

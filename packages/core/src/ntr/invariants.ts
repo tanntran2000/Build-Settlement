@@ -38,15 +38,16 @@ export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
       ids.add(regular.id); names.add(regular.name);
     }
     const ordered = laneOrder.filter(id => id === 'strangers' || ids.has(id));
+    if (lanes.some(lane => lane && typeof lane === 'object' && Object.getOwnPropertyDescriptor(lane,'id')?.value === 'leader')) ordered.push('leader');
     if (raw.doorstep !== null && (!hasWeeklyKeys(raw.doorstep, ['week', 'laneId', 'colour']) ||
-        raw.doorstep.week !== week - 1 || week < 2 || !known(raw.doorstep.laneId, ordered) ||
+        raw.doorstep.week !== week - 1 || week < 2 || raw.doorstep.laneId==='leader' || !known(raw.doorstep.laneId, ordered) ||
         !(raw.doorstep.colour === null || isLipstickColour(raw.doorstep.colour)))) return false;
     if (lanes.length !== ordered.length || lanes.some((lane, i) => !hasWeeklyKeys(lane, ['id', 'live', 'core']) ||
         lane.id !== ordered[i] || !stat(lane.live) || !stat(lane.core) || lane.live < lane.core)) return false;
     if (raw.planned !== null) {
       const planned = raw.planned;
       if (!hasWeeklyKeys(planned, ['week', 'kind', 'laneId', 'venue', 'part', 'absent']) ||
-          planned.week !== week && planned.week !== week + 1 || !kind(planned.kind) || !known(planned.laneId, ordered) ||
+          planned.week !== week && planned.week !== week + 1 || !kind(planned.kind) || planned.laneId==='leader' || !known(planned.laneId, ordered) ||
           !known(planned.venue, ['post', ...NPC_NTR.venues]) || typeof planned.part !== 'string' ||
           !isNtrEventPart(planned.kind, planned.part) || typeof planned.absent !== 'boolean') return false;
     }
@@ -62,7 +63,7 @@ export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
       cardIds.add(card.id);
     }
     if (!map(raw.boundaries)) return false;
-    return Object.entries(raw.boundaries).every(([id, boundary]) => ordered.includes(id) &&
+    return Object.entries(raw.boundaries).every(([id, boundary]) => id !== 'leader' && ordered.includes(id) &&
       hasWeeklyKeys(boundary, ['harassment', 'encounter']) && typeof boundary.harassment === 'boolean' && typeof boundary.encounter === 'boolean');
   } catch { return false; }
 }

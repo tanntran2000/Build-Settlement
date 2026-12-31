@@ -61,9 +61,9 @@ describe('seeded NPC generation', () => {
     expect([generated.npc.character.id, generated.npc.character.name, generated.npc.character.age, generated.npc.life.origin])
       .toStrictEqual([id, name, age, origin]);
     expect(generated.npc.interaction).toStrictEqual({ weeksNeglected: 0, consentLocked: false, forcedThisTerm: 0, orderedRest: false, lastActionWeek: {}, lastRefusedWeek: null , tsundere: core.drawTsundere(seed, id), noticed: null });
-    const { postLead, interaction, intent, arc, secret, ntr, body, condition, ...npc } = generated.npc as core.WorldNpc & { intent?: unknown; arc?: unknown; secret?: unknown };
+    const { raiders, postLead, interaction, intent, arc, secret, ntr, body, condition, ...npc } = generated.npc as core.WorldNpc & { intent?: unknown; arc?: unknown; secret?: unknown };
     const witness = basePins.find(row => row.seed === seed && row.week === week && row.source === source && row.slot === slot);
-    expect(postLead).toBe(false); expect(witness).toBeDefined(); expect(condition).toBeDefined();
+    expect(raiders).toBeNull(); expect(postLead).toBe(false); expect(witness).toBeDefined(); expect(condition).toBeDefined();
     expect(sha({ ...generated, npc, profile: { ...generated.profile, appearance: witness!.result.profile.appearance } })).toBe(hash);
     expect(api.npcValueMilli(generated.npc, source, slot === 'lot')).toBe(price);
   });

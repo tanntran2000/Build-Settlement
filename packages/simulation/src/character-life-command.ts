@@ -1,5 +1,6 @@
-import { hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, settlePostLeads, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
-  SCENE_OPEN, sceneOpen,
+import {isWornOut} from '@haven/core';
+import { awayCount, campAway, allCampNpcs, hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, rescueFacts, settlePostLeads, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
+  societyPopulation, SCENE_OPEN, sceneOpen,
 } from '@haven/core';
 import { applyWorldNpcCityCommand } from './world-npc-apply.js';
 import { executeWorldNpcCommand } from './world-npc.js';
@@ -22,9 +23,11 @@ import { runInteractionWeek } from './npc-interaction-week.js';
 import { dropNpcBonds } from './npc-bonds-week.js';
 import { closeOpenScene, executeLipstickCommand, LIPSTICK_COMMAND_TYPES, type LipstickCommandType } from './npc-lipstick-command.js';
 import { executeWanderCommand, WANDER_COMMAND_TYPES, type WanderCommandType } from './npc-wander-command.js';
+import { CAMP_COMMAND_TYPES, executeCampCommand, type CampCommandType } from './camp-command.js';
+import { runCampWeek } from './camp-week.js';
 
 export type CharacterLifeActionType = 'BUILD' | 'REPLACE' | 'UPGRADE' | 'NPC_ACTION' | 'ANSWER_REFUSAL' | 'ANSWER_SECRET' | 'SET_BASIC'
-  | WanderCommandType | LipstickCommandType | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
+  | CampCommandType | WanderCommandType | LipstickCommandType | CareCommandType | GiftCommandType | NtrCommandType | 'SET_WORKERS' | 'SET_ENABLED' | 'END_WEEK' | 'NEXT_WEEK'
   | 'ENACT_LAW' | 'REPEAL_LAW' | 'CHOOSE_CARD_OPTION' | 'ASSIGN_NPC' | 'UNASSIGN_NPC' | 'SET_POST_LEAD' | 'MOVE_NPC_HOME' | 'ANSWER_NOTICE' | 'EXTEND_WALL' | 'SET_TRAINING' | 'CLEAR' | 'SET_RESEARCH' | 'BUILD_DEEP_SHAFT' | ItemCommandType | AcquisitionCommandType | PurseCommandType | MansionCommandType;
 export type CharacterLifeCommandResult =
   | { success: true; next: CharacterLifeSessionState; report?: Readonly<TileTrialReport>; robberyResolution?: Readonly<HomeRobberyResolution> }
@@ -45,6 +48,13 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
   if (!raw || typeof type !== 'string') return fail('INVALID_COMMAND', 'Command must contain plain data fields.');
   if (type === 'ENACT_LAW' && Object.hasOwn(raw, 'lobby')) raw.lobby = plainFields(raw.lobby);
   if (type === 'LOAD_TRIAL') return fail('INVALID_COMMAND', 'Load an NPC world checkpoint through Continue or Import.');
+  if (CAMP_COMMAND_TYPES.includes(type as CampCommandType)) {
+    if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
+    return executeCampCommand(session, raw);
+  }
+  if(live && session.city.phase==='planning' && raw.expectedRevision===session.city.revision &&
+    session.camp.answer?.kind==='attack' && session.camp.answer.npcId!==null && raw.npcId===session.camp.answer.npcId)
+    return fail('NPC_BUSY','She is leading the attack this week.');
   if (WANDER_COMMAND_TYPES.includes(type as WanderCommandType)) {
     if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
     return executeWanderCommand(session, raw);
@@ -99,7 +109,16 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
   if (!live) return fail('INVALID_STATE', 'World session is invalid; nothing was changed.');
 
   if (type === 'ANSWER_NOTICE') return answerNotice(session, raw);
+  if(session.city.phase==='planning' && raw.expectedRevision===session.city.revision && session.camp.answer?.kind==='attack') {
+    const away=campAway(session).find(r=>r.tileId===raw.tileId);
+    if(away && (type==='REPLACE' || type==='SET_ENABLED' && raw.enabled===false || type==='SET_WORKERS' && typeof raw.workers==='number' && raw.workers<awayCount(away)))
+      return fail('SOLDIERS_OUT','Those soldiers are out this week.');
+    if(raw.npcId===session.camp.answer.npcId && ['ASSIGN_NPC','UNASSIGN_NPC','SET_POST_LEAD','MOVE_NPC_HOME'].includes(type))return fail('NPC_BUSY','She is leading the attack this week.');
+  }
   if (session.city.phase === 'planning' && raw.expectedRevision === session.city.revision) {
+    if(type==='REPLACE' && hasWeeklyKeys(raw,['type','expectedRevision','tileId','typeId']) &&
+      session.camp.held.some(row=>!row.joined && row.npc.household.home===raw.tileId))
+      return fail('HOME_OCCUPIED','Move all residents out before replacing this home.');
     const postFields = type === 'ASSIGN_NPC' ? ['npcId', 'tileId'] : (type === 'UNASSIGN_NPC' || type === 'SET_POST_LEAD') ? ['npcId']
       : type === 'MOVE_NPC_HOME' ? ['npcId', 'homeTileId', ...(raw.homeTileId === 'estate-1' ? ['roomId'] : [])] : null;
     if (postFields && hasWeeklyKeys(raw, ['type', 'expectedRevision', ...postFields]) && typeof raw.npcId === 'string' && sceneOpen(session, raw.npcId))
@@ -119,17 +138,20 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
     const prepared = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery
       ? openWeek(session) : undefined;
     const opening = prepared?.session ?? session;
+    const campFacts=type==='END_WEEK'&&opening.camp.answer?.kind==='attack'?rescueFacts(opening,opening.camp.answer):undefined;
+    const leader=opening.camp.answer?.kind==='attack'?opening.camp.answer.npcId:null;
+    const absentNpcIds=leader?new Set([leader]):undefined;
     const world = { city: opening.city, outside: opening.outside, npcs: opening.npcs, bonds: opening.bonds };
-    const terms = type === 'END_WEEK' ? mansionTerms(world) : undefined;
+    const terms = type === 'END_WEEK' ? mansionTerms(world,absentNpcIds) : undefined;
     const mansion: MansionWeekCharge | undefined = terms
-      ? { terms, stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
+      ? { terms, ...(absentNpcIds?{absentNpcIds}:{}), stressPenalty: stressPenalty(opening.player.needs, opening.player.character.emotions.stress, opening.city.world.week) }
       : undefined;
     const context = type === 'END_WEEK' ? buildItemWeekContext(opening) : undefined;
     // Who worked is an opening fact: this End Week can exhaust, rest or unpost her later.
     const workedAt = context?.workedAt;
     const worked = workedAt && new Set(workedAt.keys());
     const result = type === 'ASSIGN_NPC' || type === 'UNASSIGN_NPC' || type === 'SET_POST_LEAD' || type === 'MOVE_NPC_HOME'
-      ? (session.player.actions.pending
+      ? (session.camp.held.length ? executeWorldNpcCommand(world, raw, session.player.actions.pending?.npcId, session.camp.held) : session.player.actions.pending
         ? executeWorldNpcCommand(world, raw, session.player.actions.pending.npcId)
         : executeWorldNpcCommand(world, raw))
       : type === 'END_WEEK' ? applyWorldNpcCityCommand(world, raw, context,
@@ -138,8 +160,9 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       : applyWorldNpcCityCommand(world, raw, undefined, 0, undefined);
     if (!result.success) return result;
 
+    const owned = structuredClone({ profiles: session.profiles, camp: opening.camp });
     const next = { city: result.next.city, outside: result.next.outside, npcs: result.next.npcs, bonds: result.next.bonds,
-      player: structuredClone(opening.player), profiles: structuredClone(session.profiles) };
+      player: structuredClone(opening.player), profiles: owned.profiles, camp: owned.camp };
     const posts = new Map(session.npcs.map(npc => [npc.character.id, npc.postTileId]));
     for (const npc of next.npcs) {
       const previous = posts.get(npc.character.id);
@@ -172,7 +195,7 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
         if (report.crimeEvent?.event?.outcome !== 'killed') report.items.regen += (mansion?.paid ? mansion.terms.paid : mansion?.terms.plain)?.playerRegen ?? 0;
         next.player.character.health=Math.min(100,health+report.items.regen);
       }
-      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, bonds: next.bonds, workedAt, neighbours: context?.neighbours });
+      const lifeWeek = runNpcLifeWeek(next.npcs, { week: next.city.world.week, authority: next.city.society!.order.authority, leaderId: leader, bonds: next.bonds, workedAt, neighbours: context?.neighbours });
       next.npcs = lifeWeek.npcs;
       if (lifeWeek.report.exhausted.length || lifeWeek.report.recovered.length || lifeWeek.report.birthdays.length) {
         Object.freeze(lifeWeek.report.exhausted); Object.freeze(lifeWeek.report.recovered); Object.freeze(lifeWeek.report.birthdays);
@@ -224,9 +247,9 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       } else if (market) report = Object.freeze({ ...report, household: market });
       const rosterChanged = wifeSaved || householdWeek.leftIds.size > 0 ||
         next.npcs.some((npc, index) => npc.household.role !== opening.npcs[index].household.role);
-      const closingTerms = rosterChanged ? mansionTerms(next) : mansion?.terms;
+      const closingTerms = rosterChanged ? mansionTerms(next,absentNpcIds) : mansion?.terms;
       if (mansion) report = Object.freeze({ ...report, mansion: runMansionWeek(next.npcs, next.player, report.week, mansion, closingTerms) });
-      const mansionRecovered = next.npcs.filter(npc => !npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume)
+      const mansionRecovered = next.npcs.filter(npc => !npc.life.working && npc.life.stress <= P7A_TRIAL.stressResume && !isWornOut(npc,week))
         .sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0);
       for (const npc of mansionRecovered) {
         npc.life.working = true;
@@ -244,13 +267,17 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       const after = purse.levyPaidMilli > 0
         ? Object.freeze({ ...report.after, gold: report.after.gold - purse.levyPaidMilli }) : report.after;
       report = Object.freeze({ ...report, after, purse: robbery ? Object.freeze({ ...purse, robbery }) : purse });
-      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, next.npcs,
+      const camp = runCampWeek(next, { week, seed: worldSeed, away: context?.campAway ?? [], facts: campFacts });
+      if (camp) report = Object.freeze({ ...report, camp, after:Object.freeze({...report.after,gold:next.city.world.settlements[next.city.world.activeSettlementId!].inventory.gold}) });
+      if(camp?.deaths!==undefined && report.immigration)report=Object.freeze({...report,immigration:Object.freeze({...report.immigration,populationAfter:societyPopulation(next.city.society!)})});
+      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, allCampNpcs(next),
         wifeSaved ? { kind: 'died', id: wifeSaved.id, name: wifeSaved.name } : undefined);
-      if (wifeSaved && !hasAcquisitionRosterProof(next.city, next.npcs)) throw Error('The Wife departure could not be recorded.');
+      if (wifeSaved && !hasAcquisitionRosterProof(next.city, allCampNpcs(next))) throw Error('The Wife departure could not be recorded.');
     } else if (type === 'BUILD' || type === 'REPLACE' || type === 'SET_ENABLED') {
       const { week, worldMetadata: { worldSeed } } = next.city.world;
-      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, next.npcs);
+      next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, allCampNpcs(next));
     }
+    if(next.camp.call && !next.npcs.some(n=>n.character.id===next.camp.call!.npcId && next.city.tiles.find(t=>t.id===n.household.home)?.building?.typeId==='retainers-hall'))next.camp.call=null;
     if (isLiveCharacterLifeSessionState(next)) return { ...result, next, ...(report ? { report } : {}) };
   } catch { return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.'); }
   return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');

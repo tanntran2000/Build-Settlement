@@ -1,3 +1,4 @@
+import { upgradeV23Session, V23_RULESET } from './upgrade-v23.js';
 import { upgradeV22Session, V22_RULESET } from './upgrade-v22.js';
 import { hasWeeklyKeys,isCharacterLifeSessionState,isNtrEventPart,NPC_NTR,outsideProvenance,SOCIETY_RULESET,type CharacterLifeSessionState } from '@haven/core';
 import { TILE_SAVE_MAX_BYTES } from './tile-trial-save.js';
@@ -63,10 +64,10 @@ export function deserializeCharacterLifeSave(text: unknown): { success: true; st
     const version = value.cityRulesetId;
     if (!hasWeeklyKeys(value, ['format', 'schemaVersion', 'cityRulesetId', 'state'])) {
       return version === SOCIETY_RULESET ? fail('INVALID_SAVE_STATE', INVALID_STATE)
-        : fail('INCOMPATIBLE_SAVE', version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET || version === V20_RULESET || version === V21_RULESET || version === V22_RULESET ? OLD : INCOMPATIBLE);
+        : fail('INCOMPATIBLE_SAVE', version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET || version === V20_RULESET || version === V21_RULESET || version === V22_RULESET || version === V23_RULESET ? OLD : INCOMPATIBLE);
     }
     const state = value.state;
-    if (version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET || version === V20_RULESET || version === V21_RULESET || version === V22_RULESET) {
+    if (version === V14_RULESET || version === V15_RULESET || version === V16_RULESET || version === V17_RULESET || version === V18_RULESET || version === V19_RULESET || version === V20_RULESET || version === V21_RULESET || version === V22_RULESET || version === V23_RULESET) {
       const upgraded = version === V14_RULESET ? upgradeV14Session(state, savedSessionWeek(state))
         : version === V15_RULESET ? upgradeV15Session(state, savedSessionWeek(state))
         : version === V16_RULESET ? upgradeV16Session(state, savedSessionWeek(state))
@@ -75,7 +76,8 @@ export function deserializeCharacterLifeSave(text: unknown): { success: true; st
         : version === V19_RULESET ? upgradeV19Session(state, savedSessionWeek(state))
         : version === V20_RULESET ? upgradeV20Session(state, savedSessionWeek(state))
         : version === V21_RULESET ? upgradeV21Session(state, savedSessionWeek(state))
-        : upgradeV22Session(state, savedSessionWeek(state), true);
+        : version === V22_RULESET ? upgradeV22Session(state, savedSessionWeek(state), true)
+        : upgradeV23Session(state, savedSessionWeek(state), true);
       return upgraded ? { success: true, state: upgraded } : fail('INCOMPATIBLE_SAVE', OLD);
     }
     if (value.cityRulesetId !== SOCIETY_RULESET) return fail('INCOMPATIBLE_SAVE', OLD);

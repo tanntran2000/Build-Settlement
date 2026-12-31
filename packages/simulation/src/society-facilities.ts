@@ -1,4 +1,4 @@
-import { trimGarrison, OUTSIDE_PLOTS, SOCIETY_BUILDINGS, societyStaff, buildingWorkerCap,trialBuilding, type TileTrialState } from '@haven/core';
+import { awayCount, trimGarrison, OUTSIDE_PLOTS, SOCIETY_BUILDINGS, societyStaff, buildingWorkerCap,trialBuilding, type CampAway, type TileTrialState } from '@haven/core';
 import { societyWorkforce, type SocietyFacilities, type SocietyEmployment } from './society-week.js';
 
 const add = (a: number, b: number): number => {
@@ -41,7 +41,7 @@ export function societyEmployment(city: TileTrialState): SocietyEmployment {
  assigned.free=Math.min(basic,workforce.free); assigned.bound=basic-assigned.free;
  return {workforce,assigned};
 }
-export function releaseSocietyWorkers(city: TileTrialState): string[] {
+export function releaseSocietyWorkers(city: TileTrialState, away:readonly CampAway[]=[]): string[] {
  const employment=societyEmployment(city), activities:string[]=[];
  const excess={basic:Math.max(0,employment.assigned.free+employment.assigned.bound-employment.workforce.free-employment.workforce.bound),
   makers:Math.max(0,employment.assigned.makers-employment.workforce.makers),
@@ -51,10 +51,18 @@ export function releaseSocietyWorkers(city: TileTrialState): string[] {
   const tile=city.tiles[i], b=tile.building;
   if(!b?.enabled) continue;
   const pool=societyStaff(b.typeId); if(!pool) continue;
-  const released=Math.min(b.workers,excess[pool]);
+  const sent=away.find(r=>r.tileId===tile.id);
+  const released=Math.min(b.workers-(sent?awayCount(sent):0),excess[pool]);
   if(released===0) continue;
   b.workers-=released; excess[pool]-=released;
-  trimGarrison(city.society!, tile.id, b.workers);
+  if(sent) {
+   const g=city.society!.garrison[tile.id];
+   if(g){let left=Math.max(0,g.soldiers+g.recruits.reduce((a,b)=>a+b,0)-(b.workers-sent.guards));
+    for(let j=0;j<g.recruits.length;j++){const n=Math.min(left,g.recruits[j]-sent.recruits[j]);g.recruits[j]-=n;left-=n;}
+    g.soldiers-=Math.min(left,g.soldiers-sent.soldiers);
+    if(!g.soldiers&&!g.recruits.some(n=>n>0))delete city.society!.garrison[tile.id];
+   }
+  } else trimGarrison(city.society!, tile.id, b.workers);
   activities.push(`${tile.id}: released ${released} ${pool} worker(s) after society population changes.`);
  }
  for(let i=OUTSIDE_PLOTS.length-1;i>=0&&excess.basic>0;i--){

@@ -1,8 +1,8 @@
-import { buildingWorkerCap, garrisonTrainingTerms, NPC_POSTS, type PostTeam, type TileTrialState, type TileTrialReport } from '@haven/core';
+import { buildingWorkerCap, garrisonTrainingTerms, NPC_POSTS, type CampAway, type PostTeam, type TileTrialState, type TileTrialReport } from '@haven/core';
 import { societyEmployment } from './society-facilities.js';
 import { trainingWeeksLeft } from '@haven/core';
 
-export function runGarrisonWeek(city: TileTrialState, posts: Record<string, PostTeam>, operatingIds: ReadonlySet<string>): NonNullable<TileTrialReport['garrison']> {
+export function runGarrisonWeek(city: TileTrialState, posts: Record<string, PostTeam>, operatingIds: ReadonlySet<string>, away:readonly CampAway[]=[]): NonNullable<TileTrialReport['garrison']> {
   const report: NonNullable<TileTrialReport['garrison']> = [], society = city.society!;
   const employment = societyEmployment(city);
   let idle = Math.max(0, employment.workforce.free - employment.assigned.free);
@@ -12,7 +12,7 @@ export function runGarrisonWeek(city: TileTrialState, posts: Record<string, Post
     const terms = garrisonTrainingTerms(posts[tile.id]), previous = society.garrison[tile.id];
     const waiting = previous?.recruits.some(n => n > 0) ?? false;
     const row = { tileId: tile.id, volunteers: 0, guardsSigned: 0, soldiers: 0, paused: false };
-    if (!b.enabled || !operatingIds.has(tile.id) || !terms.hasLead) {
+    if (!b.enabled || !operatingIds.has(tile.id) || !terms.hasLead || away.some(r=>r.tileId===tile.id)) {
       if (waiting) report.push({ ...row, paused: true });
       continue;
     }

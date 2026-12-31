@@ -111,7 +111,7 @@ it('D206 preserves main fields, wages, values and rivals for all 700 acquisition
   expect(snapshot.rows).toHaveLength(700);
   for (const row of snapshot.rows) {
     const next = core.generateNpc(row.seed, row.week, row.source, row.slot, row.nameSalt), projected = structuredClone(next);
-    expect(Object.keys(next.npc)).toStrictEqual([...Object.keys(row.result.npc), 'condition', 'postLead']);
+    expect(Object.keys(next.npc)).toStrictEqual([...Object.keys(row.result.npc), 'condition', 'postLead', 'raiders']);
     expect(Object.keys(next.npc.ntr)).toStrictEqual([...Object.keys(row.result.npc.ntr), 'strayed', 'lastSceneWeek', 'doorstep']);
     expect(Reflect.get(next.npc.ntr, 'strayed')).toBe(false);
     const expected = fresh(row.result.npc.life.lust);
@@ -143,7 +143,7 @@ it('D207 reaches every catalog skin hair and build while keeping the default out
 });
 it('D208 requires condition and strayed through complete sessions and record rebuilds', () => {
   const state = structuredClone(snapshot.occupiedV18.owned) as core.CharacterLifeSessionState;
-  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-23');
+  Reflect.set(state.city.society!, 'rulesetId', 'tile-society-24');
   for (const npc of state.npcs) Object.assign(npc, { ntr: { ...npc.ntr, strayed: false }, condition: fresh() });
   Object.assign(state.city.society!.items, { drugShelf: core.drawDrugShelf(state.city.world.worldMetadata.worldSeed, state.city.world.week) });
   withV23(withV21(state)); expect(core.isCharacterLifeSessionState(state)).toBe(true);

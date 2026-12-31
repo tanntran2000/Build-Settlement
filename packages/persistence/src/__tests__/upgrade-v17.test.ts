@@ -41,7 +41,7 @@ function source(): Session {
 function expected(old: Session, bodies: Body[] = [{ hand: {
   acts: { earlier: { strangers: 5, player: 3 } }, how: { together: 3, cheating: 5, shared: 0 },
 } }, {}]): Session {
-  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-23');
+  const next = structuredClone(old); Reflect.set(next.city.society!, 'rulesetId', 'tile-society-24');
   next.npcs.forEach((npc, i) => Object.assign(npc, { ntr: structuredClone(ZERO), body: structuredClone(bodies[i]), condition: structuredClone(D1_CONDITION) }));
   return withV23(withV21(withV20(next)));
 }
@@ -63,7 +63,7 @@ it('U001 exports the historical version constant', () => {
 it('U002 adds only ntr and body and the ruleset while preserving exact old bytes', () => {
   const upgrade = required<Upgrade>('upgradeV17Session'), old = source(), before = JSON.stringify(old), next = get(upgrade, old);
   expect(next).toStrictEqual(expected(old));
-  expect(Object.keys(next.npcs[0])).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead']);
+  expect(Object.keys(next.npcs[0])).toStrictEqual(['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead', 'raiders']);
   expect(Object.keys(Reflect.get(next.npcs[0], 'ntr'))).toStrictEqual(Object.keys(ZERO));
   expect(JSON.stringify(stripE1(next))).toBe(before); expect(JSON.stringify(old)).toBe(before);
 });
@@ -97,7 +97,7 @@ it.each([14, 15, 16])('U004 chains occupied v%s input all the way to v18', versi
   if (version === 14) { Reflect.deleteProperty(old.player, 'needs'); Reflect.deleteProperty(old.city.society!, 'mansion'); }
   const before = JSON.stringify(old), bytes = encode(old, version), loaded = persistence.deserializeCharacterLifeSave(bytes);
   expect(loaded.success).toBe(true); if (!loaded.success) throw Error(loaded.error.message);
-  expect(loaded.state.city.society!.rulesetId).toBe('tile-society-23');
+  expect(loaded.state.city.society!.rulesetId).toBe('tile-society-24');
   expect(loaded.state.npcs.map(npc => Reflect.get(npc, 'ntr'))).toStrictEqual([ZERO, ZERO]);
   expect(loaded.state.npcs.map(npc => Reflect.get(npc, 'body'))).toStrictEqual([{ hand: {
     acts: { earlier: { strangers: 5, player: 3 } }, how: { together: 3, cheating: 5, shared: 0 },
@@ -185,7 +185,7 @@ it.each(['missing body', 'broken sum', 'missing how'])('U009 keeps v13 refused a
     hand: { acts: { handjob: { player: 1 } }, how: { together: 0, cheating: 0, shared: 0 } },
   });
   if (kind === 'missing how') Reflect.set(next.npcs[0], 'body', { hand: { acts: { handjob: { player: 1 } } } });
-  expect(persistence.deserializeCharacterLifeSave(encode(next, 23))).toStrictEqual(INVALID);
+  expect(persistence.deserializeCharacterLifeSave(encode(next, 24))).toStrictEqual(INVALID);
 });
 it('U010 owns new records independently even when old NPC counters share an object', () => {
   const upgrade = required<Upgrade>('upgradeV17Session'), old = source();
@@ -271,12 +271,12 @@ it.each(['choice', 'confrontation'] as const)('C9F3 rejects letGo with a pending
   Object.assign(npc.character.relationshipToPlayer, { affection: 100, attraction: 100 });
   ntr.letGo = true;
   ntr.planned = { week, kind: 'encounter', laneId: 'strangers', venue: 'slum', part: 'mouth', absent: false };
-  const control = encode(state, 23);
+  const control = encode(state, 24);
   expect(persistence.deserializeCharacterLifeSave(control)).toStrictEqual({ success: true, state });
   if (kind === 'choice') ntr.choice = 'peek';
   else ntr.confrontations.push({ id: 'c9-card', laneId: 'strangers', kind: 'encounter', week });
-  const invalid = encode(state, 23);
+  const invalid = encode(state, 24);
   const loaded = persistence.deserializeCharacterLifeSave(invalid);
-  ntr.letGo = false; expect(persistence.deserializeCharacterLifeSave(encode(state, 23))).toStrictEqual({ success: true, state });
+  ntr.letGo = false; expect(persistence.deserializeCharacterLifeSave(encode(state, 24))).toStrictEqual({ success: true, state });
   expect(loaded).toStrictEqual(INVALID);
 });

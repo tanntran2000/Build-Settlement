@@ -27,7 +27,7 @@ const ZERO: Ntr = {
   pleas: 0, caught: 0, lastView: null, planned: null, choice: null, discovered: [],
   confrontations: [], letGo: false, boundaries: {}, lastTier: 'pure', strayed: false,
  lastSceneWeek: null, doorstep: null };
-const NPC_KEYS = ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead'];
+const NPC_KEYS = ['character', 'traits', 'postTileId', 'life', 'household', 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead', 'raiders'];
 function required<T>(name: string): T {
   const value: unknown = Reflect.get(core, name);
   expect(typeof value, 'Missing core export ' + name).toBe('function');

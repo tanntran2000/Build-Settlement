@@ -16,3 +16,4 @@ export * from './upgrade-v20.js';
 export * from './upgrade-v21.js';
 
 export * from './upgrade-v22.js';
+export * from './upgrade-v23.js';

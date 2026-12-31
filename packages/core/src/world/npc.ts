@@ -1,4 +1,6 @@
 import { postPlaces } from '../posts/catalog.js';
+import { isRaiders, NPC_CAMP } from '../camp/catalog.js';
+import type { Raiders } from '../camp/types.js';
 import type { NpcIntent, NpcArc, NpcSecret, NpcBond } from '../bonds/types.js';
 import { isNpcIntent, isNpcArc, isNpcSecret, isNpcBondList } from '../bonds/invariants.js';
 import { hasWeeklyKeys } from '../domain/canonical-state.js';
@@ -27,7 +29,7 @@ import { isNpcCondition } from '../condition/invariants.js';
 
 export interface TraitDefinition { id: string; name: string; summary: string }
 // `character.occupation` is background only; the current post is `postTileId`.
-export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; postLead: boolean; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null; ntr: NpcNtr; body: NpcBody; condition: NpcCondition }
+export interface WorldNpc { character: NamedCharacter; traits: string[]; postTileId: string | null; postLead: boolean; life: NpcLife; household: NpcHousehold; interaction: NpcInteraction; intent: NpcIntent | null; arc: NpcArc; secret: NpcSecret | null; ntr: NpcNtr; body: NpcBody; condition: NpcCondition; raiders: Raiders | null }
 export interface NpcWorldSessionState extends WorldSessionState { npcs: WorldNpc[]; bonds: NpcBond[] }
 
 const CHARACTER_KEYS = ['id', 'name', 'gender', 'age', 'occupation', 'socialClass', 'legalStatus', 'needs', 'emotions', 'relationshipToPlayer', 'memories', 'skills', 'health'];
@@ -85,8 +87,8 @@ export function isHistoricalHouseholdNpcList(raw: unknown, city: TileTrialState)
   return validNpcList(raw, city, true);
 }
 
-export function isWorldNpcRecord(raw: unknown, city: TileTrialState, index?: NpcValidationIndex): raw is WorldNpc {
-  return validNpcList([raw], city, false, false, index);
+export function isWorldNpcRecord(raw: unknown, city: TileTrialState, index?: NpcValidationIndex, heldSince?: number): raw is WorldNpc {
+  return validNpcList([raw], city, false, false, index, true, heldSince);
 }
 
 // Called only after a refused complete roster. Prefixes omit the lead requirement:
@@ -110,7 +112,7 @@ export function firstInvalidWorldNpcId(npcs: readonly WorldNpc[], city: TileTria
 }
 
 function validNpcList(raw: unknown, city: TileTrialState, historical: boolean, complete = true,
-  index?: NpcValidationIndex, requireLeads = true): boolean {
+  index?: NpcValidationIndex, requireLeads = true, heldSince?: number): boolean {
   try {
     const list = readDenseArray(raw);
     if (!list || list.length > P7B_TRIAL.npcCap) return false;
@@ -120,13 +122,17 @@ function validNpcList(raw: unknown, city: TileTrialState, historical: boolean, c
     const names = new Set<string>(), residents = new Map<string, number>(), counts = new Map<string, number>(), leads = new Map<string, number>();
     for (const npc of list) {
       const keys = ['character', 'traits', 'postTileId', 'life', 'household'];
-      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead']) || !isNpcLife(npc.life)) return false;
+      if (!hasWeeklyKeys(npc, historical ? keys : [...keys, 'interaction', 'intent', 'arc', 'secret', 'ntr', 'body', 'condition', 'postLead', 'raiders']) || !isNpcLife(npc.life)) return false;
+      if (!historical && (!isRaiders(npc.raiders) || npc.raiders !== null &&
+          (npc.raiders.homeWeek !== null && npc.raiders.homeWeek > city.world.week ||
+           npc.raiders.wornOutUntil !== null && npc.raiders.wornOutUntil > city.world.week + NPC_CAMP.events.men.wornOutWeeks))) return false;
       if (!historical && (!isNpcInteraction(npc.interaction) ||
           !(npc.interaction.lastRefusedWeek === null || npc.interaction.lastRefusedWeek <= city.world.week) ||
           !(npc.intent === null || isNpcIntent(npc.intent) && npc.intent.week <= city.world.week) ||
           !isNpcArc(npc.arc) || npc.arc.stageWeek > city.world.week ||
           !(npc.secret === null || isNpcSecret(npc.secret) && npc.secret.sinceWeek <= city.world.week) ||
-          !isNpcNtr(npc.ntr, city.world.week) || !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week) ||
+          !isNpcNtr(npc.ntr, city.world.week) || npc.raiders === null && npc.ntr.lanes.some(l => l.id === 'leader') ||
+          !isNpcBody(npc.body) || !isNpcCondition(npc.condition, city.world.week, heldSince) ||
           !Object.values(npc.condition.gear).every(worn => worn === null || worn.itemId < (city.society?.items.nextItemId ?? 1)))) return false;
       const household = npc.household;
       const validateHousehold = historical ? isHistoricalNpcHousehold : isNpcHousehold;

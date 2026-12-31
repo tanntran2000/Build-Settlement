@@ -1,5 +1,5 @@
 import {
-  settlePostLeads, actionPointsLeft, canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
+  campResidents, settlePostLeads, actionPointsLeft, canMoveToMansionRoom, canSpendMoney, hasWeeklyKeys, isMansionRoomType, isMansionRole, isMansionFurniture, mansionLevel, mansionResidentRole, mansionRoleRefusal,
   isSkillKey, trainingRefusal, TRAINING_REFUSALS, furnitureBedInUse, furniturePlacementRefusal, furnitureResaleMilli, FURNITURE_REFUSALS,
   MANSION_CATALOG, MANSION_ROLE_REFUSALS, MANSION_TILE_ID, SUITE_MOVE_REFUSAL,
   type CharacterLifeSessionState, type NpcWorldSessionState, type RoomLevel, type WorldNpc,
@@ -18,10 +18,10 @@ const moveMessages = {
 };
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
 
-export function moveNpcToMansionRoom(state: NpcWorldSessionState, npc: WorldNpc, roomId: string): { code: RoomMoveErrorCode; message: string } | null {
+export function moveNpcToMansionRoom(state: NpcWorldSessionState, npc: WorldNpc, roomId: string, residents:readonly WorldNpc[]=state.npcs): { code: RoomMoveErrorCode; message: string } | null {
   const room = state.city.society?.mansion.rooms.find(row => row.id === roomId);
   if (!room) return { code: 'INVALID_COMMAND', message: 'Select a Mansion room.' };
-  const code = canMoveToMansionRoom(state.city, state.npcs, npc, room);
+  const code = canMoveToMansionRoom(state.city, residents, npc, room);
   if (code) return { code, message: moveMessages[code] };
   if (npc.household.home !== MANSION_TILE_ID) npc.household.training = null;
   npc.household.home = MANSION_TILE_ID;
@@ -67,7 +67,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
       if (type !== 'BUY_FURNITURE' && !source.furniture.includes(furnitureId)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
       const destination = type === 'MOVE_FURNITURE' ? mansion.rooms.find(row => row.id === raw.toRoomId) : source;
       if (type === 'MOVE_FURNITURE' && (!destination || source === destination)) return fail('INVALID_COMMAND', FURNITURE_REFUSALS.INVALID_COMMAND);
-      if (type !== 'BUY_FURNITURE' && furnitureBedInUse(source, furnitureId, next.npcs)) return fail('BED_IN_USE', FURNITURE_REFUSALS.BED_IN_USE);
+      if (type !== 'BUY_FURNITURE' && furnitureBedInUse(source, furnitureId, campResidents(next))) return fail('BED_IN_USE', FURNITURE_REFUSALS.BED_IN_USE);
       if (type !== 'SELL_FURNITURE') {
         const refusal = furniturePlacementRefusal(destination!, furnitureId);
         if (refusal) return fail(refusal, FURNITURE_REFUSALS[refusal]);
@@ -87,7 +87,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
       if (!npc) return fail('UNKNOWN_NPC', 'Select a known NPC.');
       if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
       if (sceneOpen(next, npc.character.id)) return { success: false, error: SCENE_OPEN };
-      const refusal = mansionRoleRefusal(city, next.npcs, npc, role);
+      const refusal = mansionRoleRefusal(city, campResidents(next), npc, role);
       if (refusal) return fail(refusal === 'CONCUBINE_SOURCE' ? 'INVALID_COMMAND' : refusal, MANSION_ROLE_REFUSALS[refusal]);
       const pendingNpc = next.npcs.find(row => row.character.id === next.player.actions.pending?.npcId);
       if (pendingNpc && pendingNpc.household.role !== mansionResidentRole(pendingNpc.household))
@@ -107,7 +107,7 @@ export function executeMansionCommand(state: CharacterLifeSessionState, type: Ma
       if (next.player.actions.pending?.npcId === npc.character.id) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
       if (sceneOpen(next, npc.character.id)) return { success: false, error: SCENE_OPEN };
       if (npc.household.home !== MANSION_TILE_ID) return fail('NOT_A_HOME', 'Choose a Mansion resident.');
-      const failure = moveNpcToMansionRoom(next, npc, raw.roomId);
+      const failure = moveNpcToMansionRoom(next, npc, raw.roomId, campResidents(next));
       if (failure) return { success: false, error: failure };
     } else {
       const room = type === 'UPGRADE_ROOM' ? mansion.rooms.find(row => row.id === raw.roomId) : undefined;

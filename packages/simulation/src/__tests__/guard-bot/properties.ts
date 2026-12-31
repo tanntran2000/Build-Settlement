@@ -22,7 +22,7 @@ function failure(property: GuardFailure['property'], message: string): GuardFail
 function headcount(state: CharacterLifeSessionState): { cohorts: number; npcs: number } {
   const settlement = state.city.world.settlements[state.city.world.activeSettlementId!];
   return { cohorts: settlement.cohorts.reduce((sum, cohort) => sum + cohort.count, 0),
-    npcs: new Set(state.npcs.map(npc => npc.character.id)).size };
+    npcs: new Set([...state.npcs,...state.camp.held.map(r=>r.npc)].map(npc => npc.character.id)).size };
 }
 
 // This oracle reads transaction/report evidence, never the observed headcount delta.
@@ -45,8 +45,8 @@ export function checkHeadcount(before: CharacterLifeSessionState, raw: unknown,
   } else if (type === 'END_WEEK') {
     const report = result.report;
     // Bought/sold/released are summaries of commands already counted earlier this week.
-    allowedCohorts = (report?.immigration?.arrivals ?? 0) - (report?.crimeEvent?.event?.soldiersKilled ?? 0);
-    allowedNpcs = -(report?.household?.left.length ?? 0) - (report?.crimeEvent?.wifeSaved ? 1 : 0);
+    allowedCohorts = (report?.immigration?.arrivals ?? 0) - (report?.crimeEvent?.event?.soldiersKilled ?? 0) - (report?.camp?.deaths??0);
+    allowedNpcs = -(report?.household?.left.length ?? 0) - (report?.crimeEvent?.wifeSaved ? 1 : 0) - (report?.camp?.sold?.length??0);
   }
   const opening = headcount(before), closing = headcount(result.next);
   const cohorts = closing.cohorts - opening.cohorts, npcs = closing.npcs - opening.npcs;
@@ -61,7 +61,7 @@ export function checkGear(before: CharacterLifeSessionState, next: CharacterLife
   const slots = ['nipple', 'vagina', 'anus', 'mouth'] as const, items = next.city.society!.items;
   const free = new Set([...items.inventory, ...items.storage.map(row => row.item)].map(item => item.id));
   for (const npc of next.npcs) {
-    const id = npc.character.id, old = before.npcs.find(row => row.character.id === id);
+    const id = npc.character.id, old = before.npcs.find(row => row.character.id === id) ?? before.camp.held.find(row=>row.npc.character.id===id)?.npc;
     const worn = before.city.society!.items.equipped[id] ?? {}, kept = new Set(Object.values(items.equipped[id] ?? {}).map(item => item.id));
     if (!old) return failure('P1', 'An NPC arrived during End Week.');
     for (const slot of slots) {
@@ -205,6 +205,10 @@ export function checkNtrInvariants(state: CharacterLifeSessionState): GuardFailu
       const ntr = npc.ntr, week = state.city.world.week;
       const regularIds = ntr.regulars.map(man => man.id), laneIds = ntr.lanes.map(lane => lane.id);
       const expected = ['strangers', 'r1', 'r2', 'r3'].filter(id => id === 'strangers' || regularIds.includes(id as typeof regularIds[number]));
+      if(laneIds.includes('leader')) {
+        if(!npc.raiders)return invalid();
+        expected.push('leader');
+      }
       if (ntr.regulars.length > NPC_NTR.regulars.max || new Set(regularIds).size !== regularIds.length ||
           new Set(ntr.regulars.map(man => man.name)).size !== ntr.regulars.length ||
           ntr.regulars.some(man => !['r1', 'r2', 'r3'].includes(man.id) || !man.name.trim() || man.name.length > 64 ||

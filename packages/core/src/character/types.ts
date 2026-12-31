@@ -5,6 +5,7 @@ import type { PlayerNeeds } from '../mansion/types.js';
 import type { PlayerActionLog } from '../interaction/types.js';
 import type { NamedCharacter } from '../domain/character.js';
 import type { NpcWorldSessionState } from '../world/npc.js';
+import type { Camp } from '../camp/types.js';
 
 export type Pronouns = 'she' | 'he' | 'they';
 export type Disclosure = 'known' | 'unknown';
@@ -35,4 +36,4 @@ export interface PlayerPurse {
 }
 export interface PlayerCharacter { character: NamedCharacter; profile: CharacterProfile; purse: PlayerPurse; needs: PlayerNeeds; actions: PlayerActionLog; road: LordRoad;
   prints: LipPrint<LordRegion>[]; scene: ClueScene | null; wander: WanderState }
-export interface CharacterLifeSessionState extends NpcWorldSessionState { player: PlayerCharacter; profiles: CharacterProfile[] }
+export interface CharacterLifeSessionState extends NpcWorldSessionState { player: PlayerCharacter; profiles: CharacterProfile[]; camp: Camp }

@@ -1,5 +1,5 @@
 import {
-  ACQUISITION_NAME_SALT_MAX, actionPointsLeft, canSpendMoney, cityNpcName, hasWeeklyKeys, interactionDelta,
+  ACQUISITION_NAME_SALT_MAX, actionPointsLeft, allCampNpcs, canSpendMoney, cityNpcName, hasWeeklyKeys, interactionDelta,
   isLiveCharacterLifeSessionState, ITEM_CATALOG, joinNpc, leavePrint, meetPercent, NPC_INTERACTION, NPC_LIPSTICK,
   NPC_NTR, NPC_WANDER, npcLifeRandom, placeOpen, visitChance, visitsLeft, wanderNpc, WANDER_TEXT, husbandPriceMilli,
   type Acquaintance, type CharacterLifeSessionState, type SexPart, type WanderPlace,
@@ -88,7 +88,7 @@ function meeting(state: State, place: WanderPlace, seq: number): Acquaintance | 
   const names = NPC_NTR.regulars.names.filter(name => !state.player.wander.known.some(row => row.husband.name === name));
   const name = names[Math.floor(random() * names.length)], [min, max] = NPC_WANDER.start.affection;
   const affection = min + Math.floor(random() * (max - min + 1));
-  const used = new Set([...state.npcs.map(npc => npc.character.name),
+  const used = new Set([...allCampNpcs(state).map(npc => npc.character.name),
     ...state.player.wander.known.map(row => wanderNpc(seed, row).npc.character.name),
     ...state.city.society!.acquisition.departures.map(row => row.name)]);
   let nameSalt = 0;

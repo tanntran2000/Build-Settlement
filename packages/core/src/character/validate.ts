@@ -1,4 +1,5 @@
 import { isLordRoad, isNpcBondList } from '../bonds/invariants.js';
+import { hasCampActionProof, hasCampBondProof, isCamp } from '../camp/invariants.js';
 import { hasWanderLogProof, isWanderRecord, isWanderState } from '../wander/invariants.js';
 import { NPC_LIPSTICK } from '../lipstick/catalog.js';
 import { isClueScene, isClueSceneRecord, isLipPrints } from '../lipstick/invariants.js';
@@ -115,36 +116,39 @@ function hasValidPurse(purse: unknown): boolean {
 
 export function isCharacterLifeSessionState(raw: unknown): raw is CharacterLifeSessionState {
   try {
-    if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles']) ||
+    if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles', 'camp']) ||
         !isNpcWorldSessionState({ city: raw.city, outside: raw.outside, npcs: raw.npcs, bonds: raw.bonds })) return false;
     const npcs = raw.npcs as WorldNpc[];
-    if (!hasCharacterLifeProfiles(raw, npcs)) return false;
     const city = raw.city as CharacterLifeSessionState['city'];
-    if (city.society && !hasAcquisitionRosterProof(city, npcs)) return false;
+    const camp = raw.camp;
+    if (!isCamp(camp, city, npcs) || !hasCampBondProof(camp, raw.bonds as CharacterLifeSessionState['bonds'], npcs) || !hasCharacterLifeProfiles(raw, npcs, camp) || !hasCampActionProof(camp, (raw.player as PlayerCharacter).actions, city.world.week)) return false;
+    if (city.society && !hasAcquisitionRosterProof(city, [...npcs, ...camp.held.map(row => row.npc)])) return false;
     return !city.society || Object.keys(city.society.items.equipped).every(owner =>
-      owner === PLAYER_CHARACTER_ID || npcs.some(npc => npc.character.id === owner));
+      owner === PLAYER_CHARACTER_ID || npcs.some(npc => npc.character.id === owner) || camp.held.some(row => row.npc.character.id === owner));
   } catch { return false; }
 }
 
 export function isLiveCharacterLifeSessionState(raw: unknown): raw is CharacterLifeSessionState {
   try {
-    if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles'])) return false;
+    if (!keysOf(raw, ['city', 'outside', 'npcs', 'bonds', 'player', 'profiles', 'camp'])) return false;
     const city = raw.city;
     // Preflight descriptors before the legacy tile guard iterates potentially hostile indices.
     if (!keysOf(city, ['world', 'revision', 'phase', 'tiles', 'happiness'], ['goodsStock', 'society']) || readDenseArray(city.tiles) === null ||
         !isTileTrialState(city) || !isWorldSessionState({ city: createSocietyState(), outside: raw.outside }) ||
         !isWorldNpcList(raw.npcs, city) || !isNpcBondList(raw.bonds, raw.npcs) ||
         !raw.bonds.every(bond => bond.since <= city.world.week)) return false;
-    return hasCharacterLifeProfiles(raw, raw.npcs);
+    const camp = raw.camp;
+    return isCamp(camp, city, raw.npcs) && hasCampBondProof(camp, raw.bonds, raw.npcs) && hasCharacterLifeProfiles(raw, raw.npcs, camp) && hasCampActionProof(camp, (raw.player as PlayerCharacter).actions, city.world.week);
   } catch { return false; }
 }
 
 // NPC structure and density must be validated before checking aligned character profiles.
-function hasCharacterLifeProfiles(raw: Record<string, unknown>, npcs: WorldNpc[]): boolean {
+function hasCharacterLifeProfiles(raw: Record<string, unknown>, npcs: WorldNpc[], camp: CharacterLifeSessionState['camp']): boolean {
   if (!isPlayerCharacter(raw.player) || !validTrainingCount(raw.city as CharacterLifeSessionState['city'], npcs, raw.player.needs.trainingSkill)) return false;
   const city = raw.city as CharacterLifeSessionState['city'];
-  if (!isWanderState(raw.player.wander, { city, npcs }) ||
-      !hasWanderLogProof(raw.player.wander, { city, npcs, actions: raw.player.actions })) return false;
+  const wanderNpcs = [...npcs, ...camp.held.map(row => row.npc)];
+  if (!isWanderState(raw.player.wander, { city, npcs: wanderNpcs }) ||
+      !hasWanderLogProof(raw.player.wander, { city, npcs: wanderNpcs, actions: raw.player.actions })) return false;
   if (!isClueScene(raw.player.scene, { city, npcs }) ||
       !isLipPrints(raw.player.prints, city.world.week, [...new Set([...NPC_LIPSTICK.regions.date, ...NPC_LIPSTICK.regions.intimacy])])) return false;
   // The condom of an open refusal may be gone by now, but it cannot be an item that does not exist yet.

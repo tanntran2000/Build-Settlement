@@ -1,3 +1,4 @@
+import {isWornOut} from '@haven/core';
 import { addRecent, NPC_BONDS, NPC_INTERACTION, npcCityPostActive, P7A_TRIAL, type PostNeighbours, type NpcBond, type NpcLife, type TileTrialReport, type WorldNpc } from '@haven/core';
 
 export type NpcLifeWeekReport = NonNullable<TileTrialReport['npcLife']>;
@@ -14,7 +15,7 @@ export function recordNpcLifeEvent(life: NpcLife, week: number, kind: EventKind,
   addRecent(life, week, kind, closing ? week - 1 : week);
 }
 
-export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; bonds?: readonly NpcBond[]; workedAt?: ReadonlyMap<string,string>; neighbours?: PostNeighbours }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
+export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authority: number; leaderId?: string | null; bonds?: readonly NpcBond[]; workedAt?: ReadonlyMap<string,string>; neighbours?: PostNeighbours }): { npcs: WorldNpc[]; report: NpcLifeWeekReport } {
   const next = npcs.map(npc => ({ ...npc, life: structuredClone(npc.life) }));
   const report: NpcLifeWeekReport = { exhausted: [], recovered: [], birthdays: [] };
   const residents = new Map(npcs.map(npc => [npc.character.id, npc]));
@@ -30,7 +31,7 @@ export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authorit
       npc.character.relationshipToPlayer.affection >= P7A_TRIAL.stressHalveAffection;
     const work = halved ? P7A_TRIAL.stressWork / 2 : P7A_TRIAL.stressWork;
     let delta = -P7A_TRIAL.stressRest;
-    if (npcCityPostActive(npc)) {
+    if (npcCityPostActive(npc) || npc.character.id === input.leaderId) {
       let numerator = work, denominator = 1;
       for (const trait of [npc.household.will.preference, npc.household.will.flaw]) if (trait.id === 'lazy') {
         numerator *= 10000 + (NPC_INTERACTION.traits.lazy.workStressMultiplier * 100 - 100) * trait.strength;
@@ -44,7 +45,7 @@ export function runNpcLifeWeek(npcs: WorldNpc[], input: { week: number; authorit
     }
     life.stress = Math.max(0, Math.min(100, Math.trunc(life.stress + delta)));
     if (life.stress === 100) life.working = false;
-    else if (!life.working && life.stress <= P7A_TRIAL.stressResume) life.working = true;
+    else if (!life.working && life.stress <= P7A_TRIAL.stressResume && !isWornOut(npc,input.week)) life.working = true;
     life.arousal = Math.max(0, Math.min(100, life.arousal + Math.floor(life.lust / P7A_TRIAL.arousalDivisor)));
     if (wasWorking && !life.working) {
       report.exhausted.push(npc.character.id);
