@@ -209,6 +209,21 @@ Step 0 of each PR confirms this list or names what is missing.
 ### Task G2.4: bot and proof
 - [ ] The same gate list as G1.5, with the new commands and a prepared start with two NPCs at home with a hold. Also: 200 recoveries played by the bot rules with and without the Hospital; the share of betrayals in a raid is reported beside the model of the spec (8 to 29 %).
 
+### Clarifications after G2 Step 0
+
+**Approval:** the owner (Tân), 2026-12-31, verbatim: "Duyệt file và test G2". It covers the 49 files of `carry-over/p7g-g2-local/step-0/measurements/files.tsv` (mailbox `d3a367e0`), 35 of them outside the table above; the new set-up of three existing tests, one of them with the call window `[2,3]`/`4` instead of `[1,2]`/`3`; the texts; points 1 to 7; one PR of about 1,200 changed lines.
+
+1. **The leader's card must be answered before End Week.** End Week is refused with `CARD_PENDING`, "Decide what happens to the bandit leader first.", after a crisis card and a robbery and never in a fallen city. This replaces the line "an open card at End Week keeps him in the cells and changes nothing" of Task G2.3: whoever never answered had a quiet gang for ever, free of charge. The screen names the reason in G3.
+2. **Discipline** raises the hold by 3 only while it is above 0. A recovered NPC stays recovered.
+3. **Patients:** a patient keeps her post reserved, without its bonus. When the Purse cannot pay for all patients, nobody is treated and nothing is paid that week; they stay admitted. A jail that cannot be paid gives no bonus that week.
+4. **Execute:** +5 on the Security the city moves toward while the gang is quiet; it does not add up week by week. The executed man's name stays in `camp.leader` until his successor comes, so no new save field is needed.
+5. **After Let her go** the Player can still follow her call and confront the leader. The answer `allow` about him is `UNKNOWN_LANE`.
+6. **Hold 100 at home:** taken again she joins at once if the gang has a place, else her hold is 99.
+7. **Corrections of the trial** (Tester check, mailbox `reviews/P7G-G2-step0-tester.md`): a resting Hospital lead does not treat; a Hospital that did not operate, and a patient who had to leave it, get a line; Keep her inside does not touch the outside route, so her consent and the plans of the following week stay as they are today; an admission refused for training or for leading the attack names that reason; patients are ordered by id with `<`. New lines: "The Hospital did not operate this week. Nobody was treated.", "{name} had to leave the Hospital.", "She is training or leading the attack this week."
+8. **Set-up of a fourth existing test.** `camp-sale-markets.test.ts` leaves the leader's card open over End Week; with point 1 it answers `execute` first. Its assertions stay. The Orchestrator decided this as a set-up change that follows from point 1.
+9. **Numbers stay.** With Crime held, the share of recoveries with a betrayal in a raid is 7 % at Crime 20 and 21 % at Crime 60 (model 14 and 29 %) with the Player's own time, and 45 and 79 % after 30 weeks without treatment. Looked at again after the owner has played. A patient cannot betray, so the model's 8 and 17 % for the Hospital are void.
+10. **Not in G2:** an edited `cohorts[].id` that loads and stops End Week is on `main` too; its own task. G3 starts with about 360 B below 249,000 and makes room first.
+
 ## PR G3: the screens
 
 - [ ] **Step 0** as in G1, with every text in a table for Claude to read.

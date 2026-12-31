@@ -1,6 +1,6 @@
-# P7-G: the crime chain (design spec v0.3, approved)
+# P7-G: the crime chain (design spec v0.4, approved)
 
-**Status:** v0.1, **G1 approved** by the owner on 2026-12-30, verbatim: "Duyệt spec P7-G". The frame is approved, 2026-12-30, verbatim: "Duyệt khung P7-G". **v0.2,** 2026-12-30: nothing sexual happens to a captive. The Builder refused, rightly, the part of v0.1 in which the leader's men assault her; the owner chose the change, verbatim: "A. Đổi sang ngược đãi". **v0.3,** 2026-12-30: no Masochistic, no Force on an NPC who is still in treatment, and her meetings with the leader have no sexual scene and leave no lipstick; the Builder asked for it and the owner approved it with the rest of the package, verbatim: "Duyệt cả gói". A plan follows; this spec authorises no code. Every number is TRIAL, lives in data and can change without a code change. Base: `main` `1c407ef5`, ruleset 23.
+**Status:** v0.1, **G1 approved** by the owner on 2026-12-30, verbatim: "Duyệt spec P7-G". The frame is approved, 2026-12-30, verbatim: "Duyệt khung P7-G". **v0.2,** 2026-12-30: nothing sexual happens to a captive. The Builder refused, rightly, the part of v0.1 in which the leader's men assault her; the owner chose the change, verbatim: "A. Đổi sang ngược đãi". **v0.3,** 2026-12-30: no Masochistic, no Force on an NPC who is still in treatment, and her meetings with the leader have no sexual scene and leave no lipstick; the Builder asked for it and the owner approved it with the rest of the package, verbatim: "Duyệt cả gói". **v0.4,** 2026-12-31: the leader's card is answered before End Week, Discipline raises the hold only while it is above 0, and the Hospital has no share of betrayals; approved with the trial of G2, verbatim: "Duyệt file và test G2". A plan follows; this spec authorises no code. Every number is TRIAL, lives in data and can change without a code change. Base: `main` `1c407ef5`, ruleset 23.
 
 All NPCs are adult women (18+). Text is short, evocative and never graphic; no act is described and picture frames stay empty.
 
@@ -120,7 +120,7 @@ At hold 100 she is one of them. Her bed is free again, and there is no ransom fo
 | **From a hold of 80** | about 7 to 10 weeks, 84 to 120 Money | 16 weeks at the very best, usually about 20 |
 
 - Both can run together: a patient can be visited with Talk and Gift.
-- **Only what she agrees to heals.** While her hold is above 0, Force is not offered with her at all, and the button says why. Discipline raises the hold by 3.
+- **Only what she agrees to heals.** While her hold is above 0, Force is not offered with her at all, and the button says why. Discipline raises the hold by 3 while it is above 0; an NPC who has recovered stays so.
 
 ## 10. Called back, and betrayal
 
@@ -134,12 +134,12 @@ A call needs a hold of 20 or more, a betrayal 40 or more, and both a leader who 
 - She cannot betray from a Hospital bed. In the Mansion she receives no call, as the NTR route is closed there, and the chance of betrayal is half.
 - After a betrayal her hold is 10 higher, and the letter names her. What the Player does then is a matter of the usual actions.
 
-In the model a betrayal in a raid happens in about 14 % of recoveries at Crime 20 and 29 % at Crime 60 with the Player's own time, in 8 % and 17 % with the Hospital, and in about half and more if nothing is done for 30 weeks.
+In the model a betrayal in a raid happens in about 14 % of recoveries at Crime 20 and 29 % at Crime 60 with the Player's own time, never while she lies in the Hospital, and in about half and more if nothing is done for 30 weeks.
 
 ## 11. The leader
 
 - **Taken** in a won rescue with a chance of 10 % + 10 for each step of scouting + 2 × (force − strength), between 5 and 60 %. The screen shows it.
-- A card then asks what to do with him. Until it is answered he sits in the cells and calls nobody.
+- A card then asks what to do with him. Until it is answered he sits in the cells and calls nobody, and the week cannot end.
 
 | Answer | Result | The gang is quiet for |
 |---|---|---|
