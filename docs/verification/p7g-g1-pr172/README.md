@@ -110,6 +110,7 @@ The reviewer did not run the full unit suite, the browser smoke, the deep bots o
 - "Duyệt file và test G1" (files, changed existing tests, texts, one PR, points 1 to 7)
 - "Cho cập nhật minimatch trong PR #172" (lockfile only, a development dependency)
 - "Cho sửa lượt 3 G1"; "Cho sửa lượt 4 G1"; "Sửa lượt 5 và đặt mốc" (each after a HOLD under AGENTS §4)
+- "Nhận và để dot merge" (2026-12-31, the answer to: accept End Week 0.9 to 3.1 % slower than `main` in the cloud and let dot merge PR #172)
 - Standing approval for routine steps: "Sau này nếu như ko có gì nghiêm trọng cần tôi duyệt thì bạn cứ triển khai với tác vụ kia. Kêu với tác vụ kia cũng vậy" and "Ưu tiên tự động vận hành có lỗi hoặc cần brainstorming quan trọng để tạo tính năng mới thì kêu tôi / Hoặc những lỗi nghiêm trọng cần tôi quyết định"
 
 ## Merge
