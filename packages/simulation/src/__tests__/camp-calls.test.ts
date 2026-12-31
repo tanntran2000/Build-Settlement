@@ -37,6 +37,17 @@ it('stop costs one point and prevents the meeting without healing or a lane gain
   expect(next.camp.call).toBeNull(); expect(core.actionPointsLeft(next)).toBe(4);
   expect(person(next, id).raiders!.hold).toBe(80); expect(person(next, id).ntr.lanes.find(l => l.id === 'leader')!.live).toBe(0);
 });
+it('repeated Follow uses the existing caught counter cap and stays loadable', () => {
+  let { s, id } = called();
+  for (let i = 0; i <= core.NPC_NTR.peek.caughtMax; i++) {
+    s = success(s, 'ANSWER_CALL', { npcId: id, answer: 'follow' });
+    const card = person(s, id).ntr.confrontations.find(c => c.laneId === 'leader')!;
+    s = success(s, 'NTR_CONFRONT', { npcId: id, confrontationId: card.id, answer: 'plead' });
+    expect(core.isCharacterLifeSessionState(s)).toBe(true);
+    if (i < core.NPC_NTR.peek.caughtMax) advanceCamp(s);
+  }
+  expect(person(s, id).ntr.caught).toBe(core.NPC_NTR.peek.caughtMax);
+});
 it('follow uses the existing leader confrontation, and allow refuses UNKNOWN_LANE atomically', () => {
   const { s, id } = called(), before = privateState(person(s, id));
   let next = success(s, 'ANSWER_CALL', { npcId: id, answer: 'follow' });

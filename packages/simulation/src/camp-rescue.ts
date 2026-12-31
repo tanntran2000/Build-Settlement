@@ -40,6 +40,7 @@ export function resolveCampAnswer(session:CharacterLifeSessionState,answer:CampA
         if(camp.held.filter(r=>!r.joined).length<NPC_CAMP.kidnap.heldMax&&draw()*100<NPC_CAMP.rescue.leaderTakenPercent) {
           takeNpc(session,leader.character.id);
           lines.push(T.taken.replaceAll('{name}',leader.character.name));
+          if(camp.held.at(-1)!.joined)lines.push(T.joined.replaceAll('{name}',leader.character.name));
         } else {
           leader.life.stress=100;leader.life.working=false;
           addMark(leader.condition,{region:'hand',kind:'bruise',untilWeek:input.week+NPC_CONDITION.marks.weeks[0]-1});

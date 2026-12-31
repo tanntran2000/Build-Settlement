@@ -20,7 +20,9 @@ export function takeNpc(session: CharacterLifeSessionState, npcId: string): void
   if (!session.camp.leader) session.camp.leader = {name:campLeaderName(session, session.city.world.week, session.outside.seed),week:session.city.world.week};
   const returned = returnEquippedToStorage(session.city.society!.items, npcId, session.city.world.week);
   if (returned) session.city.society!.items = returned;
-  session.camp.held.push({npc,profile,bonds,week:session.city.world.week,mistreated:0,joined:false});
+  const joined = npc.raiders.hold === NPC_CAMP.joined.at && session.camp.held.filter(h => h.joined).length < NPC_CAMP.kidnap.joinedMax;
+  if (!joined && npc.raiders.hold === NPC_CAMP.joined.at) npc.raiders.hold = NPC_CAMP.joined.at - 1;
+  session.camp.held.push({npc,profile,bonds,week:session.city.world.week,mistreated:0,joined});
   session.npcs.splice(index, 1); session.profiles.splice(index, 1);
   settlePostLeads(session.npcs, session.city);
 }

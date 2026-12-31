@@ -32,7 +32,7 @@ export function answerCampCall(session: CharacterLifeSessionState, raw: Record<s
     n.raiders!.inside = true; n.life.stress = Math.min(100, n.life.stress + NPC_CAMP.inside.stress);
     n.ntr.planned = null; n.ntr.choice = null;
   } else if (raw.answer === 'follow') {
-    meetLeader(n); n.ntr.caught++;
+    meetLeader(n); n.ntr.caught = Math.min(NPC_NTR.peek.caughtMax, n.ntr.caught + 1);
     if (!n.ntr.discovered.includes('leader')) n.ntr.discovered.push('leader');
     openConfrontation(n, 'leader', 'harassment', week, `camp-call-${week}-${n.character.id}`);
   }
