@@ -165,7 +165,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold, absent?:ReadonlyS
   for (const { household, character, raiders } of npcs) {
     if (household.home !== MANSION_TILE_ID) continue;
     residentCount++;
-    if(absent?.has(character.id) || isWornOut({raiders},city.world.week))continue;
+    if(absent?.has(character.id) || raiders?.patient || isWornOut({raiders},city.world.week))continue;
     const role = mansionResidentRole(household);
     if (role === null) continue;
     if (role === 'wife') wife = { id: character.id, name: character.name };
@@ -177,7 +177,7 @@ export function mansionTerms({ city, npcs }: MansionHousehold, absent?:ReadonlyS
   }
   const accountant = roleEffects.get('accountant')!;
   const accountantNpc = npcs.find(npc => mansionResidentRole(npc.household) === 'accountant' && npc.household.home === MANSION_TILE_ID && !absent?.has(npc.character.id) &&
-    !isWornOut(npc,city.world.week));
+    !npc.raiders?.patient && !isWornOut(npc,city.world.week));
   const penExtra = accountantNpc ? (furnitureForNpc(furniture, accountantNpc).roleBonusBps ?? 0n) / bps : 0n;
   const accountantFurnitureBps = bps + penExtra;
   const discount = fullBps - (accountant.upkeepBps ?? fullBps);

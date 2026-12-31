@@ -1,4 +1,4 @@
-import { npcBeauty } from '@haven/core';
+import { clearInvalidCampCall, npcBeauty, NPC_CAMP, NPC_CAMP_TEXT, treatOwnTime } from '@haven/core';
 import {
   actionPointsLeft, actionRoll, addBody, addRecent, addSexExp, buildingWorkerCap, canForce, clearNtrPlanOutsideRoute, consentChance, forceChance, hasWeeklyKeys,
   interactionDelta, interactionStat, INTERACTION_ACTIONS, isLiveCharacterLifeSessionState, isCondom, isGagged, ITEM_CATALOG, ITEM_TRIAL, lordTraitTier, NPC_BONDS, NPC_CONDITION, NPC_INTERACTION, NPC_NTR, npcLevel, npcLifeRandom, npcOutfit, npcScent, onRoute, underwear,
@@ -126,6 +126,7 @@ export function completeConsentAction(session: CharacterLifeSessionState, npc: W
     markForcedAction(npc, week, seq, session.city.world.worldMetadata.worldSeed);
   }
   history(npc, action, week, venue);
+  if (!forced) treatOwnTime(npc, action);
   noticePrint(session, npc, notice);
   const colour = forced ? null : wornLipstick(session, npc);
   if (colour !== null) {
@@ -154,6 +155,7 @@ export function refusalAnswerAvailability(state: CharacterLifeSessionState, choi
   const source = state.npcs.find(npc => npc.character.id === pending.npcId);
   if (choice === 'force') {
     if (!source) return unavailable('UNKNOWN_NPC', 'Select a known NPC.');
+    if (source.raiders && source.raiders.hold > 0) return unavailable('NOT_OFFERED', NPC_CAMP_TEXT.forceUnavailable);
     if (source.ntr.letGo) return unavailable('LET_GO', 'She is no longer your partner.');
     if (source.interaction.consentLocked) return unavailable('NPC_LOCKED', 'She refuses you until the week ends');
     if (pending.action === 'intimacy' && !isInteractionPart(pending.part)) return unavailable('BAD_PART', 'Choose a valid part only for Intimacy.');
@@ -175,6 +177,8 @@ export function npcActionAvailability(state: CharacterLifeSessionState, npcId: u
   const index = state.npcs.findIndex(npc => npc.character.id === npcId);
   if (index < 0) return unavailable('UNKNOWN_NPC', 'Select a known NPC.');
   const source = state.npcs[index];
+  if (source.raiders && state.player.actions.week !== state.city.world.week) return unavailable('STALE_COMMAND', 'The plan changed. Refresh the action before retrying.');
+  if (source.raiders?.patient && (action === 'date' || action === 'intimacy')) return unavailable('NPC_BUSY', NPC_CAMP_TEXT.patientBusy);
   if (sceneOpen(state, source.character.id)) return SCENE_OPEN;
   if ((action === 'date' || action === 'intimacy') && source.ntr.letGo)
     return unavailable('LET_GO', 'She is no longer your partner.');
@@ -309,9 +313,12 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
       npc.interaction.lastActionWeek[completed] = week;
       history(npc, completed, week);
       next.player.actions.entries.push({ seq, action: completed, npcId: npc.character.id, outcome: 'done' });
+      treatOwnTime(npc, action);
+      if (action === 'discipline' && npc.raiders && npc.raiders.hold > 0) npc.raiders.hold = clamp(npc.raiders.hold + NPC_CAMP.home.discipline);
       if (action === 'talk' || action === 'gift' || action === 'orderRest') maybeDoorScene(next, npc, seq);
     }
     if (npc.interaction.noticed === null) noticePrint(next, npc, notice);
+    clearInvalidCampCall(next);
     next.city.revision = trialSafe(next.city.revision + 1);
     if (isLiveCharacterLifeSessionState(next)) return { success: true, next };
   } catch { /* validation or overflow preserves the original session */ }

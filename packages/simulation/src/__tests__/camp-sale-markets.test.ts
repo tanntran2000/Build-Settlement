@@ -23,5 +23,6 @@ it.each((['guild','auction-house','slave-market'] as const).flatMap(source=>[fal
     s=step(s,{type:'NEXT_WEEK'}).next;const save=serializeCharacterLifeSave(s);expect(save.success).toBe(true);if(!save.success)throw Error(save.error.message);
     const load=deserializeCharacterLifeSave(save.text);expect(load.success).toBe(true);if(!load.success)throw Error(load.error.message);s=load.state;
     expect(core.hasAcquisitionRosterProof(s.city,[...s.npcs,...s.camp.held.map(r=>r.npc)])).toBe(true);
+    if(s.camp.caught)s=step(s,{type:'ANSWER_LEADER',choice:'execute'}).next;
   }
 });

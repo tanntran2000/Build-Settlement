@@ -1,8 +1,8 @@
 import { createCharacterLifeSession, DEFAULT_PLAYER_DRAFT, createSeededRandom, deepFreeze,
-  crisisOptions, societyPopulation, RECIPES, NPC_NTR, type WorldNpc, type CharacterLifeSessionState } from '@haven/core';
+  crisisOptions, societyPopulation, RECIPES, NPC_NTR, NPC_POSTS, type WorldNpc, type CharacterLifeSessionState } from '@haven/core';
 import { deserializeCharacterLifeSave } from '@haven/persistence';
 import * as game from '../../character-life-command.js';
-import { takeNpc } from '../../camp-move.js';
+import { takeNpc, returnNpc } from '../../camp-move.js';
 import * as commands from './commands.js';
 import * as properties from './properties.js';
 import type { Execute, GuardFailure, GuardResult, GuardRun, NtrTierDiagnostic, ReplayFile } from './types.js';
@@ -24,7 +24,18 @@ export function startSession(run: GuardRun): CharacterLifeSessionState {
   Object.assign(s.city.world.settlements[s.city.world.activeSettlementId!].inventory,{gold:1000000,food:1000000,wood:1000000,iron:1000000});
   s.city.tiles.find(t=>t.id==='service-1')!.building={typeId:'military-barracks',level:1,workers:0,enabled:true};
   s.npcs.forEach((n,i)=>{n.character.skills.combat=[100,80,60][i];});
-  if(preparedCamp){s.city.tiles.find(t=>t.id==='service-1')!.building!.workers=4;s.player.purse.moneyMilli=200000;s.npcs[1].postTileId='service-1';s.npcs[1].postLead=true;takeNpc(s,s.npcs[0].character.id);}
+  if(preparedCamp){
+    const [captive, lead, other] = s.npcs.map(n => n.character.id);
+    for (const [id, hold] of [[lead, 80], [other, 60]] as const) { takeNpc(s, id); s.camp.held.at(-1)!.npc.raiders!.hold = hold; returnNpc(s, id, null); }
+    s.city.tiles.find(t=>t.id==='service-1')!.building={typeId:'military-barracks',level:2,workers:8,enabled:true};
+    s.city.society!.garrison['service-1']={soldiers:4,recruits:Array(NPC_POSTS.training.weeks).fill(0)};
+    s.city.tiles.find(t=>t.id==='service-2')!.building={typeId:'hospital',level:2,workers:4,enabled:true};
+    s.city.society!.classes.luminaries.common=40;s.city.society!.stocksMilli.herbs=100000;
+    s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count=societyPopulation(s.city.society!);
+    s.player.purse.moneyMilli=200000;
+    const npc=s.npcs.find(n=>n.character.id===lead)!;npc.postTileId='service-1';npc.postLead=true;
+    takeNpc(s,captive);
+  }
   return s;
 }
 
@@ -45,6 +56,7 @@ function finishWeek(state: CharacterLifeSessionState): Record<string, unknown> {
     return { type: 'CHOOSE_CARD_OPTION', ...base, cardId: card.id, option: option.option };
   }
   if (state.player.purse.robbery) return { type: 'ANSWER_ROBBERY', ...base, option: 'let-go' };
+  if (state.camp.caught) return { type: 'ANSWER_LEADER', ...base, choice: (['jail', 'ransom', 'execute'] as const)[state.city.world.week % 3] };
   if (state.player.actions.pending) return { type: 'ANSWER_REFUSAL', ...base, choice: 'accept' };
   return { type: 'END_WEEK', ...base, expectedWeek: state.city.world.week };
 }
@@ -66,6 +78,7 @@ function advanced(before: CharacterLifeSessionState, next: CharacterLifeSessionS
   if (type === 'NEXT_WEEK') return next.city.phase === 'planning' && next.city.world.week === before.city.world.week;
   if (type === 'CHOOSE_CARD_OPTION') return next.city.society!.pendingCard === null;
   if (type === 'ANSWER_ROBBERY') return next.player.purse.robbery === null;
+  if (type === 'ANSWER_LEADER') return next.camp.caught === null;
   if (type === 'ANSWER_REFUSAL') return next.player.actions.pending === null;
   return false;
 }
@@ -153,6 +166,7 @@ export function runGuard(run: GuardRun,
     if (!('thrown' in outcome) && !outcome.success) {
       // Diagnostics count the played command once, never its unfrozen mutation probe.
       const error = outcome.error;
+      if (!failure && error?.code === 'EXECUTION_ERROR') failure = { property: 'P6', step: 0, message: 'Command returned EXECUTION_ERROR.' };
       if (typeof error?.code === 'string' && error.code.trim() &&
           typeof error?.message === 'string' && error.message.trim()) {
         const detail = opts.onRefusal && type === 'PLACE_CRAFT_ORDER' && error.code === 'NO_WORKSHOP'

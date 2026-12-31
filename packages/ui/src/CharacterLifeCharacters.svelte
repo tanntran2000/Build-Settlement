@@ -1,13 +1,12 @@
 <script lang="ts">
   import LazyPanel from './LazyPanel.svelte';
-  import { EquipmentView, RolePicker, LordPrints, SceneCard, PostTeam } from './lazy-panel.js';
+  import { CharacterProfile, EquipmentView, RolePicker, LordPrints, SceneCard, PostTeam } from './lazy-panel.js';
   import HouseholdNotice from './HouseholdNotice.svelte';
   import { tick } from 'svelte';
   import { departureReason } from './acquisition-view.js';
   import { SCENE_OPEN, sceneOpen, homeBeds, MANSION_TILE_ID, npcAge, npcTrainingSkill, PLAYER_CHARACTER_ID, TRIAL_BUILDINGS, wornOutfitPhrase,
     type CharacterLifeSessionState, type CharacterView, type MansionRole, type SexPart } from '@haven/core';
   import { executeCharacterLifeCommand } from '@haven/simulation';
-  import CharacterProfile from './CharacterProfile.svelte';
   import type { NtrUiContext } from './npc-ntr-view.js';
   import type { CharacterArea, PostDraftEntry } from './character-life-navigation.js';
 
@@ -129,8 +128,8 @@
   {#if visible && npc && session.player.scene?.npcId === npc.character.id}<LazyPanel panel={SceneCard} {session} oncommand={interact} focusOnOpen={sceneFocus} onfocused={() => { sceneFocus = false; }} />{/if}
   {#if visible && !npc && (areas[selectedCharacterId] ?? 'description') === 'description'}<LazyPanel panel={LordPrints} {session} oncommand={interact} />{/if}
   {#key selectedCharacterId}
-    <CharacterProfile {session} {ntrContext} oncommand={interact} {view} {npc} traitIds={npc?.traits ?? []} relationship={npc?.character.relationshipToPlayer ?? null}
-      area={areas[selectedCharacterId] ?? 'description'} onarea={area => { areas[selectedCharacterId] = area; }}>
+    {#if visible || CharacterProfile.current()}<LazyPanel panel={CharacterProfile} retryable {session} {ntrContext} oncommand={interact} {view} {npc} traitIds={npc?.traits ?? []} relationship={npc?.character.relationshipToPlayer ?? null}
+      area={areas[selectedCharacterId] ?? 'description'} onarea={(area: CharacterArea) => { areas[selectedCharacterId] = area; }}>
       {#snippet notice()}
         {#if npc?.household.home === MANSION_TILE_ID}
           {@const id = npc.character.id}
@@ -170,7 +169,7 @@
           {#if reason}<p id="npc-release-reason">{reason}</p>{/if}
         {/if}
       {/snippet}
-    </CharacterProfile>
+    </LazyPanel>{/if}
   {/key}
 </section>
 

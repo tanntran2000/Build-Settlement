@@ -19,7 +19,7 @@ export function npcLevel(ntr: NpcNtr): { tier: NtrTier; laneId: LaneId } {
 export function onRoute(session: Pick<CharacterLifeSessionState, 'city'>, npc: WorldNpc): boolean {
   const home = session.city.tiles.find(tile => tile.id === npc.household.home);
   const bond = Math.floor((npc.character.relationshipToPlayer.affection + npc.character.relationshipToPlayer.attraction) / 2);
-  return home?.building?.typeId === 'retainers-hall' && (npc.ntr.strayed || bond >= NPC_NTR.gate.bondMin);
+  return !npc.raiders?.patient && home?.building?.typeId === 'retainers-hall' && (npc.ntr.strayed || bond >= NPC_NTR.gate.bondMin);
 }
 // Callers own this NPC before changing its pending state.
 export function clearNtrPlanOutsideRoute(session: CharacterLifeSessionState, npc: WorldNpc): void {

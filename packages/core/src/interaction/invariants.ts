@@ -6,7 +6,7 @@ import { INTERACTION_ACTIONS, type NpcInteraction, type PlayerActionLog } from '
 const count = (value: unknown): value is number => Number.isSafeInteger(value) && (value as number) >= 0;
 const id = (value: unknown): value is string => typeof value === 'string' && value.length > 0 && value.length <= 64 && value.trim() === value;
 const action = (value: unknown) => typeof value === 'string' && (INTERACTION_ACTIONS as readonly string[]).includes(value);
-const logAction = (value: unknown) => action(value) || ['training', 'request', 'ntrChoose', 'bathe', 'sceneFollow', 'goOut', 'visit', 'persuade', 'campGuard', 'campWord', 'campScout'].includes(value as string);
+const logAction = (value: unknown) => action(value) || ['training', 'request', 'ntrChoose', 'bathe', 'sceneFollow', 'goOut', 'visit', 'persuade', 'campGuard', 'campWord', 'campScout', 'campInside', 'campCallStop', 'campCallFollow'].includes(value as string);
 const outcomes = ['done', 'refused', 'refusalAccepted', 'forced', 'forceFailed'];
 const parts = ['hand', 'mouth', 'breast', 'vagina', 'ass'];
 
@@ -30,7 +30,7 @@ export function isPlayerActionLog(raw: unknown): raw is PlayerActionLog {
     for (const [index, entry] of entries.entries()) {
       if (!hasWeeklyKeys(entry, ['seq', 'action', 'npcId', 'outcome']) || entry.seq !== index || !logAction(entry.action) ||
           typeof entry.outcome !== 'string' || !outcomes.includes(entry.outcome) ||
-          (['ntrChoose', 'bathe', 'sceneFollow', 'goOut', 'campGuard', 'campWord', 'campScout'].includes(entry.action as string) && entry.outcome !== 'done') ||
+          (['ntrChoose', 'bathe', 'sceneFollow', 'goOut', 'campGuard', 'campWord', 'campScout', 'campInside', 'campCallStop', 'campCallFollow'].includes(entry.action as string) && entry.outcome !== 'done') ||
           (['visit', 'persuade'].includes(entry.action as string) && entry.outcome !== 'done' && entry.outcome !== 'refused') ||
           (['training', 'bathe', 'goOut', 'campWord', 'campScout'].includes(entry.action as string) ? entry.npcId !== null : !id(entry.npcId))) return false;
     }

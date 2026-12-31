@@ -1,5 +1,5 @@
 import {
-  actionPointsLeft, arcStageName, isPublic, npcLevel, ntrTier, NPC_NTR, SCENE_OPEN, sceneOpen, TRIAL_BUILDINGS,
+  actionPointsLeft, arcStageName, isPublic, npcLevel, ntrTier, NPC_CAMP_TEXT, NPC_NTR, SCENE_OPEN, sceneOpen, TRIAL_BUILDINGS,
   type CharacterLifeSessionState, type LaneId, type SexPart, type TileTrialReport, type WorldNpc,
 } from '@haven/core';
 
@@ -9,10 +9,10 @@ const control = (reason: string | null): NtrControl => ({ enabled: reason === nu
 const title = (text: string) => text[0].toUpperCase() + text.slice(1);
 const pendingReason = 'Answer the pending refusal or notice first.';
 
-function laneName(npc: WorldNpc, id: LaneId): string {
+function laneName(npc: WorldNpc, id: LaneId, leaderName = NPC_NTR.text.unidentifiedMan): string {
   if (id === 'strangers') return 'Strangers';
   return npc.ntr.discovered.includes(id)
-    ? npc.ntr.regulars.find(man => man.id === id)?.name ?? NPC_NTR.text.unidentifiedMan
+    ? id === 'leader' ? leaderName : npc.ntr.regulars.find(man => man.id === id)?.name ?? NPC_NTR.text.unidentifiedMan
     : NPC_NTR.text.unidentifiedMan;
 }
 
@@ -41,7 +41,7 @@ export function npcNtrView(session: CharacterLifeSessionState, npcId: string, co
     : session.player.actions.pending?.npcId === npcId ? pendingReason
     : npcLevel(ntr).tier !== 'corrupted' ? 'Let her go is available only at Corrupted.' : null);
   const lanes = ntr.lanes.filter(lane => ntr.discovered.includes(lane.id))
-    .map(lane => ({ id: lane.id, name: laneName(npc, lane.id), live: lane.live, core: lane.core, tier: title(ntrTier(lane.live)) }));
+    .map(lane => ({ id: lane.id, name: laneName(npc, lane.id, session.camp.leader?.name), live: lane.live, core: lane.core, tier: title(ntrTier(lane.live)) }));
   const lead = lanes.reduce<typeof lanes[number] | null>((best, lane) => !best || lane.live > best.live ? lane : best, null);
   const rows = context && context.week + 1 === session.city.world.week
     ? (context.interactions?.ntr ?? []).filter(row => row.npcId === npcId) : [];
@@ -62,10 +62,12 @@ export function npcNtrView(session: CharacterLifeSessionState, npcId: string, co
     peek,
     confrontations: ntr.confrontations.map(card => ({
       id: card.id,
-      text: `${ntr.discovered.includes(card.laneId) ? laneName(npc, card.laneId) : NPC_NTR.text.unidentifiedMan} · ${title(card.kind)} · Week ${card.week}`,
-      choices: (['plead', 'allow'] as const).map(answer => ({ answer, ...control(answer === 'allow' ? boundaryReason : baseReason) })),
+      text: card.laneId === 'leader' ? `${session.camp.leader?.name ?? NPC_NTR.text.unidentifiedMan} · ${NPC_CAMP_TEXT.meeting} · Week ${card.week}`
+        : `${ntr.discovered.includes(card.laneId) ? laneName(npc, card.laneId) : NPC_NTR.text.unidentifiedMan} · ${title(card.kind)} · Week ${card.week}`,
+      choices: (card.laneId === 'leader' ? ['plead'] as const : ['plead', 'allow'] as const).map(answer => ({ answer,
+        ...control(answer === 'allow' ? boundaryReason : card.laneId === 'leader' ? phaseReason ?? sceneReason : baseReason) })),
     })),
-    boundaries: ntr.lanes.map(lane => ({
+    boundaries: ntr.lanes.filter(lane => lane.id !== 'leader').map(lane => ({
       laneId: lane.id, name: laneName(npc, lane.id),
       harassment: { allowed: ntr.boundaries[lane.id]?.harassment ?? false, ...control(boundaryReason) },
       encounter: { allowed: ntr.boundaries[lane.id]?.encounter ?? false, ...control(boundaryReason) },

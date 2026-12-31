@@ -38,6 +38,7 @@ export interface CrisisReport {
  cardOpened: CrisisCardKind | null; lastChoice: CrisisState['lastChoice']; tensionBefore: number; tensionAfter: number;
 }
 export interface CrimeEventReport {
+ betrayer?:string;
  standingBefore:number; standingAfter:number; chancePercent:number;
  event:null | {kind:'robbery'|'smear'|'raid'|'assassination';severity:'minor'|'serious'|'severe';target?:keyof OrderReport['theftMilli'];lossMilli?:number;soldiersKilled?:number;soldiersSaved?:number;outcome?:'foiled'|'wounded'|'killed'|'saved';standingLoss?:number;authorityLoss?:number};
  lordHealthLoss:number;

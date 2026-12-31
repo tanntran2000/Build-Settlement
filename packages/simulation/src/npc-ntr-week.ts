@@ -236,7 +236,7 @@ export function runNtrStep(session: Session, input: { week: number; seed: number
   // Every outcome (including city Corruption) is final before any next-week roll.
   for (const npc of ordered) {
     const ntr = npc.ntr;
-    if (!onRoute(session, npc) || ntr.planned !== null) continue;
+    if (!onRoute(session, npc) || ntr.planned !== null || session.camp.call?.npcId === npc.character.id) continue;
     const draw = npcLifeRandom(input.seed, `ntr-plan:${input.week}:${npc.character.id}`);
     ntr.planned = planNtrEvent(session, npc, input.week, [draw(), draw(), draw(), draw(), draw()], loyal.has(npc.character.id));
     if (ntr.planned) {

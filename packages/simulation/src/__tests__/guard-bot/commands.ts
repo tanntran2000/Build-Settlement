@@ -1,5 +1,5 @@
 import {
-  NPC_CAMP, barracksCounts, freePostPlaces, sceneOpen, TRIAL_BUILDINGS, SOCIETY_BUILDINGS, societyPlot, outsidePlot, buildingWorkerCap, managerSlotTileIds,
+  NPC_CAMP, campDangerous, callEligible, campLeaderContractBusy, isWornOut, barracksCounts, freePostPlaces, sceneOpen, TRIAL_BUILDINGS, SOCIETY_BUILDINGS, societyPlot, outsidePlot, buildingWorkerCap, managerSlotTileIds,
   ITEM_CATALOG, RECIPES, MANSION_CATALOG, MANSION_ROLES, LAW_IDS, RESEARCH_TOPICS, PURSE_TRIAL,
   crisisOptions, societyPopulation, societyStaff, npcBeds, RETAINERS_HALL_TRIAL, OUTSIDE_TRIAL, RING4_TRIAL,
   actionPointsLeft, npcLevel, previewLawVote, canMoveToMansionRoom, mansionRoleRefusal, canSpendMoney, CRAFT_TRIAL, NPC_CONDITION,
@@ -8,7 +8,7 @@ import {
 import type { CharacterLifeActionType } from '../../character-life-command.js';
 import { goOutAvailability, visitAvailability, husbandAvailability, persuadeAvailability } from '../../npc-wander-command.js';
 
-export const CAMP_BOT_COMMAND_TYPES=['CAMP_GUARD','CAMP_ANSWER'] as const;
+export const CAMP_BOT_COMMAND_TYPES=['CAMP_GUARD','CAMP_ANSWER','KEEP_INSIDE','ADMIT_NPC','ANSWER_CALL','ANSWER_LEADER'] as const;
 export const ALL_COMMAND_TYPES = [
   'BUILD', 'REPLACE', 'UPGRADE', 'NPC_ACTION', 'ANSWER_REFUSAL', 'ANSWER_SECRET', 'SET_BASIC', 'APPLY_LIPSTICK', 'BATHE', 'ANSWER_SCENE',
   'GO_OUT', 'ANSWER_MEETING', 'VISIT', 'ANSWER_HUSBAND', 'PERSUADE',
@@ -586,12 +586,30 @@ export function drawCommand(s: S, random: Random,preparedPosts=false,preparedCam
 
 export function drawCampCommand(s:S,random:Random):Record<string,unknown>{
   const base={expectedRevision:s.city.revision};
+  if(s.camp.caught)return {type:'ANSWER_LEADER',...base,choice:pick(['execute','jail','ransom'],random,'jail')};
+  if(s.camp.call?.week===s.city.world.week&&actionPointsLeft(s)>0)return {type:'ANSWER_CALL',...base,npcId:s.camp.call.npcId,answer:random()<0.5?'stop':'follow'};
   if(s.camp.plan&&!s.camp.plan.guarded&&actionPointsLeft(s)>0)return {type:'CAMP_GUARD',...base,npcId:s.camp.plan.npcId};
+  const dangerous=new Set(campDangerous(s).map(n=>n.id));
+  const inside=s.npcs.filter(n=>!n.raiders?.inside&&(dangerous.has(n.character.id)||callEligible(s,n,s.city.world.week)));
+  const recovering=s.npcs.filter(n=>n.raiders&&n.raiders.hold>0);
+  const hospitals=s.city.tiles.filter(t=>t.building?.typeId==='hospital'&&t.building.enabled&&t.building.workers===buildingWorkerCap('hospital',t.building.level));
+  const groups=['camp',...(inside.length&&actionPointsLeft(s)>0?['inside']:[]),...(recovering.length&&hospitals.length?['admit']:[])];
+  const group=pick(groups,random,'camp');
+  if(group==='inside')return {type:'KEEP_INSIDE',...base,npcId:pick(inside,random,inside[0]).character.id};
+  if(group==='admit'){
+    const n=pick(recovering,random,recovering[0]);return {type:'ADMIT_NPC',...base,npcId:n.character.id,tileId:n.raiders!.patient&&random()<0.25?null:pick(hospitals,random,hospitals[0]).id};
+  }
   const choices:string[]=['word'];if(s.camp.scouting<NPC_CAMP.answers.scoutMax)choices.push('scout');
   if(s.camp.held.some(r=>!r.joined)&&canSpendMoney(s.player.purse,NPC_CAMP.answers.ransom.moneyMilli+NPC_CAMP.answers.ransom.stepMilli*s.camp.ransoms))choices.push('ransom');
   const counts=s.city.tiles.filter(t=>t.building?.enabled&&t.building.typeId==='military-barracks').map(t=>barracksCounts(s.city,t.id));
   const guards=counts.reduce((n,c)=>n+c.guards+c.recruits.reduce((a,b)=>a+b,0),0),soldiers=counts.reduce((n,c)=>n+c.soldiers,0);
   if(guards+soldiers>0)choices.push('attack');
   const kind=pick(choices,random,'word');
-  return {type:'CAMP_ANSWER',...base,answer:kind==='attack'?{kind,guards,soldiers,npcId:null,sell:[]}:{kind}};
+  if(kind!=='attack')return {type:'CAMP_ANSWER',...base,answer:{kind}};
+  const leads=s.npcs.filter(n=>!campLeaderContractBusy(n)&&n.life.working&&!n.raiders?.patient&&!isWornOut(n,s.city.world.week)&&!n.household.training&&!sceneOpen(s,n.character.id)&&
+    s.player.actions.pending?.npcId!==n.character.id&&!s.player.actions.entries.some(e=>e.npcId===n.character.id));
+  let sentGuards=random()<0.5?guards:Math.floor(random()*(guards+1)),sentSoldiers=random()<0.5?soldiers:Math.floor(random()*(soldiers+1));
+  if(sentGuards+sentSoldiers===0){if(guards)sentGuards=1;else sentSoldiers=1;}
+  return {type:'CAMP_ANSWER',...base,answer:{kind,guards:sentGuards,soldiers:sentSoldiers,npcId:leads.length&&random()<0.5?pick(leads,random,leads[0]).character.id:null,
+    sell:s.camp.held.filter(r=>r.joined&&random()<0.5).map(r=>r.npc.character.id)}};
 }

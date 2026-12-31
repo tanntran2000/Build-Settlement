@@ -1,12 +1,18 @@
-import {isWornOut} from '@haven/core';
+import {isWornOut, clearInvalidCampCall} from '@haven/core';
 import { actionPointsLeft, campAway, campLeaderContractBusy, canSpendMoney, hasWeeklyKeys, isCampAnswer, isLiveCharacterLifeSessionState, NPC_CAMP, WANDER_TEXT,
   type CampAnswer, type CharacterLifeSessionState, type LogAction } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
+import { admitNpc } from './camp-home.js';
+import { answerCampCall } from './camp-call.js';
+import { answerLeader } from './camp-leader.js';
 
-export const CAMP_COMMAND_TYPES = ['CAMP_GUARD','CAMP_ANSWER'] as const;
+export const CAMP_COMMAND_TYPES = ['CAMP_GUARD','CAMP_ANSWER','ADMIT_NPC','KEEP_INSIDE','ANSWER_CALL','ANSWER_LEADER'] as const;
 export type CampCommandType = typeof CAMP_COMMAND_TYPES[number];
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({success:false,error:{code,message}});
 export function executeCampCommand(session: CharacterLifeSessionState, raw: Record<string, unknown>): CharacterLifeCommandResult {
+  if (raw.type === 'ADMIT_NPC') return admitNpc(session, raw);
+  if (raw.type === 'KEEP_INSIDE' || raw.type === 'ANSWER_CALL') return answerCampCall(session, raw);
+  if (raw.type === 'ANSWER_LEADER') return answerLeader(session, raw);
   const guard=raw.type==='CAMP_GUARD';
   if (guard ? !hasWeeklyKeys(raw,['type','expectedRevision','npcId']) || typeof raw.npcId!=='string' :
     !hasWeeklyKeys(raw,['type','expectedRevision','answer']) || raw.type!=='CAMP_ANSWER' || !isCampAnswer(raw.answer))
@@ -49,6 +55,7 @@ export function executeCampCommand(session: CharacterLifeSessionState, raw: Reco
     if(answer?.kind==='ransom')next.player.purse.moneyMilli-=ransom;
     const action:LogAction=guard?'campGuard':(raw.answer as {kind:string}).kind==='word'?'campWord':'campScout';
     if(ap)next.player.actions.entries.push({seq:next.player.actions.entries.length,action,npcId:guard?raw.npcId as string:null,outcome:'done'});
+    clearInvalidCampCall(next);
     next.city.revision++;
     return isLiveCharacterLifeSessionState(next) ? {success:true,next} : fail('EXECUTION_ERROR','The action failed validation; the original session was preserved.');
   } catch { return fail('EXECUTION_ERROR','The action failed validation; the original session was preserved.'); }

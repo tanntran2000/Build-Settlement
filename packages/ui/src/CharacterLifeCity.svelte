@@ -149,7 +149,7 @@
     {#if outingOpen}<LazyPanel panel={OutingPanel} {session} {oncommand} {visible} memory={outingMemory} focusOnCard={wanderFocusId} oncardfocused={() => { wanderFocusId = null; }} />{/if}
   </details>{/key}
   {@render requirements?.()}
-  <InsideCity {session} {state} {npcs} {purse} {selectedId} {uiEpoch} {locked} {managementError} {onselect} {oncommand} />
+  <InsideCity {session} {state} {npcs} {purse} {selectedId} {uiEpoch} {locked} {visible} {managementError} {onselect} {oncommand} />
   <LibraryPanel {state} {locked} {managementError} {oncommand} />
   <div class="layout">
     <OutsideCity {state} {npcs} {selectedId} {locked} {managementError} {onselect} {oncommand} />
