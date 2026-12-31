@@ -1,0 +1,59 @@
+UTC 2026-12-31T01:07:41.862Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-calls.test.ts packages/persistence/src/__tests__/camp-v03.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-calls.test.ts packages/persistence/src/__tests__/camp-v03.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/persistence/src/__tests__/camp-v03.test.ts (5 tests | 1 failed) 52ms
+   × validates a nonsexual call only for a returned Hall resident this or next week 15ms
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts (21 tests | 1 failed) 287ms
+   × return at low hold still names the danger in her first home letter 36ms
+
+ Test Files  2 failed (2)
+      Tests  2 failed | 24 passed (26)
+   Start at  08:07:42
+   Duration  1.62s (transform 1.75s, setup 0ms, import 2.36s, tests 339ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/persistence/src/__tests__/camp-v03.test.ts > validates a nonsexual call only for a returned Hall resident this or next week
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/persistence/src/__tests__/camp-v03.test.ts:18:149
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > return at low hold still names the danger in her first home letter
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:127:121
+    125|   const r = command(s, 'END_WEEK', { expectedWeek: s.city.world.week }…
+    126|   if (!r.success) throw Error(r.error.code);
+    127|   expect(r.report!.camp!.lines.some(line => line.includes(person(r.nex…
+       |                                                                                                                         ^
+    128|   expect(person(r.next, id).raiders!.homeWeek).toBe(2); expect(r.next.…
+    129| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+EXIT 1

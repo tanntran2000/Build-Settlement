@@ -1,0 +1,43 @@
+UTC 2026-12-31T01:35:51.701Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-home.test.ts --testNamePattern weekly purse report
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-home.test.ts --testNamePattern weekly purse report
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts (24 tests | 1 failed | 23 skipped) 76ms
+   × the weekly purse report includes the Hospital payment 75ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 23 skipped (24)
+   Start at  08:35:52
+   Duration  1.95s (transform 1.30s, setup 0ms, import 1.67s, tests 76ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > the weekly purse report includes the Hospital payment
+AssertionError: expected 12000 to be +0 // Object.is equality
+
+- Expected
++ Received
+
+- 0
++ 12000
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:179:44
+    177|   if (!r.success) throw Error(r.error.code);
+    178|   expect(target(r.next, id).raiders!.hold).toBe(72); expect(r.next.pla…
+    179|   expect(r.report!.purse!.moneyAfterMilli).toBe(0);
+       |                                            ^
+    180| });
+    181|
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1

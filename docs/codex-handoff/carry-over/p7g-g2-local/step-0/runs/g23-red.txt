@@ -1,0 +1,126 @@
+UTC 2026-12-31T01:19:55.353Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-leader.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-leader.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-leader.test.ts (16 tests | 12 failed) 392ms
+   × execute answers the card for 16 quiet weeks and round trips 59ms
+   × jail answers the card for 12 quiet weeks and round trips 27ms
+   × ransom answers the card for 8 quiet weeks and round trips 28ms
+   × capture closes a future call immediately, before it can resolve or replan 16ms
+   × jail costs two and adds three once to own treatment 24ms
+   × jail costs two and adds three once to hospital treatment 23ms
+   × jail costs two and adds three once to both treatment 25ms
+   × unpaid jail takes no partial Money and grants no extra treatment 25ms
+   × execute expiry after16 weeks keeps hold and replaces the man only when required 24ms
+   × jail expiry after12 weeks keeps hold and replaces the man only when required 24ms
+   × ransom expiry after8 weeks keeps hold and replaces the man only when required 24ms
+   × load rejects a caught or jailed leader together with incompatible fields 35ms
+
+ Test Files  1 failed (1)
+      Tests  12 failed | 4 passed (16)
+   Start at  08:19:55
+   Duration  1.80s (transform 979ms, setup 0ms, import 1.25s, tests 392ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 12 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > execute answers the card for 16 quiet weeks and round trips
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > jail answers the card for 12 quiet weeks and round trips
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > ransom answers the card for 8 quiet weeks and round trips
+Error: ANSWER_LEADER: UNSUPPORTED_ACTION
+ ❯ Module.success packages/simulation/src/__tests__/camp-home-fixture.ts:27:61
+     25| }
+     26| export function success(s: core.CharacterLifeSessionState, type: strin…
+     27|   const r = command(s, type, fields); if (!r.success) throw Error(`${t…
+       |                                                             ^
+     28| }
+     29| export const person = (s: core.CharacterLifeSessionState, id: string) …
+ ❯ packages/simulation/src/__tests__/camp-leader.test.ts:34:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/12]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > capture closes a future call immediately, before it can resolve or replan
+Error: END_WEEK: EXECUTION_ERROR
+ ❯ Module.success packages/simulation/src/__tests__/camp-home-fixture.ts:27:61
+     25| }
+     26| export function success(s: core.CharacterLifeSessionState, type: strin…
+     27|   const r = command(s, type, fields); if (!r.success) throw Error(`${t…
+       |                                                             ^
+     28| }
+     29| export const person = (s: core.CharacterLifeSessionState, id: string) …
+ ❯ capture packages/simulation/src/__tests__/camp-leader.test.ts:22:7
+ ❯ packages/simulation/src/__tests__/camp-leader.test.ts:47:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/12]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > jail costs two and adds three once to own treatment
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > jail costs two and adds three once to hospital treatment
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > jail costs two and adds three once to both treatment
+Error: ANSWER_LEADER: UNSUPPORTED_ACTION
+ ❯ Module.success packages/simulation/src/__tests__/camp-home-fixture.ts:27:61
+     25| }
+     26| export function success(s: core.CharacterLifeSessionState, type: strin…
+     27|   const r = command(s, type, fields); if (!r.success) throw Error(`${t…
+       |                                                             ^
+     28| }
+     29| export const person = (s: core.CharacterLifeSessionState, id: string) …
+ ❯ packages/simulation/src/__tests__/camp-leader.test.ts:55:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/12]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > unpaid jail takes no partial Money and grants no extra treatment
+Error: ANSWER_LEADER: UNSUPPORTED_ACTION
+ ❯ Module.success packages/simulation/src/__tests__/camp-home-fixture.ts:27:61
+     25| }
+     26| export function success(s: core.CharacterLifeSessionState, type: strin…
+     27|   const r = command(s, type, fields); if (!r.success) throw Error(`${t…
+       |                                                             ^
+     28| }
+     29| export const person = (s: core.CharacterLifeSessionState, id: string) …
+ ❯ packages/simulation/src/__tests__/camp-leader.test.ts:67:34
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/12]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > execute expiry after16 weeks keeps hold and replaces the man only when required
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > jail expiry after12 weeks keeps hold and replaces the man only when required
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > ransom expiry after8 weeks keeps hold and replaces the man only when required
+Error: ANSWER_LEADER: UNSUPPORTED_ACTION
+ ❯ Module.success packages/simulation/src/__tests__/camp-home-fixture.ts:27:61
+     25| }
+     26| export function success(s: core.CharacterLifeSessionState, type: strin…
+     27|   const r = command(s, type, fields); if (!r.success) throw Error(`${t…
+       |                                                             ^
+     28| }
+     29| export const person = (s: core.CharacterLifeSessionState, id: string) …
+ ❯ packages/simulation/src/__tests__/camp-leader.test.ts:74:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/12]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > load rejects a caught or jailed leader together with incompatible fields
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/simulation/src/__tests__/camp-leader.test.ts:87:99
+     85|     (a: typeof s) => { a.camp.jailed = { name: a.camp.leader!.name }; …
+     86|     (a: typeof s) => { a.camp.leader = null; }]) {
+     87|     const bad = structuredClone(s); corrupt(bad); expect(serializeChar…
+       |                                                                                                   ^
+     88|   }
+     89| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/12]⎯
+
+
+EXIT 1

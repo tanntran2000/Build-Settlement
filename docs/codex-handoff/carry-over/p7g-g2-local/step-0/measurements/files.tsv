@@ -1,0 +1,50 @@
+file	task	kind	added	deleted	inG2FileList	reason	alternative
+packages/core/src/camp/calls.ts	G2.2	product	40	0	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/core/src/camp/home.ts	G2.1	product	47	0	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/core/src/camp/invariants.ts	G2.1	product	9	2	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/core/src/camp/rules.ts	G2.2	product	7	3	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/core/src/character/validate.ts	G2.1	product	3	1	false	Nối proof patient/healed/inside vào cả load và live guard	Không có thì field đúng riêng lẻ vẫn sai khi ghép
+packages/core/src/data/npc-camp-text.json	G2.2	JSON	26	1	false	Letters/refusals là data, nhãn action dùng lại cùng nguồn	Không sửa thì phải hard-code text trong logic
+packages/core/src/index.ts	G2.1	product	2	0	false	Export helper core qua ranh giới package hiện tại	Import xuyên nội bộ sẽ tạo lệ thuộc không cần thiết
+packages/core/src/interaction/invariants.ts	G2.1	product	2	2	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/core/src/interaction/rules.ts	G2.1	product	2	0	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/core/src/interaction/types.ts	G2.1	product	1	1	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/core/src/mansion/effects.ts	G2.1	product	2	2	false	Patient không tạo Mansion bonus	Chỉ chặn UI vẫn để bonus chạy
+packages/core/src/mansion/rules.ts	G2.1	product	1	1	false	Một điều kiện patient cho City/Mansion post activity	Lặp kiểm tra ở từng nơi dễ lệch
+packages/core/src/ntr/invariants.ts	G2.2	product	1	1	false	Chỉ card leader được tồn tại sau Let her go để Follow/Plead dùng được	Chặn Follow ở Let her go; cần chốt nghĩa khác
+packages/core/src/ntr/rules.ts	G2.2	product	1	1	false	Patient và người có call không có encounter route cạnh tranh	Dọn sau khi đã tiêu draw sẽ vi phạm stream
+packages/core/src/trial/items.ts	G2.2	product	6	2	false	Context transient đưa nguy hiểm, quiet Security và Hospital hoạt động vào tick	Quét lại hoặc thêm state lưu đều lớn hơn
+packages/core/src/trial/types.ts	G2.2	product	1	0	false	Optional betrayer trong crime report để gọi đúng tên và cộng hold	Suy đoán từ text không đáng tin
+packages/persistence/src/__tests__/camp-v03.test.ts	G2.2	test	11	4	false	Test/fixture nghiệm thu và hồi quy; tên test ở packet	Không thêm thì thiếu bằng chứng regression
+packages/simulation/src/__tests__/camp-bot-home.test.ts	G2.4	test	32	0	false	Test/fixture nghiệm thu và hồi quy; tên test ở packet	Không thêm thì thiếu bằng chứng regression
+packages/simulation/src/__tests__/camp-calls.test.ts	G2.2	test	162	0	false	Test/fixture nghiệm thu và hồi quy; tên test ở packet	Không thêm thì thiếu bằng chứng regression
+packages/simulation/src/__tests__/camp-home-fixture.ts	G2.1	test	35	0	false	Test/fixture nghiệm thu và hồi quy; tên test ở packet	Không thêm thì thiếu bằng chứng regression
+packages/simulation/src/__tests__/camp-home.test.ts	G2.1	test	180	0	false	Test/fixture nghiệm thu và hồi quy; tên test ở packet	Không thêm thì thiếu bằng chứng regression
+packages/simulation/src/__tests__/camp-leader.test.ts	G2.3	test	89	0	false	Test/fixture nghiệm thu và hồi quy; tên test ở packet	Không thêm thì thiếu bằng chứng regression
+packages/simulation/src/__tests__/camp-recapture.test.ts	G2.2	test	38	0	false	Test/fixture nghiệm thu và hồi quy; tên test ở packet	Không thêm thì thiếu bằng chứng regression
+packages/simulation/src/__tests__/camp-work.test.ts	G2.2	test	5	2	false	Test/fixture nghiệm thu và hồi quy; tên test ở packet	Không thêm thì thiếu bằng chứng regression
+packages/simulation/src/__tests__/guard-bot/commands.ts	G2.4	test	21	3	false	Test/fixture nghiệm thu và hồi quy; tên test ở packet	Không thêm thì thiếu bằng chứng regression
+packages/simulation/src/__tests__/guard-bot/run.ts	G2.4	test	15	3	false	Test/fixture nghiệm thu và hồi quy; tên test ở packet	Không thêm thì thiếu bằng chứng regression
+packages/simulation/src/camp-call.ts	G2.2	product	43	0	false	Tách xử lý Stop/Follow/Inside và meeting không tình dục	Gộp vào camp-command sẽ trộn nhiều trách nhiệm
+packages/simulation/src/camp-command.ts	G2.2	product	9	2	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/simulation/src/camp-home.ts	G2.1	product	76	0	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/simulation/src/camp-leader.ts	G2.3	product	41	0	false	Tách lifecycle leader/quiet/cleanup	Gộp vào camp-week khó rà soát thứ tự
+packages/simulation/src/camp-move.ts	G2.2	product	4	1	false	Clear Haunted dưới20 và gia nhập khi bắt lại hold100	Không sửa thì load hoặc End Week bị EXECUTION_ERROR
+packages/simulation/src/camp-rescue.ts	G2.3	product	3	1	false	Capture đóng plan/call trước meeting; thư joined khi bắt lại100	Dọn muộn sẽ có cuộc gặp với leader trong tù
+packages/simulation/src/camp-week.ts	G2.2	product	20	3	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/simulation/src/character-life-command.ts	G2.1	product	15	2	false	Nối commands, thứ tự tick, reconcile và report tiền sau điều trị	Một dispatcher khác làm lệch transaction hiện tại
+packages/simulation/src/crime-week.ts	G2.2	product	13	5	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/simulation/src/household-week.ts	G2.1	product	4	1	false	Agreed request chữa hold, patient không Intimacy và call được dọn	Bỏ qua request tạo lỗ trong cap5/proof
+packages/simulation/src/mansion-command.ts	G2.1	product	2	1	false	Chặn training của patient ở dispatcher hiện tại	Chỉ chặn đường City vẫn còn đường Mansion
+packages/simulation/src/npc-care-command.ts	G2.1	product	6	4	false	Surgery scar dùng giá/cap/Herbs hiện tại	Tạo command Surgery riêng là subsystem thừa
+packages/simulation/src/npc-interaction-command.ts	G2.1	product	8	1	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/simulation/src/npc-ntr-command.ts	G2.2	product	3	1	false	allow leader UNKNOWN_LANE trước các guard khác; Plead card leader	Không sửa thì Follow tạo card không giải được
+packages/simulation/src/npc-ntr-week.ts	G2.2	product	1	1	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/simulation/src/order-week.ts	G2.3	product	1	0	true	Thuộc gói G2 trong bảng Files của plan	Giữ cách nối hiện tại nhỏ nhất
+packages/simulation/src/tile-trial-week.ts	G2.1	product	1	0	false	Ghi Hospital thực sự được vận hành vào context transient	Kiểm tra đủ staff nhưng thiếu funding có thể vẫn chữa
+packages/ui/src/CharacterLifeCharacters.svelte	Room	product	4	5	false	Room đã được giao riêng: lazy load, visible, retry, focus/tab	Không sửa thì không có chỗ dưới trần first download
+packages/ui/src/CharacterLifeCity.svelte	Room	product	1	1	false	Room đã được giao riêng: lazy load, visible, retry, focus/tab	Không sửa thì không có chỗ dưới trần first download
+packages/ui/src/InsideCity.svelte	Room	product	5	3	false	Room đã được giao riêng: lazy load, visible, retry, focus/tab	Không sửa thì không có chỗ dưới trần first download
+packages/ui/src/lazy-panel.ts	Room	product	2	0	false	Room đã được giao riêng: lazy load, visible, retry, focus/tab	Không sửa thì không có chỗ dưới trần first download
+packages/ui/src/report-labels.ts	G2.2	product	1	1	false	Ba LogAction mới bắt buộc có label để typecheck; đọc từ data	Bỏ label hoặc cast sẽ nới kiểu
+tests/e2e/camp-room.spec.ts	Room	test	92	0	false	Room đã được giao riêng: lazy load, visible, retry, focus/tab	Không sửa thì không có chỗ dưới trần first download

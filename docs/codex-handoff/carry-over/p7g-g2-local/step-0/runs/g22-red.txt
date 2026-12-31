@@ -1,0 +1,198 @@
+UTC 2026-12-31T01:00:50.368Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-calls.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-calls.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts (17 tests | 17 failed) 89ms
+   × announces a call one week ahead and an unopposed meeting changes only the lane and hold 19ms
+   × stop costs one point and prevents the meeting without healing or a lane gain 6ms
+   × follow uses the existing leader confrontation, and allow refuses UNKNOWN_LANE atomically 5ms
+   × no call or call draw for Mansion 5ms
+   × no call or call draw for patient 5ms
+   × no call or call draw for inside 4ms
+   × no call or call draw for no leader 4ms
+   × no call or call draw for first week 4ms
+   × no call or call draw for low hold 4ms
+   × no call or call draw for existing plan 5ms
+   × keeping her inside cancels the call, costs one point and adds three Stress 3ms
+   × inside and call answers refuse an open refusal, no points or a stale log without mutation 3ms
+   × serious raid betrayal kills four instead of two and saves no trained lives 4ms
+   × robbery betrayal takes 150 percent of the normal loss 3ms
+   × danger doubles raid weight and no first-home week betrayal draw is consumed 4ms
+   × a call-produced save loads, and invalid combined call fields refuse 4ms
+   × ordinary NTR never schedules an encounter for the leader, even with his highest lane 3ms
+
+ Test Files  1 failed (1)
+      Tests  17 failed (17)
+   Start at  08:00:50
+   Duration  1.54s (transform 972ms, setup 0ms, import 1.24s, tests 89ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > announces a call one week ahead and an unopposed meeting changes only the lane and hold
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:31
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:28:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > stop costs one point and prevents the meeting without healing or a lane gain
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:31
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:35:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > follow uses the existing leader confrontation, and allow refuses UNKNOWN_LANE atomically
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:31
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:40:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for Mansion
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for patient
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for inside
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for no leader
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for first week
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for low hold
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for existing plan
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:51:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > keeping her inside cancels the call, costs one point and adds three Stress
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:31
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:64:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > inside and call answers refuse an open refusal, no points or a stale log without mutation
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:31
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:72:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > serious raid betrayal kills four instead of two and saves no trained lives
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:31
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:84:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > robbery betrayal takes 150 percent of the normal loss
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:31
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:90:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > danger doubles raid weight and no first-home week betrayal draw is consumed
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:31
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:94:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > a call-produced save loads, and invalid combined call fields refuse
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:31
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:99:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > ordinary NTR never schedules an encounter for the leader, even with his highest lane
+Error: Invalid returned fixture
+ ❯ Module.homeFixture packages/simulation/src/__tests__/camp-home-fixture.ts:21:51
+     19|   s.player.purse.moneyMilli = 100000;
+     20|   const id = s.npcs[0].character.id; takeNpc(s, id); s.camp.held[0].np…
+     21|   if (!core.isCharacterLifeSessionState(s)) throw Error('Invalid retur…
+       |                                                   ^
+     22|   return { s, id };
+     23| }
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:107:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+
+EXIT 1

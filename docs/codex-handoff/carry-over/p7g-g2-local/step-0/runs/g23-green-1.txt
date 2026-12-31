@@ -1,0 +1,32 @@
+UTC 2026-12-31T01:21:40.482Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-leader.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-leader.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-leader.test.ts (16 tests | 1 failed) 497ms
+   × execute answers the card for 16 quiet weeks and round trips 70ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  08:21:41
+   Duration  1.90s (transform 976ms, setup 0ms, import 1.25s, tests 497ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-leader.test.ts > execute answers the card for 16 quiet weeks and round trips
+ReferenceError: NPC_CAMP is not defined
+ ❯ Module.buildItemWeekContext packages/core/src/trial/items.ts:261:138
+
+ ❯ packages/simulation/src/__tests__/camp-leader.test.ts:41:55
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1

@@ -1,0 +1,51 @@
+UTC 2026-12-31T01:06:21.483Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-calls.test.ts --testNamePattern cancels an existing call|closes a pending call
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-calls.test.ts --testNamePattern cancels an existing call|closes a pending call
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts (20 tests | 2 failed | 17 skipped) 67ms
+   × treatment below the call gate cancels an existing call and remains loadable 40ms
+   × MOVE_TO_ROOM closes a pending call without leaving an invalid save 10ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 1 passed | 17 skipped (20)
+   Start at  08:06:22
+   Duration  1.48s (transform 982ms, setup 0ms, import 1.25s, tests 67ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > treatment below the call gate cancels an existing call and remains loadable
+Error: NPC_ACTION: EXECUTION_ERROR
+ ❯ Module.success packages/simulation/src/__tests__/camp-home-fixture.ts:27:61
+     25| }
+     26| export function success(s: core.CharacterLifeSessionState, type: strin…
+     27|   const r = command(s, type, fields); if (!r.success) throw Error(`${t…
+       |                                                             ^
+     28| }
+     29| export const person = (s: core.CharacterLifeSessionState, id: string) …
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:113:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > MOVE_TO_ROOM closes a pending call without leaving an invalid save
+Error: MOVE_TO_ROOM: NOT_A_HOME
+ ❯ Module.success packages/simulation/src/__tests__/camp-home-fixture.ts:27:61
+     25| }
+     26| export function success(s: core.CharacterLifeSessionState, type: strin…
+     27|   const r = command(s, type, fields); if (!r.success) throw Error(`${t…
+       |                                                             ^
+     28| }
+     29| export const person = (s: core.CharacterLifeSessionState, id: string) …
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:118:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+EXIT 1

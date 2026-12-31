@@ -1,0 +1,71 @@
+UTC 2026-12-31T00:50:18.353Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-home.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-home.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts (20 tests | 2 failed) 1508ms
+   × a patient receives no existing NTR event across seeds 83ms
+   × accepting her agreed request treats the hold, but a patient cannot accept it 53ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 18 passed (20)
+   Start at  07:50:22
+   Duration  16.97s (transform 13.37s, setup 0ms, import 14.28s, tests 1.51s, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient receives no existing NTR event across seeds
+AssertionError: seed 13: expected { week: 2, kind: 'harassment', …(4) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "absent": false,
+  "kind": "harassment",
+  "laneId": "strangers",
+  "part": "vagina",
+  "venue": "post",
+  "week": 2,
+}
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:145:58
+    143|   for (let seed = 1; seed <= 40; seed++) {
+    144|     const next = structuredClone(s); runNtrStep(next, { week: 2, seed …
+    145|     expect(target(next, id).ntr.planned, `seed ${seed}`).toBeNull();
+       |                                                          ^
+    146|   }
+    147| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > accepting her agreed request treats the hold, but a patient cannot accept it
+AssertionError: ANSWER_NOTICE: EXECUTION_ERROR: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ done packages/simulation/src/__tests__/camp-home.test.ts:43:100
+     41| }
+     42| function done(s: core.CharacterLifeSessionState, type: string, fields:…
+     43|   const r = act(s, type, fields); expect(r.success, r.success ? type :…
+       |                                                                                                    ^
+     44|   if (!r.success) throw Error(r.error.code); return r.next;
+     45| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:150:20
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+EXIT 1

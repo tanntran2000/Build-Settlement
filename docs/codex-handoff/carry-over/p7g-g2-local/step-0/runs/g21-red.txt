@@ -1,0 +1,285 @@
+UTC 2026-12-31T00:45:04.351Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-home.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-home.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts (17 tests | 17 failed) 108ms
+   × agreed talk treats the hold at once to 79 23ms
+   × agreed gift treats the hold at once to 79 7ms
+   × agreed date treats the hold at once to 77 6ms
+   × agreed intimacy treats the hold at once to 76 6ms
+   × own time is capped at five and Haunted ends immediately below twenty 6ms
+   × a refusal treats nothing and Force is not offered during recovery 6ms
+   × Discipline adds three without using the treatment cap 6ms
+   × Hospital with a medical 50 lead leaves hold 72 6ms
+   × Hospital with a medical 80 lead leaves hold 69 5ms
+   × an operating Hospital requires no NPC lead and a patient keeps her bed and reserved post without its bonus 4ms
+   × level two has two places, the third admission refuses atomically 4ms
+   × unaffordable weekly care treats nobody and takes no partial payment 4ms
+   × a patient refuses date and can still receive Talk and Gift 4ms
+   × a patient refuses intimacy and can still receive Talk and Gift 4ms
+   × a patient cannot be assigned or promoted and a Hospital closure discharges her 4ms
+   × scar surgery uses today price, removes one scar and restores five calculated Beauty 5ms
+   × a command-produced admission round trips and inconsistent Hospital saves are rejected 5ms
+
+ Test Files  1 failed (1)
+      Tests  17 failed (17)
+   Start at  07:45:04
+   Duration  1.56s (transform 971ms, setup 0ms, import 1.23s, tests 108ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > agreed talk treats the hold at once to 79
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > agreed gift treats the hold at once to 79
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > agreed date treats the hold at once to 77
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > agreed intimacy treats the hold at once to 76
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:48:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > own time is capped at five and Haunted ends immediately below twenty
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:55:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a refusal treats nothing and Force is not offered during recovery
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:62:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > Discipline adds three without using the treatment cap
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:71:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > Hospital with a medical 50 lead leaves hold 72
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > Hospital with a medical 80 lead leaves hold 69
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:75:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > an operating Hospital requires no NPC lead and a patient keeps her bed and reserved post without its bonus
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:81:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > level two has two places, the third admission refuses atomically
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:88:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > unaffordable weekly care treats nobody and takes no partial payment
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:97:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient refuses date and can still receive Talk and Gift
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient refuses intimacy and can still receive Talk and Gift
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:103:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient cannot be assigned or promoted and a Hospital closure discharges her
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:110:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > scar surgery uses today price, removes one scar and restores five calculated Beauty
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:116:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a command-produced admission round trips and inconsistent Hospital saves are rejected
+AssertionError: valid returned NPC fixture: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ home packages/simulation/src/__tests__/camp-home.test.ts:32:77
+     30|   n.character.relationshipToPlayer.resentment = 0; n.character.emotion…
+     31|   n.life.lust = 80; n.life.stress = 0; n.household.obedience = 100;
+     32|   expect(core.isCharacterLifeSessionState(s), 'valid returned NPC fixt…
+       |                                                                             ^
+     33|   return { s, id };
+     34| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:123:19
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+
+EXIT 1

@@ -1,0 +1,49 @@
+UTC 2026-12-31T00:54:17.695Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-home.test.ts --testNamePattern cannot start training
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-home.test.ts --testNamePattern cannot start training
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts (23 tests | 1 failed | 22 skipped) 113ms
+   × a patient cannot start training through the Mansion dispatcher 110ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 skipped (23)
+   Start at  07:54:21
+   Duration  9.56s (transform 7.78s, setup 0ms, import 8.57s, tests 113ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient cannot start training through the Mansion dispatcher
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "NPC_BUSY",
++     "code": "TRAINEE_LIMIT",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:170:67
+    168|   let { s, id } = home(); s = done(s, 'ADMIT_NPC', { npcId: id, tileId…
+    169|   const before = JSON.stringify(s);
+    170|   expect(act(s, 'SET_TRAINING', { npcId: id, skill: 'medical' })).toMa…
+       |                                                                   ^
+    171|   expect(JSON.stringify(s)).toBe(before);
+    172| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1

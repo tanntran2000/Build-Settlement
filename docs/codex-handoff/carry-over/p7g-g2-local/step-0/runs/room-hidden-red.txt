@@ -1,0 +1,34 @@
+UTC 2026-12-31T01:52:46.609Z
+HEAD d8183e7281383a04a4aa0614db91cb0298095589
+TREE 3666eb13796023b82eaf39adc9d217a219685f4b (working edits may follow)
+COMMAND npm exec -- playwright test tests/e2e/camp-room.spec.ts --grep brewed while Reports --trace off
+
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests\e2e\camp-room.spec.ts:60:1 › G2 room: a potion brewed while Reports is open waits for City (1.9s)
+
+
+  1) [chromium] › tests\e2e\camp-room.spec.ts:60:1 › G2 room: a potion brewed while Reports is open waits for City 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      74 |   await expect(page.getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })).toBeVisible();
+      75 |   await page.waitForLoadState('networkidle');
+    > 76 |   expect(requests).toBe(0);
+         |                    ^
+      77 |   await go(page, 'city');
+      78 |   await expect(page.getByRole('region', { name: 'Potion inventory', exact: true })).toBeVisible();
+      79 |   expect(requests).toBe(1);
+        at <workspace>\tests\e2e\camp-room.spec.ts:76:20
+
+    Error Context: test-results\camp-room-G2-room-a-potion-77db7-orts-is-open-waits-for-City-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\camp-room.spec.ts:60:1 › G2 room: a potion brewed while Reports is open waits for City 
+(node:22208) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

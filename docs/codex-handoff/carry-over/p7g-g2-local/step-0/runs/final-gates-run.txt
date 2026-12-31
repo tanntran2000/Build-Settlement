@@ -1,0 +1,14 @@
+UTC 2026-12-31T01:39:04.461Z
+HEAD d8183e7281383a04a4aa0614db91cb0298095589
+TREE 3666eb13796023b82eaf39adc9d217a219685f4b (working edits may follow)
+COMMAND node <local-path>
+gate 1 git diff --check origin/main...HEAD: exit 0
+gate 2 npm run lint: exit 0
+gate 3 npm run typecheck: exit 0
+gate 4 npm run check:architecture: exit 0
+gate 5 npm run test:architecture: exit 0
+gate 6 npm test: exit 0
+gate 7 npm run build: exit 0
+first download 248598 B; room to 249000: 402 B
+
+EXIT 0

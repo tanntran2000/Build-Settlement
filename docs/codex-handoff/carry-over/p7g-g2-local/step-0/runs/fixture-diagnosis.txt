@@ -1,0 +1,31 @@
+UTC 2026-12-31T00:45:53.921Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND node <local-path>
+
+  #  <local-path> Files\nodejs\node.exe[10320]: void __cdecl node::contextify::CompileFunctionForCJSLoader(const FunctionCallbackInfo<Value> &) at src\node_contextify.cc:1756
+  #  Assertion failed: args[1]->IsString()
+
+----- Native stack trace -----
+
+ 1: 00007FF77FD76536 node::SetAbortHandler+54
+ 2: 00007FF77FD760E7 node::MultiIsolatePlatform::DisposeIsolate+781383
+ 3: 00007FF77FD933AE node::GetCurrentEnvironment+17982
+ 4: 0000025D4C68F64D 
+
+----- JavaScript stack trace -----
+
+1: wrapSafe (node:internal/modules/cjs/loader:1861:18)
+2: node:internal/modules/cjs/loader:1903:20
+3: <local-path>
+4: node:internal/modules/cjs/loader:1929:14
+5: node:internal/modules/cjs/loader:2060:10
+6: node:internal/modules/cjs/loader:1651:32
+7: node:internal/modules/cjs/loader:1443:12
+8: wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+9: node:internal/modules/cjs/loader:1674:12
+10: require (node:internal/modules/helpers:157:16)
+
+
+
+EXIT 134

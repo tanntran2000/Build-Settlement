@@ -1,0 +1,22 @@
+UTC 2026-12-31T02:00:58.269Z
+HEAD c6045c880bf305c0e4f005a2385cc74265733b6c
+TREE 19ff27ff13263ceee815f8c704a18b4196cc099b (working edits may follow)
+COMMAND node <local-path> 1
+<local-path>
+ if(!C.isCharacterLifeSessionState(s))throw Error('invalid recovery fixture');
+                                      ^
+
+Error: invalid recovery fixture
+    at fixture (<local-path>)
+    at Object.<anonymous> (<local-path>)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.22.1
+
+EXIT 1

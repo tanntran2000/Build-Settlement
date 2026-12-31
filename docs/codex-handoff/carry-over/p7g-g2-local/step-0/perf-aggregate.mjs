@@ -1,0 +1,11 @@
+import {readFileSync,writeFileSync} from 'node:fs';
+import {dirname,join} from 'node:path';
+import {fileURLToPath} from 'node:url';
+import assert from 'node:assert/strict';
+const d=dirname(fileURLToPath(import.meta.url)),lines=readFileSync(join(d,'measurements/performance.tsv'),'utf8').trim().split(/\r?\n/),keys=lines.shift().split('\t'),rows=lines.map(l=>Object.fromEntries(l.split('\t').map((v,i)=>[keys[i],v])));
+const mean=a=>a.reduce((s,n)=>s+n,0)/a.length,main=rows.filter(r=>r.engine==='main'),trial=rows.filter(r=>r.engine==='trial');assert.equal(main.length,10);assert.equal(trial.length,10);assert(rows.every(r=>+r.maxMs<50),'every timed sample below50');
+const pairs=main.map(m=>{const t=trial.find(t=>t.run===m.run);return [+m.run,+m.medianMs,+t.medianMs,+t.medianMs-(+m.medianMs)];});
+writeFileSync(join(d,'measurements/performance-pairs.tsv'),'run\tmainMedianMs\ttrialMedianMs\tdeltaMs\n'+pairs.map(r=>r.join('\t')).join('\n')+'\n');
+const a=mean(main.map(r=>+r.medianMs)),b=mean(trial.map(r=>+r.medianMs)),delta=pairs.map(r=>r[3]);
+const text='mainMeanOfProcessMediansMs\ttrialMeanOfProcessMediansMs\tmeanPairedDeltaMs\tminPairedDeltaMs\tmaxPairedDeltaMs\tmaxTimedSampleMs\ttimedSamples\n'+[a,b,b-a,Math.min(...delta),Math.max(...delta),Math.max(...rows.map(r=>+r.maxMs)),rows.reduce((s,r)=>s+(+r.samples),0)].join('\t')+'\n';
+writeFileSync(join(d,'measurements/performance-summary.tsv'),text);console.log(text);console.log('1200 timed samples below50ms; pair scatter recorded, no claim of zero overhead.');

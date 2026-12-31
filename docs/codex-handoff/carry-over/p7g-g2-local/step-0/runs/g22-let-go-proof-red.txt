@@ -1,0 +1,37 @@
+UTC 2026-12-31T01:11:50.768Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-calls.test.ts --testNamePattern including an open notice
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-calls.test.ts --testNamePattern including an open notice
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts (23 tests | 1 failed | 22 skipped) 61ms
+   × a leader confrontation never permits allow, including an open notice or Let her go 60ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 skipped (23)
+   Start at  08:11:51
+   Duration  1.49s (transform 1.00s, setup 0ms, import 1.27s, tests 61ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > a leader confrontation never permits allow, including an open notice or Let her go
+Error: ANSWER_CALL: EXECUTION_ERROR
+ ❯ Module.success packages/simulation/src/__tests__/camp-home-fixture.ts:27:61
+     25| }
+     26| export function success(s: core.CharacterLifeSessionState, type: strin…
+     27|   const r = command(s, type, fields); if (!r.success) throw Error(`${t…
+       |                                                             ^
+     28| }
+     29| export const person = (s: core.CharacterLifeSessionState, id: string) …
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:140:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1

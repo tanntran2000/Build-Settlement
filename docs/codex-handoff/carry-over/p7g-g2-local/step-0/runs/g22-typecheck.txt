@@ -1,0 +1,67 @@
+UTC 2026-12-31T01:13:33.263Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm run typecheck
+
+> build-settlement@0.1.0 typecheck
+> npm run typecheck:core && npm run typecheck:simulation && npm run typecheck:persistence && npm run typecheck:content && npm run typecheck:ui
+
+
+> build-settlement@0.1.0 typecheck:core
+> tsc -p packages/core/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:simulation
+> tsc -p packages/simulation/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:persistence
+> tsc -p packages/persistence/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:content
+> tsc -p packages/content/tsconfig.json --noEmit
+
+
+> build-settlement@0.1.0 typecheck:ui
+> npm run check --workspace=@haven/ui
+
+
+> @haven/ui@0.1.0 check
+> svelte-check --tsconfig ./tsconfig.json
+
+Loading svelte-check in workspace: <local-path>
+Getting Svelte diagnostics...
+
+<local-path>
+Error: Element implicitly has an 'any' type because expression of type 'LogAction' can't be used to index type '{ readonly campGuard: string; readonly campWord: string; readonly campScout: string; readonly talk: "Talk"; readonly gift: "Gift"; readonly date: "Date"; readonly intimacy: "Intimacy"; ... 10 more ...; readonly persuade: string; }'.
+  Property 'campInside' does not exist on type '{ readonly campGuard: string; readonly campWord: string; readonly campScout: string; readonly talk: "Talk"; readonly gift: "Gift"; readonly date: "Date"; readonly intimacy: "Intimacy"; ... 10 more ...; readonly persuade: string; }'. 
+  const actions = (context?.entries ?? []).filter(row => row.action === 'goOut' || row.action === 'visit' || row.action === 'persuade')
+    .map(row => INTERACTION_LABELS[row.action] + (row.npcId ? ' · ' + (names.get(row.npcId) ?? row.npcId) : '') + (row.action === 'goOut' ? '' : ' · ' + INTERACTION_OUTCOMES[row.outcome]));
+  const counts = new Map<string, number>();
+
+<local-path>
+Error: Element implicitly has an 'any' type because expression of type '"intimacy" | "talk" | "gift" | "date" | "praise" | "discipline" | "orderRest" | "request" | "ntrChoose" | "bathe" | "sceneFollow" | "goOut" | "visit" | "persuade" | "campGuard" | ... 4 more ... | "campCallFollow"' can't be used to index type '{ readonly campGuard: string; readonly campWord: string; readonly campScout: string; readonly talk: "Talk"; readonly gift: "Gift"; readonly date: "Date"; readonly intimacy: "Intimacy"; ... 10 more ...; readonly persuade: string; }'.
+  Property 'campInside' does not exist on type '{ readonly campGuard: string; readonly campWord: string; readonly campScout: string; readonly talk: "Talk"; readonly gift: "Gift"; readonly date: "Date"; readonly intimacy: "Intimacy"; ... 10 more ...; readonly persuade: string; }'. 
+  };
+  for (const row of report.interactions?.actions ?? []) if (row.action !== 'training') add(row.npcId, INTERACTION_LABELS[row.action] + ' · ' + INTERACTION_OUTCOMES[row.outcome]);
+  for (const id of report.interactions?.requests ?? []) add(id, 'Request made');
+
+<local-path>
+Error: Element implicitly has an 'any' type because expression of type 'LogAction' can't be used to index type '{ readonly campGuard: string; readonly campWord: string; readonly campScout: string; readonly talk: "Talk"; readonly gift: "Gift"; readonly date: "Date"; readonly intimacy: "Intimacy"; ... 10 more ...; readonly persuade: string; }'.
+  Property 'campInside' does not exist on type '{ readonly campGuard: string; readonly campWord: string; readonly campScout: string; readonly talk: "Talk"; readonly gift: "Gift"; readonly date: "Date"; readonly intimacy: "Intimacy"; ... 10 more ...; readonly persuade: string; }'. (ts)
+      <div id="life-actions-tip" role="tooltip" bind:this={actionsTip}>
+        {#if storageSession.player.actions.entries.length}<ul>{#each storageSession.player.actions.entries as entry}<li>{INTERACTION_LABELS[entry.action]}{entry.npcId ? ' · ' + (storageSession.npcs.find(npc => npc.character.id === entry.npcId)?.character.name ?? 'Unknown NPC') : ''} · {INTERACTION_OUTCOMES[entry.outcome]}</li>{/each}</ul>{:else}<p>No actions used this week.</p>{/if}
+      </div>
+
+====================================
+svelte-check found 3 errors and 0 warnings in 2 files
+npm error Lifecycle script `check` failed with error:
+npm error code 1
+npm error path <workspace>\packages\ui
+npm error workspace @haven/ui@0.1.0
+npm error location <workspace>\packages\ui
+npm error command failed
+npm error command <local-path> /d /s /c svelte-check --tsconfig ./tsconfig.json
+
+EXIT 1

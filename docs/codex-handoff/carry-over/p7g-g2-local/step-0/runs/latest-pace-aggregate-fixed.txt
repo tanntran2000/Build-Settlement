@@ -1,0 +1,24 @@
+UTC 2026-12-31T02:41:19.002Z
+HEAD fabff80dbb34ac8d357396f37de19501cee762a8
+TREE 228867cb10188a49f64c48da2237c1e000d5378c (working edits may follow)
+COMMAND node <local-path>
+node:internal/modules/run_main:107
+    triggerUncaughtException(
+    ^
+
+AssertionError [ERR_ASSERTION]: pace failure own
+    at <local-path>
+    at ModuleJob.run (node:internal/modules/esm/module_job:561:25)
+    at async node:internal/modules/esm/loader:647:26
+    at async asyncRunEntryPointWithESMLoader (node:internal/modules/run_main:101:5) {
+  generatedMessage: false,
+  code: 'ERR_ASSERTION',
+  actual: false,
+  expected: true,
+  operator: '==',
+  diff: 'simple'
+}
+
+Node.js v24.22.1
+
+EXIT 1

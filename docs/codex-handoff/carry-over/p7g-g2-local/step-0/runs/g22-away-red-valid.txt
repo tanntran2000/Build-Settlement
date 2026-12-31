@@ -1,0 +1,46 @@
+UTC 2026-12-31T01:10:31.051Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-calls.test.ts --testNamePattern leading the attack is away
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-calls.test.ts --testNamePattern leading the attack is away
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts (23 tests | 1 failed | 22 skipped) 49ms
+   × a recovered NPC leading the attack is away from calls and betrayal that week 48ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 skipped (23)
+   Start at  08:10:31
+   Duration  1.80s (transform 1.21s, setup 0ms, import 1.54s, tests 49ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > a recovered NPC leading the attack is away from calls and betrayal that week
+AssertionError: expected { npcId: 'npc_w1_guild_0', week: 2 } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "npcId": "npc_w1_guild_0",
+  "week": 2,
+}
+
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:143:26
+    141|   const { s, id } = called(); takeNpc(s, s.npcs.find(n => n.character.…
+    142|   const next = success(s, 'CAMP_ANSWER', { answer: { kind: 'attack', g…
+    143|   expect(next.camp.call).toBeNull();
+       |                          ^
+    144|   expect(core.buildItemWeekContext(next).campDangerous ?? []).toEqual(…
+    145| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1

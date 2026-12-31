@@ -1,0 +1,34 @@
+UTC 2026-12-31T01:51:13.584Z
+HEAD d8183e7281383a04a4aa0614db91cb0298095589
+TREE 3666eb13796023b82eaf39adc9d217a219685f4b (working edits may follow)
+COMMAND npm exec -- playwright test tests/e2e/camp-room.spec.ts --grep imported potion inventory --trace off
+
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests\e2e\camp-room.spec.ts:59:1 › G2 room: an imported potion inventory waits until City is opened (9.8s)
+
+
+  1) [chromium] › tests\e2e\camp-room.spec.ts:59:1 › G2 room: an imported potion inventory waits until City is opened 
+
+    Error: expect(received).toBe(expected) // Object.is equality
+
+    Expected: 0
+    Received: 1
+
+      63 |   page.on('request', request => { if (/\/PotionPanel-[^/]+\.js$/.test(request.url())) requests++; });
+      64 |   await page.goto('/'); await importLife(page, s); await page.waitForLoadState('networkidle');
+    > 65 |   expect(requests).toBe(0);
+         |                    ^
+      66 |   await go(page, 'city');
+      67 |   await expect(page.getByRole('region', { name: 'Potion inventory', exact: true })).toBeVisible();
+      68 |   expect(requests).toBe(1);
+        at <workspace>\tests\e2e\camp-room.spec.ts:65:20
+
+    Error Context: test-results\camp-room-G2-room-an-impor-f83f7--waits-until-City-is-opened-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\camp-room.spec.ts:59:1 › G2 room: an imported potion inventory waits until City is opened 
+(node:12864) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

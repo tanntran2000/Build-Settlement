@@ -1,0 +1,19 @@
+UTC 2026-12-31T01:55:44.687Z
+HEAD d8183e7281383a04a4aa0614db91cb0298095589
+TREE 3666eb13796023b82eaf39adc9d217a219685f4b (working edits may follow)
+COMMAND npm exec -- playwright test tests/e2e/camp-room.spec.ts --trace off
+
+Running 6 tests using 1 worker
+
+  ok 1 [chromium] › tests\e2e\camp-room.spec.ts:7:1 › G2 room: character and potion panels have separate deferred files (9ms)
+  ok 2 [chromium] › tests\e2e\camp-room.spec.ts:17:1 › G2 room: delayed character load keeps keyboard focus and the selected area survives navigation (899ms)
+  ok 3 [chromium] › tests\e2e\camp-room.spec.ts:41:1 › G2 room: potion services load on opening and Brew survives a view switch (1.2s)
+  ok 4 [chromium] › tests\e2e\camp-room.spec.ts:60:1 › G2 room: a potion brewed while Reports is open waits for City (1.7s)
+  ok 5 [chromium] › tests\e2e\camp-room.spec.ts:82:28 › G2 room: failed CharacterProfile offers retry (533ms)
+  ok 6 [chromium] › tests\e2e\camp-room.spec.ts:82:28 › G2 room: failed PotionPanel offers retry (561ms)
+
+  6 passed (10.1s)
+(node:28684) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 0

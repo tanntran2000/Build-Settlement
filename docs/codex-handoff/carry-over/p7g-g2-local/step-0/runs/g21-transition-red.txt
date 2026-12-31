@@ -1,0 +1,63 @@
+UTC 2026-12-31T00:51:39.688Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-home.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-home.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts (22 tests | 2 failed) 391ms
+   × a mistreated captive returned below twenty is no longer Haunted 11ms
+   × a patient End Week succeeds and its result remains loadable 28ms
+
+ Test Files  1 failed (1)
+      Tests  2 failed | 20 passed (22)
+   Start at  07:51:40
+   Duration  2.11s (transform 1.16s, setup 0ms, import 1.49s, tests 391ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a mistreated captive returned below twenty is no longer Haunted
+AssertionError: expected true to be false // Object.is equality
+
+- Expected
++ Received
+
+- false
++ true
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:158:42
+    156|   const { s, id } = home(10); takeNpc(s, id); s.camp.held[0].mistreate…
+    157|   returnNpc(s, id, null);
+    158|   expect(target(s, id).raiders!.haunted).toBe(false);
+       |                                          ^
+    159|   expect(core.isCharacterLifeSessionState(s)).toBe(true);
+    160| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient End Week succeeds and its result remains loadable
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:164:50
+    162|   let { s, id } = home(); s = done(s, 'ADMIT_NPC', { npcId: id, tileId…
+    163|   const next = done(s, 'END_WEEK', { expectedWeek: s.city.world.week }…
+    164|   expect(core.isCharacterLifeSessionState(next)).toBe(true);
+       |                                                  ^
+    165|   const save = serializeCharacterLifeSave(done(next, 'NEXT_WEEK')); ex…
+    166| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+EXIT 1

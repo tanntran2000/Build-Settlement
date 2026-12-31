@@ -1,0 +1,89 @@
+UTC 2026-12-31T01:26:56.467Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-bot-home.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-bot-home.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-bot-home.test.ts (4 tests | 4 failed) 50ms
+   × the prepared start has two home recoveries, a full Hospital and mixed guards and soldiers 23ms
+   × EXECUTION_ERROR ends preparedCamp=false immediately as a violation 7ms
+   × EXECUTION_ERROR ends preparedCamp=true immediately as a violation 10ms
+   × the camp pool can lead, mix the force, sell joined returns and use admission 10ms
+
+ Test Files  1 failed (1)
+      Tests  4 failed (4)
+   Start at  08:26:57
+   Duration  1.51s (transform 1.01s, setup 0ms, import 1.29s, tests 50ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-bot-home.test.ts > the prepared start has two home recoveries, a full Hospital and mixed guards and soldiers
+AssertionError: expected [] to have a length of 2 but got +0
+
+- Expected
++ Received
+
+- 2
++ 0
+
+ ❯ packages/simulation/src/__tests__/camp-bot-home.test.ts:9:109
+      7|   const s = startSession({ seed: 42, difficulty: 'normal', weeks: 20, …
+      8|   expect(s.camp.held).toHaveLength(1);
+      9|   expect(s.npcs.filter(n => n.raiders && n.raiders.homeWeek === s.city…
+       |                                                                                                             ^
+     10|   const hospital = s.city.tiles.find(t => t.building?.typeId === 'hosp…
+     11|   expect(hospital).toBeDefined(); expect(hospital.building!.workers).t…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-bot-home.test.ts > EXECUTION_ERROR ends preparedCamp=false immediately as a violation
+ FAIL  packages/simulation/src/__tests__/camp-bot-home.test.ts > EXECUTION_ERROR ends preparedCamp=true immediately as a violation
+AssertionError: expected null to deeply equal { property: 'P6', step: 1, …(1) }
+
+- Expected:
+{
+  "message": "Command returned EXECUTION_ERROR.",
+  "property": "P6",
+  "step": 1,
+}
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/camp-bot-home.test.ts:20:23
+     18|     execute: () => ({ success: false, error: { code: 'EXECUTION_ERROR'…
+     19|   });
+     20|   expect(out.failure).toEqual({ property: 'P6', step: 1, message: 'Com…
+       |                       ^
+     21|   expect(out.commands).toHaveLength(1);
+     22| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-bot-home.test.ts > the camp pool can lead, mix the force, sell joined returns and use admission
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/camp-bot-home.test.ts:28:47
+     26|   const rows = Array.from({ length: 1000 }, () => drawCampCommand(s, r…
+     27|   const attacks = rows.filter(r => r.type === 'CAMP_ANSWER' && (r.answ…
+     28|   expect(attacks.some(a => a.npcId !== null)).toBe(true);
+       |                                               ^
+     29|   expect(attacks.some(a => a.guards > 0 && a.soldiers > 0)).toBe(true);
+     30|   expect(attacks.some(a => a.sell.length > 0)).toBe(true);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+
+EXIT 1

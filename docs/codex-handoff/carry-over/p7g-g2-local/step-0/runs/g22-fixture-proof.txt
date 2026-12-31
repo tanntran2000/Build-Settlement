@@ -1,0 +1,34 @@
+UTC 2026-12-31T01:01:39.317Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND node <local-path>
+initial city true npcs true camp true session true
+hospital city false npcs true camp true session false
+staff luminaries classes {
+  free: 55,
+  makers: { common: 20, elite: 0 },
+  luminaries: { common: 12, elite: 0 },
+  merchants: { common: 13, elite: 0 },
+  bound: { free: 0, makers: 0, luminaries: 0, merchants: 0 }
+} workers 4
+SET_WORKERS {
+  code: 'INVALID_PLAN',
+  message: 'The action exceeds building capacity or the shared workforce pool.'
+}
+<local-path>
+  if (!r.success) throw Error(raw.type+': '+r.error.code); guards = r.next;
+                  ^
+
+Error: UPGRADE: INSUFFICIENT_RESOURCES
+    at Object.<anonymous> (<local-path>)
+    at Module._compile (node:internal/modules/cjs/loader:1929:14)
+    at Object..js (node:internal/modules/cjs/loader:2060:10)
+    at Module.load (node:internal/modules/cjs/loader:1651:32)
+    at Module._load (node:internal/modules/cjs/loader:1443:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:261:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.22.1
+
+EXIT 1

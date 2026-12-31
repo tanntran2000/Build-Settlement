@@ -1,0 +1,268 @@
+UTC 2026-12-31T01:01:39.649Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-calls.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-calls.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts (17 tests | 16 failed) 152ms
+   × announces a call one week ahead and an unopposed meeting changes only the lane and hold 34ms
+   × stop costs one point and prevents the meeting without healing or a lane gain 10ms
+   × follow uses the existing leader confrontation, and allow refuses UNKNOWN_LANE atomically 8ms
+   × no call or call draw for Mansion 10ms
+   × no call or call draw for patient 6ms
+   × no call or call draw for inside 6ms
+   × no call or call draw for no leader 6ms
+   × no call or call draw for first week 5ms
+   × no call or call draw for low hold 5ms
+   × no call or call draw for existing plan 4ms
+   × keeping her inside cancels the call, costs one point and adds three Stress 5ms
+   × inside and call answers refuse an open refusal, no points or a stale log without mutation 5ms
+   × serious raid betrayal kills four instead of two and saves no trained lives 5ms
+   × robbery betrayal takes 150 percent of the normal loss 5ms
+   × danger doubles raid weight and no first-home week betrayal draw is consumed 6ms
+   × a call-produced save loads, and invalid combined call fields refuse 5ms
+
+ Test Files  1 failed (1)
+      Tests  16 failed | 1 passed (17)
+   Start at  08:01:40
+   Duration  1.61s (transform 996ms, setup 0ms, import 1.27s, tests 152ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 16 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > announces a call one week ahead and an unopposed meeting changes only the lane and hold
+AssertionError: expected null to deeply equal { npcId: 'npc_w1_guild_0', week: 2 }
+
+- Expected:
+{
+  "npcId": "npc_w1_guild_0",
+  "week": 2,
+}
+
++ Received:
+null
+
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:86
+     17| beforeEach(() => { rolls.salts = []; rolls.value = 0; });
+     18| const privateState = (n: core.WorldNpc) => structuredClone({ lust: n.l…
+     19| function called() { const f = homeFixture(); advanceCamp(f.s); expect(…
+       |                                                                                      ^
+     20| function crime(s: core.CharacterLifeSessionState, pick: number) {
+     21|   s.city.society!.order.crime = 50;
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:28:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > stop costs one point and prevents the meeting without healing or a lane gain
+AssertionError: expected null to deeply equal { npcId: 'npc_w1_guild_0', week: 2 }
+
+- Expected:
+{
+  "npcId": "npc_w1_guild_0",
+  "week": 2,
+}
+
++ Received:
+null
+
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:86
+     17| beforeEach(() => { rolls.salts = []; rolls.value = 0; });
+     18| const privateState = (n: core.WorldNpc) => structuredClone({ lust: n.l…
+     19| function called() { const f = homeFixture(); advanceCamp(f.s); expect(…
+       |                                                                                      ^
+     20| function crime(s: core.CharacterLifeSessionState, pick: number) {
+     21|   s.city.society!.order.crime = 50;
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:35:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > follow uses the existing leader confrontation, and allow refuses UNKNOWN_LANE atomically
+AssertionError: expected null to deeply equal { npcId: 'npc_w1_guild_0', week: 2 }
+
+- Expected:
+{
+  "npcId": "npc_w1_guild_0",
+  "week": 2,
+}
+
++ Received:
+null
+
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:86
+     17| beforeEach(() => { rolls.salts = []; rolls.value = 0; });
+     18| const privateState = (n: core.WorldNpc) => structuredClone({ lust: n.l…
+     19| function called() { const f = homeFixture(); advanceCamp(f.s); expect(…
+       |                                                                                      ^
+     20| function crime(s: core.CharacterLifeSessionState, pick: number) {
+     21|   s.city.society!.order.crime = 50;
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:40:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for Mansion
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for patient
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for inside
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for no leader
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for first week
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for low hold
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > no call or call draw for existing plan
+AssertionError: expected undefined to be type of 'function'
+
+Expected: "function"
+Received: "undefined"
+
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:59:60
+     57|   if (mode === 'low hold') n.raiders!.hold = 19;
+     58|   if (mode === 'existing plan') n.ntr.planned = { week: 2, kind: 'hara…
+     59|   const fn = Reflect.get(core, 'planCampCall'); expect(fn).toBeTypeOf(…
+       |                                                            ^
+     60|   if (fn) expect(fn(s, 2, 42)).toBeNull();
+     61|   expect(rolls.salts).toEqual([]);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > keeping her inside cancels the call, costs one point and adds three Stress
+AssertionError: expected null to deeply equal { npcId: 'npc_w1_guild_0', week: 2 }
+
+- Expected:
+{
+  "npcId": "npc_w1_guild_0",
+  "week": 2,
+}
+
++ Received:
+null
+
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:86
+     17| beforeEach(() => { rolls.salts = []; rolls.value = 0; });
+     18| const privateState = (n: core.WorldNpc) => structuredClone({ lust: n.l…
+     19| function called() { const f = homeFixture(); advanceCamp(f.s); expect(…
+       |                                                                                      ^
+     20| function crime(s: core.CharacterLifeSessionState, pick: number) {
+     21|   s.city.society!.order.crime = 50;
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:64:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > inside and call answers refuse an open refusal, no points or a stale log without mutation
+AssertionError: expected null to deeply equal { npcId: 'npc_w1_guild_0', week: 2 }
+
+- Expected:
+{
+  "npcId": "npc_w1_guild_0",
+  "week": 2,
+}
+
++ Received:
+null
+
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:86
+     17| beforeEach(() => { rolls.salts = []; rolls.value = 0; });
+     18| const privateState = (n: core.WorldNpc) => structuredClone({ lust: n.l…
+     19| function called() { const f = homeFixture(); advanceCamp(f.s); expect(…
+       |                                                                                      ^
+     20| function crime(s: core.CharacterLifeSessionState, pick: number) {
+     21|   s.city.society!.order.crime = 50;
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:72:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > serious raid betrayal kills four instead of two and saves no trained lives
+AssertionError: expected null to deeply equal { npcId: 'npc_w1_guild_0', week: 2 }
+
+- Expected:
+{
+  "npcId": "npc_w1_guild_0",
+  "week": 2,
+}
+
++ Received:
+null
+
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:86
+     17| beforeEach(() => { rolls.salts = []; rolls.value = 0; });
+     18| const privateState = (n: core.WorldNpc) => structuredClone({ lust: n.l…
+     19| function called() { const f = homeFixture(); advanceCamp(f.s); expect(…
+       |                                                                                      ^
+     20| function crime(s: core.CharacterLifeSessionState, pick: number) {
+     21|   s.city.society!.order.crime = 50;
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:84:23
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > robbery betrayal takes 150 percent of the normal loss
+AssertionError: expected null to deeply equal { npcId: 'npc_w1_guild_0', week: 2 }
+
+- Expected:
+{
+  "npcId": "npc_w1_guild_0",
+  "week": 2,
+}
+
++ Received:
+null
+
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:86
+     17| beforeEach(() => { rolls.salts = []; rolls.value = 0; });
+     18| const privateState = (n: core.WorldNpc) => structuredClone({ lust: n.l…
+     19| function called() { const f = homeFixture(); advanceCamp(f.s); expect(…
+       |                                                                                      ^
+     20| function crime(s: core.CharacterLifeSessionState, pick: number) {
+     21|   s.city.society!.order.crime = 50;
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:90:17
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > danger doubles raid weight and no first-home week betrayal draw is consumed
+AssertionError: expected null to deeply equal { npcId: 'npc_w1_guild_0', week: 2 }
+
+- Expected:
+{
+  "npcId": "npc_w1_guild_0",
+  "week": 2,
+}
+
++ Received:
+null
+
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:86
+     17| beforeEach(() => { rolls.salts = []; rolls.value = 0; });
+     18| const privateState = (n: core.WorldNpc) => structuredClone({ lust: n.l…
+     19| function called() { const f = homeFixture(); advanceCamp(f.s); expect(…
+       |                                                                                      ^
+     20| function crime(s: core.CharacterLifeSessionState, pick: number) {
+     21|   s.city.society!.order.crime = 50;
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:94:13
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/16]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > a call-produced save loads, and invalid combined call fields refuse
+AssertionError: expected null to deeply equal { npcId: 'npc_w1_guild_0', week: 2 }
+
+- Expected:
+{
+  "npcId": "npc_w1_guild_0",
+  "week": 2,
+}
+
++ Received:
+null
+
+ ❯ called packages/simulation/src/__tests__/camp-calls.test.ts:19:86
+     17| beforeEach(() => { rolls.salts = []; rolls.value = 0; });
+     18| const privateState = (n: core.WorldNpc) => structuredClone({ lust: n.l…
+     19| function called() { const f = homeFixture(); advanceCamp(f.s); expect(…
+       |                                                                                      ^
+     20| function crime(s: core.CharacterLifeSessionState, pick: number) {
+     21|   s.city.society!.order.crime = 50;
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:99:21
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/16]⎯
+
+
+EXIT 1

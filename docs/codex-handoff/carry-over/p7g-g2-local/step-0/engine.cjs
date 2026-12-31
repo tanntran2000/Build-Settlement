@@ -1,0 +1,10 @@
+const { createRequire } = require('node:module');
+const { resolve } = require('node:path');
+const root = process.cwd();
+const projectRequire = createRequire(resolve(root, 'package.json'));
+const { buildSync } = projectRequire('esbuild');
+const result = buildSync({ stdin: { contents: `export * from './packages/core/src/index.ts'; export * from './packages/simulation/src/index.ts'; export * from './packages/persistence/src/index.ts'; export * from './packages/core/src/__tests__/helpers/npcs.ts';`, resolveDir: root, loader: 'ts' }, bundle: true, format: 'cjs', platform: 'node', write: false, logLevel: 'silent' });
+const Module = require('node:module');
+const output = new Module(resolve(root, 'g2-engine.cjs')); output.filename = resolve(root, 'g2-engine.cjs'); output.paths = module.paths;
+output._compile(result.outputFiles[0].text, output.filename);
+module.exports = output.exports;

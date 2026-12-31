@@ -1,0 +1,35 @@
+UTC 2026-12-31T00:40:22.513Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm exec -- playwright test tests/e2e/camp-room.spec.ts --grep separate deferred --trace off
+
+Running 1 test using 1 worker
+
+  x  1 [chromium] › tests\e2e\camp-room.spec.ts:6:1 › G2 room: character and potion panels have separate deferred files (7ms)
+
+
+  1) [chromium] › tests\e2e\camp-room.spec.ts:6:1 › G2 room: character and potion panels have separate deferred files 
+
+    Error: CharacterProfile owns a deferred chunk
+
+    expect(received).toBeDefined()
+
+    Received: undefined
+
+       9 |   for (const name of panels) {
+      10 |     const file = files.find(file => file.startsWith(`${name}-`) && file.endsWith('.js'));
+    > 11 |     expect(file, `${name} owns a deferred chunk`).toBeDefined();
+         |                                                   ^
+      12 |     expect(html).not.toContain(file);
+      13 |   }
+      14 | });
+        at <workspace>\tests\e2e\camp-room.spec.ts:11:51
+
+    Error Context: test-results\camp-room-G2-room-characte-e8fd6-ave-separate-deferred-files-chromium\error-context.md
+
+  1 failed
+    [chromium] › tests\e2e\camp-room.spec.ts:6:1 › G2 room: character and potion panels have separate deferred files 
+(node:24444) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+
+EXIT 1

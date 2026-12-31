@@ -1,0 +1,49 @@
+UTC 2026-12-31T01:11:05.825Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-calls.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-calls.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts (23 tests | 1 failed) 315ms
+   × a leader confrontation never permits allow, including an open notice or Let her go 25ms
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 22 passed (23)
+   Start at  08:11:06
+   Duration  1.89s (transform 1.08s, setup 0ms, import 1.38s, tests 315ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-calls.test.ts > a leader confrontation never permits allow, including an open notice or Let her go
+AssertionError: expected { success: false, error: { …(2) } } to match object { success: false, …(1) }
+(1 matching property omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "error": {
+-     "code": "UNKNOWN_LANE",
++     "code": "INVALID_STATE",
+    },
+    "success": false,
+  }
+
+ ❯ packages/simulation/src/__tests__/camp-calls.test.ts:136:101
+    134|     const next = structuredClone(followed);
+    135|     if (mode === 'request') person(next, id).household.notice = 'reque…
+    136|     expect(command(next, 'NTR_CONFRONT', { npcId: id, confrontationId:…
+       |                                                                                                     ^
+    137|     expect(command(next, 'NTR_CONFRONT', { npcId: id, confrontationId:…
+    138|   }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+EXIT 1

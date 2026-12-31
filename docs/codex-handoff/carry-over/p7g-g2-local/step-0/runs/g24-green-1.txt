@@ -1,0 +1,99 @@
+UTC 2026-12-31T01:28:21.230Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-bot-home.test.ts packages/simulation/src/__tests__/camp-guard-bot.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-bot-home.test.ts packages/simulation/src/__tests__/camp-guard-bot.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-bot-home.test.ts (4 tests | 1 failed) 54ms
+   × the prepared start has two home recoveries, a full Hospital and mixed guards and soldiers 24ms
+ ❯ packages/simulation/src/__tests__/camp-guard-bot.test.ts (4 tests | 3 failed) 113ms
+   × GUARD_BOT_CAMP starts with one captive, a staffed Barracks and the switch enabled 24ms
+   × the prepared camp bot completes twenty weeks with the extended invariants 44ms
+   × reports rescue losses as facts for conservation and observation 6ms
+
+ Test Files  2 failed (2)
+      Tests  4 failed | 4 passed (8)
+   Start at  08:28:21
+   Duration  1.62s (transform 2.04s, setup 0ms, import 2.67s, tests 166ms, environment 0ms)
+
+stderr | packages/simulation/src/__tests__/camp-guard-bot.test.ts > the prepared camp bot completes twenty weeks with the extended invariants
+GUARD_BOT_REPLAY {"version":1,"seed":1,"difficulty":"normal","weeks":20,"preparedCamp":true,"commands":[{"type":"BUILD_DEEP_SHAFT","expectedRevision":0,"tileId":"field-1"},{"type":"SELL_FURNITURE","expectedRevision":0,"roomId":"room-1","furnitureId":"missing-furniture"},{"type":"CAMP_ANSWER","expectedRevision":0,"answer":{"kind":"scout"}},{"type":"CAMP_ANSWER","expectedRevision":0,"answer":{"kind":"attack","guards":4,"soldiers":4,"npcId":"npc_w1_guild_1","sell":[]}},{"type":"SET_WORKERS","expectedRevision":0,"tileId":"plain-1","workers":2},{"type":"SELL_FURNITURE","expectedRevision":0,"roomId":"room-1","furnitureId":"missing-furniture"},{"type":"BATHE","expectedRevision":0},{"type":"ADMIT_NPC","expectedRevision":0,"npcId":"npc_w1_guild_2","tileId":"service-2"},{"type":"ASSIGN_NPC","expectedRevision":0,"npcId":"npc_w1_guild_2","tileId":"service-2"},{"type":"UPGRADE_ROOM","expectedRevision":null,"roomId":"room-2"},{"type":"ANSWER_SCENE","expectedRevision":0,"answer":"ask"},{"type":"ASSIGN_NPC","expectedRevision":0,"npcId":"npc_w1_guild_2","tileId":"field-1"},{"type":"END_WEEK","expectedRevision":0,"expectedWeek":1},{"type":"END_WEEK","expectedRevision":0,"expectedWeek":1},{"type":"END_WEEK","expectedRevision":0,"expectedWeek":1}],"failingStep":15,"property":"P6","message":"Forced END_WEEK did not advance after 3 attempts.","saveHashBefore":"d4092d49329fef9d22053259cb3c1a9d510f21f9d0e469809f7ad34ebb2aca9f"}
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-bot-home.test.ts > the prepared start has two home recoveries, a full Hospital and mixed guards and soldiers
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/camp-bot-home.test.ts:13:47
+     11|   expect(hospital).toBeDefined(); expect(hospital.building!.workers).t…
+     12|   const g = core.barracksCounts(s.city, 'service-1'); expect(g.guards)…
+     13|   expect(core.isCharacterLifeSessionState(s)).toBe(true);
+       |                                               ^
+     14| });
+     15| it.each([false, true])('EXECUTION_ERROR ends preparedCamp=%s immediate…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-guard-bot.test.ts > GUARD_BOT_CAMP starts with one captive, a staffed Barracks and the switch enabled
+AssertionError: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ packages/simulation/src/__tests__/camp-guard-bot.test.ts:14:47
+     12|   expect(core.NPC_CAMP.enabled).toBe(true);expect(s.camp.held).toHaveL…
+     13|   expect(s.city.tiles.some(t=>t.building?.typeId==='military-barracks'…
+     14|   expect(core.isCharacterLifeSessionState(s)).toBe(true);
+       |                                               ^
+     15| });
+     16| it('keeps the ordinary command pool free of camp draws',()=>{
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-guard-bot.test.ts > the prepared camp bot completes twenty weeks with the extended invariants
+AssertionError: expected { property: 'P6', step: 15, …(1) } to be null
+
+- Expected:
+null
+
++ Received:
+{
+  "message": "Forced END_WEEK did not advance after 3 attempts.",
+  "property": "P6",
+  "step": 15,
+}
+
+ ❯ packages/simulation/src/__tests__/camp-guard-bot.test.ts:21:120
+     19| });
+     20| it('the prepared camp bot completes twenty weeks with the extended inv…
+     21|   vi.stubEnv('GUARD_BOT_CAMP','1');const result=runGuard({seed:1,diffi…
+       |                                                                                                                        ^
+     22|   expect(result.coverage.CAMP_ANSWER.tried).toBeGreaterThan(0);
+     23| },20_000);
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/4]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-guard-bot.test.ts > reports rescue losses as facts for conservation and observation
+Error: World session is invalid; nothing was changed.
+ ❯ packages/simulation/src/__tests__/camp-guard-bot.test.ts:26:178
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/4]⎯
+
+
+EXIT 1

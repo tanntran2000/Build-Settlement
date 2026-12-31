@@ -1,0 +1,349 @@
+UTC 2026-12-31T00:46:24.612Z
+HEAD e7391919c1433bbe0f2f6e55b4f3d56c31b1d022
+TREE e1d58980af0192a549f66c28a359b6a7f415fbbb (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-home.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-home.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts (17 tests | 17 failed) 196ms
+   × agreed talk treats the hold at once to 79 35ms
+   × agreed gift treats the hold at once to 79 13ms
+   × agreed date treats the hold at once to 77 13ms
+   × agreed intimacy treats the hold at once to 76 14ms
+   × own time is capped at five and Haunted ends immediately below twenty 26ms
+   × a refusal treats nothing and Force is not offered during recovery 17ms
+   × Discipline adds three without using the treatment cap 10ms
+   × Hospital with a medical 50 lead leaves hold 72 8ms
+   × Hospital with a medical 80 lead leaves hold 69 7ms
+   × an operating Hospital requires no NPC lead and a patient keeps her bed and reserved post without its bonus 6ms
+   × level two has two places, the third admission refuses atomically 7ms
+   × unaffordable weekly care treats nobody and takes no partial payment 8ms
+   × a patient refuses date and can still receive Talk and Gift 6ms
+   × a patient refuses intimacy and can still receive Talk and Gift 6ms
+   × a patient cannot be assigned or promoted and a Hospital closure discharges her 6ms
+   × scar surgery uses today price, removes one scar and restores five calculated Beauty 6ms
+   × a command-produced admission round trips and inconsistent Hospital saves are rejected 7ms
+
+ Test Files  1 failed (1)
+      Tests  17 failed (17)
+   Start at  07:46:25
+   Duration  1.63s (transform 957ms, setup 0ms, import 1.22s, tests 196ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯ Failed Tests 17 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > agreed talk treats the hold at once to 79
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > agreed gift treats the hold at once to 79
+AssertionError: expected { hold: 80, haunted: true, …(6) } to match object { hold: 79, healed: 1 }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "healed": 1,
+-   "hold": 79,
++   "healed": 0,
++   "hold": 80,
+  }
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:55:36
+     53|   const item = { id: s.city.society!.items.nextItemId++, defId: 'commo…
+     54|   const next = done(s, 'NPC_ACTION', { npcId: id, action, ...(action =…
+     55|   expect(target(next, id).raiders).toMatchObject({ hold, healed: 80 - …
+       |                                    ^
+     56| });
+     57| it('own time is capped at five and Haunted ends immediately below twen…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > agreed date treats the hold at once to 77
+AssertionError: expected { hold: 80, haunted: true, …(6) } to match object { hold: 77, healed: 3 }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "healed": 3,
+-   "hold": 77,
++   "healed": 0,
++   "hold": 80,
+  }
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:55:36
+     53|   const item = { id: s.city.society!.items.nextItemId++, defId: 'commo…
+     54|   const next = done(s, 'NPC_ACTION', { npcId: id, action, ...(action =…
+     55|   expect(target(next, id).raiders).toMatchObject({ hold, healed: 80 - …
+       |                                    ^
+     56| });
+     57| it('own time is capped at five and Haunted ends immediately below twen…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > agreed intimacy treats the hold at once to 76
+AssertionError: expected { hold: 80, haunted: true, …(6) } to match object { hold: 76, healed: 4 }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "healed": 4,
+-   "hold": 76,
++   "healed": 0,
++   "hold": 80,
+  }
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:55:36
+     53|   const item = { id: s.city.society!.items.nextItemId++, defId: 'commo…
+     54|   const next = done(s, 'NPC_ACTION', { npcId: id, action, ...(action =…
+     55|   expect(target(next, id).raiders).toMatchObject({ hold, healed: 80 - …
+       |                                    ^
+     56| });
+     57| it('own time is capped at five and Haunted ends immediately below twen…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > own time is capped at five and Haunted ends immediately below twenty
+AssertionError: expected { hold: 23, haunted: true, …(6) } to match object { hold: 18, healed: 5, haunted: false }
+(5 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "haunted": false,
+-   "healed": 5,
+-   "hold": 18,
++   "haunted": true,
++   "healed": 0,
++   "hold": 23,
+  }
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:61:33
+     59|   target(s, id).raiders!.haunted = true;
+     60|   for (let i = 0; i < 5; i++) s = done(s, 'NPC_ACTION', { npcId: id, a…
+     61|   expect(target(s, id).raiders).toMatchObject({ hold: 18, healed: 5, h…
+       |                                 ^
+     62|   closing(s); expect(target(s, id).raiders!.healed).toBe(0);
+     63| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a refusal treats nothing and Force is not offered during recovery
+AssertionError: expected { success: true, next: { …(7) } } to match object { success: false, …(1) }
+(8 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "error": {
+-     "code": "NOT_OFFERED",
+-   },
+-   "success": false,
++   "success": true,
+  }
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:70:60
+     68|   expect(next.player.actions.pending).not.toBeNull();
+     69|   const before = JSON.stringify(next);
+     70|   expect(act(next, 'ANSWER_REFUSAL', { choice: 'force' })).toMatchObje…
+       |                                                            ^
+     71|   expect(JSON.stringify(next)).toBe(before);
+     72| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > Discipline adds three without using the treatment cap
+AssertionError: expected { hold: 80, haunted: true, …(6) } to match object { hold: 83, healed: +0 }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+    "healed": 0,
+-   "hold": 83,
++   "hold": 80,
+  }
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:75:36
+     73| it('Discipline adds three without using the treatment cap', () => {
+     74|   const { s, id } = home(); const next = done(s, 'NPC_ACTION', { npcId…
+     75|   expect(target(next, id).raiders).toMatchObject({ hold: 83, healed: 0…
+       |                                    ^
+     76| });
+     77| it.each([[50, 72], [80, 69]])('Hospital with a medical %i lead leaves …
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[6/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > Hospital with a medical 50 lead leaves hold 72
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > Hospital with a medical 80 lead leaves hold 69
+AssertionError: ADMIT_NPC: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ done packages/simulation/src/__tests__/camp-home.test.ts:42:100
+     40| }
+     41| function done(s: core.CharacterLifeSessionState, type: string, fields:…
+     42|   const r = act(s, type, fields); expect(r.success, r.success ? type :…
+       |                                                                                                    ^
+     43|   if (!r.success) throw Error(r.error.code); return r.next;
+     44| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:80:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[7/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > an operating Hospital requires no NPC lead and a patient keeps her bed and reserved post without its bonus
+AssertionError: ADMIT_NPC: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ done packages/simulation/src/__tests__/camp-home.test.ts:42:100
+     40| }
+     41| function done(s: core.CharacterLifeSessionState, type: string, fields:…
+     42|   const r = act(s, type, fields); expect(r.success, r.success ? type :…
+       |                                                                                                    ^
+     43|   if (!r.success) throw Error(r.error.code); return r.next;
+     44| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:85:7
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[8/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > level two has two places, the third admission refuses atomically
+AssertionError: ADMIT_NPC: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ done packages/simulation/src/__tests__/camp-home.test.ts:42:100
+     40| }
+     41| function done(s: core.CharacterLifeSessionState, type: string, fields:…
+     42|   const r = act(s, type, fields); expect(r.success, r.success ? type :…
+       |                                                                                                    ^
+     43|   if (!r.success) throw Error(r.error.code); return r.next;
+     44| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:94:44
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[9/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > unaffordable weekly care treats nobody and takes no partial payment
+AssertionError: ADMIT_NPC: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ done packages/simulation/src/__tests__/camp-home.test.ts:42:100
+     40| }
+     41| function done(s: core.CharacterLifeSessionState, type: string, fields:…
+     42|   const r = act(s, type, fields); expect(r.success, r.success ? type :…
+       |                                                                                                    ^
+     43|   if (!r.success) throw Error(r.error.code); return r.next;
+     44| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:100:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[10/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient refuses date and can still receive Talk and Gift
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient refuses intimacy and can still receive Talk and Gift
+AssertionError: ADMIT_NPC: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ done packages/simulation/src/__tests__/camp-home.test.ts:42:100
+     40| }
+     41| function done(s: core.CharacterLifeSessionState, type: string, fields:…
+     42|   const r = act(s, type, fields); expect(r.success, r.success ? type :…
+       |                                                                                                    ^
+     43|   if (!r.success) throw Error(r.error.code); return r.next;
+     44| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:106:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[11/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient cannot be assigned or promoted and a Hospital closure discharges her
+AssertionError: ADMIT_NPC: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ done packages/simulation/src/__tests__/camp-home.test.ts:42:100
+     40| }
+     41| function done(s: core.CharacterLifeSessionState, type: string, fields:…
+     42|   const r = act(s, type, fields); expect(r.success, r.success ? type :…
+       |                                                                                                    ^
+     43|   if (!r.success) throw Error(r.error.code); return r.next;
+     44| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:113:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[12/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > scar surgery uses today price, removes one scar and restores five calculated Beauty
+AssertionError: SURGERY: INVALID_COMMAND: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ done packages/simulation/src/__tests__/camp-home.test.ts:42:100
+     40| }
+     41| function done(s: core.CharacterLifeSessionState, type: string, fields:…
+     42|   const r = act(s, type, fields); expect(r.success, r.success ? type :…
+       |                                                                                                    ^
+     43|   if (!r.success) throw Error(r.error.code); return r.next;
+     44| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:121:16
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[13/17]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a command-produced admission round trips and inconsistent Hospital saves are rejected
+AssertionError: ADMIT_NPC: UNSUPPORTED_ACTION: expected false to be true // Object.is equality
+
+- Expected
++ Received
+
+- true
++ false
+
+ ❯ done packages/simulation/src/__tests__/camp-home.test.ts:42:100
+     40| }
+     41| function done(s: core.CharacterLifeSessionState, type: string, fields:…
+     42|   const r = act(s, type, fields); expect(r.success, r.success ? type :…
+       |                                                                                                    ^
+     43|   if (!r.success) throw Error(r.error.code); return r.next;
+     44| }
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:126:31
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[14/17]⎯
+
+
+EXIT 1
