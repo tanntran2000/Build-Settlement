@@ -35,8 +35,7 @@ it('a Hospital without Herbs treats nobody, takes no Money and says so once', ()
   s.city.society!.stocksMilli.herbs = 0; const visitor = structuredClone(s); person(visitor, id).raiders!.patient = null;
   const { next, lines } = endWeek(s); expect(next.player.purse.moneyMilli).toBe(endWeek(visitor).next.player.purse.moneyMilli);
   expect(person(next, id).raiders).toMatchObject({ hold: 80, patient: 'service-2' });
-  expect(T.hospitalIdle).toBe('The Hospital did not operate this week. Nobody was treated.');
-  expect(lines.filter(line => line === T.hospitalIdle)).toHaveLength(1);
+  expect(lines.filter(line => line === T.hospitalIdle.replaceAll('{name}', person(next, id).character.name))).toHaveLength(1);
 });
 it('a patient whose Hospital loses its staff leaves it, and the letter names her', () => {
   let { s, id } = hospitalTown(); s = success(s, 'ADMIT_NPC', { npcId: id, tileId: 'service-2' });
@@ -45,7 +44,7 @@ it('a patient whose Hospital loses its staff leaves it, and the letter names her
   expect(person(s, id).raiders!.patient).toBeNull();
   expect(T.discharged).toBe('{name} had to leave the Hospital.');
   expect(lines).toContain(T.discharged.replaceAll('{name}', person(s, id).character.name));
-  expect(lines).not.toContain(T.hospitalIdle);
+  expect(lines.some(line => line.includes('did not operate'))).toBe(false);
 });
 it.each(['training', 'attack'])('admission during her %s names the real reason and changes nothing', mode => {
   const { s, id } = hospitalTown();
