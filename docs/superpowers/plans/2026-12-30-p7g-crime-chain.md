@@ -237,7 +237,7 @@ Step 0 of each PR confirms this list or names what is missing.
     - admission after a scene that was answered this week; only an open scene blocks it;
     - the approved test "a Hospital closure discharges her" becomes "keeps her until End Week", the discharge tests of fix-1 are replaced, and tests for the three findings are added. No new file and no text change.
 
-    **For later** (edited saves, no original save lost): an attack leader with `life.working` false loads (also on `main`); `inside` reset by hand allows a second paid Keep her inside; `healed` lowered by hand passes the weekly cap; `ntr.caught` raised to its limit by hand stops the answer Follow.
+    **For later** (edited saves, no original save lost): an attack leader with `life.working` false loads (also on `main`); `inside` reset by hand allows a second paid Keep her inside; `healed` lowered by hand passes the weekly cap; `patient` set by hand to a tile that cannot hold a Hospital hides her from a betrayal for one week; `letGo` set by hand while a scene is unanswered stops the answer Follow (also on `main`).
 
 ## PR G3: the screens
 
