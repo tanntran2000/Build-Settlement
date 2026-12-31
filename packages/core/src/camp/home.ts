@@ -3,6 +3,7 @@ import type { WorldNpc } from '../world/npc.js';
 import type { TileTrialState } from '../trial/types.js';
 import { buildingWorkerCap } from '../trial/catalog.js';
 import { NPC_CAMP } from './catalog.js';
+import { isWornOut } from './worn-out.js';
 
 export function patientHospital(city: TileTrialState, tileId: string) {
   const b = city.tiles.find(t => t.id === tileId)?.building;
@@ -23,10 +24,15 @@ export function treatOwnTime(npc: WorldNpc, action: string): void {
   r.healed += treatHold(npc, Math.min(own.weekCap - r.healed, -own[action as 'talk' | 'gift' | 'date' | 'intimacy']));
 }
 export function hasCampHomeProof(session: Pick<CharacterLifeSessionState, 'city' | 'npcs' | 'player' | 'camp'>): boolean {
-  const { city, npcs, player } = session, patients = new Map<string, number>();
+  const { city, npcs, player, camp } = session, patients = new Map<string, number>();
   for (const npc of npcs) {
+    const id = npc.character.id;
+    if ((camp.caught || camp.quietUntil !== null) && npc.ntr.confrontations.some(c => c.laneId === 'leader')) return false;
+    if (camp.answer?.kind === 'attack' && camp.answer.npcId === id && (npc.raiders?.patient || npc.household.training !== null ||
+        isWornOut(npc, city.world.week) || player.scene?.npcId === id || player.actions.pending?.npcId === id)) return false;
     const r = npc.raiders;
     if (!r) continue;
+    if (!camp.leader || npc.ntr.lanes.some(l => l.id === 'leader') !== !camp.executed) return false;
     if (r.inside && (player.actions.week !== city.world.week || !player.actions.entries.some(e => e.npcId === npc.character.id && e.action === 'campInside' && e.outcome === 'done'))) return false;
     if (session.camp.call?.npcId === npc.character.id && player.scene?.npcId === npc.character.id && player.scene.answer === null) return false;
     if (r.homeWeek === null || r.homeWeek > city.world.week || r.haunted && r.hold < NPC_CAMP.home.haunted.endBelow ||

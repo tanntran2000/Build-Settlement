@@ -36,10 +36,11 @@ export function maybeDoorScene(session: CharacterLifeSessionState, npc: WorldNpc
 }
 // Reuse the route's lane weights; no new distribution or tuning number is introduced.
 function awayLane(npc: WorldNpc, draw: number): LaneId {
-  const weights = npc.ntr.lanes.map(lane => lane.live + NPC_NTR.plan.laneWeightBonus);
+  const lanes = npc.ntr.lanes.filter(lane => lane.id !== 'leader');
+  const weights = lanes.map(lane => lane.live + NPC_NTR.plan.laneWeightBonus);
   let ticket = draw * weights.reduce((sum, weight) => sum + weight, 0);
-  for (const [i, weight] of weights.entries()) { ticket -= weight; if (ticket < 0) return npc.ntr.lanes[i].id; }
-  return npc.ntr.lanes.at(-1)!.id;
+  for (const [i, weight] of weights.entries()) { ticket -= weight; if (ticket < 0) return lanes[i].id; }
+  return lanes.at(-1)!.id;
 }
 export function maybeAwayScene(session: CharacterLifeSessionState, npc: WorldNpc, seq: number, before: { tier: NtrTier; affection: number }): void {
   if (!sceneEligible(session, npc) || before.tier === 'pure' || isGagged(session, npc)) return;

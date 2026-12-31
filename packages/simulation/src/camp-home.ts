@@ -1,10 +1,10 @@
-import { canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, NPC_CAMP, NPC_CAMP_TEXT as T, patientHospital, sceneOpen, SCENE_OPEN, treatHold,
+import { addRecent, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, NPC_CAMP, NPC_CAMP_TEXT as T, patientHospital, sceneOpen, SCENE_OPEN, treatHold,
   type CharacterLifeSessionState } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
-import { openShops } from './npc-care-command.js';
+import { suppliedHospitals } from './npc-care-command.js';
 
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
-export function reconcilePatients(session: CharacterLifeSessionState, lines?: string[]): void {
+export function reconcilePatients(session: CharacterLifeSessionState, lines?: string[], week = session.city.world.week - Number(session.city.phase === 'report')): void {
   const counts = new Map<string, number>();
   for (const npc of [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0)) {
     const r = npc.raiders;
@@ -12,7 +12,9 @@ export function reconcilePatients(session: CharacterLifeSessionState, lines?: st
     const b = patientHospital(session.city, r.patient), count = (counts.get(r.patient) ?? 0) + 1;
     if (!b || count > b.level || r.hold === 0) {
       r.patient = null;
-      lines?.push(T.discharged.replaceAll('{name}', npc.character.name));
+      const line = T.discharged.replaceAll('{name}', npc.character.name);
+      if (!npc.life.history.recent.some(e => e.week === week && e.kind === line)) addRecent(npc.life, week, line);
+      if (lines && !lines.includes(line)) lines.push(line);
     }
     else counts.set(r.patient, count);
   }
@@ -28,7 +30,7 @@ export function admitNpc(session: CharacterLifeSessionState, raw: Record<string,
   if (session.player.actions.pending?.npcId === raw.npcId) return fail('REFUSAL_OPEN', 'Answer the pending refusal first.');
   if (npc.household.training || session.camp.answer?.kind === 'attack' && session.camp.answer.npcId === raw.npcId) return fail('NPC_BUSY', T.admitBusy);
   if (raw.tileId !== null) {
-    const shop = openShops(session).find(s => s.typeId === 'hospital' && s.id === raw.tileId && session.city.society!.stocksMilli.herbs >= s.herbsMilli);
+    const shop = suppliedHospitals(session).find(s => s.id === raw.tileId);
     if (!shop || !patientHospital(session.city, raw.tileId as string)) return fail('NO_SHOP', T.hospitalUnavailable);
     const b = patientHospital(session.city, raw.tileId as string)!;
     if (session.npcs.filter(n => n !== npc && n.raiders?.patient === raw.tileId).length >= b.level) return fail('HOSPITAL_FULL', T.hospitalFull);
@@ -44,7 +46,11 @@ export function admitNpc(session: CharacterLifeSessionState, raw: Record<string,
   return isLiveCharacterLifeSessionState(next) ? { success: true, next } : fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
 }
 export function runCampHomeWeek(session: CharacterLifeSessionState, week: number, lines: string[], operating?: ReadonlySet<string>, medical?: ReadonlyMap<string, number>): void {
-  reconcilePatients(session, lines);
+  reconcilePatients(session, lines, week - 1);
+  for (const npc of session.npcs) {
+    const line = T.discharged.replaceAll('{name}', npc.character.name);
+    if (npc.life.history.recent.some(e => e.week === week - 1 && e.kind === line) && !lines.includes(line)) lines.push(line);
+  }
   const jail = session.camp.jailed !== null && session.camp.quietUntil !== null && week <= session.camp.quietUntil;
   const paidJail = jail && canSpendMoney(session.player.purse, NPC_CAMP.leader.jail.moneyMilli);
   if (paidJail) {
@@ -52,9 +58,9 @@ export function runCampHomeWeek(session: CharacterLifeSessionState, week: number
     lines.push(T.jailPaid.replaceAll('{money}', String(NPC_CAMP.leader.jail.moneyMilli / 1000)));
   }
   else if (jail) lines.push(T.jailUnpaid);
-  const available = operating ?? new Set(openShops(session).filter(s => s.typeId === 'hospital' && session.city.society!.stocksMilli.herbs >= s.herbsMilli).map(s => s.id));
+  const available = operating ?? new Set(suppliedHospitals(session).map(s => s.id));
   const waiting = session.npcs.filter(n => n.raiders?.patient && n.raiders.homeWeek !== week);
-  if (waiting.some(n => !available.has(n.raiders!.patient!))) lines.push(T.hospitalIdle);
+  for (const npc of waiting) if (!available.has(npc.raiders!.patient!)) lines.push(T.hospitalIdle.replaceAll('{name}', npc.character.name));
   const patients = waiting.filter(n => available.has(n.raiders!.patient!));
   const price = patients.length * NPC_CAMP.home.hospital.moneyMilli;
   const treated = new Set(session.npcs.filter(n => (n.raiders?.healed ?? 0) > 0).map(n => n.character.id));

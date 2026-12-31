@@ -53,7 +53,7 @@ function forecast(session:CharacterLifeSessionState,week:number,seed:number,line
   lines.push(line({court:T.nextCourt,men:T.nextMen,slip:T.nextSlip,quiet:T.nextQuiet}[kind],row));
 }
 export function runCampWeek(session: CharacterLifeSessionState, input: {week:number;seed:number;away:readonly CampAway[];facts?:ReturnType<typeof rescueFacts>;hospitals?:ReadonlySet<string>;medical?:ReadonlyMap<string,number>;betrayal?:string}): CampReport | null {
-  const camp = session.camp, lines: string[] = [], plan = camp.plan,answer=camp.answer;
+  const camp = session.camp, lines: string[] = [], answer=camp.answer;
   if (input.betrayal) lines.push(input.betrayal);
   if(answer?.kind==='word') {
     for(const row of camp.held) if(!row.joined) {
@@ -65,6 +65,7 @@ export function runCampWeek(session: CharacterLifeSessionState, input: {week:num
   } else if(answer?.kind==='scout') { camp.scouting=Math.min(NPC_CAMP.answers.scoutMax,camp.scouting+1) as Camp['scouting']; lines.push(T.scout); }
   camp.answer=null;
   const facts=resolveCampAnswer(session,answer,input,lines);
+  const plan = camp.plan;
   eventWeek(session,input.week,input.seed,lines);
   if (plan && plan.week === input.week - 1) {
     camp.plan = null;

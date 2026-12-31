@@ -24,6 +24,11 @@ export function openShops(state: CharacterLifeSessionState): Shop[] {
       ? [{ id, typeId, herbsMilli: trialSafe(OUTSIDE_TRIAL.hospitalHerbsPerLevelMilli * level) }] : [];
   });
 }
+// Share the Herbs in the same tile order as End Week, without spending them in a projection.
+export function suppliedHospitals(state: CharacterLifeSessionState): Shop[] {
+  let left = state.city.society!.stocksMilli.herbs;
+  return openShops(state).filter(shop => shop.typeId === 'hospital' && left >= shop.herbsMilli && (left -= shop.herbsMilli, true));
+}
 
 type Refusal = { code: string; message: string };
 const refuse = (code: string, message: string): Refusal => ({ code, message });
@@ -53,14 +58,13 @@ function buyRefusal(state: CharacterLifeSessionState, { defId, tileId }: Record<
   return consumables.length >= ITEM_TRIAL.consumableCap ? refuse('INVENTORY_FULL', 'There is no room in the inventory.') : countable(nextItemId + 1);
 }
 function surgeryRefusal(state: CharacterLifeSessionState, raw: Record<string, unknown>, condition: NpcCondition): Refusal | null {
-  const { week } = state.city.world, { herbs } = state.city.society!.stocksMilli;
+  const { week } = state.city.world;
   const key = raw.part as SexPart | null, target = key && condition.parts[key];
   const scar = key === null && (state.npcs.find(n => n.character.id === raw.npcId)?.raiders?.scars ?? 0) > 0;
   if (!target && !scar) return refuse('INVALID_COMMAND', 'Choose a body part.');
   const hospitals = openShops(state).filter(shop => shop.herbsMilli > 0);
   if (!hospitals.some(shop => shop.id === raw.tileId)) return refuse('NO_SHOP', 'This Hospital is not operating.');
-  // The Hospitals share one stock of Herbs, in the order in which End Week supplies them.
-  let left = herbs; const supplied = hospitals.filter(shop => left >= shop.herbsMilli && (left -= shop.herbsMilli, true));
+  const supplied = suppliedHospitals(state);
   if (!supplied.some(shop => shop.id === raw.tileId)) return refuse('NO_HERBS', 'Surgery failed: this Hospital is short of Herbs.');
   if (condition.surgeryWeek === week) return refuse('CARE_USED', 'She already had surgery this week.');
   if (state.npcs.filter(row => row.condition.surgeryWeek === week).length >= supplied.length) return refuse('HOSPITAL_FULL', 'Every Hospital with Herbs has a patient this week.');

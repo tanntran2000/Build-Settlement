@@ -59,7 +59,8 @@ export function isNpcNtr(raw: unknown, week: number): raw is NpcNtr {
     const cardIds = new Set<string>();
     for (const card of cards) {
       if (!hasWeeklyKeys(card, ['id', 'laneId', 'kind', 'week']) || !text(card.id) || cardIds.has(card.id) ||
-          !known(card.laneId, ordered) || !kind(card.kind) || !count(card.week) || card.week < 1 || card.week > week) return false;
+          !known(card.laneId, ordered) || !kind(card.kind) || card.laneId === 'leader' && card.kind !== 'harassment' ||
+          !count(card.week) || card.week < 1 || card.week > week) return false;
       cardIds.add(card.id);
     }
     if (!map(raw.boundaries)) return false;
