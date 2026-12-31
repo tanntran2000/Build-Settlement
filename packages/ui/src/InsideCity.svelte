@@ -10,6 +10,7 @@
  export let selectedId:string;
  export let uiEpoch:number;
  export let locked:boolean;
+ export let visible = true;
  export let managementError:{action:string;message:string}|null;
  export let onselect:(id:string)=>void;
  export let oncommand:(type:string,fields?:Record<string,unknown>)=>boolean;
@@ -62,7 +63,7 @@
    <LazyPanel panel={AcquisitionPanel} {session} {state} {npcs} {source} tileId={selectedId} {locked} {managementError} {oncommand} />
   {/key}
  {/if}
- {#if selectedBuilding && ['hospital','drug-store'].includes(selectedBuilding.typeId) || state.society!.items.consumables.length}
+ {#if (visible || PotionPanel.current()) && (selectedBuilding && ['hospital','drug-store'].includes(selectedBuilding.typeId) || state.society!.items.consumables.length)}
   <LazyPanel panel={PotionPanel} retryable {session} {state} {npcs} {purse} tileId={selectedId} {locked} {managementError} {oncommand} />
  {/if}
 </section>

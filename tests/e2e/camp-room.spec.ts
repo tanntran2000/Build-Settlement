@@ -1,5 +1,6 @@
 import { readFile, readdir } from 'node:fs/promises';
 import { expect, test } from '@playwright/test';
+import { societyPopulation } from '../../packages/core/src/index.ts';
 import { go, importLife, keyActivate, makeLifeWithNpcs, selectArea, selectPerson } from './character-life-navigation.helpers.ts';
 
 const panels = ['CharacterProfile', 'PotionPanel'];
@@ -55,6 +56,27 @@ test('G2 room: potion services load on opening and Brew survives a view switch',
   await go(page, 'characters');
   await go(page, 'city');
   await expect(page.getByRole('tab', { name: 'Brew', exact: true })).toHaveAttribute('aria-selected', 'true');
+});
+test('G2 room: a potion brewed while Reports is open waits for City', async ({ page }) => {
+  const s = makeLifeWithNpcs();
+  s.city.society!.classes.luminaries.common = 20;
+  s.city.world.settlements[s.city.world.activeSettlementId!].cohorts[0].count = societyPopulation(s.city.society!);
+  Object.assign(s.city.world.settlements[s.city.world.activeSettlementId!].inventory, { gold: 1000000, food: 1000000, wheat: 1000000, wood: 1000000, iron: 1000000 });
+  s.city.tiles.find(t => t.id === 'service-1')!.building = { typeId: 'hospital', level: 1, workers: 2, enabled: true };
+  s.city.society!.stocksMilli.herbs = 10000; s.city.society!.items.materials['green-leaf'] = 6; s.player.purse.moneyMilli = 12000;
+  const { executeCharacterLifeCommand } = await import('../../packages/simulation/src/character-life-command.ts');
+  const ordered = executeCharacterLifeCommand(s, { type: 'PLACE_CRAFT_ORDER', expectedRevision: s.city.revision, tileId: 'service-1', recipeId: 'brew-heal-potion-1' });
+  expect(ordered.success).toBe(true); if (!ordered.success) throw Error(ordered.error.code);
+  let requests = 0;
+  page.on('request', request => { if (/\/PotionPanel-[^/]+\.js$/.test(request.url())) requests++; });
+  await page.goto('/'); await importLife(page, ordered.next); await go(page, 'reports');
+  await page.getByTestId('life-end-week').click();
+  await expect(page.getByRole('heading', { name: 'Week 1 · Year 1 report', exact: true })).toBeVisible();
+  await page.waitForLoadState('networkidle');
+  expect(requests).toBe(0);
+  await go(page, 'city');
+  await expect(page.getByRole('region', { name: 'Potion inventory', exact: true })).toBeVisible();
+  expect(requests).toBe(1);
 });
 
 for (const name of panels) test(`G2 room: failed ${name} offers retry`, async ({ page }) => {
