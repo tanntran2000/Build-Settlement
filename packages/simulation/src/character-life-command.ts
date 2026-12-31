@@ -1,5 +1,4 @@
 import {isWornOut, NPC_CAMP, NPC_CAMP_TEXT} from '@haven/core';
-import { reconcilePatients } from './camp-home.js';
 import { awayCount, campAway, allCampNpcs, hasWeeklyKeys, isLiveCharacterLifeSessionState, buildItemWeekContext, rescueFacts, settlePostLeads, emptyHouseholdReport, hasAcquisitionRosterProof, levySatisfactionCost, donationGoldMilli, mansionTerms, MANSION_CATALOG, P7A_TRIAL, stressPenalty, type CharacterLifeSessionState, type HomeRobberyResolution, type TileTrialReport,
   societyPopulation, SCENE_OPEN, sceneOpen,
 } from '@haven/core';
@@ -291,7 +290,6 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
       const { week, worldMetadata: { worldSeed } } = next.city.world;
       next.city.society!.acquisition = drawAcquisition(worldSeed, week, next.city, allCampNpcs(next));
     }
-    reconcilePatients(next);
     if(next.camp.call && !next.npcs.some(n=>n.character.id===next.camp.call!.npcId && next.city.tiles.find(t=>t.id===n.household.home)?.building?.typeId==='retainers-hall'))next.camp.call=null;
     if (isLiveCharacterLifeSessionState(next)) return { ...result, next, ...(report ? { report } : {}) };
   } catch { return fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.'); }

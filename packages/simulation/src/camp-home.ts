@@ -1,10 +1,10 @@
-import { addRecent, canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, NPC_CAMP, NPC_CAMP_TEXT as T, patientHospital, sceneOpen, SCENE_OPEN, treatHold,
+import { canSpendMoney, hasWeeklyKeys, isLiveCharacterLifeSessionState, NPC_CAMP, NPC_CAMP_TEXT as T, patientHospital, sceneOpen, SCENE_OPEN, treatHold,
   type CharacterLifeSessionState } from '@haven/core';
 import type { CharacterLifeCommandResult } from './character-life-command.js';
 import { suppliedHospitals } from './npc-care-command.js';
 
 const fail = (code: string, message: string): CharacterLifeCommandResult => ({ success: false, error: { code, message } });
-export function reconcilePatients(session: CharacterLifeSessionState, lines?: string[], week = session.city.world.week - Number(session.city.phase === 'report')): void {
+export function reconcilePatients(session: CharacterLifeSessionState, lines?: string[]): void {
   const counts = new Map<string, number>();
   for (const npc of [...session.npcs].sort((a, b) => a.character.id < b.character.id ? -1 : a.character.id > b.character.id ? 1 : 0)) {
     const r = npc.raiders;
@@ -12,9 +12,7 @@ export function reconcilePatients(session: CharacterLifeSessionState, lines?: st
     const b = patientHospital(session.city, r.patient), count = (counts.get(r.patient) ?? 0) + 1;
     if (!b || count > b.level || r.hold === 0) {
       r.patient = null;
-      const line = T.discharged.replaceAll('{name}', npc.character.name);
-      if (!npc.life.history.recent.some(e => e.week === week && e.kind === line)) addRecent(npc.life, week, line);
-      if (lines && !lines.includes(line)) lines.push(line);
+      lines?.push(T.discharged.replaceAll('{name}', npc.character.name));
     }
     else counts.set(r.patient, count);
   }
@@ -46,11 +44,7 @@ export function admitNpc(session: CharacterLifeSessionState, raw: Record<string,
   return isLiveCharacterLifeSessionState(next) ? { success: true, next } : fail('EXECUTION_ERROR', 'The action failed validation; the original session was preserved.');
 }
 export function runCampHomeWeek(session: CharacterLifeSessionState, week: number, lines: string[], operating?: ReadonlySet<string>, medical?: ReadonlyMap<string, number>): void {
-  reconcilePatients(session, lines, week - 1);
-  for (const npc of session.npcs) {
-    const line = T.discharged.replaceAll('{name}', npc.character.name);
-    if (npc.life.history.recent.some(e => e.week === week - 1 && e.kind === line) && !lines.includes(line)) lines.push(line);
-  }
+  reconcilePatients(session, lines);
   const jail = session.camp.jailed !== null && session.camp.quietUntil !== null && week <= session.camp.quietUntil;
   const paidJail = jail && canSpendMoney(session.player.purse, NPC_CAMP.leader.jail.moneyMilli);
   if (paidJail) {

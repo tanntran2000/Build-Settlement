@@ -24,7 +24,7 @@ export function treatOwnTime(npc: WorldNpc, action: string): void {
   r.healed += treatHold(npc, Math.min(own.weekCap - r.healed, -own[action as 'talk' | 'gift' | 'date' | 'intimacy']));
 }
 export function hasCampHomeProof(session: Pick<CharacterLifeSessionState, 'city' | 'npcs' | 'player' | 'camp'>): boolean {
-  const { city, npcs, player, camp } = session, patients = new Map<string, number>();
+  const { city, npcs, player, camp } = session;
   for (const npc of npcs) {
     const id = npc.character.id;
     if ((camp.caught || camp.quietUntil !== null) && npc.ntr.confrontations.some(c => c.laneId === 'leader')) return false;
@@ -38,10 +38,9 @@ export function hasCampHomeProof(session: Pick<CharacterLifeSessionState, 'city'
     if (r.homeWeek === null || r.homeWeek > city.world.week || r.haunted && r.hold < NPC_CAMP.home.haunted.endBelow ||
         r.wornOutUntil !== null && r.wornOutUntil !== r.homeWeek + NPC_CAMP.events.men.wornOutWeeks) return false;
     if (r.patient !== null) {
-      const b = patientHospital(city, r.patient), count = (patients.get(r.patient) ?? 0) + 1;
-      if (!b || count > b.level || r.hold === 0 || npc.household.training !== null || npc.ntr.planned !== null ||
-          player.actions.pending?.npcId === npc.character.id || player.scene?.npcId === npc.character.id) return false;
-      patients.set(r.patient, count);
+      const b = city.tiles.find(t => t.id === r.patient)?.building;
+      if (!b || r.hold === 0 || npc.household.training !== null || npc.ntr.planned !== null ||
+          player.actions.pending?.npcId === npc.character.id || player.scene?.npcId === npc.character.id && player.scene.answer === null) return false;
     }
     if (r.healed > 0) {
       const possible = player.actions.entries.filter(e => e.npcId === npc.character.id && e.outcome === 'done').reduce((n, e) =>

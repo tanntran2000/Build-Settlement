@@ -2,7 +2,7 @@ import { addMark, callEligible, campLeaderName, holdRise, kidnapEligible, npcLif
   NPC_CAMP_TEXT as T, planKidnap, rescueFacts, type Camp, type CampAway, type CampNpc, type CampReport, type CharacterLifeSessionState } from '@haven/core';
 import { takeNpc } from './camp-move.js';
 import { resolveCampAnswer } from './camp-rescue.js';
-import { runCampHomeWeek } from './camp-home.js';
+import { reconcilePatients, runCampHomeWeek } from './camp-home.js';
 import { meetLeader } from './camp-call.js';
 import { expireLeaderQuiet } from './camp-leader.js';
 
@@ -55,6 +55,7 @@ function forecast(session:CharacterLifeSessionState,week:number,seed:number,line
 export function runCampWeek(session: CharacterLifeSessionState, input: {week:number;seed:number;away:readonly CampAway[];facts?:ReturnType<typeof rescueFacts>;hospitals?:ReadonlySet<string>;medical?:ReadonlyMap<string,number>;betrayal?:string}): CampReport | null {
   const camp = session.camp, lines: string[] = [], answer=camp.answer;
   if (input.betrayal) lines.push(input.betrayal);
+  reconcilePatients(session, lines);
   if(answer?.kind==='word') {
     for(const row of camp.held) if(!row.joined) {
       row.npc.raiders!.hold=clamp(row.npc.raiders!.hold+NPC_CAMP.answers.word.hold);
