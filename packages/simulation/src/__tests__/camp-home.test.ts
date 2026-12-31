@@ -110,11 +110,11 @@ it.each(['date', 'intimacy'])('a patient refuses %s and can still receive Talk a
   expect(JSON.stringify(s)).toBe(before);
   s = done(s, 'NPC_ACTION', { npcId: id, action: 'talk' }); expect(target(s, id).raiders!.hold).toBe(79);
 });
-it('a patient cannot be assigned or promoted and a Hospital closure discharges her', () => {
+it('a patient cannot be assigned or promoted and a Hospital closure keeps her until End Week', () => {
   let { s, id } = home(); s = done(s, 'ADMIT_NPC', { npcId: id, tileId: 'service-1' });
   for (const type of ['ASSIGN_NPC', 'SET_POST_LEAD']) expect(act(s, type, { npcId: id, ...(type === 'ASSIGN_NPC' ? { tileId: 'field-1' } : {}) })).toMatchObject({ success: false, error: { code: 'NPC_BUSY' } });
   s = done(s, 'SET_ENABLED', { tileId: 'service-1', enabled: false });
-  expect(target(s, id).raiders!.patient).toBeNull(); expect(core.isCharacterLifeSessionState(s)).toBe(true);
+  expect(target(s, id).raiders!.patient).toBe('service-1'); expect(core.isCharacterLifeSessionState(s)).toBe(true);
 });
 it('scar surgery uses today price, removes one scar and restores five calculated Beauty', () => {
   const { s, id } = home(); const n = target(s, id); n.raiders!.scars = 2;

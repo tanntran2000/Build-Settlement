@@ -68,13 +68,43 @@ it.each([false, true])('a Date never puts the bandit leader into a scene, jailed
   expect(person(next, id).ntr.lanes.find(l => l.id === 'leader')).toEqual({ id: 'leader', live: 60, core: 0 });
   expect(valid(next)).toBe(true);
 });
-it.each([['SET_ENABLED', { enabled: false }], ['SET_WORKERS', { workers: 0 }], ['REPLACE', { typeId: 'tavern' }]] as const)('%s on her Hospital is kept in her history and named in the next letter', (type, fields) => {
+const closures = [['SET_ENABLED', { enabled: false }], ['SET_WORKERS', { workers: 0 }], ['REPLACE', { typeId: 'tavern' }]] as const;
+it.each(closures)('%s on her Hospital keeps her there until End Week, and the letter names her once', (type, fields) => {
   let { s, id } = homeFixture(); hospital(s, 'service-2'); s = success(s, 'ADMIT_NPC', { npcId: id, tileId: 'service-2' });
-  s = success(s, type, { tileId: 'service-2', ...fields }); const line = named(T.discharged, s, id);
-  expect(person(s, id).raiders!.patient).toBeNull(); expect(person(s, id).life.history.recent).toContainEqual({ week: 1, kind: line });
-  const first = end(reload(s)); expect(first.lines.filter(l => l === line)).toHaveLength(1);
-  let after = success(first.next, 'NEXT_WEEK'); if (after.player.purse.robbery) after = success(after, 'ANSWER_ROBBERY', { option: 'let-go' });
+  s = reload(success(s, type, { tileId: 'service-2', ...fields })); const line = named(T.discharged, s, id);
+  expect(person(s, id).raiders!.patient).toBe('service-2'); expect(core.campDangerous(s)).toEqual([]);
+  expect(command(s, 'ASSIGN_NPC', { npcId: id, tileId: 'field-1' })).toMatchObject({ success: false, error: { code: 'NPC_BUSY' } });
+  const first = end(s); expect(first.lines.filter(l => l === line)).toHaveLength(1);
+  expect(first.lines).not.toContain(named(T.hospitalIdle, s, id)); expect(person(first.next, id).raiders).toMatchObject({ patient: null, hold: 80 });
+  let after = reload(success(first.next, 'NEXT_WEEK')); if (after.player.purse.robbery) after = success(after, 'ANSWER_ROBBERY', { option: 'let-go' });
   expect(end(after).lines).not.toContain(line);
+});
+it('a Hospital that opens again before End Week keeps its patient', () => {
+  let { s, id } = homeFixture(); hospital(s, 'service-2'); s = success(s, 'ADMIT_NPC', { npcId: id, tileId: 'service-2' });
+  for (const enabled of [false, true]) s = reload(success(s, 'SET_ENABLED', { tileId: 'service-2', enabled }));
+  s = success(s, 'SET_WORKERS', { tileId: 'service-2', workers: core.buildingWorkerCap('hospital', 1) });
+  const { next, lines } = end(s); expect(person(next, id).raiders).toMatchObject({ patient: 'service-2', hold: 72 });
+  expect(lines).toContain(named(T.treated, s, id)); expect(lines).not.toContain(named(T.discharged, s, id));
+});
+it('a patient whose Hospital closed and who is taken the same week has both lines in the letter', () => {
+  let { s, id } = homeFixture(); hospital(s, 'service-2'); s.camp.plan = { npcId: id, week: 1, guarded: false }; expect(valid(s)).toBe(true);
+  s = success(s, 'ADMIT_NPC', { npcId: id, tileId: 'service-2' }); s = reload(success(s, 'SET_ENABLED', { tileId: 'service-2', enabled: false }));
+  rolls.fixed = { 'camp-take:': [0] }; const { next, lines } = end(s);
+  expect(next.camp.held.map(r => r.npc.character.id)).toEqual([id]); expect(next.camp.held[0].npc.raiders!.patient).toBeNull();
+  expect(lines.indexOf(named(T.discharged, s, id))).toBeGreaterThanOrEqual(0);
+  expect(lines.indexOf(named(T.taken, s, id))).toBeGreaterThan(lines.indexOf(named(T.discharged, s, id)));
+});
+it.each(['ask', 'silent', 'follow'])('after a scene answered with %s she can still go to the Hospital', answer => {
+  let { s, id } = homeFixture(); const n = person(s, id); hospital(s, 'service-2'); delete s.city.society!.garrison['service-1'];
+  s.city.tiles.find(t => t.id === 'service-1')!.building = { typeId: 'tavern', level: 1, workers: core.buildingWorkerCap('tavern', 1), enabled: true };
+  Object.assign(n.character.relationshipToPlayer, { affection: 65, attraction: 100, resentment: 0 }); n.life.stress = 0; n.ntr.lastTier = 'willing';
+  Object.assign(n.ntr.lanes.find(l => l.id === 'leader')!, { live: 60 }); expect(valid(s)).toBe(true);
+  rolls.fixed = { 'scene-away:': [0, 0, 0, 0], 'act:': [0, 0, 0] };
+  s = success(s, 'NPC_ACTION', { npcId: id, action: 'date' }); expect(s.player.scene).toMatchObject({ npcId: id, answer: null });
+  expect(command(s, 'ADMIT_NPC', { npcId: id, tileId: 'service-2' })).toMatchObject({ success: false, error: { code: core.SCENE_OPEN.code } });
+  s = reload(success(s, 'ANSWER_SCENE', { answer })); if (s.player.actions.pending) s = success(s, 'ANSWER_REFUSAL', { choice: 'accept' });
+  s = reload(success(s, 'ADMIT_NPC', { npcId: id, tileId: 'service-2' })); expect(person(s, id).raiders!.patient).toBe('service-2');
+  const { next, lines } = end(s); expect(lines).toContain(named(T.treated, s, id)); expect(valid(success(next, 'NEXT_WEEK'))).toBe(true);
 });
 it('leaving the bed by choice is no discharge', () => {
   let { s, id } = homeFixture(); hospital(s, 'service-2'); s = success(s, 'ADMIT_NPC', { npcId: id, tileId: 'service-2' });
