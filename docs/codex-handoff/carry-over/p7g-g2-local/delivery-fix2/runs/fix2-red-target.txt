@@ -1,0 +1,119 @@
+UTC 2026-12-31T07:14:32.754Z
+HEAD 6db395f29ba2456b956840500ecdd3af60780d0f
+TREE 3535658b5ec3babcd196bd07956f4e5c84937a82 (working edits may follow)
+COMMAND npm test -- packages/simulation/src/__tests__/camp-home-fix1.test.ts packages/simulation/src/__tests__/camp-home.test.ts
+
+> build-settlement@0.1.0 test
+> vitest run packages/simulation/src/__tests__/camp-home-fix1.test.ts packages/simulation/src/__tests__/camp-home.test.ts
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts (24 tests | 1 failed) 427ms
+   × a patient cannot be assigned or promoted and a Hospital closure keeps her until End Week 25ms
+ ❯ packages/simulation/src/__tests__/camp-home-fix1.test.ts (18 tests | 8 failed) 539ms
+   × SET_ENABLED on her Hospital keeps her there until End Week, and the letter names her once 26ms
+   × SET_WORKERS on her Hospital keeps her there until End Week, and the letter names her once 22ms
+   × REPLACE on her Hospital keeps her there until End Week, and the letter names her once 21ms
+   × a Hospital that opens again before End Week keeps its patient 45ms
+   × a patient whose Hospital closed and who is taken the same week has both lines in the letter 28ms
+   × after a scene answered with ask she can still go to the Hospital 30ms
+   × after a scene answered with silent she can still go to the Hospital 31ms
+   × after a scene answered with follow she can still go to the Hospital 28ms
+
+ Test Files  2 failed (2)
+      Tests  9 failed | 33 passed (42)
+   Start at  14:14:33
+   Duration  1.99s (transform 1.94s, setup 0ms, import 2.56s, tests 966ms, environment 0ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > SET_ENABLED on her Hospital keeps her there until End Week, and the letter names her once
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > SET_WORKERS on her Hospital keeps her there until End Week, and the letter names her once
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > REPLACE on her Hospital keeps her there until End Week, and the letter names her once
+AssertionError: expected null to be 'service-2' // Object.is equality
+
+- Expected:
+"service-2"
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/camp-home-fix1.test.ts:75:42
+     73|   let { s, id } = homeFixture(); hospital(s, 'service-2'); s = success…
+     74|   s = reload(success(s, type, { tileId: 'service-2', ...fields })); co…
+     75|   expect(person(s, id).raiders!.patient).toBe('service-2'); expect(cor…
+       |                                          ^
+     76|   expect(command(s, 'ASSIGN_NPC', { npcId: id, tileId: 'field-1' })).t…
+     77|   const first = end(s); expect(first.lines.filter(l => l === line)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > a Hospital that opens again before End Week keeps its patient
+AssertionError: expected { hold: 80, haunted: true, …(6) } to match object { patient: 'service-2', hold: 72 }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "hold": 72,
+-   "patient": "service-2",
++   "hold": 80,
++   "patient": null,
+  }
+
+ ❯ packages/simulation/src/__tests__/camp-home-fix1.test.ts:86:68
+     84|   for (const enabled of [false, true]) s = reload(success(s, 'SET_ENAB…
+     85|   s = success(s, 'SET_WORKERS', { tileId: 'service-2', workers: core.b…
+     86|   const { next, lines } = end(s); expect(person(next, id).raiders).toM…
+       |                                                                    ^
+     87|   expect(lines).toContain(named(T.treated, s, id)); expect(lines).not.…
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > a patient whose Hospital closed and who is taken the same week has both lines in the letter
+AssertionError: expected -1 to be greater than or equal to 0
+ ❯ packages/simulation/src/__tests__/camp-home-fix1.test.ts:94:53
+     92|   rolls.fixed = { 'camp-take:': [0] }; const { next, lines } = end(s);
+     93|   expect(next.camp.held.map(r => r.npc.character.id)).toEqual([id]); e…
+     94|   expect(lines.indexOf(named(T.discharged, s, id))).toBeGreaterThanOrE…
+       |                                                     ^
+     95|   expect(lines.indexOf(named(T.taken, s, id))).toBeGreaterThan(lines.i…
+     96| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > after a scene answered with ask she can still go to the Hospital
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > after a scene answered with silent she can still go to the Hospital
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > after a scene answered with follow she can still go to the Hospital
+Error: ADMIT_NPC: EXECUTION_ERROR
+ ❯ Module.success packages/simulation/src/__tests__/camp-home-fixture.ts:27:61
+     25| }
+     26| export function success(s: core.CharacterLifeSessionState, type: strin…
+     27|   const r = command(s, type, fields); if (!r.success) throw Error(`${t…
+       |                                                             ^
+     28| }
+     29| export const person = (s: core.CharacterLifeSessionState, id: string) …
+ ❯ packages/simulation/src/__tests__/camp-home-fix1.test.ts:106:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient cannot be assigned or promoted and a Hospital closure keeps her until End Week
+AssertionError: expected null to be 'service-1' // Object.is equality
+
+- Expected:
+"service-1"
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:117:42
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+
+EXIT 1

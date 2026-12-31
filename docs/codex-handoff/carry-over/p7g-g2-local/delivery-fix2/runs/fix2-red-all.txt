@@ -1,0 +1,192 @@
+UTC 2026-12-31T07:14:57.110Z
+HEAD 6db395f29ba2456b956840500ecdd3af60780d0f
+TREE 3535658b5ec3babcd196bd07956f4e5c84937a82 (working edits may follow)
+COMMAND npm test
+
+> build-settlement@0.1.0 test
+> vitest run
+
+
+ RUN  v4.1.12 <workspace>
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts (24 tests | 1 failed) 1548ms
+   × a patient cannot be assigned or promoted and a Hospital closure keeps her until End Week 89ms
+ ❯ packages/simulation/src/__tests__/camp-home-fix1.test.ts (18 tests | 8 failed) 2041ms
+   × SET_ENABLED on her Hospital keeps her there until End Week, and the letter names her once 71ms
+   × SET_WORKERS on her Hospital keeps her there until End Week, and the letter names her once 64ms
+   × REPLACE on her Hospital keeps her there until End Week, and the letter names her once 61ms
+   × a Hospital that opens again before End Week keeps its patient 169ms
+   × a patient whose Hospital closed and who is taken the same week has both lines in the letter 96ms
+   × after a scene answered with ask she can still go to the Hospital 166ms
+   × after a scene answered with silent she can still go to the Hospital 107ms
+   × after a scene answered with follow she can still go to the Hospital 178ms
+MAINT01_TIMINGS [{"name":"site 1 ANSWER_REFUSAL accept > owns distinct nested objects","milliseconds":337.913},{"name":"site 1 ANSWER_REFUSAL accept > isolates a write and preserves the frozen input","milliseconds":172.46510000000035},{"name":"site 1 ANSWER_REFUSAL force > owns distinct nested objects","milliseconds":222.01999999999998},{"name":"site 1 ANSWER_REFUSAL force > isolates a write and preserves the frozen input","milliseconds":248.14219999999978},{"name":"site 2 NPC_ACTION talk > owns distinct nested objects","milliseconds":218.01880000000028},{"name":"site 2 NPC_ACTION talk > isolates a write and preserves the frozen input","milliseconds":211.57090000000017},{"name":"site 3 direct ASSIGN_NPC > owns distinct nested objects","milliseconds":163.62030000000004},{"name":"site 3 direct ASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":171.01470000000018},{"name":"site 3 UNASSIGN_NPC > owns distinct nested objects","milliseconds":153.6156000000001},{"name":"site 3 UNASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":172.62729999999965},{"name":"site 3 MOVE_NPC_HOME room > owns distinct nested objects","milliseconds":149.70820000000003},{"name":"site 3 MOVE_NPC_HOME room > isolates a write and preserves the frozen input","milliseconds":186.66170000000056},{"name":"site 4 UPGRADE_ROOM > owns distinct nested objects","milliseconds":126.01469999999972},{"name":"site 4 UPGRADE_ROOM > isolates a write and preserves the frozen input","milliseconds":98.92510000000038},{"name":"site 4 SET_TRAINING > owns distinct nested objects","milliseconds":172.98349999999937},{"name":"site 4 SET_TRAINING > isolates a write and preserves the frozen input","milliseconds":166.51820000000043},{"name":"site 5 BUY_NPC > owns distinct nested objects","milliseconds":223.47479999999996},{"name":"site 5 BUY_NPC > isolates a write and preserves the frozen input","milliseconds":165.22879999999986},{"name":"site 5 SELL_NPC > owns distinct nested objects","milliseconds":206.86000000000058},{"name":"site 5 SELL_NPC > isolates a write and preserves the frozen input","milliseconds":237.49029999999948},{"name":"site 5 RELEASE_NPC > owns distinct nested objects","milliseconds":166.65769999999975},{"name":"site 5 RELEASE_NPC > isolates a write and preserves the frozen input","milliseconds":185.86839999999938},{"name":"site 6 DESTROY_ITEM > owns distinct nested objects","milliseconds":186.30090000000018},{"name":"site 6 DESTROY_ITEM > isolates a write and preserves the frozen input","milliseconds":140.26519999999982},{"name":"site 6 EQUIP_ITEM > owns distinct nested objects","milliseconds":119.2528999999995},{"name":"site 6 EQUIP_ITEM > isolates a write and preserves the frozen input","milliseconds":169.04719999999998},{"name":"site 6 UNEQUIP_ITEM > owns distinct nested objects","milliseconds":173.5007000000005},{"name":"site 6 UNEQUIP_ITEM > isolates a write and preserves the frozen input","milliseconds":166.2451000000001},{"name":"site 7 SET_LEVY > owns distinct nested objects","milliseconds":98.66389999999956},{"name":"site 7 SET_LEVY > isolates a write and preserves the frozen input","milliseconds":144.25880000000052},{"name":"site 8 direct world-city SET_ENABLED > owns distinct nested objects","milliseconds":120.04140000000007},{"name":"site 8 direct world-city SET_ENABLED > isolates a write and preserves the frozen input","milliseconds":111.12339999999949},{"name":"site 9 Character Life SET_ENABLED > owns distinct nested objects","milliseconds":121.0030999999999},{"name":"site 9 Character Life SET_ENABLED > isolates a write and preserves the frozen input","milliseconds":117.89149999999972},{"name":"site 9 Character Life ASSIGN_NPC > owns distinct nested objects","milliseconds":111.39270000000033},{"name":"site 9 Character Life ASSIGN_NPC > isolates a write and preserves the frozen input","milliseconds":120.41160000000036},{"name":"site 9 Character Life NEXT_WEEK > owns distinct nested objects","milliseconds":192.58849999999984},{"name":"site 9 Character Life NEXT_WEEK > isolates a write and preserves the frozen input","milliseconds":169.09020000000055},{"name":"protected END_WEEK > owns distinct nested objects","milliseconds":134.26090000000113},{"name":"protected END_WEEK > isolates a write and preserves the frozen input","milliseconds":127.1833000000006},{"name":"protected ANSWER_NOTICE request accept > owns distinct nested objects","milliseconds":117.0046999999995},{"name":"protected ANSWER_NOTICE request accept > isolates a write and preserves the frozen input","milliseconds":113.10970000000088},{"name":"protected ANSWER_NOTICE request decline > owns distinct nested objects","milliseconds":105.96479999999974},{"name":"protected ANSWER_NOTICE request decline > isolates a write and preserves the frozen input","milliseconds":166.90929999999935},{"name":"protected ANSWER_NOTICE renewal > owns distinct nested objects","milliseconds":95.59290000000146},{"name":"protected ANSWER_NOTICE renewal > isolates a write and preserves the frozen input","milliseconds":153.2487000000001},{"name":"protected ANSWER_SECRET > owns distinct nested objects","milliseconds":142.77729999999974},{"name":"protected ANSWER_SECRET > isolates a write and preserves the frozen input","milliseconds":154.1277000000009},{"name":"option A Praise changes only the target Mind with a shared life","milliseconds":163.60599999999977},{"name":"option A post assignment records history only for the target with a shared life","milliseconds":221.35579999999936},{"name":"refused SET_LEVY leaves the entire frozen input and its original alias untouched","milliseconds":117.38349999999991}]
+L2_PREPARED_GAME {"played":8,"steps":128,"accepted":{"APPLY_LIPSTICK":12,"BATHE":1,"ANSWER_SCENE":3}}
+GUARD_FIXED_SUMMARY {"mode":"fixed","milliseconds":74706.0422,"baselineRuns":6,"testTimes":[{"name":"fixed-1-normal","milliseconds":9610.960500000001},{"name":"fixed-1-easy","milliseconds":9471.418099999995},{"name":"fixed-2-normal","milliseconds":8525.594300000004},{"name":"fixed-2-easy","milliseconds":6699.194900000002},{"name":"fixed-3-normal","milliseconds":7592.002199999995},{"name":"fixed-3-easy","milliseconds":7449.206900000005},{"name":"determinism-1","milliseconds":4081.0864999999903},{"name":"coverage","milliseconds":4.2039999999979045},{"name":"committed-replays","milliseconds":0.11100000000442378}],"coverage":{"BUILD":{"tried":42,"accepted":16},"REPLACE":{"tried":35,"accepted":33},"UPGRADE":{"tried":28,"accepted":7},"NPC_ACTION":{"tried":9,"accepted":2},"ANSWER_REFUSAL":{"tried":9,"accepted":0},"ANSWER_SECRET":{"tried":8,"accepted":0},"SET_BASIC":{"tried":4,"accepted":0},"APPLY_LIPSTICK":{"tried":11,"accepted":0},"BATHE":{"tried":4,"accepted":0},"ANSWER_SCENE":{"tried":2,"accepted":0},"GO_OUT":{"tried":32,"accepted":13},"ANSWER_MEETING":{"tried":3,"accepted":0},"VISIT":{"tried":7,"accepted":0},"ANSWER_HUSBAND":{"tried":7,"accepted":0},"PERSUADE":{"tried":11,"accepted":0},"NTR_CHOOSE":{"tried":11,"accepted":0},"NTR_CONFRONT":{"tried":10,"accepted":0},"NTR_BOUNDARY":{"tried":3,"accepted":0},"NTR_LET_GO":{"tried":3,"accepted":0},"SET_WORKERS":{"tried":26,"accepted":22},"SET_ENABLED":{"tried":15,"accepted":15},"END_WEEK":{"tried":75,"accepted":72},"NEXT_WEEK":{"tried":74,"accepted":66},"ENACT_LAW":{"tried":6,"accepted":0},"REPEAL_LAW":{"tried":7,"accepted":0},"CHOOSE_CARD_OPTION":{"tried":7,"accepted":0},"ASSIGN_NPC":{"tried":4,"accepted":2},"UNASSIGN_NPC":{"tried":9,"accepted":0},"SET_POST_LEAD":{"tried":1,"accepted":1},"MOVE_NPC_HOME":{"tried":2,"accepted":0},"ANSWER_NOTICE":{"tried":6,"accepted":0},"EXTEND_WALL":{"tried":6,"accepted":0},"SET_TRAINING":{"tried":20,"accepted":8},"CLEAR":{"tried":12,"accepted":0},"SET_RESEARCH":{"tried":16,"accepted":15},"BUILD_DEEP_SHAFT":{"tried":8,"accepted":0},"BUY_ITEM":{"tried":16,"accepted":1},"SELL_ITEM":{"tried":18,"accepted":5},"SELL_MATERIAL":{"tried":5,"accepted":2},"DESTROY_ITEM":{"tried":9,"accepted":8},"EQUIP_ITEM":{"tried":18,"accepted":4},"UNEQUIP_ITEM":{"tried":7,"accepted":1},"USE_CONSUMABLE":{"tried":16,"accepted":0},"BUY_POTION":{"tried":7,"accepted":0},"BUY_CARE":{"tried":16,"accepted":4},"APPLY_CARE":{"tried":5,"accepted":0},"SURGERY":{"tried":3,"accepted":0},"BUY_DRUG":{"tried":9,"accepted":2},"BUY_SHELF":{"tried":10,"accepted":2},"GIVE_ITEM":{"tried":10,"accepted":0},"CLAIM_STORED_ITEM":{"tried":8,"accepted":0},"PLACE_CRAFT_ORDER":{"tried":4,"accepted":0},"CANCEL_CRAFT_ORDER":{"tried":7,"accepted":0},"BUY_NPC":{"tried":4,"accepted":0},"BID_NPC":{"tried":10,"accepted":4},"WITHDRAW_BID":{"tried":13,"accepted":8},"SELL_NPC":{"tried":3,"accepted":0},"RELEASE_NPC":{"tried":9,"accepted":0},"SET_LEVY":{"tried":28,"accepted":27},"DONATE_MONEY":{"tried":13,"accepted":10},"ANSWER_ROBBERY":{"tried":11,"accepted":0},"BUILD_ROOM":{"tried":20,"accepted":13},"UPGRADE_ROOM":{"tried":24,"accepted":16},"MOVE_TO_ROOM":{"tried":10,"accepted":0},"SET_ROLE":{"tried":5,"accepted":0},"BUY_FURNITURE":{"tried":28,"accepted":14},"MOVE_FURNITURE":{"tried":11,"accepted":5},"SELL_FURNITURE":{"tried":14,"accepted":7},"MALFORMED":{"tried":36,"accepted":0}},"records":[{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":4990.775399999999,"steps":168,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":4615.248800000001,"steps":168,"weeksPlayed":12,"fallen":false,"reloadAt":93,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":4928.1515,"steps":168,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":4541.641900000002,"steps":168,"weeksPlayed":12,"fallen":false,"reloadAt":93,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":4490.115700000002,"steps":161,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":4034.492099999996,"steps":161,"weeksPlayed":12,"fallen":false,"reloadAt":28,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":3428.2197000000015,"steps":133,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":2,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":3270.138500000001,"steps":133,"weeksPlayed":12,"fallen":false,"reloadAt":22,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"normal","weeks":12},"role":"fixed-baseline","milliseconds":3835.5388999999996,"steps":152,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"normal","weeks":12},"role":"reload-seeded","milliseconds":3755.4221000000034,"steps":152,"weeksPlayed":12,"fallen":false,"reloadAt":75,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"easy","weeks":12},"role":"fixed-baseline","milliseconds":3753.7732999999935,"steps":157,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null},{"run":{"seed":3,"difficulty":"easy","weeks":12},"role":"reload-seeded","milliseconds":3694.2629999999917,"steps":157,"weeksPlayed":12,"fallen":false,"reloadAt":77,"failure":null,"replay":null},{"run":{"seed":1,"difficulty":"normal","weeks":12},"role":"determinism","milliseconds":4079.423999999999,"steps":168,"weeksPlayed":12,"fallen":false,"failure":null,"replay":null}],"refusals":{"ENACT_LAW":{"TOWN_HALL_CLOSED":{"count":14,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":128,"message":"Staff the Town Hall to call a vote."}}},"REPEAL_LAW":{"LAW_INACTIVE":{"count":16,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":6,"message":"This law is not in force."}}},"EXTEND_WALL":{"PREREQUISITE_MISSING":{"count":13,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":3,"message":"An operating prerequisite building is required."}}},"CLEAR":{"LOCKED_PLOT":{"count":21,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":20,"message":"Extend the wall first."}},"INVALID_COMMAND":{"count":6,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":19,"message":"Unknown command or fields."}}},"BUILD_DEEP_SHAFT":{"RESEARCH_REQUIRED":{"count":12,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":25,"message":"Complete Deep Mining first."}},"STALE_COMMAND":{"count":4,"first":{"seed":3,"difficulty":"normal","weeks":12,"step":64,"message":"The plan changed. Refresh the action before retrying."}}},"PLACE_CRAFT_ORDER":{"RECIPE_UNKNOWN":{"count":8,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":20,"message":"RECIPE_UNKNOWN"}}},"CANCEL_CRAFT_ORDER":{"ORDER_UNKNOWN":{"count":15,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":5,"message":"ORDER_UNKNOWN"}}},"MOVE_TO_ROOM":{"UNKNOWN_NPC":{"count":18,"first":{"seed":1,"difficulty":"normal","weeks":12,"step":15,"message":"Select a known NPC."}},"INVALID_COMMAND":{"count":2,"first":{"seed":2,"difficulty":"easy","weeks":12,"step":118,"message":"Unknown Mansion command fields."}},"STALE_COMMAND":{"count":2,"first":{"seed":2,"difficulty":"easy","weeks":12,"step":120,"message":"The plan changed. Refresh the action before retrying."}}},"SET_ROLE":{"INVALID_COMMAND":{"count":2,"first":{"seed":2,"difficulty":"normal","weeks":12,"step":126,"message":"Unknown Mansion command fields."}},"UNKNOWN_NPC":{"count":8,"first":{"seed":2,"difficulty":"easy","weeks":12,"step":30,"message":"Select a known NPC."}}}}}
+COMMAND	TRIED	ACCEPTED
+BUILD	42	16
+REPLACE	35	33
+UPGRADE	28	7
+NPC_ACTION	9	2
+ANSWER_REFUSAL	9	0
+ANSWER_SECRET	8	0
+SET_BASIC	4	0
+APPLY_LIPSTICK	11	0
+BATHE	4	0
+ANSWER_SCENE	2	0
+GO_OUT	32	13
+ANSWER_MEETING	3	0
+VISIT	7	0
+ANSWER_HUSBAND	7	0
+PERSUADE	11	0
+NTR_CHOOSE	11	0
+NTR_CONFRONT	10	0
+NTR_BOUNDARY	3	0
+NTR_LET_GO	3	0
+SET_WORKERS	26	22
+SET_ENABLED	15	15
+END_WEEK	75	72
+NEXT_WEEK	74	66
+ENACT_LAW	6	0
+REPEAL_LAW	7	0
+CHOOSE_CARD_OPTION	7	0
+ASSIGN_NPC	4	2
+UNASSIGN_NPC	9	0
+SET_POST_LEAD	1	1
+MOVE_NPC_HOME	2	0
+ANSWER_NOTICE	6	0
+EXTEND_WALL	6	0
+SET_TRAINING	20	8
+CLEAR	12	0
+SET_RESEARCH	16	15
+BUILD_DEEP_SHAFT	8	0
+BUY_ITEM	16	1
+SELL_ITEM	18	5
+SELL_MATERIAL	5	2
+DESTROY_ITEM	9	8
+EQUIP_ITEM	18	4
+UNEQUIP_ITEM	7	1
+USE_CONSUMABLE	16	0
+BUY_POTION	7	0
+BUY_CARE	16	4
+APPLY_CARE	5	0
+SURGERY	3	0
+BUY_DRUG	9	2
+BUY_SHELF	10	2
+GIVE_ITEM	10	0
+CLAIM_STORED_ITEM	8	0
+PLACE_CRAFT_ORDER	4	0
+CANCEL_CRAFT_ORDER	7	0
+BUY_NPC	4	0
+BID_NPC	10	4
+WITHDRAW_BID	13	8
+SELL_NPC	3	0
+RELEASE_NPC	9	0
+SET_LEVY	28	27
+DONATE_MONEY	13	10
+ANSWER_ROBBERY	11	0
+BUILD_ROOM	20	13
+UPGRADE_ROOM	24	16
+MOVE_TO_ROOM	10	0
+SET_ROLE	5	0
+BUY_FURNITURE	28	14
+MOVE_FURNITURE	11	5
+SELL_FURNITURE	14	7
+MALFORMED	36	0
+
+ Test Files  2 failed | 295 passed (297)
+      Tests  9 failed | 7015 passed (7024)
+   Start at  14:14:57
+   Duration  154.39s (transform 30.24s, setup 0ms, import 298.94s, tests 904.45s, environment 85ms)
+
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 9 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > SET_ENABLED on her Hospital keeps her there until End Week, and the letter names her once
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > SET_WORKERS on her Hospital keeps her there until End Week, and the letter names her once
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > REPLACE on her Hospital keeps her there until End Week, and the letter names her once
+AssertionError: expected null to be 'service-2' // Object.is equality
+
+- Expected:
+"service-2"
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/camp-home-fix1.test.ts:75:42
+     73|   let { s, id } = homeFixture(); hospital(s, 'service-2'); s = success…
+     74|   s = reload(success(s, type, { tileId: 'service-2', ...fields })); co…
+     75|   expect(person(s, id).raiders!.patient).toBe('service-2'); expect(cor…
+       |                                          ^
+     76|   expect(command(s, 'ASSIGN_NPC', { npcId: id, tileId: 'field-1' })).t…
+     77|   const first = end(s); expect(first.lines.filter(l => l === line)).to…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/9]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > a Hospital that opens again before End Week keeps its patient
+AssertionError: expected { hold: 80, haunted: true, …(6) } to match object { patient: 'service-2', hold: 72 }
+(6 matching properties omitted from actual)
+
+- Expected
++ Received
+
+  {
+-   "hold": 72,
+-   "patient": "service-2",
++   "hold": 80,
++   "patient": null,
+  }
+
+ ❯ packages/simulation/src/__tests__/camp-home-fix1.test.ts:86:68
+     84|   for (const enabled of [false, true]) s = reload(success(s, 'SET_ENAB…
+     85|   s = success(s, 'SET_WORKERS', { tileId: 'service-2', workers: core.b…
+     86|   const { next, lines } = end(s); expect(person(next, id).raiders).toM…
+       |                                                                    ^
+     87|   expect(lines).toContain(named(T.treated, s, id)); expect(lines).not.…
+     88| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/9]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > a patient whose Hospital closed and who is taken the same week has both lines in the letter
+AssertionError: expected -1 to be greater than or equal to 0
+ ❯ packages/simulation/src/__tests__/camp-home-fix1.test.ts:94:53
+     92|   rolls.fixed = { 'camp-take:': [0] }; const { next, lines } = end(s);
+     93|   expect(next.camp.held.map(r => r.npc.character.id)).toEqual([id]); e…
+     94|   expect(lines.indexOf(named(T.discharged, s, id))).toBeGreaterThanOrE…
+       |                                                     ^
+     95|   expect(lines.indexOf(named(T.taken, s, id))).toBeGreaterThan(lines.i…
+     96| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/9]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > after a scene answered with ask she can still go to the Hospital
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > after a scene answered with silent she can still go to the Hospital
+ FAIL  packages/simulation/src/__tests__/camp-home-fix1.test.ts > after a scene answered with follow she can still go to the Hospital
+Error: ADMIT_NPC: EXECUTION_ERROR
+ ❯ Module.success packages/simulation/src/__tests__/camp-home-fixture.ts:27:61
+     25| }
+     26| export function success(s: core.CharacterLifeSessionState, type: strin…
+     27|   const r = command(s, type, fields); if (!r.success) throw Error(`${t…
+       |                                                             ^
+     28| }
+     29| export const person = (s: core.CharacterLifeSessionState, id: string) …
+ ❯ packages/simulation/src/__tests__/camp-home-fix1.test.ts:106:14
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[4/9]⎯
+
+ FAIL  packages/simulation/src/__tests__/camp-home.test.ts > a patient cannot be assigned or promoted and a Hospital closure keeps her until End Week
+AssertionError: expected null to be 'service-1' // Object.is equality
+
+- Expected:
+"service-1"
+
++ Received:
+null
+
+ ❯ packages/simulation/src/__tests__/camp-home.test.ts:117:42
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[5/9]⎯
+
+
+EXIT 1
