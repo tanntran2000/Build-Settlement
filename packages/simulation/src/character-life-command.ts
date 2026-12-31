@@ -137,6 +137,8 @@ export function executeCharacterLifeCommand(session: unknown, command: unknown):
   if (type === 'END_WEEK' && session.player.purse.robbery && Object.getOwnPropertyDescriptor(raw as object, 'expectedRevision')?.value === session.city.revision) {
     return fail('CARD_PENDING', session.city.society?.pendingCard ? 'Answer the crisis first.' : 'Answer the robbery first.');
   }
+  if (type === 'END_WEEK' && session.city.phase === 'planning' && raw.expectedRevision === session.city.revision &&
+      !session.city.society?.pendingCard && session.camp.caught) return fail('CARD_PENDING', NPC_CAMP_TEXT.leaderPending);
 
   try {
     const prepared = type === 'END_WEEK' && session.city.phase === 'planning' && !session.city.society?.pendingCard && !session.player.purse.robbery

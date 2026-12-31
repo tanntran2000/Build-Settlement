@@ -314,7 +314,7 @@ export function executeNpcInteractionCommand(state: CharacterLifeSessionState, r
       history(npc, completed, week);
       next.player.actions.entries.push({ seq, action: completed, npcId: npc.character.id, outcome: 'done' });
       treatOwnTime(npc, action);
-      if (action === 'discipline' && npc.raiders) npc.raiders.hold = clamp(npc.raiders.hold + NPC_CAMP.home.discipline);
+      if (action === 'discipline' && npc.raiders && npc.raiders.hold > 0) npc.raiders.hold = clamp(npc.raiders.hold + NPC_CAMP.home.discipline);
       if (action === 'talk' || action === 'gift' || action === 'orderRest') maybeDoorScene(next, npc, seq);
     }
     if (npc.interaction.noticed === null) noticePrint(next, npc, notice);
